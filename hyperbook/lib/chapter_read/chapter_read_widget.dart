@@ -10,6 +10,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'chapter_read_model.dart';
+import '/custom_code/widgets/button_change_chapter_state.dart';
 export 'chapter_read_model.dart';
 
 class ChapterReadWidget extends StatefulWidget {
@@ -63,6 +64,20 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
+    if(widget.chapterState == 0 /*Not seen*/) {
+      changeChapterState(
+        context,
+        widget.chapter,
+        widget.hyperbook,
+        widget.readReference,
+        currentUserDocument?.reference,
+        1, /*Visited*/
+        false,
+        false,
+      );
+    }
+
+
 
     return Title(
         title: 'chapterRead',
@@ -74,7 +89,19 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
-              automaticallyImplyLeading: true,
+               automaticallyImplyLeading: false,
+/*
+              leading: Builder(
+                builder: (BuildContext context) {
+                  return IconButton(
+                    icon: const Icon(Icons.arrow_left),
+                    onPressed: () { Navigator.pop(context); },
+                    tooltip: 'Return',
+                  );
+                },
+              ),
+*/
+
               title: AutoSizeText(
                 'Hyperbook: ${widget.hyperbookTitle}'.maybeHandleOverflow(
                   maxChars: 45,
@@ -152,13 +179,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     buttonIcon: Icon(
                       FFIcons.kprogressOne,
                       size: 30.0,
+                      color: Colors.black,
                     ),
                     hyperbook: widget.hyperbook,
                     readReference: widget.readReference,
                     chapter: widget.chapter,
                     user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'VISITED',
+                    customIconString: 'V',
+                    tooltipMessage: 'Visited',
                   ),
                 ),
                 Container(

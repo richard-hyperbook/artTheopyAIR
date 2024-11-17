@@ -253,9 +253,13 @@ Future<void> changeChapterState(
     final readReferencesUpdateData = createReadReferencesRecordData(
       readStateIndex: newState,
     );
-    print('(D232)');
+    print('(D232-1)');
+    print(readReferencesUpdateData);
+
     if (!ifExistNoChange) {
       await readReference.update(readReferencesUpdateData);
+      print('(D232-2)');
+      print(readReferencesUpdateData);
       isNewState = true;
     }
     print('(D233)');

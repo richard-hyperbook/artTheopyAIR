@@ -135,14 +135,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               name: 'chapterEdit',
               path: 'chapterEdit',
               builder: (context, params) => ChapterEditWidget(
-                chapter: params.getParam('chapter', ParamType.DocumentReference,
-                    false, ['hyperbooks', 'chapters']),
-                title: params.getParam('title', ParamType.String),
-                body: params.getParam('body', ParamType.String),
-                hyperbook: params.getParam('hyperbook',
-                    ParamType.DocumentReference, false, ['hyperbooks']),
+                chapter: params.getParam(
+                    'chapter',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                title: params.getParam('title', ParamType.String) as String?,
+                body: params.getParam('body', ParamType.String) as String?,
+                hyperbook: params.getParam(
+                    'hyperbook',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks']) as DocumentReference<Object?>?,
                 user: params.getParam(
-                    'user', ParamType.DocumentReference, false, ['users']),
+                        'user', ParamType.DocumentReference, false, ['users'])
+                    as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
@@ -156,12 +163,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               builder: (context, params) => NavBarPage(
                 initialPage: '',
                 page: MapDisplayWidget(
-                  hyperbook: params.getParam('hyperbook',
-                      ParamType.DocumentReference, false, ['hyperbooks']),
-                  hyperbookTitle:
-                      params.getParam('hyperbookTitle', ParamType.String),
-                  moderator: params.getParam('moderator',
-                      ParamType.DocumentReference, false, ['users']),
+                  hyperbook: params.getParam(
+                      'hyperbook',
+                      ParamType.DocumentReference,
+                      false,
+                      ['hyperbooks']) as DocumentReference<Object?>?,
+                  hyperbookTitle: params.getParam(
+                      'hyperbookTitle', ParamType.String) as String?,
+                  moderator: params.getParam(
+                      'moderator',
+                      ParamType.DocumentReference,
+                      false,
+                      ['users']) as DocumentReference<Object?>?,
                 ),
               ),
             ),
@@ -169,27 +182,35 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               name: 'hyperbook_edit',
               path: 'hyperbookEdit',
               builder: (context, params) => HyperbookEditWidget(
-                hyperbook: params.getParam('hyperbook',
-                    ParamType.DocumentReference, false, ['hyperbooks']),
-                hyperbookTitle:
-                    params.getParam('hyperbookTitle', ParamType.String),
-                hyperbookBlurb:
-                    params.getParam('hyperbookBlurb', ParamType.String),
-                hyperbookType: params.getParam('hyperbookType', ParamType.int),
-                requresReaderApproval:
-                    params.getParam('requresReaderApproval', ParamType.String),
-                requiresWriterApproval:
-                    params.getParam('requiresWriterApproval', ParamType.String),
-                visibility: params.getParam('visibility', ParamType.String),
+                hyperbook: params.getParam(
+                    'hyperbook',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks']) as DocumentReference<Object?>?,
+                hyperbookTitle: params.getParam(
+                    'hyperbookTitle', ParamType.String) as String,
+                hyperbookBlurb: params.getParam(
+                    'hyperbookBlurb', ParamType.String) as String,
+                hyperbookType:
+                    params.getParam('hyperbookType', ParamType.int) as int,
+                requresReaderApproval: params.getParam(
+                    'requresReaderApproval', ParamType.String) as String,
+                requiresWriterApproval: params.getParam(
+                    'requiresWriterApproval', ParamType.String) as String,
+                visibility:
+                    params.getParam('visibility', ParamType.String) as String,
                 startChapter: params.getParam(
                     'startChapter',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks', 'chapters']),
+                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
                 collaboratorPriviledges: params.getParam(
-                    'collaboratorPriviledges', ParamType.String),
+                    'collaboratorPriviledges', ParamType.String) as String,
                 moderator: params.getParam(
-                    'moderator', ParamType.DocumentReference, false, ['users']),
+                    'moderator',
+                    ParamType.DocumentReference,
+                    false,
+                    ['users']) as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
@@ -204,34 +225,44 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               name: 'chapterRead',
               path: 'chapterRead',
               builder: (context, params) => ChapterReadWidget(
-                chapter: params.getParam('chapter', ParamType.DocumentReference,
-                    false, ['hyperbooks', 'chapters']),
-                title: params.getParam('title', ParamType.String),
-                body: params.getParam('body', ParamType.String),
-                hyperbookTitle:
-                    params.getParam('hyperbookTitle', ParamType.String),
-                hyperbook: params.getParam('hyperbook',
-                    ParamType.DocumentReference, false, ['hyperbooks']),
-                chapterState: params.getParam('chapterState', ParamType.int),
+                chapter: params.getParam(
+                    'chapter',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                title: params.getParam('title', ParamType.String) as String,
+                body: params.getParam('body', ParamType.String) as String,
+                hyperbookTitle: params.getParam(
+                    'hyperbookTitle', ParamType.String) as String,
+                hyperbook: params.getParam(
+                    'hyperbook',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks']) as DocumentReference<Object?>?,
+                chapterState:
+                    params.getParam('chapterState', ParamType.int) as int,
                 chosenColors: params.getParam<Color>(
-                    'chosenColors', ParamType.Color, true),
+                    'chosenColors', ParamType.Color, true) as List<Color>,
                 chapterReaderIndex:
-                    params.getParam('chapterReaderIndex', ParamType.int),
+                    params.getParam('chapterReaderIndex', ParamType.int) as int,
                 readReference: params.getParam(
                     'readReference',
                     ParamType.DocumentReference,
                     false,
-                    ['users', 'readReferences']),
+                    ['users', 'readReferences']) as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
               name: 'chapter_display',
               path: 'chapterDisplay',
               builder: (context, params) => ChapterDisplayWidget(
-                hyperbook: params.getParam('hyperbook',
-                    ParamType.DocumentReference, false, ['hyperbooks']),
-                hyperbookTitle:
-                    params.getParam('hyperbookTitle', ParamType.String),
+                hyperbook: params.getParam(
+                    'hyperbook',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks']) as DocumentReference<Object?>?,
+                hyperbookTitle: params.getParam(
+                    'hyperbookTitle', ParamType.String) as String,
               ),
             ),
             FFRoute(
@@ -248,10 +279,13 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               name: 'backup_hyperbook',
               path: 'backupHyperbook',
               builder: (context, params) => BackupHyperbookWidget(
-                hyperbook: params.getParam('hyperbook',
-                    ParamType.DocumentReference, false, ['hyperbooks']),
-                hyperbookTitle:
-                    params.getParam('hyperbookTitle', ParamType.String),
+                hyperbook: params.getParam(
+                    'hyperbook',
+                    ParamType.DocumentReference,
+                    false,
+                    ['hyperbooks']) as DocumentReference<Object?>?,
+                hyperbookTitle: params.getParam(
+                    'hyperbookTitle', ParamType.String) as String,
               ),
             ),
             FFRoute(
@@ -365,7 +399,7 @@ class FFParameters {
   Future<bool> completeFutures() => Future.wait(
         state.allParams.entries.where(isAsyncParam).map(
           (param) async {
-            final doc = await asyncParams[param.key]!(param.value)
+            final doc = await asyncParams[param.key]!(param.value as String)
                 .onError((_, __) => null);
             if (doc != null) {
               futureParamValues[param.key] = doc;

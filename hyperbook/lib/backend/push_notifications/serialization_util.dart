@@ -121,28 +121,35 @@ FFPlace placeFromString(String placeStr) {
 FFUploadedFile uploadedFileFromString(String uploadedFileStr) =>
     FFUploadedFile.deserialize(uploadedFileStr);
 
-T? getParameter<T>(Map<String, dynamic> data, String paramName) {
+T? getParameter<T>(Map<String, T> data, String paramName) {
   try {
     if (!data.containsKey(paramName)) {
       return null;
     }
-    final param = data[paramName];
-    switch (T) {
+    final T? param = data[paramName];
+    switch (T.runtimeType) {
       case String:
         return param;
       case double:
-        return param.toDouble();
+        var p = param as double;
+        return param.toDouble() as T;
       case DateTime:
+        var p = param as int;
         return DateTime.fromMillisecondsSinceEpoch(param) as T;
       case DateTimeRange:
+        var p = param as String;
         return dateTimeRangeFromString(param) as T;
       case LatLng:
+        var p = param as String;
         return latLngFromString(param) as T;
       case Color:
+        var p = param as String;
         return fromCssColor(param) as T;
       case FFPlace:
+        var p = param as String;
         return placeFromString(param) as T;
       case FFUploadedFile:
+        var p = param as String;
         return uploadedFileFromString(param) as T;
     }
     if (param is String) {
@@ -164,7 +171,7 @@ Future<T?> getDocumentParameter<T>(
     return Future.value(null);
   }
   return FirebaseFirestore.instance
-      .doc(data[paramName])
+      .doc(data[paramName] as String)
       .get()
       .then((s) => recordBuilder(s));
 }

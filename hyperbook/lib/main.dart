@@ -90,6 +90,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'hyperbook',
+      debugShowCheckedModeBanner: false,
       localizationsDelegates: [
         FFLocalizationsDelegate(),
         GlobalMaterialLocalizations.delegate,
@@ -267,3 +268,12 @@ class _NavBarPageState extends State<NavBarPage> {
     );
   }
 }
+/*
+TODO
+* sort out headings to make sure title is shown
+* correct buttons in editor
+* unexpected null on profile page
+
+
+
+ */

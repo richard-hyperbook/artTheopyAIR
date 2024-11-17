@@ -66,9 +66,9 @@ String? serializeParam(
       case ParamType.double:
         return param.toString();
       case ParamType.String:
-        return param;
+        return param as String;
       case ParamType.bool:
-        return param ? 'true' : 'false';
+        return (param as bool) ? 'true' : 'false';
       case ParamType.DateTime:
         return (param as DateTime).millisecondsSinceEpoch.toString();
       case ParamType.DateTimeRange:

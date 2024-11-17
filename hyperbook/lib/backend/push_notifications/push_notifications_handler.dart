@@ -119,9 +119,9 @@ final parametersBuilderMap =
   'verifyPhone': ParameterData.none(),
   'chapterEdit': (data) async => ParameterData(
         allParams: {
-          'chapter': getParameter<DocumentReference>(data, 'chapter'),
-          'title': getParameter<String>(data, 'title'),
-          'body': getParameter<String>(data, 'body'),
+          'chapter': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'chapter'),
+          'title': getParameter<String>(data as Map<String, String>, 'title'),
+          'body': getParameter<String>(data as Map<String, String>, 'body'),
           'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
           'user': getParameter<DocumentReference>(data, 'user'),
         },
@@ -129,53 +129,53 @@ final parametersBuilderMap =
   'settings': ParameterData.none(),
   'map_display': (data) async => ParameterData(
         allParams: {
-          'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
-          'hyperbookTitle': getParameter<String>(data, 'hyperbookTitle'),
-          'moderator': getParameter<DocumentReference>(data, 'moderator'),
+          'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
+          'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
+          'moderator': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'moderator'),
         },
       ),
   'hyperbook_edit': (data) async => ParameterData(
         allParams: {
-          'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
-          'hyperbookTitle': getParameter<String>(data, 'hyperbookTitle'),
-          'hyperbookBlurb': getParameter<String>(data, 'hyperbookBlurb'),
-          'hyperbookType': getParameter<int>(data, 'hyperbookType'),
+          'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
+          'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
+          'hyperbookBlurb': getParameter<String>(data as Map<String, String>, 'hyperbookBlurb'),
+          'hyperbookType': getParameter<int>(data as Map<String, int>, 'hyperbookType'),
           'requresReaderApproval':
-              getParameter<String>(data, 'requresReaderApproval'),
+              getParameter<String>(data as Map<String, String>, 'requresReaderApproval'),
           'requiresWriterApproval':
-              getParameter<String>(data, 'requiresWriterApproval'),
-          'visibility': getParameter<String>(data, 'visibility'),
+              getParameter<String>(data as Map<String, String>, 'requiresWriterApproval'),
+          'visibility': getParameter<String>(data as Map<String, String>, 'visibility'),
           'startChapter': getParameter<DocumentReference>(data, 'startChapter'),
           'collaboratorPriviledges':
-              getParameter<String>(data, 'collaboratorPriviledges'),
+              getParameter<String>(data as Map<String, String>, 'collaboratorPriviledges'),
           'moderator': getParameter<DocumentReference>(data, 'moderator'),
         },
       ),
   'tutorial': ParameterData.none(),
   'chapterRead': (data) async => ParameterData(
         allParams: {
-          'chapter': getParameter<DocumentReference>(data, 'chapter'),
-          'title': getParameter<String>(data, 'title'),
-          'body': getParameter<String>(data, 'body'),
-          'hyperbookTitle': getParameter<String>(data, 'hyperbookTitle'),
+          'chapter': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'chapter'),
+          'title': getParameter<String>(data as Map<String, String>, 'title'),
+          'body': getParameter<String>(data as Map<String, String>, 'body'),
+          'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
           'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
-          'chapterState': getParameter<int>(data, 'chapterState'),
-          'chapterReaderIndex': getParameter<int>(data, 'chapterReaderIndex'),
+          'chapterState': getParameter<int>(data as Map<String, int>, 'chapterState'),
+          'chapterReaderIndex': getParameter<int>(data as Map<String, int>, 'chapterReaderIndex'),
           'readReference':
               getParameter<DocumentReference>(data, 'readReference'),
         },
       ),
   'chapter_display': (data) async => ParameterData(
         allParams: {
-          'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
-          'hyperbookTitle': getParameter<String>(data, 'hyperbookTitle'),
+          'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
+          'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
         },
       ),
   'introduction': ParameterData.none(),
   'backup_hyperbook': (data) async => ParameterData(
         allParams: {
-          'hyperbook': getParameter<DocumentReference>(data, 'hyperbook'),
-          'hyperbookTitle': getParameter<String>(data, 'hyperbookTitle'),
+          'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
+          'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
         },
       ),
   'hyperbook_display': ParameterData.none(),

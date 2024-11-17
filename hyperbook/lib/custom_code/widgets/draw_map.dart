@@ -84,16 +84,16 @@ class DrawMap extends StatefulWidget {
     this.height,
     this.user,
     this.hyperbook,
-    this.hyperbookTitle,
     this.isIntroductionMap,
+    this.hyperbookTitle,
   }) : super(key: key);
 
   final double? width;
   final double? height;
   final DocumentReference? user;
   final DocumentReference? hyperbook;
-  final String? hyperbookTitle;
   final bool? isIntroductionMap;
+  final String? hyperbookTitle;
 
   @override
   _DrawMapState createState() => _DrawMapState();
@@ -119,6 +119,7 @@ class _DrawMapState extends State<DrawMap> {
 
     populateChapters();
     areChaptersLoaded = false;
+    print('(D1000)${items!.length}');
   }
 
   Widget makeScreen() {
@@ -304,6 +305,7 @@ class _DrawMapState extends State<DrawMap> {
         readReference: item.readReference,
         borderRadius: item.borderRadius,
         chapterSymbol: item.chapterSymbol,
+        hyperbookTitle: widget.hyperbookTitle,
       ));
     });
     print('(D22)${res}%${items}');
@@ -325,6 +327,7 @@ class _Item extends StatelessWidget {
     this.readReference,
     this.borderRadius,
     this.chapterSymbol,
+    this.hyperbookTitle,
   });
 
   final double? size = 40;
@@ -339,6 +342,7 @@ class _Item extends StatelessWidget {
   final DocumentReference? readReference;
   final double? borderRadius;
   final String? chapterSymbol;
+  final String? hyperbookTitle;
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -371,8 +375,11 @@ class _Item extends StatelessWidget {
                     chapterState: this.chapterState,
                     readReference: this.readReference,
                     chosenColors: FFAppState().chosenColors.toList(),
+                    hyperbookTitle: this.hyperbookTitle,
                   ),
-                ));
+                )).then((_){
+                  print('(D1001)');
+            });
           },
           child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
