@@ -1,22 +1,16 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'serialization_util.dart';
-import '../backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
-import '../../index.dart';
-import '../../main.dart';
+import '../../flutter_flow/flutter_flow_util.dart';
+import '../backend.dart';
+import 'serialization_util.dart';
 
-final _handledMessageIds = <String?>{};
+final Set<String?> _handledMessageIds = <String?>{};
 
 class PushNotificationsHandler extends StatefulWidget {
-  const PushNotificationsHandler({Key? key, required this.child})
-      : super(key: key);
+  const PushNotificationsHandler({super.key, required this.child});
 
   final Widget child;
 
@@ -33,7 +27,7 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
       return;
     }
 
-    final notification = await FirebaseMessaging.instance.getInitialMessage();
+    final RemoteMessage? notification = await FirebaseMessaging.instance.getInitialMessage();
     if (notification != null) {
       await _handlePushNotification(notification);
     }
@@ -50,11 +44,11 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
       setState(() => _loading = true);
     }
     try {
-      final initialPageName = message.data['initialPageName'] as String;
-      final initialParameterData = getInitialParameterData(message.data);
-      final parametersBuilder = parametersBuilderMap[initialPageName];
+      final String initialPageName = message.data['initialPageName'] as String;
+      final Map<String, dynamic> initialParameterData = getInitialParameterData(message.data);
+      final Future<ParameterData> Function(Map<String, dynamic> p1)? parametersBuilder = parametersBuilderMap[initialPageName];
       if (parametersBuilder != null) {
-        final parameterData = await parametersBuilder(initialParameterData);
+        final ParameterData parameterData = await parametersBuilder(initialParameterData);
         context.pushNamed(
           initialPageName,
           pathParameters: parameterData.pathParameters,
@@ -90,24 +84,24 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
 
 class ParameterData {
   const ParameterData(
-      {this.requiredParams = const {}, this.allParams = const {}});
+      {this.requiredParams = const <String, String?>{}, this.allParams = const {}});
   final Map<String, String?> requiredParams;
   final Map<String, dynamic> allParams;
 
   Map<String, String> get pathParameters => Map.fromEntries(
         requiredParams.entries
-            .where((e) => e.value != null)
-            .map((e) => MapEntry(e.key, e.value!)),
+            .where((MapEntry<String, String?> e) => e.value != null)
+            .map((MapEntry<String, String?> e) => MapEntry(e.key, e.value!)),
       );
   Map<String, dynamic> get extra => Map.fromEntries(
-        allParams.entries.where((e) => e.value != null),
+        allParams.entries.where((MapEntry<String, dynamic> e) => e.value != null),
       );
 
   static Future<ParameterData> Function(Map<String, dynamic>) none() =>
-      (data) async => ParameterData();
+      (Map<String, dynamic> data) async => const ParameterData();
 }
 
-final parametersBuilderMap =
+final Map<String, Future<ParameterData> Function(Map<String, dynamic> p1)> parametersBuilderMap =
     <String, Future<ParameterData> Function(Map<String, dynamic>)>{
   'createAccount': ParameterData.none(),
   'login': ParameterData.none(),
@@ -117,7 +111,7 @@ final parametersBuilderMap =
   'registerPage': ParameterData.none(),
   'phoneSignIn': ParameterData.none(),
   'verifyPhone': ParameterData.none(),
-  'chapterEdit': (data) async => ParameterData(
+  'chapterEdit': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'chapter': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'chapter'),
           'title': getParameter<String>(data as Map<String, String>, 'title'),
@@ -127,14 +121,14 @@ final parametersBuilderMap =
         },
       ),
   'settings': ParameterData.none(),
-  'map_display': (data) async => ParameterData(
+  'map_display': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
           'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
-          'moderator': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'moderator'),
+          'moderator': getParameter<DocumentReference>(data, 'moderator'),
         },
       ),
-  'hyperbook_edit': (data) async => ParameterData(
+  'hyperbook_edit': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
           'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
@@ -152,7 +146,7 @@ final parametersBuilderMap =
         },
       ),
   'tutorial': ParameterData.none(),
-  'chapterRead': (data) async => ParameterData(
+  'chapterRead': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'chapter': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'chapter'),
           'title': getParameter<String>(data as Map<String, String>, 'title'),
@@ -165,14 +159,14 @@ final parametersBuilderMap =
               getParameter<DocumentReference>(data, 'readReference'),
         },
       ),
-  'chapter_display': (data) async => ParameterData(
+  'chapter_display': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
           'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),
         },
       ),
   'introduction': ParameterData.none(),
-  'backup_hyperbook': (data) async => ParameterData(
+  'backup_hyperbook': (Map<String, dynamic> data) async => ParameterData(
         allParams: {
           'hyperbook': getParameter<DocumentReference>(data as Map<String, DocumentReference<Object?>>, 'hyperbook'),
           'hyperbookTitle': getParameter<String>(data as Map<String, String>, 'hyperbookTitle'),

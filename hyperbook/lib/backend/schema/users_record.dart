@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class UsersRecord extends FirestoreRecord {
   UsersRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -53,7 +51,7 @@ class UsersRecord extends FirestoreRecord {
 
   // "chapter_colors_ints" field.
   List<int>? _chapterColorsInts;
-  List<int> get chapterColorsInts => _chapterColorsInts ?? const [];
+  List<int> get chapterColorsInts => _chapterColorsInts ?? const <int>[];
   bool hasChapterColorsInts() => _chapterColorsInts != null;
 
   // "isModerator" field.
@@ -77,14 +75,14 @@ class UsersRecord extends FirestoreRecord {
       FirebaseFirestore.instance.collection('users');
 
   static Stream<UsersRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => UsersRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => UsersRecord.fromSnapshot(s));
 
   static Future<UsersRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => UsersRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => UsersRecord.fromSnapshot(s));
 
   static UsersRecord fromSnapshot(DocumentSnapshot snapshot) => UsersRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static UsersRecord getDocumentFromData(
@@ -101,7 +99,7 @@ class UsersRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is UsersRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -116,7 +114,7 @@ Map<String, dynamic> createUsersRecordData({
   String? maxRole,
   bool? isModerator,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'email': email,
       'display_name': displayName,
@@ -137,7 +135,7 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
 
   @override
   bool equals(UsersRecord? e1, UsersRecord? e2) {
-    const listEquality = ListEquality();
+    const ListEquality listEquality = ListEquality();
     return e1?.email == e2?.email &&
         e1?.displayName == e2?.displayName &&
         e1?.photoUrl == e2?.photoUrl &&

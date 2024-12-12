@@ -1,24 +1,21 @@
 import 'dart:convert';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 
 import '/backend/backend.dart';
 
-import '../../flutter_flow/lat_lng.dart';
 import '../../flutter_flow/place.dart';
 import '../../flutter_flow/uploaded_file.dart';
 
 /// SERIALIZATION HELPERS
 
 String dateTimeRangeToString(DateTimeRange dateTimeRange) {
-  final startStr = dateTimeRange.start.millisecondsSinceEpoch.toString();
-  final endStr = dateTimeRange.end.millisecondsSinceEpoch.toString();
+  final String startStr = dateTimeRange.start.millisecondsSinceEpoch.toString();
+  final String endStr = dateTimeRange.end.millisecondsSinceEpoch.toString();
   return '$startStr|$endStr';
 }
 
-String placeToString(FFPlace place) => jsonEncode({
+String placeToString(FFPlace place) => jsonEncode(<String, String>{
       'latLng': place.latLng.serialize(),
       'name': place.name,
       'address': place.address,
@@ -61,11 +58,11 @@ dynamic serializeParameter(dynamic value) {
 
 String serializeParameterData(Map<String, dynamic> parameterData) => jsonEncode(
       parameterData.map(
-        (key, value) => MapEntry(
+        (String key, value) => MapEntry(
           key,
           serializeParameter(value),
         ),
-      )..removeWhere((k, v) => k == null || v == null),
+      )..removeWhere((String k, v) => v == null),
     );
 
 /// END SERIALIZATION HELPERS
@@ -73,7 +70,7 @@ String serializeParameterData(Map<String, dynamic> parameterData) => jsonEncode(
 /// DESERIALIZATION HELPERS
 
 DateTimeRange? dateTimeRangeFromString(String dateTimeRangeStr) {
-  final pieces = dateTimeRangeStr.split('|');
+  final List<String> pieces = dateTimeRangeStr.split('|');
   if (pieces.length != 2) {
     return null;
   }
@@ -84,7 +81,7 @@ DateTimeRange? dateTimeRangeFromString(String dateTimeRangeStr) {
 }
 
 LatLng? latLngFromString(String latLngStr) {
-  final pieces = latLngStr.split(',');
+  final List<String> pieces = latLngStr.split(',');
   if (pieces.length != 2) {
     return null;
   }
@@ -95,8 +92,8 @@ LatLng? latLngFromString(String latLngStr) {
 }
 
 FFPlace placeFromString(String placeStr) {
-  final serializedData = jsonDecode(placeStr) as Map<String, dynamic>;
-  final data = {
+  final Map<String, dynamic> serializedData = jsonDecode(placeStr) as Map<String, dynamic>;
+  final Map<String, dynamic> data = {
     'latLng': serializedData.containsKey('latLng')
         ? latLngFromString(serializedData['latLng'] as String)
         : const LatLng(0.0, 0.0),
@@ -131,26 +128,26 @@ T? getParameter<T>(Map<String, T> data, String paramName) {
       case String:
         return param;
       case double:
-        var p = param as double;
-        return param.toDouble() as T;
+        final double p = param! as double;
+        return p/*param*//*.toDouble()*/ as T;
       case DateTime:
-        var p = param as int;
-        return DateTime.fromMillisecondsSinceEpoch(param) as T;
+        final int p = param! as int;
+        return DateTime.fromMillisecondsSinceEpoch(p/*param*/) as T;
       case DateTimeRange:
-        var p = param as String;
-        return dateTimeRangeFromString(param) as T;
+        final String p = param! as String;
+        return dateTimeRangeFromString(p/*param*/) as T;
       case LatLng:
-        var p = param as String;
-        return latLngFromString(param) as T;
+        final String p = param! as String;
+        return latLngFromString(p/*param*/) as T;
       case Color:
-        var p = param as String;
-        return fromCssColor(param) as T;
+        final String p = param! as String;
+        return fromCssColor(p/*param*/) as T;
       case FFPlace:
-        var p = param as String;
-        return placeFromString(param) as T;
+        final String p = param! as String;
+        return placeFromString(p/*param*/) as T;
       case FFUploadedFile:
-        var p = param as String;
-        return uploadedFileFromString(param) as T;
+        final String p = param! as String;
+        return uploadedFileFromString(p/*param*/) as T;
     }
     if (param is String) {
       return FirebaseFirestore.instance.doc(param) as T;
@@ -168,12 +165,12 @@ Future<T?> getDocumentParameter<T>(
   RecordBuilder<T> recordBuilder,
 ) {
   if (!data.containsKey(paramName)) {
-    return Future.value(null);
+    return Future.value();
   }
   return FirebaseFirestore.instance
       .doc(data[paramName] as String)
       .get()
-      .then((s) => recordBuilder(s));
+      .then((DocumentSnapshot<Map<String, dynamic>> s) => recordBuilder(s));
 }
 
 /// END DESERIALIZATION HELPERS

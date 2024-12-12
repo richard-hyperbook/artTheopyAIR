@@ -1,18 +1,17 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart'
+    as smooth_page_indicator;
+
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart'
-    as smooth_page_indicator;
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'tutorial_model.dart';
+
 export 'tutorial_model.dart';
 
 class TutorialWidget extends StatefulWidget {
-  const TutorialWidget({Key? key}) : super(key: key);
+  const TutorialWidget({super.key});
 
   @override
   _TutorialWidgetState createState() => _TutorialWidgetState();
@@ -21,7 +20,7 @@ class TutorialWidget extends StatefulWidget {
 class _TutorialWidgetState extends State<TutorialWidget> {
   late TutorialModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -66,29 +65,26 @@ class _TutorialWidgetState extends State<TutorialWidget> {
               elevation: 2.0,
             ),
             body: SafeArea(
-              top: true,
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
+                children: <Widget>[
                   Expanded(
-                    child: Container(
+                    child: SizedBox(
                       width: double.infinity,
                       height: 500.0,
                       child: Stack(
-                        children: [
+                        children: <Widget>[
                           Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 50.0),
                             child: PageView(
                               controller: _model.pageViewController ??=
-                                  PageController(initialPage: 0),
-                              scrollDirection: Axis.horizontal,
-                              children: [
+                                  PageController(),
+                              children: <Widget>[
                                 Stack(
-                                  children: [
+                                  children: <Widget>[
                                     Align(
                                       alignment:
-                                          AlignmentDirectional(0.07, -1.0),
+                                          const AlignmentDirectional(0.07, -1.0),
                                       child: InkWell(
                                         splashColor: Colors.transparent,
                                         focusColor: Colors.transparent,
@@ -104,14 +100,12 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium,
                                               ),
-                                              duration:
-                                                  Duration(milliseconds: 4000),
                                               backgroundColor:
                                                   FlutterFlowTheme.of(context)
                                                       .cerise,
                                               action: SnackBarAction(
                                                 label: 'OK',
-                                                textColor: Color(0x00000000),
+                                                textColor: const Color(0x00000000),
                                                 onPressed: () async {
                                                   context.pop();
                                                 },
@@ -129,7 +123,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                     ),
                                     Align(
                                       alignment:
-                                          AlignmentDirectional(-0.01, -0.9),
+                                          const AlignmentDirectional(-0.01, -0.9),
                                       child: Text(
                                         'How to read a hyperbook',
                                         style: FlutterFlowTheme.of(context)
@@ -138,7 +132,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                     ),
                                     Align(
                                       alignment:
-                                          AlignmentDirectional(-0.4, 0.1),
+                                          const AlignmentDirectional(-0.4, 0.1),
                                       child: Container(
                                         width:
                                             MediaQuery.sizeOf(context).width *
@@ -155,12 +149,9 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                           ),
                                         ),
                                         child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          children: [
+                                          children: <Widget>[
                                             Text(
                                               '3.',
                                               style:
@@ -168,7 +159,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                       .headlineSmall,
                                             ),
                                             Align(
-                                              alignment: AlignmentDirectional(
+                                              alignment: const AlignmentDirectional(
                                                   -0.9, -0.51),
                                               child: Text(
                                                 'You will see a map of the chaptera\nof this hyperbook',
@@ -189,7 +180,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                     ),
                                     Align(
                                       alignment:
-                                          AlignmentDirectional(-0.64, -0.7),
+                                          const AlignmentDirectional(-0.64, -0.7),
                                       child: Container(
                                         width:
                                             MediaQuery.sizeOf(context).width *
@@ -206,12 +197,9 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                           ),
                                         ),
                                         child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          children: [
+                                          children: <Widget>[
                                             Text(
                                               '1.',
                                               style:
@@ -219,17 +207,17 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                       .headlineSmall,
                                             ),
                                             Align(
-                                              alignment: AlignmentDirectional(
+                                              alignment: const AlignmentDirectional(
                                                   -3.97, -0.51),
                                               child: Text(
-                                                'Go to the list of hyperbooks by clicking  on the  \'Hyperbooks\' icon at  the bottom of any screen.',
+                                                "Go to the list of hyperbooks by clicking  on the  'Hyperbooks' icon at  the bottom of any screen.",
                                                 style:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium,
                                               ),
                                             ),
                                             Align(
-                                              alignment: AlignmentDirectional(
+                                              alignment: const AlignmentDirectional(
                                                   -1.0, 0.01),
                                               child: FlutterFlowIconButton(
                                                 borderColor: Colors.transparent,
@@ -255,7 +243,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                     ),
                                     Align(
                                       alignment:
-                                          AlignmentDirectional(0.55, -0.6),
+                                          const AlignmentDirectional(0.55, -0.6),
                                       child: Container(
                                         width:
                                             MediaQuery.sizeOf(context).width *
@@ -272,12 +260,9 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                           ),
                                         ),
                                         child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
-                                          children: [
+                                          children: <Widget>[
                                             Text(
                                               '2.',
                                               style:
@@ -285,17 +270,17 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                       .headlineSmall,
                                             ),
                                             Align(
-                                              alignment: AlignmentDirectional(
+                                              alignment: const AlignmentDirectional(
                                                   -3.97, -0.51),
                                               child: Text(
-                                                'Choose your hyperbook by clicking on the \'Map\'  icon next to its name.',
+                                                "Choose your hyperbook by clicking on the 'Map'  icon next to its name.",
                                                 style:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium,
                                               ),
                                             ),
                                             Align(
-                                              alignment: AlignmentDirectional(
+                                              alignment: const AlignmentDirectional(
                                                   -1.0, 0.01),
                                               child: FlutterFlowIconButton(
                                                 borderColor: Colors.transparent,
@@ -337,33 +322,27 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                             ),
                           ),
                           Align(
-                            alignment: AlignmentDirectional(0.0, 1.0),
+                            alignment: const AlignmentDirectional(0.0, 1.0),
                             child: Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 10.0),
                               child: smooth_page_indicator.SmoothPageIndicator(
                                 controller: _model.pageViewController ??=
-                                    PageController(initialPage: 0),
+                                    PageController(),
                                 count: 3,
-                                axisDirection: Axis.horizontal,
-                                onDotClicked: (i) async {
+                                onDotClicked: (int i) async {
                                   await _model.pageViewController!
                                       .animateToPage(
                                     i,
-                                    duration: Duration(milliseconds: 500),
+                                    duration: const Duration(milliseconds: 500),
                                     curve: Curves.ease,
                                   );
                                 },
                                 effect:
-                                    smooth_page_indicator.ExpandingDotsEffect(
+                                    const smooth_page_indicator.ExpandingDotsEffect(
                                   expansionFactor: 2.0,
-                                  spacing: 8.0,
-                                  radius: 16.0,
-                                  dotWidth: 16.0,
-                                  dotHeight: 16.0,
                                   dotColor: Color(0xFF9E9E9E),
                                   activeDotColor: Color(0xFF3F51B5),
-                                  paintStyle: PaintingStyle.fill,
                                 ),
                               ),
                             ),

@@ -21,7 +21,7 @@ class FFUploadedFile {
       'FFUploadedFile(name: $name, bytes: ${bytes?.length ?? 0}, height: $height, width: $width, blurHash: $blurHash,)';
 
   String serialize() => jsonEncode(
-        {
+        <String, Object?>{
           'name': name,
           'bytes': bytes,
           'height': height,
@@ -31,10 +31,10 @@ class FFUploadedFile {
       );
 
   static FFUploadedFile deserialize(String val) {
-    final serializedData = jsonDecode(val) as Map<String, dynamic>;
-    final data = {
+    final Map<String, dynamic> serializedData = jsonDecode(val) as Map<String, dynamic>;
+    final Map<String, dynamic> data = {
       'name': serializedData['name'] ?? '',
-      'bytes': serializedData['bytes'] ?? Uint8List.fromList([]),
+      'bytes': serializedData['bytes'] ?? Uint8List.fromList(<int>[]),
       'height': serializedData['height'],
       'width': serializedData['width'],
       'blurHash': serializedData['blurHash'],
@@ -58,7 +58,7 @@ class FFUploadedFile {
       );
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is FFUploadedFile &&
       name == other.name &&
       bytes == other.bytes &&

@@ -1,16 +1,16 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'introduction_model.dart';
+
 export 'introduction_model.dart';
 
 class IntroductionWidget extends StatefulWidget {
-  const IntroductionWidget({Key? key}) : super(key: key);
+  const IntroductionWidget({super.key});
 
   @override
   _IntroductionWidgetState createState() => _IntroductionWidgetState();
@@ -19,7 +19,7 @@ class IntroductionWidget extends StatefulWidget {
 class _IntroductionWidgetState extends State<IntroductionWidget> {
   late IntroductionModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -45,10 +45,9 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
-          backgroundColor: Color(0xFFF5F5F5),
+          backgroundColor: const Color(0xFFF5F5F5),
           appBar: AppBar(
             backgroundColor: FlutterFlowTheme.of(context).primary,
-            automaticallyImplyLeading: true,
             title: Text(
               'Hyperbook App',
               style: FlutterFlowTheme.of(context).headlineMedium.override(
@@ -61,7 +60,6 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
             elevation: 2.0,
           ),
           body: SafeArea(
-            top: true,
             child: Container(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
@@ -70,9 +68,8 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
               ),
               child: SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: 50.0,
@@ -80,11 +77,9 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
+                        children: <Widget>[
                           Text(
-                            'Double-click the \'Introduction\' circle or ',
+                            "Double-click the 'Introduction' circle or ",
                             style: FlutterFlowTheme.of(context).headlineSmall,
                           ),
                           FFButtonWidget(
@@ -95,9 +90,9 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                             options: FFButtonOptions(
                               width: 130.0,
                               height: 40.0,
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                              iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
                               color: FlutterFlowTheme.of(context).primary,
                               textStyle: FlutterFlowTheme.of(context)
@@ -107,9 +102,8 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                                     color: Colors.white,
                                   ),
                               elevation: 2.0,
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Colors.transparent,
-                                width: 1.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
@@ -126,9 +120,9 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                             options: FFButtonOptions(
                               width: 130.0,
                               height: 40.0,
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
-                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                              iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
                               color: FlutterFlowTheme.of(context).primary,
                               textStyle: FlutterFlowTheme.of(context)
@@ -138,9 +132,8 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                                     color: Colors.white,
                                   ),
                               elevation: 2.0,
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Colors.transparent,
-                                width: 1.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
@@ -154,7 +147,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).height * 0.9,
                         child: custom_widgets.SetIntroductionHyperbook(

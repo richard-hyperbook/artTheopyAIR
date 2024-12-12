@@ -1,25 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:page_transition/page_transition.dart';
-import '../flutter_flow_theme.dart';
-import '/backend/backend.dart';
 
+import '/backend/backend.dart';
 import '../../auth/base_auth_user_provider.dart';
 import '../../backend/push_notifications/push_notifications_handler.dart'
     show PushNotificationsHandler;
 import '../../index.dart';
 import '../../main.dart';
-import '../lat_lng.dart';
-import '../place.dart';
 import 'serialization_util.dart';
 
 export 'package:go_router/go_router.dart';
+
 export 'serialization_util.dart';
 
-const kTransitionInfoKey = '__transition_info__';
+const String kTransitionInfoKey = '__transition_info__';
 
 class AppStateNotifier extends ChangeNotifier {
   AppStateNotifier._();
@@ -54,7 +51,7 @@ class AppStateNotifier extends ChangeNotifier {
   void updateNotifyOnAuthChange(bool notify) => notifyOnAuthChange = notify;
 
   void update(BaseAuthUser newUser) {
-    final shouldUpdate =
+    final bool shouldUpdate =
         user?.uid == null || newUser.uid == null || user?.uid != newUser.uid;
     initialUser ??= newUser;
     user = newUser;
@@ -78,115 +75,115 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       initialLocation: '/',
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
-      errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
-      routes: [
+      errorBuilder: (BuildContext context, GoRouterState state) =>
+          appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget(),
+      routes: <FFRoute>[
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) =>
-              appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
-          routes: [
+          builder: (BuildContext context, _) =>
+              appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget(),
+          routes: <FFRoute>[
             FFRoute(
               name: 'createAccount',
               path: 'createAccount',
-              builder: (context, params) => CreateAccountWidget(),
+              builder: (BuildContext context, FFParameters params) => const CreateAccountWidget(),
             ),
             FFRoute(
               name: 'login',
               path: 'login',
-              builder: (context, params) => params.isEmpty
-                  ? NavBarPage(initialPage: 'login')
-                  : LoginWidget(),
+              builder: (BuildContext context, FFParameters params) => params.isEmpty
+                  ? const NavBarPage(initialPage: 'login')
+                  : const LoginWidget(),
             ),
             FFRoute(
               name: 'editProfile',
               path: 'editProfile',
-              builder: (context, params) => EditProfileWidget(),
+              builder: (BuildContext context, FFParameters params) => const EditProfileWidget(),
             ),
             FFRoute(
               name: 'profilePage',
               path: 'profilePage',
-              builder: (context, params) => params.isEmpty
-                  ? NavBarPage(initialPage: 'profilePage')
-                  : ProfilePageWidget(),
+              builder: (BuildContext context, FFParameters params) => params.isEmpty
+                  ? const NavBarPage(initialPage: 'profilePage')
+                  : const ProfilePageWidget(),
             ),
             FFRoute(
               name: 'changePassword',
               path: 'changePassword',
-              builder: (context, params) => ChangePasswordWidget(),
+              builder: (BuildContext context, FFParameters params) => const ChangePasswordWidget(),
             ),
             FFRoute(
               name: 'registerPage',
               path: 'registerPage',
-              builder: (context, params) => RegisterPageWidget(),
+              builder: (BuildContext context, FFParameters params) => const RegisterPageWidget(),
             ),
             FFRoute(
               name: 'phoneSignIn',
               path: 'phoneSignIn',
-              builder: (context, params) => PhoneSignInWidget(),
+              builder: (BuildContext context, FFParameters params) => const PhoneSignInWidget(),
             ),
             FFRoute(
               name: 'verifyPhone',
               path: 'verifyPhone',
-              builder: (context, params) => VerifyPhoneWidget(),
+              builder: (BuildContext context, FFParameters params) => const VerifyPhoneWidget(),
             ),
             FFRoute(
               name: 'chapterEdit',
               path: 'chapterEdit',
-              builder: (context, params) => ChapterEditWidget(
+              builder: (BuildContext context, FFParameters params) => ChapterEditWidget(
                 chapter: params.getParam(
                     'chapter',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
                 title: params.getParam('title', ParamType.String) as String?,
                 body: params.getParam('body', ParamType.String) as String?,
                 hyperbook: params.getParam(
                     'hyperbook',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks']) as DocumentReference<Object?>?,
                 user: params.getParam(
-                        'user', ParamType.DocumentReference, false, ['users'])
+                        'user', ParamType.DocumentReference, false, <String>['users'])
                     as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
               name: 'settings',
               path: 'settings',
-              builder: (context, params) => SettingsWidget(),
+              builder: (BuildContext context, FFParameters params) => const SettingsWidget(),
             ),
             FFRoute(
               name: 'map_display',
               path: 'mapDisplay',
-              builder: (context, params) => NavBarPage(
+              builder: (BuildContext context, FFParameters params) => NavBarPage(
                 initialPage: '',
                 page: MapDisplayWidget(
                   hyperbook: params.getParam(
                       'hyperbook',
                       ParamType.DocumentReference,
                       false,
-                      ['hyperbooks']) as DocumentReference<Object?>?,
+                      <String>['hyperbooks']) as DocumentReference<Object?>?,
                   hyperbookTitle: params.getParam(
                       'hyperbookTitle', ParamType.String) as String?,
                   moderator: params.getParam(
                       'moderator',
                       ParamType.DocumentReference,
                       false,
-                      ['users']) as DocumentReference<Object?>?,
+                      <String>['users']) as DocumentReference<Object?>?,
                 ),
               ),
             ),
             FFRoute(
               name: 'hyperbook_edit',
               path: 'hyperbookEdit',
-              builder: (context, params) => HyperbookEditWidget(
+              builder: (BuildContext context, FFParameters params) => HyperbookEditWidget(
                 hyperbook: params.getParam(
                     'hyperbook',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks']) as DocumentReference<Object?>?,
                 hyperbookTitle: params.getParam(
                     'hyperbookTitle', ParamType.String) as String,
                 hyperbookBlurb: params.getParam(
@@ -203,20 +200,20 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                     'startChapter',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
                 collaboratorPriviledges: params.getParam(
                     'collaboratorPriviledges', ParamType.String) as String,
                 moderator: params.getParam(
                     'moderator',
                     ParamType.DocumentReference,
                     false,
-                    ['users']) as DocumentReference<Object?>?,
+                    <String>['users']) as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
               name: 'tutorial',
               path: 'tutorial',
-              builder: (context, params) => NavBarPage(
+              builder: (BuildContext context, FFParameters params) => const NavBarPage(
                 initialPage: '',
                 page: TutorialWidget(),
               ),
@@ -224,12 +221,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             FFRoute(
               name: 'chapterRead',
               path: 'chapterRead',
-              builder: (context, params) => ChapterReadWidget(
+              builder: (BuildContext context, FFParameters params) => ChapterReadWidget(
                 chapter: params.getParam(
                     'chapter',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
                 title: params.getParam('title', ParamType.String) as String,
                 body: params.getParam('body', ParamType.String) as String,
                 hyperbookTitle: params.getParam(
@@ -238,7 +235,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                     'hyperbook',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks']) as DocumentReference<Object?>?,
                 chapterState:
                     params.getParam('chapterState', ParamType.int) as int,
                 chosenColors: params.getParam<Color>(
@@ -249,18 +246,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                     'readReference',
                     ParamType.DocumentReference,
                     false,
-                    ['users', 'readReferences']) as DocumentReference<Object?>?,
+                    <String>['users', 'readReferences']) as DocumentReference<Object?>?,
               ),
             ),
             FFRoute(
               name: 'chapter_display',
               path: 'chapterDisplay',
-              builder: (context, params) => ChapterDisplayWidget(
+              builder: (BuildContext context, FFParameters params) => ChapterDisplayWidget(
                 hyperbook: params.getParam(
                     'hyperbook',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks']) as DocumentReference<Object?>?,
                 hyperbookTitle: params.getParam(
                     'hyperbookTitle', ParamType.String) as String,
               ),
@@ -268,9 +265,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             FFRoute(
               name: 'introduction',
               path: 'introduction',
-              builder: (context, params) => params.isEmpty
-                  ? NavBarPage(initialPage: 'introduction')
-                  : NavBarPage(
+              builder: (BuildContext context, FFParameters params) => params.isEmpty
+                  ? const NavBarPage(initialPage: 'introduction')
+                  : const NavBarPage(
                       initialPage: 'introduction',
                       page: IntroductionWidget(),
                     ),
@@ -278,12 +275,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             FFRoute(
               name: 'backup_hyperbook',
               path: 'backupHyperbook',
-              builder: (context, params) => BackupHyperbookWidget(
+              builder: (BuildContext context, FFParameters params) => BackupHyperbookWidget(
                 hyperbook: params.getParam(
                     'hyperbook',
                     ParamType.DocumentReference,
                     false,
-                    ['hyperbooks']) as DocumentReference<Object?>?,
+                    <String>['hyperbooks']) as DocumentReference<Object?>?,
                 hyperbookTitle: params.getParam(
                     'hyperbookTitle', ParamType.String) as String,
               ),
@@ -291,20 +288,20 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             FFRoute(
               name: 'hyperbook_display',
               path: 'hyperbookDisplay',
-              builder: (context, params) => params.isEmpty
-                  ? NavBarPage(initialPage: 'hyperbook_display')
-                  : HyperbookDisplayWidget(),
+              builder: (BuildContext context, FFParameters params) => params.isEmpty
+                  ? const NavBarPage(initialPage: 'hyperbook_display')
+                  : const HyperbookDisplayWidget(),
             )
-          ].map((r) => r.toRoute(appStateNotifier)).toList(),
+          ].map((FFRoute r) => r.toRoute(appStateNotifier)).toList(),
         ),
-      ].map((r) => r.toRoute(appStateNotifier)).toList(),
+      ].map((FFRoute r) => r.toRoute(appStateNotifier)).toList(),
     );
 
 extension NavParamExtensions on Map<String, String?> {
   Map<String, String> get withoutNulls => Map.fromEntries(
         entries
-            .where((e) => e.value != null)
-            .map((e) => MapEntry(e.key, e.value!)),
+            .where((MapEntry<String, String?> e) => e.value != null)
+            .map((MapEntry<String, String?> e) => MapEntry(e.key, e.value!)),
       );
 }
 
@@ -369,10 +366,10 @@ extension GoRouterExtensions on GoRouter {
 
 extension _GoRouterStateExtensions on GoRouterState {
   Map<String, dynamic> get extraMap =>
-      extra != null ? extra as Map<String, dynamic> : {};
+      extra != null ? extra! as Map<String, dynamic> : {};
   Map<String, dynamic> get allParams => <String, dynamic>{}
     ..addAll(pathParameters)
-    ..addAll(queryParameters)
+   //+ ..addAll(queryParameters)
     ..addAll(extraMap);
   TransitionInfo get transitionInfo => extraMap.containsKey(kTransitionInfoKey)
       ? extraMap[kTransitionInfoKey] as TransitionInfo
@@ -380,7 +377,7 @@ extension _GoRouterStateExtensions on GoRouterState {
 }
 
 class FFParameters {
-  FFParameters(this.state, [this.asyncParams = const {}]);
+  FFParameters(this.state, [this.asyncParams = const <String, Future Function(String p1)>{}]);
 
   final GoRouterState state;
   final Map<String, Future<dynamic> Function(String)> asyncParams;
@@ -398,7 +395,7 @@ class FFParameters {
   bool get hasFutures => state.allParams.entries.any(isAsyncParam);
   Future<bool> completeFutures() => Future.wait(
         state.allParams.entries.where(isAsyncParam).map(
-          (param) async {
+          (MapEntry<String, dynamic> param) async {
             final doc = await asyncParams[param.key]!(param.value as String)
                 .onError((_, __) => null);
             if (doc != null) {
@@ -408,7 +405,7 @@ class FFParameters {
             return false;
           },
         ),
-      ).onError((_, __) => [false]).then((v) => v.every((e) => e));
+      ).onError((_, __) => <bool>[false]).then((List<bool> v) => v.every((bool e) => e));
 
   dynamic getParam<T>(
     String paramName,
@@ -439,8 +436,8 @@ class FFRoute {
     required this.path,
     required this.builder,
     this.requireAuth = false,
-    this.asyncParams = const {},
-    this.routes = const [],
+    this.asyncParams = const <String, Future Function(String p1)>{},
+    this.routes = const <GoRoute>[],
   });
 
   final String name;
@@ -453,28 +450,28 @@ class FFRoute {
   GoRoute toRoute(AppStateNotifier appStateNotifier) => GoRoute(
         name: name,
         path: path,
-        redirect: (context, state) {
+        redirect: (BuildContext context, GoRouterState state) {
           if (appStateNotifier.shouldRedirect) {
-            final redirectLocation = appStateNotifier.getRedirectLocation();
+            final String redirectLocation = appStateNotifier.getRedirectLocation();
             appStateNotifier.clearRedirectLocation();
             return redirectLocation;
           }
 
           if (requireAuth && !appStateNotifier.loggedIn) {
-            appStateNotifier.setRedirectLocationIfUnset(state.location);
+     //+       appStateNotifier.setRedirectLocationIfUnset(state.location);
             return '/introduction';
           }
           return null;
         },
-        pageBuilder: (context, state) {
-          final ffParams = FFParameters(state, asyncParams);
-          final page = ffParams.hasFutures
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          final FFParameters ffParams = FFParameters(state, asyncParams);
+          final Widget page = ffParams.hasFutures
               ? FutureBuilder(
                   future: ffParams.completeFutures(),
-                  builder: (context, _) => builder(context, ffParams),
+                  builder: (BuildContext context, _) => builder(context, ffParams),
                 )
               : builder(context, ffParams);
-          final child = appStateNotifier.loading
+          final Widget child = appStateNotifier.loading
               ? Container(
                   color: Colors.transparent,
                   child: Image.asset(
@@ -484,7 +481,7 @@ class FFRoute {
                 )
               : PushNotificationsHandler(child: page);
 
-          final transitionInfo = state.transitionInfo;
+          final TransitionInfo transitionInfo = state.transitionInfo;
           return transitionInfo.hasTransition
               ? CustomTransitionPage(
                   key: state.pageKey,
@@ -517,9 +514,7 @@ class TransitionInfo {
   final Duration duration;
   final Alignment? alignment;
 
-  static TransitionInfo appDefault() => TransitionInfo(
+  static TransitionInfo appDefault() => const TransitionInfo(
         hasTransition: true,
-        transitionType: PageTransitionType.fade,
-        duration: Duration(milliseconds: 300),
       );
 }

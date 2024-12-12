@@ -1,34 +1,17 @@
 // Automatic FlutterFlow imports
+import 'package:flutter/material.dart';
+
 import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
-
-// Automatic FlutterFlow imports
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
 import 'permissions.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
-
-import '../../backend/backend.dart';
 
 class SetIntroductionHyperbook extends StatefulWidget {
   const SetIntroductionHyperbook({
-    Key? key,
+    super.key,
     this.width,
     this.height,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -40,12 +23,12 @@ class SetIntroductionHyperbook extends StatefulWidget {
 
 Future<List<HyperbooksRecord>> populateIntroductionHyperbook() async {
   print('(D831)');
-  List<HyperbooksRecord> hypebookList = [];
+  List<HyperbooksRecord> hypebookList = <HyperbooksRecord>[];
   hypebookList = await queryHyperbooksRecordOnce(
-    queryBuilder: (HyperbooksRecord) =>
+    queryBuilder: (Query<Object?> HyperbooksRecord) =>
         HyperbooksRecord.where('title', isEqualTo: 'Hyperbook Introduction'),
   );
-  if (hypebookList.length > 0) {
+  if (hypebookList.isNotEmpty) {
     FFAppState().introductionHyperbook = hypebookList[0].reference;
   } else {
     FFAppState().introductionHyperbook = null;
@@ -60,10 +43,10 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
     chapterList.clear();
     return FutureBuilder<void>(
         future: populateIntroductionHyperbook(),
-        builder: (BuildContext context, snapshot) {
+        builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
             print('(D833)');
-            return Container(
+            return SizedBox(
                 width: 100,
                 height: 500,
                 // color: Colors.red,
@@ -76,12 +59,11 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
                   body: 'BBBBB',
                   chapterTitle: 'CCCCC',
                   hyperbook: FFAppState().introductionHyperbook,
-                  user: null, //currentUserReference,
                   chapter: FFAppState().currentChapter,
                   isIntroductionMap: true,
                 ));
           } else {
-            return Center(
+            return const Center(
               child: SizedBox(
                 width: 50,
                 height: 50,

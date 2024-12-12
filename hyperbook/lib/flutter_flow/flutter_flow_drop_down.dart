@@ -1,11 +1,10 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
 
 import 'form_field_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 class FlutterFlowDropDown<T> extends StatefulWidget {
-  const FlutterFlowDropDown({
+  const FlutterFlowDropDown({super.key, 
     required this.controller,
     this.hintText,
     this.searchHintText,
@@ -78,11 +77,11 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
     final value = widget.options.contains(widget.controller.value)
         ? widget.controller.value
         : null;
-    final items = widget.options
+    final List<DropdownMenuItem<T>> items = widget.options
         .asMap()
         .entries
         .map(
-          (option) => DropdownMenuItem<T>(
+          (MapEntry<int, T> option) => DropdownMenuItem<T>(
             value: option.value,
             child: Text(
               widget.optionLabels == null ||
@@ -94,15 +93,15 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
           ),
         )
         .toList();
-    final hintText = widget.hintText != null
+    final Text? hintText = widget.hintText != null
         ? Text(widget.hintText!, style: widget.textStyle)
         : null;
     void Function(T?)? onChanged =
         !widget.disabled ? (value) => widget.controller.value = value : null;
-    final dropdownWidget = widget.isSearchable
+    final Widget dropdownWidget = widget.isSearchable
         ? _buildSearchableDropdown(value, items, onChanged, hintText)
         : _buildNonSearchableDropdown(value, items, onChanged, hintText);
-    final childWidget = DecoratedBox(
+    final DecoratedBox childWidget = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(widget.borderRadius),
         border: Border.all(
@@ -119,7 +118,7 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
       ),
     );
     if (widget.height != null || widget.width != null) {
-      return Container(
+      return SizedBox(
         width: widget.width,
         height: widget.height,
         child: childWidget,
@@ -153,9 +152,9 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
     void Function(T?)? onChanged,
     Text? hintText,
   ) {
-    final overlayColor = MaterialStateProperty.resolveWith<Color?>((states) =>
-        states.contains(MaterialState.focused) ? Colors.transparent : null);
-    final iconStyleData = widget.icon != null
+    final WidgetStateProperty<Color?> overlayColor = WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) =>
+        states.contains(WidgetState.focused) ? Colors.transparent : null);
+    final IconStyleData iconStyleData = widget.icon != null
         ? IconStyleData(icon: widget.icon!)
         : const IconStyleData();
     return DropdownButton2<T>(
@@ -207,7 +206,7 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
             ),
           ),
         ),
-        searchMatchFn: (item, searchValue) {
+        searchMatchFn: (DropdownMenuItem<T> item, String searchValue) {
           return item.value
               .toString()
               .toLowerCase()
@@ -216,7 +215,7 @@ class _FlutterFlowDropDownState<T> extends State<FlutterFlowDropDown<T>> {
       ),
 
       //This to clear the search value when you close the menu
-      onMenuStateChange: (isOpen) {
+      onMenuStateChange: (bool isOpen) {
         if (!isOpen) {
           _textEditingController.clear();
         }

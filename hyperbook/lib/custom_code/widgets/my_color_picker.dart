@@ -1,50 +1,12 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
-
-// Automatic FlutterFlow imports
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// Automatic FlutterFlow imports
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// Automatic FlutterFlow imports
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// Automatic FlutterFlow imports
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
 import 'package:flutter/material.dart';
 // Begin custom widget code
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
-const List<Icon> iconStates = [
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+
+const List<Icon> iconStates = <Icon>[
   Icon(
     Icons.no_photography,
     color: Colors.black,
@@ -77,7 +39,7 @@ const List<Icon> iconStates = [
 
 class MyColorPicker extends StatefulWidget {
   const MyColorPicker({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.index,
@@ -85,7 +47,7 @@ class MyColorPicker extends StatefulWidget {
     this.usersColorsInts,
     this.stateIndex,
     this.icon,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -106,7 +68,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
   Widget build(BuildContext context) {
     print(
         '(D59)}${widget.index}*${widget.usersColorsInts}~${FFAppState().chosenColors}');
-    if (FFAppState().chosenColors.length < 1) {
+    if (FFAppState().chosenColors.isEmpty) {
       for (int i = 0; i < widget.usersColorsInts!.length; i++) {
         FFAppState().chosenColors.add(Color(widget.usersColorsInts![i]));
       }
@@ -118,7 +80,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
       // Icons.color_lens_rounded,
       // color: color,
       // ),
-      leading: widget.icon!, //iconStates[widget.stateIndex!],
+      leading: widget.icon, //iconStates[widget.stateIndex!],
       title: Text(
         widget.label!,
         style: FlutterFlowTheme.of(context).title3.override(
@@ -139,7 +101,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
   Widget buildColorPicker() => BlockPicker(
         //showLabel: true,
         pickerColor: color,
-        onColorChanged: (color) => {
+        onColorChanged: (Color color) => <void>{
           setState(() {
             this.color = color;
             FFAppState().chosenColors[widget.index!] = color;
@@ -151,11 +113,11 @@ class _MyColorPickerState extends State<MyColorPicker> {
 
   void pickColor(BuildContext context) => showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (BuildContext context) => AlertDialog(
             title: const Text('Colors'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
-              children: [
+              children: <Widget>[
                 buildColorPicker(),
                 TextButton(
                   child: const Text('Select', style: TextStyle(fontSize: 20)),

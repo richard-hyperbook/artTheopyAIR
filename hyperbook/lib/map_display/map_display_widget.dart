@@ -1,24 +1,22 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
 import 'map_display_model.dart';
+
 export 'map_display_model.dart';
 
 class MapDisplayWidget extends StatefulWidget {
   const MapDisplayWidget({
-    Key? key,
+    super.key,
     this.hyperbook,
     this.hyperbookTitle,
     this.moderator,
-  }) : super(key: key);
+  });
 
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
@@ -31,7 +29,7 @@ class MapDisplayWidget extends StatefulWidget {
 class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   late MapDisplayModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -57,10 +55,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
-          backgroundColor: Color(0xFFF5F5F5),
+          backgroundColor: const Color(0xFFF5F5F5),
           appBar: AppBar(
             backgroundColor: FlutterFlowTheme.of(context).primary,
-            automaticallyImplyLeading: true,
             title: Text(
               '${widget.hyperbookTitle}',
               style: FlutterFlowTheme.of(context).headlineMedium.override(
@@ -73,7 +70,6 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
             elevation: 2.0,
           ),
           body: SafeArea(
-            top: true,
             child: Container(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
@@ -82,12 +78,11 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
               ),
               child: SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
+                  children: <Widget>[
                     if (widget.hyperbook != functions.returnNull())
                       AuthUserStreamWidget(
-                        builder: (context) => Container(
+                        builder: (BuildContext context) => SizedBox(
                           width: MediaQuery.sizeOf(context).width * 1.0,
                           height: MediaQuery.sizeOf(context).height * 0.95,
                           child: custom_widgets.GetChapters(
@@ -113,7 +108,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             50.0, 50.0, 50.0, 50.0),
                         child: SelectionArea(
                             child: Text(

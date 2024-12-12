@@ -1,29 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'chapter_edit_model.dart';
+
 export 'chapter_edit_model.dart';
 
 class ChapterEditWidget extends StatefulWidget {
   const ChapterEditWidget({
-    Key? key,
+    super.key,
     this.chapter,
     this.title,
     this.body,
     this.hyperbook,
     this.user,
-  }) : super(key: key);
+  });
 
   final DocumentReference? chapter;
   final String? title;
@@ -38,7 +37,7 @@ class ChapterEditWidget extends StatefulWidget {
 class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   late ChapterEditModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -69,7 +68,6 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
-              automaticallyImplyLeading: true,
               title: Text(
                 'Edit Chapter',
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
@@ -78,7 +76,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                       fontSize: 22.0,
                     ),
               ),
-              actions: [
+              actions: <Widget>[
                 FlutterFlowIconButton(
                   borderColor: Colors.transparent,
                   borderRadius: 30.0,
@@ -92,7 +90,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                   onPressed: () async {
                     context.pushNamed(
                       'chapter_display',
-                      queryParameters: {
+                      queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
                           widget.hyperbook,
                           ParamType.DocumentReference,
@@ -118,7 +116,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                   onPressed: () async {
                     context.pushNamed(
                       'map_display',
-                      queryParameters: {
+                      queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
                           widget.hyperbook,
                           ParamType.DocumentReference,
@@ -136,18 +134,16 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
               elevation: 2.0,
             ),
             body: SafeArea(
-              top: true,
               child: SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
-                      child: Container(
+                      child: SizedBox(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).height * 0.95,
                         child: custom_widgets.GetChapters(
@@ -166,21 +162,21 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                     ),
                     FFButtonWidget(
                       onPressed: () async {
-                        final selectedMedia =
+                        final List<SelectedFile>? selectedMedia =
                             await selectMediaWithSourceBottomSheet(
                           context: context,
                           allowPhoto: true,
                         );
                         if (selectedMedia != null &&
-                            selectedMedia.every((m) =>
+                            selectedMedia.every((SelectedFile m) =>
                                 validateFileFormat(m.storagePath, context))) {
                           setState(() => _model.isDataUploading = true);
-                          var selectedUploadedFiles = <FFUploadedFile>[];
+                          List<FFUploadedFile> selectedUploadedFiles = <FFUploadedFile>[];
 
-                          var downloadUrls = <String>[];
+                          List<String> downloadUrls = <String>[];
                           try {
                             selectedUploadedFiles = selectedMedia
-                                .map((m) => FFUploadedFile(
+                                .map((SelectedFile m) => FFUploadedFile(
                                       name: m.storagePath.split('/').last,
                                       bytes: m.bytes,
                                       height: m.dimensions?.height,
@@ -191,12 +187,12 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
 
                             downloadUrls = (await Future.wait(
                               selectedMedia.map(
-                                (m) async =>
-                                    await uploadData(m.storagePath, m.bytes),
+                                (SelectedFile m) async =>
+                                    uploadData(m.storagePath, m.bytes),
                               ),
                             ))
-                                .where((u) => u != null)
-                                .map((u) => u!)
+                                .where((String? u) => u != null)
+                                .map((String? u) => u!)
                                 .toList();
                           } finally {
                             _model.isDataUploading = false;
@@ -218,10 +214,10 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                       text: 'Button',
                       options: FFButtonOptions(
                         height: 40.0,
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             24.0, 0.0, 24.0, 0.0),
                         iconPadding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         color: FlutterFlowTheme.of(context).primary,
                         textStyle:
                             FlutterFlowTheme.of(context).titleSmall.override(
@@ -229,9 +225,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                                   color: Colors.white,
                                 ),
                         elevation: 3.0,
-                        borderSide: BorderSide(
+                        borderSide: const BorderSide(
                           color: Colors.transparent,
-                          width: 1.0,
                         ),
                         borderRadius: BorderRadius.circular(8.0),
                       ),

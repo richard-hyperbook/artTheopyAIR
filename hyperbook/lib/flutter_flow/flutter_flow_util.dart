@@ -11,23 +11,23 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../main.dart';
 
-import 'lat_lng.dart';
-
-export 'lat_lng.dart';
-export 'place.dart';
-export 'uploaded_file.dart';
-export '../app_state.dart';
-export 'flutter_flow_model.dart';
-export 'dart:math' show min, max;
+export 'dart:convert' show jsonDecode, jsonEncode;
+export 'dart:math' show max, min;
 export 'dart:typed_data' show Uint8List;
-export 'dart:convert' show jsonEncode, jsonDecode;
-export 'package:intl/intl.dart';
+
 export 'package:cloud_firestore/cloud_firestore.dart'
     show DocumentReference, FirebaseFirestore;
+export 'package:intl/intl.dart';
 export 'package:page_transition/page_transition.dart';
+
+export '../app_state.dart';
 export 'custom_icons.dart' show FFIcons;
+export 'flutter_flow_model.dart';
 export 'internationalization.dart' show FFLocalizations;
+export 'lat_lng.dart';
 export 'nav/nav.dart';
+export 'place.dart';
+export 'uploaded_file.dart';
 
 T valueOrDefault<T>(T? value, T defaultValue) =>
     (value is String && value.isEmpty) || value == null ? defaultValue : value;
@@ -49,7 +49,7 @@ String dateTimeFormat(String format, DateTime? dateTime, {String? locale}) {
 }
 
 Future launchURL(String url) async {
-  var uri = Uri.parse(url).toString();
+  final String uri = Uri.parse(url).toString();
   try {
     await launch(uri);
   } catch (e) {
@@ -91,38 +91,30 @@ String formatNumber(
   if (value == null) {
     return '';
   }
-  var formattedValue = '';
+  String formattedValue = '';
   switch (formatType) {
     case FormatType.decimal:
       switch (decimalType!) {
         case DecimalType.automatic:
           formattedValue = NumberFormat.decimalPattern().format(value);
-          break;
         case DecimalType.periodDecimal:
           formattedValue = NumberFormat.decimalPattern('en_US').format(value);
-          break;
         case DecimalType.commaDecimal:
           formattedValue = NumberFormat.decimalPattern('es_PA').format(value);
-          break;
       }
-      break;
     case FormatType.percent:
       formattedValue = NumberFormat.percentPattern().format(value);
-      break;
     case FormatType.scientific:
       formattedValue = NumberFormat.scientificPattern().format(value);
       if (toLowerCase) {
         formattedValue = formattedValue.toLowerCase();
       }
-      break;
     case FormatType.compact:
       formattedValue = NumberFormat.compact().format(value);
-      break;
     case FormatType.compactLong:
       formattedValue = NumberFormat.compactLong().format(value);
-      break;
     case FormatType.custom:
-      final hasLocale = locale != null && locale.isNotEmpty;
+      final bool hasLocale = locale != null && locale.isNotEmpty;
       formattedValue =
           NumberFormat(format, hasLocale ? locale : null).format(value);
   }
@@ -132,7 +124,7 @@ String formatNumber(
   }
 
   if (currency != null) {
-    final currencySymbol = currency.isNotEmpty
+    final String currencySymbol = currency.isNotEmpty
         ? currency
         : NumberFormat.simpleCurrency().format(0.0).substring(0, 1);
     formattedValue = '$currencySymbol$formattedValue';
@@ -162,20 +154,20 @@ dynamic getJsonField(
   String jsonPath, [
   bool isForList = false,
 ]) {
-  final field = JsonPath(jsonPath).read(response);
+  final Iterable<JsonPathMatch> field = JsonPath(jsonPath).read(response);
   if (field.isEmpty) {
     return null;
   }
   if (field.length > 1) {
-    return field.map((f) => f.value).toList();
+    return field.map((JsonPathMatch f) => f.value).toList();
   }
-  final value = field.first.value;
-  return isForList && value is! Iterable ? [value] : value;
+  final Object? value = field.first.value;
+  return isForList && value is! Iterable ? <Object?>[value] : value;
 }
 
 Rect? getWidgetBoundingBox(BuildContext context) {
   try {
-    final renderBox = context.findRenderObject() as RenderBox?;
+    final RenderBox? renderBox = context.findRenderObject() as RenderBox?;
     return renderBox!.localToGlobal(Offset.zero) & renderBox.size;
   } catch (_) {
     return null;
@@ -186,9 +178,9 @@ bool get isAndroid => !kIsWeb && Platform.isAndroid;
 bool get isiOS => !kIsWeb && Platform.isIOS;
 bool get isWeb => kIsWeb;
 
-const kBreakpointSmall = 479.0;
-const kBreakpointMedium = 767.0;
-const kBreakpointLarge = 991.0;
+const double kBreakpointSmall = 479.0;
+const double kBreakpointMedium = 767.0;
+const double kBreakpointLarge = 991.0;
 bool isMobileWidth(BuildContext context) =>
     MediaQuery.sizeOf(context).width < kBreakpointSmall;
 bool responsiveVisibility({
@@ -198,7 +190,7 @@ bool responsiveVisibility({
   bool tabletLandscape = true,
   bool desktop = true,
 }) {
-  final width = MediaQuery.sizeOf(context).width;
+  final double width = MediaQuery.sizeOf(context).width;
   if (width < kBreakpointSmall) {
     return phone;
   } else if (width < kBreakpointMedium) {
@@ -210,10 +202,10 @@ bool responsiveVisibility({
   }
 }
 
-const kTextValidatorUsernameRegex = r'^[a-zA-Z][a-zA-Z0-9_-]{2,16}$';
-const kTextValidatorEmailRegex =
+const String kTextValidatorUsernameRegex = r'^[a-zA-Z][a-zA-Z0-9_-]{2,16}$';
+const String kTextValidatorEmailRegex =
     r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,253}[a-zA-Z0-9])?)*$";
-const kTextValidatorWebsiteRegex =
+const String kTextValidatorWebsiteRegex =
     r'(https?:\/\/)?(www\.)[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,10}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)|(https?:\/\/)?(www\.)?(?!ww)[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,10}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)';
 
 extension FFTextEditingControllerExt on TextEditingController? {
@@ -224,7 +216,7 @@ extension FFTextEditingControllerExt on TextEditingController? {
 extension IterableExt<T> on Iterable<T> {
   List<S> mapIndexed<S>(S Function(int, T) func) => toList()
       .asMap()
-      .map((index, value) => MapEntry(index, func(index, value)))
+      .map((int index, value) => MapEntry(index, func(index, value)))
       .values
       .toList();
 }
@@ -249,14 +241,14 @@ void showSnackbar(
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Row(
-        children: [
+        children: <Widget>[
           if (loading)
-            Padding(
+            const Padding(
               padding: EdgeInsetsDirectional.only(end: 10.0),
-              child: Container(
+              child: SizedBox(
                 height: 20,
                 width: 20,
-                child: const CircularProgressIndicator(
+                child: CircularProgressIndicator(
                   color: Colors.white,
                 ),
               ),
@@ -284,8 +276,8 @@ extension ListDivideExt<T extends Widget> on Iterable<T> {
   Iterable<MapEntry<int, Widget>> get enumerate => toList().asMap().entries;
 
   List<Widget> divide(Widget t) => isEmpty
-      ? []
-      : (enumerate.map((e) => [e.value, t]).expand((i) => i).toList()
+      ? <Widget>[]
+      : (enumerate.map((MapEntry<int, Widget> e) => <Widget>[e.value, t]).expand((List<Widget> i) => i).toList()
         ..removeLast());
 
   List<T> around(T t) => toList()
@@ -293,8 +285,8 @@ extension ListDivideExt<T extends Widget> on Iterable<T> {
     ..add(t);
 
   List<Widget> addToStart(Widget t) =>
-      enumerate.map((e) => e.value).toList()..insert(0, t);
+      enumerate.map((MapEntry<int, Widget> e) => e.value).toList()..insert(0, t);
 
   List<Widget> addToEnd(Widget t) =>
-      enumerate.map((e) => e.value).toList()..add(t);
+      enumerate.map((MapEntry<int, Widget> e) => e.value).toList()..add(t);
 }

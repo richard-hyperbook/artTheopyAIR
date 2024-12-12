@@ -1,21 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'backup_hyperbook_model.dart';
+
 export 'backup_hyperbook_model.dart';
 
 class BackupHyperbookWidget extends StatefulWidget {
   const BackupHyperbookWidget({
-    Key? key,
+    super.key,
     this.hyperbook,
     this.hyperbookTitle,
-  }) : super(key: key);
+  });
 
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
@@ -27,7 +26,7 @@ class BackupHyperbookWidget extends StatefulWidget {
 class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
   late BackupHyperbookModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -72,17 +71,15 @@ class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
               elevation: 2.0,
             ),
             body: SafeArea(
-              top: true,
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
+                children: <Widget>[
                   Container(
                     width: MediaQuery.sizeOf(context).width * 1.0,
                     height: 300.0,
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).secondaryBackground,
                     ),
-                    child: Container(
+                    child: SizedBox(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
                       child: custom_widgets.GetChapters(

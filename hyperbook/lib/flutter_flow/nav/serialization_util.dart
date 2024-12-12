@@ -1,23 +1,21 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 
 import '/backend/backend.dart';
 
-import '../../flutter_flow/lat_lng.dart';
 import '../../flutter_flow/place.dart';
 import '../../flutter_flow/uploaded_file.dart';
 
 /// SERIALIZATION HELPERS
 
 String dateTimeRangeToString(DateTimeRange dateTimeRange) {
-  final startStr = dateTimeRange.start.millisecondsSinceEpoch.toString();
-  final endStr = dateTimeRange.end.millisecondsSinceEpoch.toString();
+  final String startStr = dateTimeRange.start.millisecondsSinceEpoch.toString();
+  final String endStr = dateTimeRange.end.millisecondsSinceEpoch.toString();
   return '$startStr|$endStr';
 }
 
-String placeToString(FFPlace place) => jsonEncode({
+String placeToString(FFPlace place) => jsonEncode(<String, String>{
       'latLng': place.latLng.serialize(),
       'name': place.name,
       'address': place.address,
@@ -30,9 +28,9 @@ String placeToString(FFPlace place) => jsonEncode({
 String uploadedFileToString(FFUploadedFile uploadedFile) =>
     uploadedFile.serialize();
 
-const _kDocIdDelimeter = '|';
+const String _kDocIdDelimeter = '|';
 String _serializeDocumentReference(DocumentReference ref) {
-  final docIds = <String>[];
+  final List<String> docIds = <String>[];
   DocumentReference? currentRef = ref;
   while (currentRef != null) {
     docIds.add(currentRef.id);
@@ -53,10 +51,10 @@ String? serializeParam(
       return null;
     }
     if (isList) {
-      final serializedValues = (param as Iterable)
-          .map((p) => serializeParam(p, paramType, false))
-          .where((p) => p != null)
-          .map((p) => p!)
+      final List<String> serializedValues = (param as Iterable)
+          .map((p) => serializeParam(p, paramType))
+          .where((String? p) => p != null)
+          .map((String? p) => p!)
           .toList();
       return json.encode(serializedValues);
     }
@@ -86,7 +84,7 @@ String? serializeParam(
       case ParamType.DocumentReference:
         return _serializeDocumentReference(param as DocumentReference);
       case ParamType.Document:
-        final reference = (param as FirestoreRecord).reference;
+        final DocumentReference<Object?> reference = (param as FirestoreRecord).reference;
         return _serializeDocumentReference(reference);
 
       default:
@@ -103,7 +101,7 @@ String? serializeParam(
 /// DESERIALIZATION HELPERS
 
 DateTimeRange? dateTimeRangeFromString(String dateTimeRangeStr) {
-  final pieces = dateTimeRangeStr.split('|');
+  final List<String> pieces = dateTimeRangeStr.split('|');
   if (pieces.length != 2) {
     return null;
   }
@@ -114,7 +112,7 @@ DateTimeRange? dateTimeRangeFromString(String dateTimeRangeStr) {
 }
 
 LatLng? latLngFromString(String latLngStr) {
-  final pieces = latLngStr.split(',');
+  final List<String> pieces = latLngStr.split(',');
   if (pieces.length != 2) {
     return null;
   }
@@ -125,8 +123,8 @@ LatLng? latLngFromString(String latLngStr) {
 }
 
 FFPlace placeFromString(String placeStr) {
-  final serializedData = jsonDecode(placeStr) as Map<String, dynamic>;
-  final data = {
+  final Map<String, dynamic> serializedData = jsonDecode(placeStr) as Map<String, dynamic>;
+  final Map<String, dynamic> data = {
     'latLng': serializedData.containsKey('latLng')
         ? latLngFromString(serializedData['latLng'] as String)
         : const LatLng(0.0, 0.0),
@@ -155,8 +153,8 @@ DocumentReference _deserializeDocumentReference(
   String refStr,
   List<String> collectionNamePath,
 ) {
-  var path = '';
-  final docIds = refStr.split(_kDocIdDelimeter);
+  String path = '';
+  final List<String> docIds = refStr.split(_kDocIdDelimeter);
   for (int i = 0; i < docIds.length && i < collectionNamePath.length; i++) {
     path += '/${collectionNamePath[i]}/${docIds[i]}';
   }
@@ -195,9 +193,9 @@ dynamic deserializeParam<T>(
         return null;
       }
       return paramValues
-          .where((p) => p is String)
-          .map((p) => p as String)
-          .map((p) => deserializeParam<T>(p, paramType, false,
+          .whereType<String>()
+          .map((String p) => p)
+          .map((String p) => deserializeParam<T>(p, paramType, false,
               collectionNamePath: collectionNamePath))
           .where((p) => p != null)
           .map((p) => p! as T)
@@ -213,7 +211,7 @@ dynamic deserializeParam<T>(
       case ParamType.bool:
         return param == 'true';
       case ParamType.DateTime:
-        final milliseconds = int.tryParse(param);
+        final int? milliseconds = int.tryParse(param);
         return milliseconds != null
             ? DateTime.fromMillisecondsSinceEpoch(milliseconds)
             : null;
@@ -230,7 +228,7 @@ dynamic deserializeParam<T>(
       case ParamType.JSON:
         return json.decode(param);
       case ParamType.DocumentReference:
-        return _deserializeDocumentReference(param, collectionNamePath ?? []);
+        return _deserializeDocumentReference(param, collectionNamePath ?? <String>[]);
 
       default:
         return null;
@@ -247,7 +245,7 @@ Future<dynamic> Function(String) getDoc(
 ) {
   return (String ids) => _deserializeDocumentReference(ids, collectionNamePath)
       .get()
-      .then((s) => recordBuilder(s));
+      .then((DocumentSnapshot<Object?> s) => recordBuilder(s));
 }
 
 Future<List<T>> Function(String) getDocList<T>(
@@ -255,17 +253,17 @@ Future<List<T>> Function(String) getDocList<T>(
   RecordBuilder<T> recordBuilder,
 ) {
   return (String idsList) {
-    List<String> docIds = [];
+    List<String> docIds = <String>[];
     try {
-      final ids = json.decode(idsList) as Iterable;
-      docIds = ids.where((d) => d is String).map((d) => d as String).toList();
+      final Iterable ids = json.decode(idsList) as Iterable;
+      docIds = ids.whereType<String>().map((String d) => d).toList();
     } catch (_) {}
     return Future.wait(
       docIds.map(
-        (ids) => _deserializeDocumentReference(ids, collectionNamePath)
+        (String ids) => _deserializeDocumentReference(ids, collectionNamePath)
             .get()
-            .then((s) => recordBuilder(s)),
+            .then((DocumentSnapshot<Object?> s) => recordBuilder(s)),
       ),
-    ).then((docs) => docs.where((d) => d != null).map((d) => d!).toList());
+    ).then((List<T> docs) => docs.where((d) => d != null).map((d) => d!).toList());
   };
 }

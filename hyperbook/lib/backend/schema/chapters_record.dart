@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class ChaptersRecord extends FirestoreRecord {
   ChaptersRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -78,15 +76,15 @@ class ChaptersRecord extends FirestoreRecord {
       parent.collection('chapters').doc();
 
   static Stream<ChaptersRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => ChaptersRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => ChaptersRecord.fromSnapshot(s));
 
   static Future<ChaptersRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => ChaptersRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => ChaptersRecord.fromSnapshot(s));
 
   static ChaptersRecord fromSnapshot(DocumentSnapshot snapshot) =>
       ChaptersRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static ChaptersRecord getDocumentFromData(
@@ -103,7 +101,7 @@ class ChaptersRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is ChaptersRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -118,7 +116,7 @@ Map<String, dynamic> createChaptersRecordData({
   bool? awaitingApproval,
   bool? isStartChapter,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'title': title,
       'body': body,

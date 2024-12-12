@@ -1,24 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'edit_profile_model.dart';
+
 export 'edit_profile_model.dart';
 
 class EditProfileWidget extends StatefulWidget {
-  const EditProfileWidget({Key? key}) : super(key: key);
+  const EditProfileWidget({super.key});
 
   @override
   _EditProfileWidgetState createState() => _EditProfileWidgetState();
@@ -27,7 +26,7 @@ class EditProfileWidget extends StatefulWidget {
 class _EditProfileWidgetState extends State<EditProfileWidget> {
   late EditProfileModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -67,7 +66,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
               onTap: () async {
                 context.pop();
               },
-              child: Icon(
+              child: const Icon(
                 Icons.arrow_back_rounded,
                 color: Colors.black,
                 size: 24.0,
@@ -77,7 +76,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
               'Edit Profile',
               style: FlutterFlowTheme.of(context).bodyMedium.override(
                     fontFamily: 'Lexend Deca',
-                    color: Color(0xFF14181B),
+                    color: const Color(0xFF14181B),
                     fontSize: 14.0,
                     fontWeight: FontWeight.w500,
                   ),
@@ -87,31 +86,28 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
             elevation: 0.0,
           ),
           body: SafeArea(
-            top: true,
             child: SingleChildScrollView(
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
+                children: <Widget>[
                   Row(
-                    mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                    children: <Widget>[
                       Container(
                         width: 100.0,
                         height: 100.0,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Color(0xFFDBE2E7),
                           shape: BoxShape.circle,
                         ),
                         child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               2.0, 2.0, 2.0, 2.0),
                           child: AuthUserStreamWidget(
-                            builder: (context) => Container(
+                            builder: (BuildContext context) => Container(
                               width: 90.0,
                               height: 90.0,
                               clipBehavior: Clip.antiAlias,
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                               ),
                               child: Image.network(
@@ -129,25 +125,24 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         FFButtonWidget(
                           onPressed: () async {
-                            final selectedMedia =
+                            final List<SelectedFile>? selectedMedia =
                                 await selectMediaWithSourceBottomSheet(
                               context: context,
                               allowPhoto: true,
                             );
                             if (selectedMedia != null &&
-                                selectedMedia.every((m) => validateFileFormat(
+                                selectedMedia.every((SelectedFile m) => validateFileFormat(
                                     m.storagePath, context))) {
                               setState(() => _model.isDataUploading = true);
-                              var selectedUploadedFiles = <FFUploadedFile>[];
+                              List<FFUploadedFile> selectedUploadedFiles = <FFUploadedFile>[];
 
-                              var downloadUrls = <String>[];
+                              List<String> downloadUrls = <String>[];
                               try {
                                 showUploadMessage(
                                   context,
@@ -155,7 +150,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   showLoading: true,
                                 );
                                 selectedUploadedFiles = selectedMedia
-                                    .map((m) => FFUploadedFile(
+                                    .map((SelectedFile m) => FFUploadedFile(
                                           name: m.storagePath.split('/').last,
                                           bytes: m.bytes,
                                           height: m.dimensions?.height,
@@ -166,12 +161,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
 
                                 downloadUrls = (await Future.wait(
                                   selectedMedia.map(
-                                    (m) async => await uploadData(
+                                    (SelectedFile m) async => uploadData(
                                         m.storagePath, m.bytes),
                                   ),
                                 ))
-                                    .where((u) => u != null)
-                                    .map((u) => u!)
+                                    .where((String? u) => u != null)
+                                    .map((String? u) => u!)
                                     .toList();
                               } finally {
                                 ScaffoldMessenger.of(context)
@@ -204,9 +199,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           options: FFButtonOptions(
                             width: 130.0,
                             height: 40.0,
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: Colors.white,
                             textStyle: FlutterFlowTheme.of(context)
@@ -218,9 +213,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   fontWeight: FontWeight.normal,
                                 ),
                             elevation: 2.0,
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.transparent,
-                              width: 1.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
@@ -228,23 +222,21 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       ],
                     ),
                   ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [],
+                  const Row(
+                    
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 16.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 16.0),
                     child: AuthUserStreamWidget(
-                      builder: (context) => TextFormField(
+                      builder: (BuildContext context) => TextFormField(
                         controller: _model.textController,
-                        obscureText: false,
                         decoration: InputDecoration(
                           labelText: 'Full Name',
                           labelStyle:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Lexend Deca',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.normal,
                                   ),
@@ -252,33 +244,33 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           hintStyle:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Lexend Deca',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.normal,
                                   ),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0xFFDBE2E7),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           errorBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
@@ -286,12 +278,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           ),
                           filled: true,
                           fillColor: Colors.white,
-                          contentPadding: EdgeInsetsDirectional.fromSTEB(
+                          contentPadding: const EdgeInsetsDirectional.fromSTEB(
                               20.0, 24.0, 0.0, 24.0),
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Lexend Deca',
-                              color: Color(0xFF14181B),
+                              color: const Color(0xFF14181B),
                               fontSize: 14.0,
                               fontWeight: FontWeight.normal,
                             ),
@@ -317,7 +309,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         'Moderator',
                         'Administrator'
                       ],
-                      onChanged: (val) =>
+                      onChanged: (String? val) =>
                           setState(() => _model.dropDownValue = val),
                       width: 180.0,
                       height: 50.0,
@@ -333,18 +325,16 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       borderWidth: 0.0,
                       borderRadius: 0.0,
                       margin:
-                          EdgeInsetsDirectional.fromSTEB(12.0, 4.0, 12.0, 4.0),
+                          const EdgeInsetsDirectional.fromSTEB(12.0, 4.0, 12.0, 4.0),
                       hidesUnderline: true,
-                      isSearchable: false,
                     ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(16.0, 12.0, 16.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(16.0, 12.0, 16.0, 0.0),
                     child: Column(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
+                      children: <Widget>[
                         Align(
-                          alignment: AlignmentDirectional(-1.0, 0.0),
+                          alignment: const AlignmentDirectional(-1.0, 0.0),
                           child: Text(
                             'Select Chapter colours',
                             textAlign: TextAlign.start,
@@ -352,7 +342,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -360,19 +350,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Not seen',
                               index: 0,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 0,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.keyeSlash,
                               ),
                             ),
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -380,19 +370,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Visited',
                               index: 1,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 1,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.kprogressOne,
                               ),
                             ),
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -400,19 +390,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Partially read',
                               index: 2,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 2,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.kprogressTwo,
                               ),
                             ),
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -420,19 +410,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Fully read',
                               index: 3,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 3,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.kprogressFull,
                               ),
                             ),
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -440,19 +430,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Highlighted',
                               index: 4,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 4,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.khighlight,
                               ),
                             ),
                           ),
                         ),
                         AuthUserStreamWidget(
-                          builder: (context) => Container(
+                          builder: (BuildContext context) => SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -460,25 +450,25 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Depreciated',
                               index: 5,
-                              usersColorsInts: (currentUserDocument
+                              usersColorsInts: currentUserDocument
                                       ?.chapterColorsInts
-                                      ?.toList() ??
-                                  []),
+                                      .toList() ??
+                                  <int>[],
                               stateIndex: 5,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.kthumbsDown,
                               ),
                             ),
                           ),
                         ),
                         Align(
-                          alignment: AlignmentDirectional(0.0, 0.05),
+                          alignment: const AlignmentDirectional(0.0, 0.05),
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 24.0, 0.0, 0.0),
                             child: FFButtonWidget(
                               onPressed: () async {
-                                await currentUserReference!.update({
+                                await currentUserReference!.update(<Object, Object?>{
                                   ...createUsersRecordData(
                                     displayName: _model.textController.text,
                                   ),
@@ -492,9 +482,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               options: FFButtonOptions(
                                 width: 340.0,
                                 height: 60.0,
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
-                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
                                 color: FlutterFlowTheme.of(context).primary,
                                 textStyle: FlutterFlowTheme.of(context)
@@ -506,9 +496,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                       fontWeight: FontWeight.normal,
                                     ),
                                 elevation: 2.0,
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Colors.transparent,
-                                  width: 1.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),

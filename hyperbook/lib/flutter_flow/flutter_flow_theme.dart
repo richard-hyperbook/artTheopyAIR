@@ -5,14 +5,14 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-const kThemeModeKey = '__theme_mode__';
+const String kThemeModeKey = '__theme_mode__';
 SharedPreferences? _prefs;
 
 abstract class FlutterFlowTheme {
   static Future initialize() async =>
       _prefs = await SharedPreferences.getInstance();
   static ThemeMode get themeMode {
-    final darkMode = _prefs?.getBool(kThemeModeKey);
+    final bool? darkMode = _prefs?.getBool(kThemeModeKey);
     return darkMode == null
         ? ThemeMode.system
         : darkMode
@@ -156,19 +156,19 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFE21C3D);
   late Color info = const Color(0xFF1C4494);
 
-  late Color white = Color(0xFFFFFFFF);
-  late Color iconGray = Color(0xFF8B97A2);
-  late Color grayDark = Color(0xFF57636C);
-  late Color darkBG = Color(0xFF111417);
-  late Color background = Color(0xFFF1F4F8);
-  late Color grayLines = Color(0xFFDBE2E7);
-  late Color primaryBtnText = Color(0xFFFFFFFF);
-  late Color lineColor = Color(0xFFE0E3E7);
-  late Color richBlackFOGRA39 = Color(0xFF070707);
-  late Color blue = Color(0xFF3A28DE);
-  late Color turquoise = Color(0xFF34D1BF);
-  late Color cultured = Color(0xFFEFEFEF);
-  late Color cerise = Color(0xFFD1345B);
+  late Color white = const Color(0xFFFFFFFF);
+  late Color iconGray = const Color(0xFF8B97A2);
+  late Color grayDark = const Color(0xFF57636C);
+  late Color darkBG = const Color(0xFF111417);
+  late Color background = const Color(0xFFF1F4F8);
+  late Color grayLines = const Color(0xFFDBE2E7);
+  late Color primaryBtnText = const Color(0xFFFFFFFF);
+  late Color lineColor = const Color(0xFFE0E3E7);
+  late Color richBlackFOGRA39 = const Color(0xFF070707);
+  late Color blue = const Color(0xFF3A28DE);
+  late Color turquoise = const Color(0xFF34D1BF);
+  late Color cultured = const Color(0xFFEFEFEF);
+  late Color cerise = const Color(0xFFD1345B);
 }
 
 abstract class Typography {
@@ -341,19 +341,19 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color error = const Color(0xFFE21C3D);
   late Color info = const Color(0xFF1C4494);
 
-  late Color white = Color(0xFFFFFFFF);
-  late Color iconGray = Color(0xFF8B97A2);
-  late Color grayDark = Color(0xFF57636C);
-  late Color darkBG = Color(0xFF111417);
-  late Color background = Color(0xFFF1F4F8);
-  late Color grayLines = Color(0xFFDBE2E7);
-  late Color primaryBtnText = Color(0xFFFFFFFF);
-  late Color lineColor = Color(0xFF22282F);
-  late Color richBlackFOGRA39 = Color(0xFF070707);
-  late Color blue = Color(0xFF3A28DE);
-  late Color turquoise = Color(0xFF34D1BF);
-  late Color cultured = Color(0xFFEFEFEF);
-  late Color cerise = Color(0xFFD1345B);
+  late Color white = const Color(0xFFFFFFFF);
+  late Color iconGray = const Color(0xFF8B97A2);
+  late Color grayDark = const Color(0xFF57636C);
+  late Color darkBG = const Color(0xFF111417);
+  late Color background = const Color(0xFFF1F4F8);
+  late Color grayLines = const Color(0xFFDBE2E7);
+  late Color primaryBtnText = const Color(0xFFFFFFFF);
+  late Color lineColor = const Color(0xFF22282F);
+  late Color richBlackFOGRA39 = const Color(0xFF070707);
+  late Color blue = const Color(0xFF3A28DE);
+  late Color turquoise = const Color(0xFF34D1BF);
+  late Color cultured = const Color(0xFFEFEFEF);
+  late Color cerise = const Color(0xFFD1345B);
 }
 
 extension TextStyleHelper on TextStyle {

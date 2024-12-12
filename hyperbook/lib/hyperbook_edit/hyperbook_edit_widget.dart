@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
@@ -5,17 +9,13 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'hyperbook_edit_model.dart';
+
 export 'hyperbook_edit_model.dart';
 
 class HyperbookEditWidget extends StatefulWidget {
   const HyperbookEditWidget({
-    Key? key,
+    super.key,
     this.hyperbook,
     this.hyperbookTitle,
     this.hyperbookBlurb,
@@ -26,7 +26,7 @@ class HyperbookEditWidget extends StatefulWidget {
     this.startChapter,
     this.collaboratorPriviledges,
     this.moderator,
-  }) : super(key: key);
+  });
 
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
@@ -46,7 +46,7 @@ class HyperbookEditWidget extends StatefulWidget {
 class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   late HyperbookEditModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -81,7 +81,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
-              automaticallyImplyLeading: true,
               title: Text(
                 'Hyperbook',
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
@@ -94,59 +93,55 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               elevation: 2.0,
             ),
             body: SafeArea(
-              top: true,
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
+                children: <Widget>[
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: TextFormField(
                             controller: _model.titleController,
-                            obscureText: false,
                             decoration: InputDecoration(
                               labelText: 'Title',
                               labelStyle: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                   ),
                               hintText: 'Enter hyperbook title...',
                               hintStyle: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                   ),
                               enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0xFFDBE2E7),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               errorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
@@ -154,14 +149,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               ),
                               filled: true,
                               fillColor: FlutterFlowTheme.of(context).white,
-                              contentPadding: EdgeInsetsDirectional.fromSTEB(
+                              contentPadding: const EdgeInsetsDirectional.fromSTEB(
                                   16.0, 24.0, 0.0, 24.0),
                             ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: Color(0xFF2B343A),
+                                  color: const Color(0xFF2B343A),
                                 ),
                             validator: _model.titleControllerValidator
                                 .asValidator(context),
@@ -172,53 +167,51 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: TextFormField(
                             controller: _model.blurbController,
-                            obscureText: false,
                             decoration: InputDecoration(
                               labelText: 'Blurb',
                               labelStyle: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                   ),
                               hintText: 'Enter hyperbook blurb...',
                               hintStyle: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Rubik',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                   ),
                               enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0xFFDBE2E7),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               errorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
@@ -226,14 +219,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               ),
                               filled: true,
                               fillColor: FlutterFlowTheme.of(context).white,
-                              contentPadding: EdgeInsetsDirectional.fromSTEB(
+                              contentPadding: const EdgeInsetsDirectional.fromSTEB(
                                   16.0, 24.0, 0.0, 24.0),
                             ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
                                   fontFamily: 'Rubik',
-                                  color: Color(0xFF2B343A),
+                                  color: const Color(0xFF2B343A),
                                 ),
                             validator: _model.blurbControllerValidator
                                 .asValidator(context),
@@ -244,11 +237,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: Text(
                             'Visibility of hyperbook',
@@ -257,14 +249,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 8.0, 0.0, 8.0),
                             child: FlutterFlowChoiceChips(
                               options: [ChipData('No'), ChipData('Yes')],
-                              onChanged: (val) => setState(() => _model
+                              onChanged: (List<String>? val) => setState(() => _model
                                   .choiceChipsVisibilityValue = val?.first),
                               selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF323B45),
+                                backgroundColor: const Color(0xFF323B45),
                                 textStyle: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -281,9 +273,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                     .bodySmall
                                     .override(
                                       fontFamily: 'Rubik',
-                                      color: Color(0xFF323B45),
+                                      color: const Color(0xFF323B45),
                                     ),
-                                iconColor: Color(0xFF323B45),
+                                iconColor: const Color(0xFF323B45),
                                 iconSize: 18.0,
                                 elevation: 4.0,
                               ),
@@ -292,11 +284,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               multiselect: false,
                               initialized:
                                   _model.choiceChipsVisibilityValue != null,
-                              alignment: WrapAlignment.start,
                               controller: _model
                                       .choiceChipsVisibilityValueController ??=
                                   FormFieldController<List<String>>(
-                                [widget.visibility!],
+                                <String>[widget.visibility!],
                               ),
                             ),
                           ),
@@ -306,11 +297,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: Text(
                             'Readers reqire approval',
@@ -319,18 +309,18 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 8.0, 0.0, 8.0),
                             child: FlutterFlowChoiceChips(
-                              options: [
+                              options: const <ChipData>[
                                 ChipData('No readers'),
                                 ChipData('Yes'),
                                 ChipData('No')
                               ],
-                              onChanged: (val) => setState(() =>
+                              onChanged: (List<String>? val) => setState(() =>
                                   _model.choiceChipsReaderValue = val?.first),
                               selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF323B45),
+                                backgroundColor: const Color(0xFF323B45),
                                 textStyle: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -347,9 +337,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                     .bodySmall
                                     .override(
                                       fontFamily: 'Rubik',
-                                      color: Color(0xFF323B45),
+                                      color: const Color(0xFF323B45),
                                     ),
-                                iconColor: Color(0xFF323B45),
+                                iconColor: const Color(0xFF323B45),
                                 iconSize: 18.0,
                                 elevation: 4.0,
                               ),
@@ -358,11 +348,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               multiselect: false,
                               initialized:
                                   _model.choiceChipsReaderValue != null,
-                              alignment: WrapAlignment.start,
                               controller:
                                   _model.choiceChipsReaderValueController ??=
                                       FormFieldController<List<String>>(
-                                [widget.requresReaderApproval!],
+                                <String>[widget.requresReaderApproval!],
                               ),
                             ),
                           ),
@@ -372,11 +361,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: Text(
                             'Witers reqire approval',
@@ -385,18 +373,18 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 8.0, 0.0, 8.0),
                             child: FlutterFlowChoiceChips(
-                              options: [
+                              options: const <ChipData>[
                                 ChipData('No writers'),
                                 ChipData('Yes'),
                                 ChipData('No')
                               ],
-                              onChanged: (val) => setState(() => _model
+                              onChanged: (List<String>? val) => setState(() => _model
                                   .choiceChipsCollaboratorValue = val?.first),
                               selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0xFF323B45),
+                                backgroundColor: const Color(0xFF323B45),
                                 textStyle: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -413,9 +401,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                     .bodySmall
                                     .override(
                                       fontFamily: 'Rubik',
-                                      color: Color(0xFF323B45),
+                                      color: const Color(0xFF323B45),
                                     ),
-                                iconColor: Color(0xFF323B45),
+                                iconColor: const Color(0xFF323B45),
                                 iconSize: 18.0,
                                 elevation: 4.0,
                               ),
@@ -424,11 +412,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               multiselect: false,
                               initialized:
                                   _model.choiceChipsCollaboratorValue != null,
-                              alignment: WrapAlignment.start,
                               controller: _model
                                       .choiceChipsCollaboratorValueController ??=
                                   FormFieldController<List<String>>(
-                                [widget.requiresWriterApproval!],
+                                <String>[widget.requiresWriterApproval!],
                               ),
                             ),
                           ),
@@ -438,11 +425,11 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(20.0, 12.0, 20.0, 16.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 12.0, 20.0, 16.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
+                      children: <Widget>[
                         FFButtonWidget(
                           onPressed: () async {
                             context.pop();
@@ -451,9 +438,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           options: FFButtonOptions(
                             width: 170.0,
                             height: 50.0,
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).alternate,
                             textStyle: FlutterFlowTheme.of(context)
@@ -465,9 +452,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   fontWeight: FontWeight.bold,
                                 ),
                             elevation: 2.0,
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.transparent,
-                              width: 1.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
@@ -500,9 +486,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           options: FFButtonOptions(
                             width: 170.0,
                             height: 50.0,
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
                             textStyle: FlutterFlowTheme.of(context)
@@ -514,9 +500,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   fontWeight: FontWeight.bold,
                                 ),
                             elevation: 2.0,
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.transparent,
-                              width: 1.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
@@ -533,7 +518,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           onPressed: () async {
                             context.pushNamed(
                               'backup_hyperbook',
-                              queryParameters: {
+                              queryParameters: <String, String?>{
                                 'hyperbook': serializeParam(
                                   widget.hyperbook,
                                   ParamType.DocumentReference,
@@ -549,9 +534,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           options: FFButtonOptions(
                             width: 170.0,
                             height: 50.0,
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
                             textStyle: FlutterFlowTheme.of(context)
@@ -563,9 +548,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   fontWeight: FontWeight.bold,
                                 ),
                             elevation: 2.0,
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.transparent,
-                              width: 1.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
@@ -582,10 +566,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       ),
                       child: SingleChildScrollView(
                         child: Column(
-                          mainAxisSize: MainAxisSize.max,
-                          children: [
+                          children: <Widget>[
                             Align(
-                              alignment: AlignmentDirectional(0.05, 0.0),
+                              alignment: const AlignmentDirectional(0.05, 0.0),
                               child: Text(
                                 'Readers and Writers',
                                 style: FlutterFlowTheme.of(context).bodyMedium,
@@ -601,12 +584,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               child: FutureBuilder<List<ConnectedUsersRecord>>(
                                 future: queryConnectedUsersRecordOnce(
                                   parent: widget.hyperbook,
-                                  queryBuilder: (connectedUsersRecord) =>
+                                  queryBuilder: (Query<Object?> connectedUsersRecord) =>
                                       connectedUsersRecord
                                           .orderBy('display_name'),
                                   limit: 100,
                                 ),
-                                builder: (context, snapshot) {
+                                builder: (BuildContext context, AsyncSnapshot<List<ConnectedUsersRecord>> snapshot) {
                                   // Customize what your widget looks like when it's loading.
                                   if (!snapshot.hasData) {
                                     return Center(
@@ -616,21 +599,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                         child: SpinKitFadingCircle(
                                           color: FlutterFlowTheme.of(context)
                                               .primary,
-                                          size: 50.0,
                                         ),
                                       ),
                                     );
                                   }
-                                  List<ConnectedUsersRecord>
+                                  final List<ConnectedUsersRecord>
                                       listViewConnectedUsersRecordList =
                                       snapshot.data!;
                                   return ListView.builder(
                                     padding: EdgeInsets.zero,
-                                    scrollDirection: Axis.vertical,
                                     itemCount:
                                         listViewConnectedUsersRecordList.length,
-                                    itemBuilder: (context, listViewIndex) {
-                                      final listViewConnectedUsersRecord =
+                                    itemBuilder: (BuildContext context, int listViewIndex) {
+                                      final ConnectedUsersRecord listViewConnectedUsersRecord =
                                           listViewConnectedUsersRecordList[
                                               listViewIndex];
                                       return Material(
@@ -655,21 +636,21 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                             hoverColor: Colors.transparent,
                                             highlightColor: Colors.transparent,
                                             onTap: () async {
-                                              var confirmDialogResponse =
+                                              final bool confirmDialogResponse =
                                                   await showDialog<bool>(
                                                         context: context,
                                                         builder:
-                                                            (alertDialogContext) {
+                                                            (BuildContext alertDialogContext) {
                                                           return AlertDialog(
-                                                            title: Text(
+                                                            title: const Text(
                                                                 'Approve request?'),
-                                                            actions: [
+                                                            actions: <Widget>[
                                                               TextButton(
                                                                 onPressed: () =>
                                                                     Navigator.pop(
                                                                         alertDialogContext,
                                                                         false),
-                                                                child: Text(
+                                                                child: const Text(
                                                                     'Cancel'),
                                                               ),
                                                               TextButton(
@@ -677,7 +658,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     Navigator.pop(
                                                                         alertDialogContext,
                                                                         true),
-                                                                child: Text(
+                                                                child: const Text(
                                                                     'Confirm'),
                                                               ),
                                                             ],

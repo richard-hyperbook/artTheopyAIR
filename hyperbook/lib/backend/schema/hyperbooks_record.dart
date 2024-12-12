@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class HyperbooksRecord extends FirestoreRecord {
   HyperbooksRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -23,7 +21,7 @@ class HyperbooksRecord extends FirestoreRecord {
 
   // "members" field.
   List<DocumentReference>? _members;
-  List<DocumentReference> get members => _members ?? const [];
+  List<DocumentReference> get members => _members ?? const <DocumentReference<Object?>>[];
   bool hasMembers() => _members != null;
 
   // "title" field.
@@ -83,15 +81,15 @@ class HyperbooksRecord extends FirestoreRecord {
       FirebaseFirestore.instance.collection('hyperbooks');
 
   static Stream<HyperbooksRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => HyperbooksRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => HyperbooksRecord.fromSnapshot(s));
 
   static Future<HyperbooksRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => HyperbooksRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => HyperbooksRecord.fromSnapshot(s));
 
   static HyperbooksRecord fromSnapshot(DocumentSnapshot snapshot) =>
       HyperbooksRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static HyperbooksRecord getDocumentFromData(
@@ -108,7 +106,7 @@ class HyperbooksRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is HyperbooksRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -124,7 +122,7 @@ Map<String, dynamic> createHyperbooksRecordData({
   String? visibility,
   String? requiresWriterApproval,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'moderator': moderator,
       'title': title,
@@ -146,7 +144,7 @@ class HyperbooksRecordDocumentEquality implements Equality<HyperbooksRecord> {
 
   @override
   bool equals(HyperbooksRecord? e1, HyperbooksRecord? e2) {
-    const listEquality = ListEquality();
+    const ListEquality listEquality = ListEquality();
     return e1?.moderator == e2?.moderator &&
         listEquality.equals(e1?.members, e2?.members) &&
         e1?.title == e2?.title &&

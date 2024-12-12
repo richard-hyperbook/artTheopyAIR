@@ -1,22 +1,18 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import '../auth_manager.dart';
-import '../base_auth_user_provider.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
 
 import '/backend/backend.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:stream_transform/stream_transform.dart';
+import '../auth_manager.dart';
 import 'anonymous_auth.dart';
 import 'apple_auth.dart';
 import 'email_auth.dart';
 import 'firebase_user_provider.dart';
+import 'github_auth.dart';
 import 'google_auth.dart';
 import 'jwt_token_auth.dart';
-import 'github_auth.dart';
 
 export '../base_auth_user_provider.dart';
 
@@ -74,7 +70,7 @@ class FirebaseAuthManager extends AuthManager
       if (e.code == 'requires-recent-login') {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
               content: Text(
                   'Too long since most recent sign in. Sign in again before deleting your account.')),
         );
@@ -97,7 +93,7 @@ class FirebaseAuthManager extends AuthManager
       return null;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Password reset email sent')),
+      const SnackBar(content: Text('Password reset email sent')),
     );
   }
 
@@ -161,7 +157,7 @@ class FirebaseAuthManager extends AuthManager
         phoneAuthManager
             .update(() => phoneAuthManager.triggerOnCodeSent = false);
       } else if (phoneAuthManager.phoneAuthError != null) {
-        final e = phoneAuthManager.phoneAuthError!;
+        final FirebaseAuthException e = phoneAuthManager.phoneAuthError!;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Error: ${e.message!}'),
         ));
@@ -183,7 +179,7 @@ class FirebaseAuthManager extends AuthManager
       phoneAuthManager.update(() => phoneAuthManager.triggerOnCodeSent = true);
       return;
     }
-    final completer = Completer<bool>();
+    final Completer<bool> completer = Completer<bool>();
     // If you'd like auto-verification, without the user having to enter the SMS
     // code manually. Follow these instructions:
     // * For Android: https://firebase.google.com/docs/auth/android/phone-auth?authuser=0#enable-app-verification (SafetyNet set up)
@@ -191,8 +187,8 @@ class FirebaseAuthManager extends AuthManager
     // * Finally modify verificationCompleted below as instructed.
     await FirebaseAuth.instance.verifyPhoneNumber(
       phoneNumber: phoneNumber,
-      timeout: Duration(seconds: 5),
-      verificationCompleted: (phoneAuthCredential) async {
+      timeout: const Duration(seconds: 5),
+      verificationCompleted: (PhoneAuthCredential phoneAuthCredential) async {
         await FirebaseAuth.instance.signInWithCredential(phoneAuthCredential);
         phoneAuthManager.update(() {
           phoneAuthManager.triggerOnCodeSent = false;
@@ -206,14 +202,14 @@ class FirebaseAuthManager extends AuthManager
         //   MaterialPageRoute(builder: (_) => DestinationPage()),
         // );
       },
-      verificationFailed: (e) {
+      verificationFailed: (FirebaseAuthException e) {
         phoneAuthManager.update(() {
           phoneAuthManager.triggerOnCodeSent = false;
           phoneAuthManager.phoneAuthError = e;
         });
         completer.complete(false);
       },
-      codeSent: (verificationId, _) {
+      codeSent: (String verificationId, _) {
         phoneAuthManager.update(() {
           phoneAuthManager.phoneAuthVerificationCode = verificationId;
           phoneAuthManager.triggerOnCodeSent = true;
@@ -239,7 +235,7 @@ class FirebaseAuthManager extends AuthManager
         'PHONE',
       );
     } else {
-      final authCredential = PhoneAuthProvider.credential(
+      final PhoneAuthCredential authCredential = PhoneAuthProvider.credential(
         verificationId: phoneAuthManager.phoneAuthVerificationCode!,
         smsCode: smsCode,
       );
@@ -259,7 +255,7 @@ class FirebaseAuthManager extends AuthManager
     String authProvider,
   ) async {
     try {
-      final userCredential = await signInFunc();
+      final UserCredential? userCredential = await signInFunc();
       if (userCredential?.user != null) {
         await maybeCreateUser(userCredential!.user!);
       }

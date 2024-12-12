@@ -1,22 +1,19 @@
-import 'package:provider/provider.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'dart:async';
 
+import 'package:floating_bottom_navigation_bar/floating_bottom_navigation_bar.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'auth/firebase_auth/firebase_user_provider.dart';
-import 'auth/firebase_auth/auth_util.dart';
+import 'package:provider/provider.dart';
 
-import 'backend/push_notifications/push_notifications_util.dart';
+import 'auth/firebase_auth/auth_util.dart';
+import 'auth/firebase_auth/firebase_user_provider.dart';
 import 'backend/firebase/firebase_config.dart';
+import 'backend/push_notifications/push_notifications_util.dart';
+import 'backend/schema/users_record.dart';
 import 'flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:floating_bottom_navigation_bar/floating_bottom_navigation_bar.dart';
-import 'flutter_flow/nav/nav.dart';
 import 'index.dart';
 
 void main() async {
@@ -26,16 +23,18 @@ void main() async {
 
   await FlutterFlowTheme.initialize();
 
-  final appState = FFAppState(); // Initialize FFAppState
+  final FFAppState appState = FFAppState(); // Initialize FFAppState
   await appState.initializePersistedState();
 
   runApp(ChangeNotifierProvider(
-    create: (context) => appState,
-    child: MyApp(),
+    create: (BuildContext context) => appState,
+    child: const MyApp(),
   ));
 }
 
 class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
   // This widget is the root of your application.
   @override
   State<MyApp> createState() => _MyAppState();
@@ -53,8 +52,8 @@ class _MyAppState extends State<MyApp> {
   late AppStateNotifier _appStateNotifier;
   late GoRouter _router;
 
-  final authUserSub = authenticatedUserStream.listen((_) {});
-  final fcmTokenSub = fcmTokenUserStream.listen((_) {});
+  final StreamSubscription<UsersRecord?> authUserSub = authenticatedUserStream.listen((_) {});
+  final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub = fcmTokenUserStream.listen((_) {});
 
   @override
   void initState() {
@@ -62,10 +61,10 @@ class _MyAppState extends State<MyApp> {
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
     userStream = hyperbookFirebaseUserStream()
-      ..listen((user) => _appStateNotifier.update(user));
+      ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
     jwtTokenStream.listen((_) {});
     Future.delayed(
-      Duration(seconds: 1),
+      const Duration(seconds: 1),
       () => _appStateNotifier.stopShowingSplashImage(),
     );
   }
@@ -98,7 +97,7 @@ class _MyAppState extends State<MyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       locale: _locale,
-      supportedLocales: const [
+      supportedLocales: const <Locale>[
         Locale('en'),
       ],
       theme: ThemeData(brightness: Brightness.light),
@@ -110,7 +109,7 @@ class _MyAppState extends State<MyApp> {
 }
 
 class NavBarPage extends StatefulWidget {
-  NavBarPage({Key? key, this.initialPage, this.page}) : super(key: key);
+  const NavBarPage({super.key, this.initialPage, this.page});
 
   final String? initialPage;
   final Widget? page;
@@ -133,13 +132,13 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = {
-      'introduction': IntroductionWidget(),
-      'login': LoginWidget(),
-      'profilePage': ProfilePageWidget(),
-      'hyperbook_display': HyperbookDisplayWidget(),
+    final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
+      'introduction': const IntroductionWidget(),
+      'login': const LoginWidget(),
+      'profilePage': const ProfilePageWidget(),
+      'hyperbook_display': const HyperbookDisplayWidget(),
     };
-    final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
+    final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
     final MediaQueryData queryData = MediaQuery.of(context);
 
@@ -152,25 +151,21 @@ class _NavBarPageState extends State<NavBarPage> {
       extendBody: true,
       bottomNavigationBar: FloatingNavbar(
         currentIndex: currentIndex,
-        onTap: (i) => setState(() {
+        onTap: (int i) => setState(() {
           _currentPage = null;
           _currentPageName = tabs.keys.toList()[i];
         }),
         backgroundColor: FlutterFlowTheme.of(context).secondary,
         selectedItemColor: FlutterFlowTheme.of(context).tertiary,
         unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
-        selectedBackgroundColor: Color(0x00000000),
-        borderRadius: 8.0,
-        itemBorderRadius: 8.0,
-        margin: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        width: double.infinity,
-        elevation: 0.0,
-        items: [
+        selectedBackgroundColor: const Color(0x00000000),
+        margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        items: <FloatingNavbarItem>[
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+              children: <Widget>[
                 Icon(
                   FFIcons.kbookReader,
                   color: currentIndex == 0
@@ -194,7 +189,7 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+              children: <Widget>[
                 Icon(
                   Icons.login,
                   color: currentIndex == 1
@@ -218,7 +213,7 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+              children: <Widget>[
                 Icon(
                   currentIndex == 2 ? FFIcons.kbookReader : FFIcons.kbookReader,
                   color: currentIndex == 2
@@ -242,7 +237,7 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+              children: <Widget>[
                 Icon(
                   FFIcons.kfolders1,
                   color: currentIndex == 3

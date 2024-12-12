@@ -1,43 +1,33 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
-import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+import 'dart:convert';
 
-import '/flutter_flow/flutter_flow_icon_button.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/upload_data.dart';
-
-import '../../backend/firebase_storage/storage.dart';
+import 'package:file_picker/file_picker.dart';
 // import '../../flutter_flow/upload_media.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:html_editor_enhanced/html_editor.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:html_editor_enhanced/utils/callbacks.dart';
-import 'package:html_editor_enhanced/utils/file_upload_model.dart';
-import 'package:html_editor_enhanced/utils/options.dart';
-import 'package:html_editor_enhanced/utils/plugins.dart';
-import 'package:html_editor_enhanced/utils/shims/dart_ui_real.dart';
-import 'permissions.dart';
-import 'dart:convert';
+
+import '/backend/backend.dart';
 import '/chapter_edit/chapter_edit_model.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/upload_data.dart';
+import '../../backend/firebase_storage/storage.dart';
+import 'permissions.dart';
+
 export '/chapter_edit/chapter_edit_model.dart';
 
 class HtmlEditorClass extends StatefulWidget {
   const HtmlEditorClass({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.title,
     this.chapter,
     this.body,
     // this.hyperbook,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -54,8 +44,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   String result = '';
   final HtmlEditorController controller = HtmlEditorController();
   String? dropDownValue;
-  final formKey = GlobalKey<FormState>();
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   ChaptersRecord? chapterToLinkTo;
   bool isMediaUploading = false;
   String uploadedFileUrl = '';
@@ -71,23 +61,22 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
-  void getOutput() async {
+  Future<void> getOutput() async {
     output = await controller.getText();
   }
 
   Widget insertImageButton() {
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(0, 12, 0, 16),
+      padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 0, 16),
       child: Row(
-        mainAxisSize: MainAxisSize.max,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
+        children: <Widget>[
           TextButton(
             style: TextButton.styleFrom(
                 backgroundColor: FlutterFlowTheme.of(context).primaryColor),
             //   FFButtonWidget(
             onPressed: () async {
-              final selectedMedia = null;
+              const selectedMedia = null;
               //  selectedMedia = await selectMediaWithSourceBottomSheet(
               // context: context,
               // allowPhoto: true,
@@ -98,7 +87,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   // (m) => validateFileFormat(m.storagePath, context))
                   ) {
                 //  setState(() => isMediaUploading = true);
-                var downloadUrls = <String>[];
+                final List<String> downloadUrls = <String>[];
                 try {
                   // showUploadMessage(
                   // context,
@@ -127,14 +116,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 }
               }
 
-              final usersUpdateData = createUsersRecordData(
+              final Map<String, dynamic> usersUpdateData = createUsersRecordData(
                 photoUrl: uploadedFileUrl,
               );
               //  await currentUserReference!.update(usersUpdateData);
-              print('(D700)${uploadedFileUrl}');
+              print('(D700)$uploadedFileUrl');
               controller.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
             },
-            child: Text(
+            child: const Text(
               'Insert Image',
               style: TextStyle(color: Colors.white),
             ),
@@ -149,44 +138,43 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget textInputField(
       String label, String hint, TextEditingController controller) {
-    print('(D20)${label}');
+    print('(D20)$label');
     return TextFormField(
       controller: controller,
-      obscureText: false,
       decoration: InputDecoration(
         labelText: label,
         labelStyle: FlutterFlowTheme.of(context).bodyText1.override(
               fontFamily: 'Overpass',
-              color: Color(0xFF95A1AC),
+              color: const Color(0xFF95A1AC),
             ),
         hintText: hint,
         hintStyle: FlutterFlowTheme.of(context).bodyText1.override(
               fontFamily: 'Overpass',
-              color: Color(0xFF95A1AC),
+              color: const Color(0xFF95A1AC),
             ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: Color(0xFFDBE2E7),
             width: 2,
           ),
           borderRadius: BorderRadius.circular(8),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: Color(0xFFDBE2E7),
             width: 2,
           ),
           borderRadius: BorderRadius.circular(8),
         ),
         errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: Color(0x00000000),
             width: 2,
           ),
           borderRadius: BorderRadius.circular(8),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: Color(0x00000000),
             width: 2,
           ),
@@ -194,11 +182,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         ),
         filled: true,
         fillColor: FlutterFlowTheme.of(context).white,
-        contentPadding: EdgeInsetsDirectional.fromSTEB(16, 24, 0, 24),
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 24),
       ),
       style: FlutterFlowTheme.of(context).bodyText1.override(
             fontFamily: 'Overpass',
-            color: Color(0xFF2B343A),
+            color: const Color(0xFF2B343A),
           ),
     );
   }
@@ -220,24 +208,23 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-              SizedBox(height: 10),
-              Container(
+              const SizedBox(height: 10),
+              SizedBox(
                 height: 40,
-                child: Row(children: [
+                child: Row(children: <Widget>[
                   Expanded(
                     flex: 8,
                     child: textInputField(
                         'Title', 'Chapter title...', titleController),
                   ),
                   Expanded(
-                    flex: 1,
                     child: TextButton(
                       style: TextButton.styleFrom(
                           backgroundColor: Colors.blueGrey),
                       onPressed: () async {
                         FFAppState().currentBody = await controller.getText();
                         FFAppState().currentChapterTitle = titleController.text;
-                        final chaptersCreateData = createChaptersRecordData(
+                        final Map<String, dynamic> chaptersCreateData = createChaptersRecordData(
                           title: FFAppState().currentChapterTitle,
                           body: FFAppState().currentBody,
                         );
@@ -252,17 +239,17 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         // print('(D508)${c}£${cs}*${h}@${hs}!${hcs}');
                         // DocumentReference hc = ChaptersRecord.(hcs);
                         // print('(D509)${hc}');
-                        final chaptersUpdateData = createChaptersRecordData(
+                        final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
                           title: FFAppState().currentChapterTitle,
                           body: FFAppState().currentBody,
                         );
-                        print('(D720)${chaptersUpdateData}');
+                        print('(D720)$chaptersUpdateData');
                         await FFAppState()
                             .currentChapter!
                             .update(chaptersUpdateData);
 
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
+                          const SnackBar(
                             content: Text(
                               'Chapter saved',
                               // style:
@@ -271,7 +258,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               //   color: Colors.white,
                               // ),
                             ),
-                            duration: Duration(milliseconds: 4000),
                             // backgroundColor:
                             // FlutterFlowTheme.of(context)
                             //     .cerise,
@@ -286,7 +272,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         );
                       },
                       child:
-                          Text('Save', style: TextStyle(color: Colors.white)),
+                          const Text('Save', style: TextStyle(color: Colors.white)),
                     ),
                   )
                 ]),
@@ -302,8 +288,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   spellCheck: true,
                 ),
                 htmlToolbarOptions: HtmlToolbarOptions(
-                  toolbarPosition: ToolbarPosition.aboveEditor,
-                  toolbarType: ToolbarType.nativeScrollable,
                   onButtonPressed:
                       (ButtonType type, bool? status, Function? updateStatus) {
                     return true;
@@ -316,7 +300,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   },
                   mediaLinkInsertInterceptor:
                       (String url, InsertFileType type) {
-                    print('(D712)${url}');
+                    print('(D712)$url');
                     return true;
                   },
                   // mediaUploadInterceptor:
@@ -329,13 +313,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
                   mediaUploadInterceptor:
                       (PlatformFile file, InsertFileType type) async {
-                    print('(D710)${file}&%${type}');
+                    print('(D710)$file&%$type');
                     if (type == InsertFileType.image) {
-                      String base64Data = base64.encode(file.bytes!);
-                      String base64Image =
-                          """<img src="data:image/${file.extension};base64,$base64Data" data-filename="${file.name}" width="50"/>""";
+                      final String base64Data = base64.encode(file.bytes!);
+                      final String base64Image =
+                          '''<img src="data:image/${file.extension};base64,$base64Data" data-filename="${file.name}" width="50"/>''';
                       controller.insertHtml(base64Image);
-                      print('(D711)${base64Image}');
+                      print('(D711)$base64Image');
                     }
                     return false;
                   },
@@ -402,15 +386,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 }, onScroll: () {
                   print('editor scrolled');
                 }),
-                plugins: [
+                plugins: <Plugins>[
                   SummernoteAtMention(
                       getSuggestionsMobile: (String value) {
-                        var mentions = <String>['test1', 'test2', 'test3'];
+                        final List<String> mentions = <String>['test1', 'test2', 'test3'];
                         return mentions
-                            .where((element) => element.contains(value))
+                            .where((String element) => element.contains(value))
                             .toList();
                       },
-                      mentionsWeb: ['test1', 'test2', 'test3'],
+                      mentionsWeb: <String>['test1', 'test2', 'test3'],
                       onSelect: (String value) {
                         print(value);
                       }),
@@ -429,9 +413,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           controller.undo();
                         },
                         child:
-                            Text('Undo', style: TextStyle(color: Colors.white)),
+                            const Text('Undo', style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       TextButton(
@@ -440,10 +424,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         onPressed: () {
                           controller.clear();
                         },
-                        child: Text('Reset',
+                        child: const Text('Reset',
                             style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       TextButton(
@@ -453,12 +437,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         onPressed: () {
                           controller.redo();
                         },
-                        child: Text(
+                        child: const Text(
                           'Redo',
                           style: TextStyle(color: Colors.white),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       TextButton(
@@ -468,10 +452,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         onPressed: () {
                           controller.disable();
                         },
-                        child: Text('Disable',
+                        child: const Text('Disable',
                             style: TextStyle(color: Colors.white)),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       TextButton(
@@ -481,12 +465,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         onPressed: () async {
                           controller.enable();
                         },
-                        child: Text(
+                        child: const Text(
                           'Enable',
                           style: TextStyle(color: Colors.white),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
 
@@ -506,21 +490,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
                       FFButtonWidget(
                         onPressed: () async {
-                          final selectedMedia =
+                          final List<SelectedFile>? selectedMedia =
                               await selectMediaWithSourceBottomSheet(
                             context: context,
                             allowPhoto: true,
                           );
                           if (selectedMedia != null &&
-                              selectedMedia.every((m) =>
+                              selectedMedia.every((SelectedFile m) =>
                                   validateFileFormat(m.storagePath, context))) {
                             setState(() => _model.isDataUploading = true);
-                            var selectedUploadedFiles = <FFUploadedFile>[];
+                            List<FFUploadedFile> selectedUploadedFiles = <FFUploadedFile>[];
 
-                            var downloadUrls = <String>[];
+                            List<String> downloadUrls = <String>[];
                             try {
                               selectedUploadedFiles = selectedMedia
-                                  .map((m) => FFUploadedFile(
+                                  .map((SelectedFile m) => FFUploadedFile(
                                         name: m.storagePath.split('/').last,
                                         bytes: m.bytes,
                                         height: m.dimensions?.height,
@@ -531,12 +515,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
                               downloadUrls = (await Future.wait(
                                 selectedMedia.map(
-                                  (m) async =>
-                                      await uploadData(m.storagePath, m.bytes),
+                                  (SelectedFile m) async =>
+                                      uploadData(m.storagePath, m.bytes),
                                 ),
                               ))
-                                  .where((u) => u != null)
-                                  .map((u) => u!)
+                                  .where((String? u) => u != null)
+                                  .map((String? u) => u!)
                                   .toList();
                             } finally {
                               _model.isDataUploading = false;
@@ -560,9 +544,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         text: 'Insert photo<>',
                         options: FFButtonOptions(
                           height: 40,
-                          padding: EdgeInsetsDirectional.fromSTEB(24, 0, 24, 0),
+                          padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 0),
                           iconPadding:
-                              EdgeInsetsDirectional.fromSTEB(0, 0, 0, 0),
+                              const EdgeInsetsDirectional.fromSTEB(0, 0, 0, 0),
                           color: FlutterFlowTheme.of(context).primary,
                           textStyle:
                               FlutterFlowTheme.of(context).titleSmall.override(
@@ -570,23 +554,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                     color: Colors.white,
                                   ),
                           elevation: 3,
-                          borderSide: BorderSide(
+                          borderSide: const BorderSide(
                             color: Colors.transparent,
-                            width: 1,
                           ),
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
                     ]),
               ),
-              Container(
+              SizedBox(
                 width: MediaQuery.of(context).size.width * 0.7,
                 child: Form(
                   key: formKey,
                   autovalidateMode: AutovalidateMode.disabled,
                   child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
+                    children: <Widget>[
                       Expanded(
                           flex: 5,
                           child: textInputField(
@@ -597,22 +579,22 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         flex: 5,
                         child: DropdownButton<ChaptersRecord>(
                           value: chapterToLinkTo,
-                          hint: Text('Please select chapter'),
-                          items: chapterList!
+                          hint: const Text('Please select chapter'),
+                          items: chapterList
                               .map<DropdownMenuItem<ChaptersRecord>>(
                                   (ChaptersRecord item) {
                             return DropdownMenuItem<ChaptersRecord>(
                               value: item,
                               child: Text(
-                                item.title!,
+                                item.title,
                                 // style: FlutterFlowTheme.bodyText1,
                               ),
                             );
                           }).toList(),
                           elevation: 2,
-                          onChanged: (value) {
+                          onChanged: (ChaptersRecord? value) {
                             setState(() {
-                              chapterToLinkTo = value!;
+                              chapterToLinkTo = value;
                             });
 
                             // widget.onChanged(value);
@@ -623,11 +605,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           focusColor: Colors.red,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       Expanded(
-                        flex: 1,
                         child: TextButton(
                           style: TextButton.styleFrom(
                               backgroundColor:
@@ -637,21 +618,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             //  '(D29-3)${chapterToLinkTo.ffRef!.path}+${chapterToLinkTo.title}');
                             String linkText = linkController.text;
                             if (linkController.text == '') {
-                              linkText = chapterToLinkTo!.title!;
+                              linkText = chapterToLinkTo!.title;
                             }
                             controller.insertHtml(before +
-                                chapterToLinkTo!.reference!.path +
+                                chapterToLinkTo!.reference.path +
                                 middle +
                                 linkText +
                                 after);
                           },
-                          child: Text(
+                          child: const Text(
                             'Insert Link',
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 16,
                       ),
                       insertImageButton(),

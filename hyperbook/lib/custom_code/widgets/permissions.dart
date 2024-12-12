@@ -1,36 +1,16 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'index.dart'; // Imports other custom widgets
-
-import 'index.dart'; // Imports other custom widgets
-
-import 'index.dart'; // Imports other custom widgets
-
-import 'index.dart'; // Imports other custom widgets
-
-import 'index.dart'; // Imports other custom widgets
-import 'index.dart'; // Imports other custom widgets
-import 'index.dart'; // Imports other custom widgets
-import 'index.dart'; // Imports other custom widgets
-import 'index.dart'; // Imports other custom widgets
-import '../../app_state.dart';
+import '/backend/backend.dart';
+import '/flutter_flow/flutter_flow_util.dart';
 
 class Permissions extends StatefulWidget {
   const Permissions({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.currentColorsIntsFromDatabase,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -111,7 +91,7 @@ const String kWriter = 'Writer';
 const String kOriginator = 'Originator';
 const String kModerator = 'Moderator';
 const String kAdministrator = 'Administrator';
-const List<String> kRoles = [
+const List<String> kRoles = <String>[
   kEveryone,
   kReader,
   kWriter,
@@ -124,11 +104,11 @@ const String kCreate = 'Create';
 const String kRead = 'Read';
 const String kUpdate = 'update';
 const String kDelete = 'Delete';
-const List<String> kActions = [kCreate, kRead, kUpdate, kDelete];
+const List<String> kActions = <String>[kCreate, kRead, kUpdate, kDelete];
 
 const String kPublic = 'Public';
 const String kPrivate = 'Private';
-const List<String> kVaialabilities = [kPublic, kPrivate];
+const List<String> kVaialabilities = <String>[kPublic, kPrivate];
 
 const int kNotVisitedIndex = 0;
 const int kVisitedIndex = 1;
@@ -144,7 +124,7 @@ const String kHighlightedString = 'Highlighted';
 const String kDepredciatedString = 'Depreciated';
 const String kAwaitingApprovalString = 'Awaiting approval';
 
-const List<String> kChapterStateList = [
+const List<String> kChapterStateList = <String>[
   kNotVisitedString,
   kVisitedString,
   kPartiallyReadString,
@@ -153,7 +133,7 @@ const List<String> kChapterStateList = [
   kDepredciatedString,
   kAwaitingApprovalString,
 ];
-const List<Color> kDefaultColors = [
+const List<Color> kDefaultColors = <Color>[
   Colors.black,
   Colors.lime,
   Colors.blueGrey,
@@ -165,21 +145,21 @@ const List<Color> kDefaultColors = [
 const int kColorStatusLength = 7;
 bool areChaptersLoaded = false;
 
-const kRRA0 = 'No readers';
-const kRRA1 = 'Yes';
-const kRRA2 = 'No';
-const kRWA0 = 'No writers';
-const kRWA1 = 'Yes';
-const kRWA2 = 'No';
+const String kRRA0 = 'No readers';
+const String kRRA1 = 'Yes';
+const String kRRA2 = 'No';
+const String kRWA0 = 'No writers';
+const String kRWA1 = 'Yes';
+const String kRWA2 = 'No';
 
-List<HyperbooksRecord> hyperbookList = [];
+List<HyperbooksRecord> hyperbookList = <HyperbooksRecord>[];
 HyperbooksRecord? currentHyperbook;
-List<ChaptersRecord> chapterList = [];
-List<ReadReferencesRecord> readReferenceList = [];
+List<ChaptersRecord> chapterList = <ChaptersRecord>[];
+List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
 bool filterByModerator = false;
 const String before = ' <a href="#';
 const String middle =
     '" target="_blank"style="background-color:black;color:white;padding:2px;border:2px solid grey;border-radius:5px">';
 const String after = '</a> ';
-Map<DocumentReference, int> introductionReadStateIndex = {};
-List<ConnectedUsersRecord> connectedUsersList = [];
+Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference<Object?>, int>{};
+List<ConnectedUsersRecord> connectedUsersList = <ConnectedUsersRecord>[];

@@ -1,14 +1,8 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import '/backend/backend.dart';
+import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom widgets
 import 'permissions.dart';
 
@@ -17,7 +11,7 @@ import 'permissions.dart';
 
 class GetChapters extends StatefulWidget {
   const GetChapters({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.hyperbook,
@@ -32,7 +26,7 @@ class GetChapters extends StatefulWidget {
     // this.approvedHyperbookReads,
     // this.approvedHyperbookCollaborates,
     this.moderator,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -57,7 +51,7 @@ Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
     DocumentReference? hyperbook, DocumentReference? user) async {
   currentHyperbook = await HyperbooksRecord.getDocumentOnce(hyperbook!);
   chapterList.clear();
-  print('(D210-1)${hyperbook}%${FFAppState().introductionHyperbook}');
+  print('(D210-1)$hyperbook%${FFAppState().introductionHyperbook}');
   chapterList = await queryChaptersRecordOnce(parent: hyperbook);
   readReferenceList.clear();
   readReferenceList = await queryReadReferencesRecordOnce(parent: user);
@@ -66,9 +60,9 @@ Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
   connectedUsersList.clear();
   connectedUsersList = await queryConnectedUsersRecordOnce(parent: hyperbook);
 
-  print('(C87A-0)${chapterList}');
-  print('(C87A-1)${readReferenceList}');
-  return chapterList!;
+  print('(C87A-0)$chapterList');
+  print('(C87A-1)$readReferenceList');
+  return chapterList;
 }
 /*
 const kVH0 = 'No';
@@ -87,17 +81,17 @@ class _GetChaptersState extends State<GetChapters> {
   Widget build(BuildContext context) {
     print(
         '(D200)${widget.hyperbook}%${widget.drawMapWhenComplete}+${widget.editHtmlWhenComplete}');
-    print('(D200-2)%${widget.hyperbook}&${currentHyperbook}+${kRWA1}@');
+    print('(D200-2)%${widget.hyperbook}&$currentHyperbook+$kRWA1@');
     print('(D502-1)${widget.chapter}');
     return FutureBuilder<void>(
         future:
             populateChaptersAndReadReferences(widget.hyperbook, widget.user),
-        builder: (BuildContext context, snapshot) {
+        builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           bool approvedToRead = false;
-          print('(D876-0)${connectedUsersList}^${connectedUsersList.length}');
-          if (connectedUsersList.length > 0) {
+          print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
+          if (connectedUsersList.isNotEmpty) {
             for (int i = 0; i < connectedUsersList.length; i++) {
-              print('(D876-0A)${connectedUsersList}^${i}');
+              print('(D876-0A)$connectedUsersList^$i');
               if (connectedUsersList[i].user == widget.user) {
                 if ((connectedUsersList[i].status == kReader) ||
                     (connectedUsersList[i].status == kWriter)) {
@@ -107,36 +101,36 @@ class _GetChaptersState extends State<GetChapters> {
               }
             }
           }
-          print('(D876-1)${currentHyperbook}^${widget}*${widget.user}');
+          print('(D876-1)$currentHyperbook^$widget*${widget.user}');
           bool okToRead = true;
           if ((currentHyperbook != null) &&
               (currentHyperbook!.requiresReaderApproval != null) &&
               (widget.moderator != null) &&
               (widget.user != null)) {
-            print('(D876-1A)${currentHyperbook}^${widget}*${widget.user}');
-            okToRead = ((approvedToRead &&
+            print('(D876-1A)$currentHyperbook^$widget*${widget.user}');
+            okToRead = (approvedToRead &&
                         (currentHyperbook!.requiresReaderApproval == kRRA1) ||
                     (currentHyperbook!.requiresReaderApproval == kRRA2)) ||
-                (widget.user == widget.moderator));
+                (widget.user == widget.moderator);
           }
-          bool approvedToWrite = true;
+          const bool approvedToWrite = true;
           // if (true /*widget.approvedHyperbookReads != null*/) {
           //   approvedToCollaborate = widget.approvedHyperbookCollaborates!
           //       .contains(widget.hyperbook);
           // }
-          print('(D876-2)${currentHyperbook}^${widget}*${widget.user}');
+          print('(D876-2)$currentHyperbook^$widget*${widget.user}');
           bool okToWrite = true;
           if ((currentHyperbook != null) &&
               (currentHyperbook!.requiresWriterApproval != null) &&
               (widget.moderator != null) &&
               (widget.user != null)) {
-            print('(D876-2A)${currentHyperbook}^${widget}*${widget.user}');
-            okToWrite = (((approvedToWrite) &&
+            print('(D876-2A)$currentHyperbook^$widget*${widget.user}');
+            okToWrite = (approvedToWrite &&
                         (currentHyperbook!.requiresWriterApproval == kRWA1) ||
                     (currentHyperbook!.requiresWriterApproval == kRWA2)) ||
-                (widget.user == widget.moderator));
+                (widget.user == widget.moderator);
           }
-          print('(D876-3)${currentHyperbook}^${widget}*${widget.user}');
+          print('(D876-3)$currentHyperbook^$widget*${widget.user}');
           if (snapshot.hasData) {
             areChaptersLoaded = true;
             if (widget.drawMapWhenComplete!) {
@@ -151,7 +145,7 @@ class _GetChaptersState extends State<GetChapters> {
                   isIntroductionMap: widget.isIntroductionMap,
                 );
               } else {
-                return Center(child: Text('Access denied'));
+                return const Center(child: Text('Access denied'));
               }
             }
             print('(D502-2)${widget.chapter}');
@@ -166,14 +160,14 @@ class _GetChaptersState extends State<GetChapters> {
               }
               print('(D502-3)${widget.hyperbook}@${widget.hyperbookTitle}');
             } else {
-              return Center(child: Text('Access denied'));
+              return const Center(child: Text('Access denied'));
             }
             // Backup hyperbook
             return BackupHyperbookClass(
                 hyperbook: widget.hyperbook,
                 hyperbookTitle: widget.hyperbookTitle);
           } else {
-            return Center(
+            return const Center(
               child: SizedBox(
                 width: 50,
                 height: 50,

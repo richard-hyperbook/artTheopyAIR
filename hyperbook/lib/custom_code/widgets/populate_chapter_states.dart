@@ -1,36 +1,17 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
-
-import '../../backend/backend.dart';
-import '../../flutter_flow/flutter_flow_theme.dart';
-import '../../flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '../actions/index.dart'; // Imports custom actions
-import '../../flutter_flow/custom_functions.dart'; // Imports custom functions
+import '/backend/backend.dart';
+import '/flutter_flow/flutter_flow_util.dart';
 
 class PopulateChapterStates extends StatefulWidget {
   const PopulateChapterStates({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.user,
     this.hyperbook,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -45,25 +26,25 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
   Future<List<ChaptersRecord>> populateChapters(
       DocumentReference? user, DocumentReference? hyperbook) async {
     print('(D84-1)');
-    List<ChaptersRecord> chapterList =
+    final List<ChaptersRecord> chapterList =
         await queryChaptersRecordOnce(parent: hyperbook);
-    print('(D84-2)${chapterList}');
-    List<ReadReferencesRecord> readReferenceList =
+    print('(D84-2)$chapterList');
+    final List<ReadReferencesRecord> readReferenceList =
         await queryReadReferencesRecordOnce(
       parent: user,
       // queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord
       //     .where('hyperbook', isEqualTo: widget.hyperbook),
     );
 
-    print('(C87A-0)${chapterList}');
-    print('(C87A-1)${readReferenceList}');
+    print('(C87A-0)$chapterList');
+    print('(C87A-1)$readReferenceList');
     FFAppState().chaptersRead.clear();
     FFAppState().chaptersReadState.clear();
     FFAppState().chaptersReadStateColors.clear();
     for (int i = 0; i < chapterList.length; i++) {
-      var chapter = chapterList[i];
+      final ChaptersRecord chapter = chapterList[i];
 
-      final List<Color> defaultColors = [
+      final List<Color> defaultColors = <Color>[
         Colors.black,
         Colors.lime,
         Colors.red,
@@ -71,9 +52,9 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
         Colors.amber,
         Colors.grey,
       ];
-      String title = chapterList[i].title!;
-      DocumentReference<Object?> chapterRef = chapterList[i].reference;
-      String body = chapterList[i].body!;
+      final String title = chapterList[i].title;
+      final DocumentReference<Object?> chapterRef = chapterList[i].reference;
+      final String body = chapterList[i].body;
       Color color = Colors.grey;
       int state = 0;
       DocumentReference? currentreadReference;
@@ -81,14 +62,14 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
         // print('(D69-10)${readReferenceList[j].chapter}*${chapter.ffRef}');
         if (readReferenceList[j].chapter == chapter.reference) {
           currentreadReference = readReferenceList[j].reference;
-          state = readReferenceList[j].readStateIndex!;
-          print('(D69-1)${state}*${j}');
+          state = readReferenceList[j].readStateIndex;
+          print('(D69-1)$state*$j');
           color = FFAppState().chosenColors[state];
           break;
         }
       }
       print(
-          '(C87-2)${FFAppState().chosenColors}${chapter}%${title}*${chapter}>${body}');
+          '(C87-2)${FFAppState().chosenColors}$chapter%$title*$chapter>$body');
       //	FFAppState().chaptersRead.add(chapter.ffRef);
       FFAppState().chaptersReadState.add(state);
       FFAppState().chaptersReadStateColors.add(color);
@@ -129,11 +110,11 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
   Widget build(BuildContext context) {
     return FutureBuilder<void>(
         future: populateChapters(widget.user, widget.hyperbook),
-        builder: (BuildContext context, snapshot) {
+        builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            return Text('Loaded');
+            return const Text('Loaded');
           } else {
-            return Center(
+            return const Center(
               child: SizedBox(
                 width: 50,
                 height: 50,

@@ -1,24 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/random_data_util.dart' as random_data;
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'chapter_display_model.dart';
+
 export 'chapter_display_model.dart';
 
 class ChapterDisplayWidget extends StatefulWidget {
   const ChapterDisplayWidget({
-    Key? key,
+    super.key,
     this.hyperbook,
     this.hyperbookTitle,
-  }) : super(key: key);
+  });
 
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
@@ -30,7 +30,7 @@ class ChapterDisplayWidget extends StatefulWidget {
 class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   late ChapterDisplayModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -56,10 +56,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
-          backgroundColor: Color(0xFFF5F5F5),
+          backgroundColor: const Color(0xFFF5F5F5),
           appBar: AppBar(
             backgroundColor: FlutterFlowTheme.of(context).primary,
-            automaticallyImplyLeading: true,
             title: Text(
               'Chapters of ${widget.hyperbookTitle}',
               style: FlutterFlowTheme.of(context).headlineMedium.override(
@@ -68,7 +67,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                     fontSize: 22.0,
                   ),
             ),
-            actions: [
+            actions: <Widget>[
               FlutterFlowIconButton(
                 borderColor: Colors.transparent,
                 borderRadius: 30.0,
@@ -82,7 +81,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                 onPressed: () async {
                   context.pushNamed(
                     'map_display',
-                    queryParameters: {
+                    queryParameters: <String, String?>{
                       'hyperbook': serializeParam(
                         widget.hyperbook,
                         ParamType.DocumentReference,
@@ -100,7 +99,6 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
             elevation: 2.0,
           ),
           body: SafeArea(
-            top: true,
             child: Container(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.95,
@@ -109,9 +107,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               ),
               child: SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: 40.0,
@@ -119,21 +116,20 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Row(
-                        mainAxisSize: MainAxisSize.max,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
+                        children: <Widget>[
                           Text(
                             ' ',
                             style: FlutterFlowTheme.of(context).headlineMedium,
                           ),
                           Align(
-                            alignment: AlignmentDirectional(0.0, 0.0),
+                            alignment: const AlignmentDirectional(0.0, 0.0),
                             child: FlutterFlowIconButton(
                               borderColor: Colors.transparent,
                               borderRadius: 0.0,
                               borderWidth: 1.0,
                               buttonSize: 40.0,
-                              icon: Icon(
+                              icon: const Icon(
                                 FFIcons.kdocNew,
                                 color: Color(0xD5000000),
                                 size: 30.0,
@@ -162,7 +158,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       stream: queryChaptersRecord(
                         parent: FFAppState().currentHyperbook,
                       ),
-                      builder: (context, snapshot) {
+                      builder: (BuildContext context, AsyncSnapshot<List<ChaptersRecord>> snapshot) {
                         // Customize what your widget looks like when it's loading.
                         if (!snapshot.hasData) {
                           return Center(
@@ -171,20 +167,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                               height: 50.0,
                               child: SpinKitFadingCircle(
                                 color: FlutterFlowTheme.of(context).primary,
-                                size: 50.0,
                               ),
                             ),
                           );
                         }
-                        List<ChaptersRecord> listViewChaptersRecordList =
+                        final List<ChaptersRecord> listViewChaptersRecordList =
                             snapshot.data!;
                         return ListView.builder(
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
-                          scrollDirection: Axis.vertical,
                           itemCount: listViewChaptersRecordList.length,
-                          itemBuilder: (context, listViewIndex) {
-                            final listViewChaptersRecord =
+                          itemBuilder: (BuildContext context, int listViewIndex) {
+                            final ChaptersRecord listViewChaptersRecord =
                                 listViewChaptersRecordList[listViewIndex];
                             return Material(
                               color: Colors.transparent,
@@ -195,13 +189,12 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context)
                                       .secondaryBackground,
-                                  boxShadow: [
-                                    BoxShadow(
+                                  boxShadow:
+                                    [BoxShadow(
                                       blurRadius: 4.0,
                                       color: Color(0x33000000),
                                       offset: Offset(0.0, 2.0),
-                                    )
-                                  ],
+                                    )],
                                   border: Border.all(
                                     width: 2.0,
                                   ),
@@ -214,7 +207,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                   onTap: () async {
                                     context.pushNamed(
                                       'chapterEdit',
-                                      queryParameters: {
+                                      queryParameters: <String, String?>{
                                         'chapter': serializeParam(
                                           listViewChaptersRecord.reference,
                                           ParamType.DocumentReference,
@@ -231,15 +224,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                     );
                                   },
                                   child: Column(
-                                    mainAxisSize: MainAxisSize.max,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.stretch,
-                                    children: [
+                                    children: <Widget>[
                                       Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        children: [
+                                        children: <Widget>[
                                           Text(
                                             'Title: ',
                                             style: FlutterFlowTheme.of(context)
@@ -253,14 +242,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         ],
                                       ),
                                       Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
+                                        children: <Widget>[
                                           Text(
                                             'Author: ',
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium,
                                           ),
-                                          Container(
+                                          SizedBox(
                                             width: 150.0,
                                             height: 20.0,
                                             child: custom_widgets
@@ -271,14 +259,14 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             ),
                                           ),
                                           Align(
-                                            alignment: AlignmentDirectional(
+                                            alignment: const AlignmentDirectional(
                                                 0.0, -0.05),
                                             child: FlutterFlowIconButton(
                                               borderColor: Colors.transparent,
                                               borderRadius: 30.0,
                                               borderWidth: 1.0,
                                               buttonSize: 40.0,
-                                              icon: Icon(
+                                              icon: const Icon(
                                                 FFIcons.kedit1,
                                                 color: Color(0xD5000000),
                                                 size: 30.0,
@@ -292,7 +280,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
 
                                                 context.pushNamed(
                                                   'chapterEdit',
-                                                  queryParameters: {
+                                                  queryParameters: <String, String?>{
                                                     'chapter': serializeParam(
                                                       listViewChaptersRecord
                                                           .reference,
@@ -324,7 +312,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               },
                                             ),
                                           ),
-                                          Container(
+                                          SizedBox(
                                             width: 40.0,
                                             height: 40.0,
                                             child: custom_widgets
@@ -347,28 +335,28 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             borderRadius: 30.0,
                                             borderWidth: 1.0,
                                             buttonSize: 40.0,
-                                            icon: Icon(
+                                            icon: const Icon(
                                               Icons.delete,
                                               color: Color(0xD5000000),
                                               size: 30.0,
                                             ),
                                             onPressed: () async {
-                                              var confirmDialogResponse =
+                                              final bool confirmDialogResponse =
                                                   await showDialog<bool>(
                                                         context: context,
                                                         builder:
-                                                            (alertDialogContext) {
+                                                            (BuildContext alertDialogContext) {
                                                           return AlertDialog(
-                                                            title: Text(
+                                                            title: const Text(
                                                                 'Delete chapter?'),
-                                                            content: Text(' '),
-                                                            actions: [
+                                                            content: const Text(' '),
+                                                            actions: <Widget>[
                                                               TextButton(
                                                                 onPressed: () =>
                                                                     Navigator.pop(
                                                                         alertDialogContext,
                                                                         false),
-                                                                child: Text(
+                                                                child: const Text(
                                                                     'Cancel'),
                                                               ),
                                                               TextButton(
@@ -376,7 +364,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                                     Navigator.pop(
                                                                         alertDialogContext,
                                                                         true),
-                                                                child: Text(
+                                                                child: const Text(
                                                                     'Confirm'),
                                                               ),
                                                             ],

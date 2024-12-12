@@ -1,9 +1,9 @@
-import 'form_field_controller.dart';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+import 'form_field_controller.dart';
 
 class ChipData {
   const ChipData(this.label, [this.iconData]);
@@ -35,7 +35,7 @@ class ChipStyle {
 }
 
 class FlutterFlowChoiceChips extends StatefulWidget {
-  const FlutterFlowChoiceChips({
+  const FlutterFlowChoiceChips({super.key, 
     required this.options,
     required this.onChanged,
     required this.controller,
@@ -66,7 +66,7 @@ class FlutterFlowChoiceChips extends StatefulWidget {
 class _FlutterFlowChoiceChipsState extends State<FlutterFlowChoiceChips> {
   late List<String> choiceChipValues;
   ValueListenable<List<String>?> get changeSelectedValues => widget.controller;
-  List<String> get selectedValues => widget.controller.value ?? [];
+  List<String> get selectedValues => widget.controller.value ?? <String>[];
 
   @override
   void initState() {
@@ -103,21 +103,21 @@ class _FlutterFlowChoiceChipsState extends State<FlutterFlowChoiceChips> {
         runSpacing: widget.rowSpacing,
         alignment: widget.alignment,
         crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
+        children: <Widget>[
           ...widget.options.map(
-            (option) {
-              final selected = choiceChipValues.contains(option.label);
-              final style = selected
+            (ChipData option) {
+              final bool selected = choiceChipValues.contains(option.label);
+              final ChipStyle style = selected
                   ? widget.selectedChipStyle
                   : widget.unselectedChipStyle;
               return ChoiceChip(
                 selected: selected,
                 onSelected: widget.onChanged != null
-                    ? (isSelected) {
+                    ? (bool isSelected) {
                         if (isSelected) {
                           widget.multiselect
                               ? choiceChipValues.add(option.label)
-                              : choiceChipValues = [option.label];
+                              : choiceChipValues = <String>[option.label];
                           widget.controller.value = List.from(choiceChipValues);
                           setState(() {});
                         } else {
@@ -158,7 +158,7 @@ class _FlutterFlowChoiceChipsState extends State<FlutterFlowChoiceChips> {
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               );
             },
-          ).toList(),
+          ),
         ],
       );
 }

@@ -1,21 +1,20 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
+import '/custom_code/widgets/button_change_chapter_state.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import 'package:auto_size_text/auto_size_text.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'chapter_read_model.dart';
-import '/custom_code/widgets/button_change_chapter_state.dart';
+
 export 'chapter_read_model.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
-    Key? key,
+    super.key,
     this.chapter,
     this.title,
     this.body,
@@ -25,7 +24,7 @@ class ChapterReadWidget extends StatefulWidget {
     this.chosenColors,
     this.chapterReaderIndex,
     this.readReference,
-  }) : super(key: key);
+  });
 
   final DocumentReference? chapter;
   final String? title;
@@ -44,7 +43,7 @@ class ChapterReadWidget extends StatefulWidget {
 class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   late ChapterReadModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -113,7 +112,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       fontSize: 22.0,
                     ),
               ),
-              actions: [
+              actions: <Widget>[
                 FlutterFlowIconButton(
                   borderColor: FlutterFlowTheme.of(context).primaryBtnText,
                   borderRadius: 30.0,
@@ -127,7 +126,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   onPressed: () async {
                     context.pushNamed(
                       'map_display',
-                      queryParameters: {
+                      queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
                           widget.hyperbook,
                           ParamType.DocumentReference,
@@ -143,12 +142,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 Container(
                   width: 100.0,
                   height: 100.0,
-                  constraints: BoxConstraints(
+                  constraints: const BoxConstraints(
                     maxWidth: 20.0,
                   ),
-                  decoration: BoxDecoration(),
+                  decoration: const BoxDecoration(),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -156,7 +155,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 0,
                     buttonLabel: 'Not visited',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.keyeClosed,
                       size: 30.0,
                     ),
@@ -168,7 +167,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Not visited',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -176,7 +175,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 1,
                     buttonLabel: 'Visited',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.kprogressOne,
                       size: 30.0,
                       color: Colors.black,
@@ -189,7 +188,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Visited',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -197,7 +196,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 2,
                     buttonLabel: 'Partially read',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.kprogressTwo,
                       size: 30.0,
                     ),
@@ -209,7 +208,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Partially read',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -217,7 +216,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 3,
                     buttonLabel: 'Fully read',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.kprogressFull,
                       size: 30.0,
                     ),
@@ -229,7 +228,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Fully read',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -237,7 +236,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 4,
                     buttonLabel: 'Highlighted',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.khighlighter,
                       size: 30.0,
                     ),
@@ -249,7 +248,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Highlighted',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -257,7 +256,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40.0,
                     newState: 5,
                     buttonLabel: 'Depreciated',
-                    buttonIcon: Icon(
+                    buttonIcon: const Icon(
                       FFIcons.kthumbsDown,
                       size: 30.0,
                     ),
@@ -269,7 +268,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Depreciated',
                   ),
                 ),
-                Container(
+                SizedBox(
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonCreateChapterWithLinkTitle(
@@ -278,7 +277,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     body: widget.body,
                     hyperbook: widget.hyperbook,
                     chapter: widget.chapter,
-                    icon: Icon(
+                    icon: const Icon(
                       FFIcons.kdocNew,
                     ),
                   ),
@@ -288,11 +287,9 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               elevation: 2.0,
             ),
             body: SafeArea(
-              top: true,
               child: SingleChildScrollView(
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
+                  children: <Widget>[
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: 50.0,
@@ -300,8 +297,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
+                        children: <Widget>[
                           Text(
                             'Chapter: ',
                             style: FlutterFlowTheme.of(context).headlineMedium,
@@ -321,7 +317,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     ),
                     Padding(
                       padding:
-                          EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
+                          const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).height * 0.9,
@@ -329,7 +325,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           color:
                               FlutterFlowTheme.of(context).secondaryBackground,
                         ),
-                        child: Container(
+                        child: SizedBox(
                           width: MediaQuery.sizeOf(context).width * 1.0,
                           height: MediaQuery.sizeOf(context).height * 0.9,
                           child: custom_widgets.DisplayChapterHtml(

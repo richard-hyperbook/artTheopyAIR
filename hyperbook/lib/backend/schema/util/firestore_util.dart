@@ -1,6 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 
 import '/backend/schema/util/schema_util.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -17,7 +15,7 @@ abstract class FFFirebaseStruct extends BaseStruct {
   FFFirebaseStruct(this.firestoreUtilData);
 
   /// Utility class for Firestore updates
-  FirestoreUtilData firestoreUtilData = FirestoreUtilData();
+  FirestoreUtilData firestoreUtilData = const FirestoreUtilData();
 }
 
 class FirestoreUtilData {
@@ -36,8 +34,8 @@ class FirestoreUtilData {
 
 Map<String, dynamic> mapFromFirestore(Map<String, dynamic> data) =>
     mergeNestedFields(data)
-        .where((k, _) => k != FirestoreUtilData.name)
-        .map((key, value) {
+        .where((String k, _) => k != FirestoreUtilData.name)
+        .map((String key, value) {
       // Handle Timestamp
       if (value is Timestamp) {
         value = value.toDate();
@@ -68,7 +66,7 @@ Map<String, dynamic> mapFromFirestore(Map<String, dynamic> data) =>
     });
 
 Map<String, dynamic> mapToFirestore(Map<String, dynamic> data) =>
-    data.where((k, v) => k != FirestoreUtilData.name).map((key, value) {
+    data.where((String k, v) => k != FirestoreUtilData.name).map((String key, value) {
       // Handle GeoPoint
       if (value is LatLng) {
         value = value.toGeoPoint();
@@ -99,7 +97,7 @@ Map<String, dynamic> mapToFirestore(Map<String, dynamic> data) =>
     });
 
 List<GeoPoint>? convertToGeoPointList(List<LatLng>? list) =>
-    list?.map((e) => e.toGeoPoint()).toList();
+    list?.map((LatLng e) => e.toGeoPoint()).toList();
 
 extension GeoPointExtension on LatLng {
   GeoPoint toGeoPoint() => GeoPoint(latitude, longitude);
@@ -121,15 +119,15 @@ T? safeGet<T>(T Function() func, [Function(dynamic)? reportError]) {
 }
 
 Map<String, dynamic> mergeNestedFields(Map<String, dynamic> data) {
-  final nestedData = data.where((k, _) => k.contains('.'));
-  final fieldNames = nestedData.keys.map((k) => k.split('.').first).toSet();
+  final Map<String, dynamic> nestedData = data.where((String k, _) => k.contains('.'));
+  final Set<String> fieldNames = nestedData.keys.map((String k) => k.split('.').first).toSet();
   // Remove nested values (e.g. 'foo.bar') and merge them into a map.
-  data.removeWhere((k, _) => k.contains('.'));
-  fieldNames.forEach((name) {
-    final mergedValues = mergeNestedFields(
+  data.removeWhere((String k, _) => k.contains('.'));
+  for (final String name in fieldNames) {
+    final Map<String, dynamic> mergedValues = mergeNestedFields(
       nestedData
-          .where((k, _) => k.split('.').first == name)
-          .map((k, v) => MapEntry(k.split('.').skip(1).join('.'), v)),
+          .where((String k, _) => k.split('.').first == name)
+          .map((String k, v) => MapEntry(k.split('.').skip(1).join('.'), v)),
     );
     final existingValue = data[name];
     data[name] = {
@@ -137,9 +135,9 @@ Map<String, dynamic> mergeNestedFields(Map<String, dynamic> data) {
         ...existingValue as Map<String, dynamic>,
       ...mergedValues,
     };
-  });
+  }
   // Merge any nested maps inside any of the fields as well.
-  data.where((_, v) => v is Map).forEach((k, v) {
+  data.where((_, v) => v is Map).forEach((String k, v) {
     data[k] = mergeNestedFields(v as Map<String, dynamic>);
   });
 
@@ -148,5 +146,5 @@ Map<String, dynamic> mergeNestedFields(Map<String, dynamic> data) {
 
 extension _WhereMapExtension<K, V> on Map<K, V> {
   Map<K, V> where(bool Function(K, V) test) =>
-      Map.fromEntries(entries.where((e) => test(e.key, e.value)));
+      Map.fromEntries(entries.where((/*MapEntry*/ e) => test(e.key, e.value)));
 }

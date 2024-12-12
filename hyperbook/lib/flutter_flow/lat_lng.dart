@@ -12,7 +12,7 @@ class LatLng {
   int get hashCode => latitude.hashCode + longitude.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is LatLng &&
       latitude == other.latitude &&
       longitude == other.longitude;

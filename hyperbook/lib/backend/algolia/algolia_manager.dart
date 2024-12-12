@@ -2,14 +2,13 @@ import 'dart:async';
 
 import 'package:algolia/algolia.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/foundation.dart';
 
 import '../backend.dart';
 
 export 'package:algolia/algolia.dart';
 
-const kAlgoliaApplicationId = '';
-const kAlgoliaApiKey = '';
+const String kAlgoliaApplicationId = '';
+const String kAlgoliaApiKey = '';
 
 class AlgoliaQueryParams extends Equatable {
   const AlgoliaQueryParams(this.index, this.term, this.latLng, this.maxResults,
@@ -22,15 +21,15 @@ class AlgoliaQueryParams extends Equatable {
 
   @override
   List<Object?> get props =>
-      [index, term, latLng, maxResults, searchRadiusMeters];
+      <Object?>[index, term, latLng, maxResults, searchRadiusMeters];
 }
 
 class FFAlgoliaManager {
   FFAlgoliaManager._()
-      : algolia = Algolia.init(
+      : algolia = const Algolia.init(
           applicationId: kAlgoliaApplicationId,
           apiKey: kAlgoliaApiKey,
-          extraUserAgents: ['FlutterFlow_3.1.0'],
+          extraUserAgents: <String>['FlutterFlow_3.1.0'],
         );
   final Algolia algolia;
 
@@ -38,8 +37,8 @@ class FFAlgoliaManager {
   static FFAlgoliaManager get instance => _instance ??= FFAlgoliaManager._();
 
   // Cache that will ensure identical queries are not repeatedly made.
-  static Map<AlgoliaQueryParams, List<AlgoliaObjectSnapshot>> _algoliaCache =
-      {};
+  static final Map<AlgoliaQueryParams, List<AlgoliaObjectSnapshot>> _algoliaCache =
+      <AlgoliaQueryParams, List<AlgoliaObjectSnapshot>>{};
 
   Future<List<AlgoliaObjectSnapshot>> algoliaQuery({
     required String index,
@@ -51,18 +50,13 @@ class FFAlgoliaManager {
   }) async {
     // User must specify search term or location.
     if ((term ?? '').isEmpty && location == null) {
-      return [];
+      return <AlgoliaObjectSnapshot>[];
     }
     LatLng? loc;
     if (location != null) {
       loc = await location;
-      // Either the user denied permissions, we could not access
-      // their location, or null location specified.
-      if (loc == null) {
-        return [];
-      }
     }
-    final params =
+    final AlgoliaQueryParams params =
         AlgoliaQueryParams(index, term, loc, maxResults, searchRadiusMeters);
 
     if (useCache && _algoliaCache.containsKey(params)) {
@@ -84,10 +78,10 @@ class FFAlgoliaManager {
     AlgoliaQuerySnapshot? snapshot;
     snapshot = await query
         .getObjects()
-        .then((value) => snapshot = value)
+        .then((AlgoliaQuerySnapshot value) => snapshot = value)
         .catchError((error, stackTrace) {
       print('Algolia error: $error\nStack trace: $stackTrace');
     });
-    return _algoliaCache[params] = snapshot?.hits ?? [];
+    return _algoliaCache[params] = snapshot?.hits ?? <AlgoliaObjectSnapshot>[];
   }
 }

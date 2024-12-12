@@ -8,6 +8,7 @@ export '../base_auth_user_provider.dart';
 class HyperbookFirebaseUser extends BaseAuthUser {
   HyperbookFirebaseUser(this.user);
   User? user;
+  @override
   bool get loggedIn => user != null;
 
   @override
@@ -50,11 +51,11 @@ class HyperbookFirebaseUser extends BaseAuthUser {
 
 Stream<BaseAuthUser> hyperbookFirebaseUserStream() => FirebaseAuth.instance
         .authStateChanges()
-        .debounce((user) => user == null && !loggedIn
+        .debounce((User? user) => user == null && !loggedIn
             ? TimerStream(true, const Duration(seconds: 1))
             : Stream.value(user))
         .map<BaseAuthUser>(
-      (user) {
+      (User? user) {
         currentUser = HyperbookFirebaseUser(user);
         return currentUser!;
       },

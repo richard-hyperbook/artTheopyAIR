@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class ConnectedUsersRecord extends FirestoreRecord {
   ConnectedUsersRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -48,15 +46,15 @@ class ConnectedUsersRecord extends FirestoreRecord {
       parent.collection('connectedUsers').doc();
 
   static Stream<ConnectedUsersRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => ConnectedUsersRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => ConnectedUsersRecord.fromSnapshot(s));
 
   static Future<ConnectedUsersRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => ConnectedUsersRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => ConnectedUsersRecord.fromSnapshot(s));
 
   static ConnectedUsersRecord fromSnapshot(DocumentSnapshot snapshot) =>
       ConnectedUsersRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static ConnectedUsersRecord getDocumentFromData(
@@ -73,7 +71,7 @@ class ConnectedUsersRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is ConnectedUsersRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -83,7 +81,7 @@ Map<String, dynamic> createConnectedUsersRecordData({
   String? status,
   String? displayName,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'user': user,
       'status': status,

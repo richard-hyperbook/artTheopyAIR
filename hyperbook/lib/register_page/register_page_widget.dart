@@ -1,18 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'register_page_model.dart';
+
 export 'register_page_model.dart';
 
 class RegisterPageWidget extends StatefulWidget {
-  const RegisterPageWidget({Key? key}) : super(key: key);
+  const RegisterPageWidget({super.key});
 
   @override
   _RegisterPageWidgetState createState() => _RegisterPageWidgetState();
@@ -21,7 +21,7 @@ class RegisterPageWidget extends StatefulWidget {
 class _RegisterPageWidgetState extends State<RegisterPageWidget> {
   late RegisterPageModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -52,15 +52,12 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           body: SafeArea(
-            top: true,
             child: Column(
-              mainAxisSize: MainAxisSize.max,
-              children: [
+              children: <Widget>[
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                   child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
+                    children: <Widget>[
                       Text(
                         'Register',
                         style: FlutterFlowTheme.of(context).displaySmall,
@@ -69,13 +66,12 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                   child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
+                    children: <Widget>[
                       Expanded(
                         child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 4.0, 70.0, 0.0),
                           child: Text(
                             'Create an account below, by entering your information.',
@@ -87,17 +83,15 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
                   child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
+                    children: <Widget>[
                       Expanded(
                         child: Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               16.0, 8.0, 16.0, 8.0),
                           child: TextFormField(
                             controller: _model.inputNormalController,
-                            obscureText: false,
                             decoration: InputDecoration(
                               labelText: 'Email Address',
                               labelStyle: FlutterFlowTheme.of(context)
@@ -116,28 +110,28 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                         FlutterFlowTheme.of(context).secondary,
                                   ),
                               enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0xFFDBE2E7),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               errorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
-                                borderSide: BorderSide(
+                                borderSide: const BorderSide(
                                   color: Color(0x00000000),
                                   width: 2.0,
                                 ),
@@ -160,11 +154,10 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ),
                 ),
                 Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
+                  children: <Widget>[
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             16.0, 4.0, 16.0, 0.0),
                         child: TextFormField(
                           controller: _model.passwordTextController,
@@ -185,28 +178,28 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                   color: FlutterFlowTheme.of(context).secondary,
                                 ),
                             enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0xFFDBE2E7),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             errorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             focusedErrorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
@@ -230,7 +223,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Rubik',
-                                    color: Color(0xFF14181B),
+                                    color: const Color(0xFF14181B),
                                   ),
                           validator: _model.passwordTextControllerValidator
                               .asValidator(context),
@@ -240,11 +233,10 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ],
                 ),
                 Row(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
+                  children: <Widget>[
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsetsDirectional.fromSTEB(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
                             16.0, 8.0, 16.0, 0.0),
                         child: TextFormField(
                           controller: _model.confirmPasswordTextController,
@@ -265,28 +257,28 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                   color: FlutterFlowTheme.of(context).secondary,
                                 ),
                             enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0xFFDBE2E7),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             errorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                             focusedErrorBorder: OutlineInputBorder(
-                              borderSide: BorderSide(
+                              borderSide: const BorderSide(
                                 color: Color(0x00000000),
                                 width: 2.0,
                               ),
@@ -322,27 +314,26 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                 ),
                 Padding(
                   padding:
-                      EdgeInsetsDirectional.fromSTEB(20.0, 24.0, 20.0, 0.0),
+                      const EdgeInsetsDirectional.fromSTEB(20.0, 24.0, 20.0, 0.0),
                   child: Row(
-                    mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
+                    children: <Widget>[
                       FFButtonWidget(
                         onPressed: () async {
                           GoRouter.of(context).prepareAuthEvent();
                           if (_model.passwordTextController.text !=
                               _model.confirmPasswordTextController.text) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
+                              const SnackBar(
                                 content: Text(
-                                  'Passwords don\'t match!',
+                                  "Passwords don't match!",
                                 ),
                               ),
                             );
                             return;
                           }
 
-                          final user = await authManager.createAccountWithEmail(
+                          final BaseAuthUser? user = await authManager.createAccountWithEmail(
                             context,
                             _model.inputNormalController.text,
                             _model.passwordTextController.text,
@@ -351,7 +342,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             return;
                           }
 
-                          await UsersRecord.collection.doc(user.uid).update({
+                          await UsersRecord.collection.doc(user.uid).update(<Object, Object?>{
                             ...createUsersRecordData(
                               createdTime: getCurrentTimestamp,
                               isModerator: true,
@@ -367,9 +358,9 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                         options: FFButtonOptions(
                           width: 230.0,
                           height: 50.0,
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
-                          iconPadding: EdgeInsetsDirectional.fromSTEB(
+                          iconPadding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 0.0),
                           color: FlutterFlowTheme.of(context).primary,
                           textStyle:
@@ -379,9 +370,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                                     fontWeight: FontWeight.w500,
                                   ),
                           elevation: 3.0,
-                          borderSide: BorderSide(
+                          borderSide: const BorderSide(
                             color: Colors.transparent,
-                            width: 1.0,
                           ),
                           borderRadius: BorderRadius.circular(12.0),
                         ),

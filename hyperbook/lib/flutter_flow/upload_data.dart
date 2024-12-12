@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime_type/mime_type.dart';
@@ -11,7 +11,7 @@ import 'package:video_player/video_player.dart';
 import '../auth/firebase_auth/auth_util.dart';
 import 'flutter_flow_util.dart';
 
-const allowedFormats = {'image/png', 'image/jpeg', 'video/mp4', 'image/gif'};
+const Set<String> allowedFormats = <String>{'image/png', 'image/jpeg', 'video/mp4', 'image/gif'};
 
 class SelectedFile {
   const SelectedFile({
@@ -57,8 +57,7 @@ Future<List<SelectedFile>?> selectMediaWithSourceBottomSheet({
   bool includeDimensions = false,
   bool includeBlurHash = false,
 }) async {
-  final createUploadMediaListTile =
-      (String label, MediaSource mediaSource) => ListTile(
+  /*ListTile Function(String label, MediaSource mediaSource)*/ createUploadMediaListTile(String label, MediaSource mediaSource) => ListTile(
             title: Text(
               label,
               textAlign: TextAlign.center,
@@ -76,16 +75,16 @@ Future<List<SelectedFile>?> selectMediaWithSourceBottomSheet({
               mediaSource,
             ),
           );
-  final mediaSource = await showModalBottomSheet<MediaSource>(
+  final MediaSource? mediaSource = await showModalBottomSheet<MediaSource>(
       context: context,
       backgroundColor: backgroundColor,
-      builder: (context) {
+      builder: (BuildContext context) {
         return Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!kIsWeb) ...[
+          children: <Widget>[
+            if (!kIsWeb) ...<Widget>[
               Padding(
-                padding: EdgeInsets.fromLTRB(0, 8, 0, 0),
+                padding: const EdgeInsets.fromLTRB(0, 8, 0, 0),
                 child: ListTile(
                   title: Text(
                     'Choose Source',
@@ -103,7 +102,7 @@ Future<List<SelectedFile>?> selectMediaWithSourceBottomSheet({
               ),
               const Divider(),
             ],
-            if (allowPhoto && allowVideo) ...[
+            if (allowPhoto && allowVideo) ...<Widget>[
               createUploadMediaListTile(
                 'Gallery (Photo)',
                 MediaSource.photoGallery,
@@ -123,7 +122,7 @@ Future<List<SelectedFile>?> selectMediaWithSourceBottomSheet({
                 'Gallery',
                 MediaSource.videoGallery,
               ),
-            if (!kIsWeb) ...[
+            if (!kIsWeb) ...<Widget>[
               const Divider(),
               createUploadMediaListTile('Camera', MediaSource.camera),
               const Divider(),
@@ -159,24 +158,24 @@ Future<List<SelectedFile>?> selectMedia({
   bool includeDimensions = false,
   bool includeBlurHash = false,
 }) async {
-  final picker = ImagePicker();
+  final ImagePicker picker = ImagePicker();
 
   if (multiImage) {
-    final pickedMediaFuture = picker.pickMultiImage(
+    final Future<List<XFile>> pickedMediaFuture = picker.pickMultiImage(
       maxWidth: maxWidth,
       maxHeight: maxHeight,
       imageQuality: imageQuality,
     );
-    final pickedMedia = await pickedMediaFuture;
-    if (pickedMedia == null || pickedMedia.isEmpty) {
+    final List<XFile> pickedMedia = await pickedMediaFuture;
+    if (pickedMedia.isEmpty) {
       return null;
     }
-    return Future.wait(pickedMedia.asMap().entries.map((e) async {
-      final index = e.key;
-      final media = e.value;
-      final mediaBytes = await media.readAsBytes();
-      final path = _getStoragePath(storageFolderPath, media.name, false, index);
-      final dimensions = includeDimensions
+    return Future.wait(pickedMedia.asMap().entries.map((MapEntry<int, XFile> e) async {
+      final int index = e.key;
+      final XFile media = e.value;
+      final Uint8List mediaBytes = await media.readAsBytes();
+      final String path = _getStoragePath(storageFolderPath, media.name, false, index);
+      final Future<MediaDimensions>? dimensions = includeDimensions
           ? isVideo
               ? _getVideoDimensions(media.path)
               : _getImageDimensions(mediaBytes)
@@ -191,10 +190,10 @@ Future<List<SelectedFile>?> selectMedia({
     }));
   }
 
-  final source = mediaSource == MediaSource.camera
+  final ImageSource source = mediaSource == MediaSource.camera
       ? ImageSource.camera
       : ImageSource.gallery;
-  final pickedMediaFuture = isVideo
+  final Future<XFile?> pickedMediaFuture = isVideo
       ? picker.pickVideo(source: source)
       : picker.pickImage(
           maxWidth: maxWidth,
@@ -202,19 +201,19 @@ Future<List<SelectedFile>?> selectMedia({
           imageQuality: imageQuality,
           source: source,
         );
-  final pickedMedia = await pickedMediaFuture;
-  final mediaBytes = await pickedMedia?.readAsBytes();
+  final XFile? pickedMedia = await pickedMediaFuture;
+  final Uint8List? mediaBytes = await pickedMedia?.readAsBytes();
   if (mediaBytes == null) {
     return null;
   }
-  final path = _getStoragePath(storageFolderPath, pickedMedia!.name, isVideo);
-  final dimensions = includeDimensions
+  final String path = _getStoragePath(storageFolderPath, pickedMedia!.name, isVideo);
+  final Future<MediaDimensions>? dimensions = includeDimensions
       ? isVideo
           ? _getVideoDimensions(pickedMedia.path)
           : _getImageDimensions(mediaBytes)
       : null;
 
-  return [
+  return <SelectedFile>[
     SelectedFile(
       storagePath: path,
       filePath: pickedMedia.path,
@@ -243,15 +242,14 @@ Future<SelectedFile?> selectFile({
     selectFiles(
       storageFolderPath: storageFolderPath,
       allowedExtensions: allowedExtensions,
-      multiFile: false,
-    ).then((value) => value?.first);
+    ).then((List<SelectedFile>? value) => value?.first);
 
 Future<List<SelectedFile>?> selectFiles({
   String? storageFolderPath,
   List<String>? allowedExtensions,
   bool multiFile = false,
 }) async {
-  final pickedFiles = await FilePicker.platform.pickFiles(
+  final FilePickerResult? pickedFiles = await FilePicker.platform.pickFiles(
     type: allowedExtensions != null ? FileType.custom : FileType.any,
     allowedExtensions: allowedExtensions,
     withData: true,
@@ -261,10 +259,10 @@ Future<List<SelectedFile>?> selectFiles({
     return null;
   }
   if (multiFile) {
-    return Future.wait(pickedFiles.files.asMap().entries.map((e) async {
-      final index = e.key;
-      final file = e.value;
-      final storagePath =
+    return Future.wait(pickedFiles.files.asMap().entries.map((MapEntry<int, PlatformFile> e) async {
+      final int index = e.key;
+      final PlatformFile file = e.value;
+      final String storagePath =
           _getStoragePath(storageFolderPath, file.name, false, index);
       return SelectedFile(
         storagePath: storagePath,
@@ -273,12 +271,12 @@ Future<List<SelectedFile>?> selectFiles({
       );
     }));
   }
-  final file = pickedFiles.files.first;
+  final PlatformFile file = pickedFiles.files.first;
   if (file.bytes == null) {
     return null;
   }
-  final storagePath = _getStoragePath(storageFolderPath, file.name, false);
-  return [
+  final String storagePath = _getStoragePath(storageFolderPath, file.name, false);
+  return <SelectedFile>[
     SelectedFile(
       storagePath: storagePath,
       filePath: isWeb ? null : file.path,
@@ -293,12 +291,12 @@ List<SelectedFile> selectedFilesFromUploadedFiles(
   bool isMultiData = false,
 }) =>
     uploadedFiles.asMap().entries.map(
-      (entry) {
-        final index = entry.key;
-        final file = entry.value;
+      (MapEntry<int, FFUploadedFile> entry) {
+        final int index = entry.key;
+        final FFUploadedFile file = entry.value;
         return SelectedFile(
             storagePath: _getStoragePath(
-              storageFolderPath != null ? storageFolderPath : null,
+              storageFolderPath,
               file.name!,
               false,
               isMultiData ? index : null,
@@ -308,7 +306,7 @@ List<SelectedFile> selectedFilesFromUploadedFiles(
     ).toList();
 
 Future<MediaDimensions> _getImageDimensions(Uint8List mediaBytes) async {
-  final image = await decodeImageFromList(mediaBytes);
+  final /*Image*/ image = await decodeImageFromList(mediaBytes);
   return MediaDimensions(
     width: image.width.toDouble(),
     height: image.height.toDouble(),
@@ -319,7 +317,7 @@ Future<MediaDimensions> _getVideoDimensions(String path) async {
   final VideoPlayerController videoPlayerController =
       VideoPlayerController.asset(path);
   await videoPlayerController.initialize();
-  final size = videoPlayerController.value.size;
+  final Size size = videoPlayerController.value.size;
   return MediaDimensions(width: size.width, height: size.height);
 }
 
@@ -331,18 +329,18 @@ String _getStoragePath(
 ]) {
   pathPrefix ??= _firebasePathPrefix();
   pathPrefix = _removeTrailingSlash(pathPrefix);
-  final timestamp = DateTime.now().microsecondsSinceEpoch;
+  final int timestamp = DateTime.now().microsecondsSinceEpoch;
   // Workaround fixed by https://github.com/flutter/plugins/pull/3685
   // (not yet in stable).
-  final ext = isVideo ? 'mp4' : filePath.split('.').last;
-  final indexStr = index != null ? '_$index' : '';
+  final String ext = isVideo ? 'mp4' : filePath.split('.').last;
+  final String indexStr = index != null ? '_$index' : '';
   return '$pathPrefix/$timestamp$indexStr.$ext';
 }
 
 String getSignatureStoragePath([String? pathPrefix]) {
   pathPrefix ??= _firebasePathPrefix();
   pathPrefix = _removeTrailingSlash(pathPrefix);
-  final timestamp = DateTime.now().microsecondsSinceEpoch;
+  final int timestamp = DateTime.now().microsecondsSinceEpoch;
   return '$pathPrefix/signature_$timestamp.png';
 }
 
@@ -353,9 +351,9 @@ void showUploadMessage(BuildContext context, String message,
     ..showSnackBar(
       SnackBar(
         content: Row(
-          children: [
+          children: <Widget>[
             if (showLoading)
-              Padding(
+              const Padding(
                 padding: EdgeInsetsDirectional.only(end: 10.0),
                 child: CircularProgressIndicator(),
               ),

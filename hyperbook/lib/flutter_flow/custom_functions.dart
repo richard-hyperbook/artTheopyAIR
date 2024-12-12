@@ -1,16 +1,4 @@
-import 'dart:convert';
-import 'dart:math' as math;
-
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
-import 'package:timeago/timeago.dart' as timeago;
-import 'lat_lng.dart';
-import 'place.dart';
-import 'uploaded_file.dart';
 import '/backend/backend.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import '/auth/firebase_auth/auth_util.dart';
 
 int convertTypeDropdownToInt(String? dropdownChoice) {
   int? type;
@@ -19,7 +7,7 @@ int convertTypeDropdownToInt(String? dropdownChoice) {
 }
 
 List<int> returnDefaultChapterColorsInts() {
-  List<int> defaultColors = [
+  final List<int> defaultColors = <int>[
     Colors.black.value,
     Colors.lime.value,
     Colors.blueGrey.value,
@@ -42,8 +30,8 @@ Color setChapterColor(
 }
 
 List<int> setCChosenColorsDatabaseFieldFromLocalState(List<Color>? colorList) {
-  List<int> intColors = [];
-  for (Color color in colorList!) {
+  final List<int> intColors = <int>[];
+  for (final Color color in colorList!) {
     intColors.add(color.value);
   }
   return intColors;
@@ -58,7 +46,7 @@ int getChapterStateFromList(
       (index >= chapterStateList.length)) {
     return 0;
   }
-  return chapterStateList[index!];
+  return chapterStateList[index];
 }
 
 DocumentReference? returnChapterReadReference(

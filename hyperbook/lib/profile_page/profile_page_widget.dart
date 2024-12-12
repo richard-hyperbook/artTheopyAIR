@@ -1,17 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'profile_page_model.dart';
+
 export 'profile_page_model.dart';
 
 class ProfilePageWidget extends StatefulWidget {
-  const ProfilePageWidget({Key? key}) : super(key: key);
+  const ProfilePageWidget({super.key});
 
   @override
   _ProfilePageWidgetState createState() => _ProfilePageWidgetState();
@@ -20,7 +21,7 @@ class ProfilePageWidget extends StatefulWidget {
 class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   late ProfilePageModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -43,34 +44,32 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
 
     return StreamBuilder<UsersRecord>(
       stream: UsersRecord.getDocument(currentUserReference!),
-      builder: (context, snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<UsersRecord> snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
-            backgroundColor: Color(0xFFF1F4F8),
+            backgroundColor: const Color(0xFFF1F4F8),
             body: Center(
               child: SizedBox(
                 width: 50.0,
                 height: 50.0,
                 child: SpinKitFadingCircle(
                   color: FlutterFlowTheme.of(context).primary,
-                  size: 50.0,
                 ),
               ),
             ),
           );
         }
-        final profilePageUsersRecord = snapshot.data!;
+        final UsersRecord profilePageUsersRecord = snapshot.data!;
         return Title(
             title: 'profilePage',
             color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
             child: Scaffold(
               key: scaffoldKey,
-              backgroundColor: Color(0xFFF1F4F8),
+              backgroundColor: const Color(0xFFF1F4F8),
               body: Column(
-                mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: <Widget>[
                   Container(
                     width: MediaQuery.sizeOf(context).width * 1.0,
                     height: 220.0,
@@ -85,15 +84,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     ),
                     child: Padding(
                       padding:
-                          EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 0.0, 0.0),
+                          const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 0.0, 0.0),
                       child: Column(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
+                        children: <Widget>[
                           Row(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
+                            children: <Widget>[
                               Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 50.0, 0.0, 0.0),
                                 child: Card(
                                   clipBehavior: Clip.antiAliasWithSaveLayer,
@@ -102,13 +99,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     borderRadius: BorderRadius.circular(70.0),
                                   ),
                                   child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                    padding: const EdgeInsetsDirectional.fromSTEB(
                                         2.0, 2.0, 2.0, 2.0),
                                     child: Container(
                                       width: 76.0,
                                       height: 76.0,
                                       clipBehavior: Clip.antiAlias,
-                                      decoration: BoxDecoration(
+                                      decoration: const BoxDecoration(
                                         shape: BoxShape.circle,
                                       ),
                                       child: Image.network(
@@ -125,10 +122,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             ],
                           ),
                           Row(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
+                            children: <Widget>[
                               Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 8.0, 0.0, 0.0),
                                 child: Text(
                                   valueOrDefault<String>(
@@ -149,10 +145,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             ],
                           ),
                           Row(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
+                            children: <Widget>[
                               Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
+                                padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 8.0, 0.0, 0.0),
                                 child: Text(
                                   profilePageUsersRecord.email,
@@ -160,7 +155,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                       .bodyMedium
                                       .override(
                                         fontFamily: 'Lexend Deca',
-                                        color: Color(0xFFEE8B60),
+                                        color: const Color(0xFFEE8B60),
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.normal,
                                       ),
@@ -173,13 +168,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                     ),
                   ),
                   Column(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
+                    children: <Widget>[
                       Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
+                        children: <Widget>[
                           Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 24.0, 12.0, 0.0, 12.0),
                             child: Text(
                               'Account Settings',
@@ -187,7 +180,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   .bodyMedium
                                   .override(
                                     fontFamily: 'Lexend Deca',
-                                    color: Color(0xFF090F13),
+                                    color: const Color(0xFF090F13),
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -200,15 +193,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   Expanded(
                     child: ListView(
                       padding: EdgeInsets.zero,
-                      scrollDirection: Axis.vertical,
-                      children: [
+                      children: <Widget>[
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 8.0, 0.0, 0.0),
                           child: Row(
-                            mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
+                            children: <Widget>[
                               InkWell(
                                 splashColor: Colors.transparent,
                                 focusColor: Colors.transparent,
@@ -223,7 +214,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8.0),
-                                    shape: BoxShape.rectangle,
                                     border: Border.all(
                                       color: FlutterFlowTheme.of(context)
                                           .grayLines,
@@ -231,10 +221,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     ),
                                   ),
                                   child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
+                                    children: <Widget>[
                                       Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                        padding: const EdgeInsetsDirectional.fromSTEB(
                                             24.0, 0.0, 0.0, 0.0),
                                         child: Text(
                                           'Edit Profile',
@@ -242,13 +231,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                               .bodyMedium
                                               .override(
                                                 fontFamily: 'Lexend Deca',
-                                                color: Color(0xFF090F13),
+                                                color: const Color(0xFF090F13),
                                                 fontSize: 14.0,
                                                 fontWeight: FontWeight.normal,
                                               ),
                                         ),
                                       ),
-                                      Expanded(
+                                      const Expanded(
                                         child: Align(
                                           alignment:
                                               AlignmentDirectional(0.9, 0.0),
@@ -267,12 +256,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 12.0, 0.0, 0.0),
                           child: Row(
-                            mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
+                            children: <Widget>[
                               InkWell(
                                 splashColor: Colors.transparent,
                                 focusColor: Colors.transparent,
@@ -287,7 +275,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8.0),
-                                    shape: BoxShape.rectangle,
                                     border: Border.all(
                                       color: FlutterFlowTheme.of(context)
                                           .grayLines,
@@ -295,10 +282,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     ),
                                   ),
                                   child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
+                                    children: <Widget>[
                                       Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                        padding: const EdgeInsetsDirectional.fromSTEB(
                                             24.0, 0.0, 0.0, 0.0),
                                         child: Text(
                                           'Reset Password',
@@ -306,13 +292,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                               .bodyMedium
                                               .override(
                                                 fontFamily: 'Lexend Deca',
-                                                color: Color(0xFF090F13),
+                                                color: const Color(0xFF090F13),
                                                 fontSize: 14.0,
                                                 fontWeight: FontWeight.normal,
                                               ),
                                         ),
                                       ),
-                                      Expanded(
+                                      const Expanded(
                                         child: Align(
                                           alignment:
                                               AlignmentDirectional(0.9, 0.0),
@@ -331,12 +317,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
+                          padding: const EdgeInsetsDirectional.fromSTEB(
                               0.0, 20.0, 0.0, 20.0),
                           child: Row(
-                            mainAxisSize: MainAxisSize.max,
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
+                            children: <Widget>[
                               FFButtonWidget(
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
@@ -350,9 +335,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 options: FFButtonOptions(
                                   width: 90.0,
                                   height: 40.0,
-                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
                                   color: Colors.white,
                                   textStyle: FlutterFlowTheme.of(context)
@@ -365,9 +350,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                         fontWeight: FontWeight.normal,
                                       ),
                                   elevation: 2.0,
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                     color: Colors.transparent,
-                                    width: 1.0,
                                   ),
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),

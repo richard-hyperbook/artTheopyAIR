@@ -22,8 +22,8 @@ List<T>? getStructList<T>(
     value is! List
         ? null
         : value
-            .where((e) => e is Map<String, dynamic>)
-            .map((e) => structBuilder(e as Map<String, dynamic>))
+            .whereType<Map<String, dynamic>>()
+            .map((Map<String, dynamic> e) => structBuilder(e))
             .toList();
 
 Color? getSchemaColor(dynamic value) => value is String
@@ -52,7 +52,6 @@ T? castToType<T>(dynamic value) {
       if (value is num && value.toInt() == value) {
         return value.toInt() as T;
       }
-      break;
     default:
       break;
   }
@@ -62,7 +61,7 @@ T? castToType<T>(dynamic value) {
 extension MapDataExtensions on Map<String, dynamic> {
   Map<String, dynamic> get withoutNulls => Map.fromEntries(
         entries
-            .where((e) => e.value != null)
-            .map((e) => MapEntry(e.key, e.value!)),
+            .where((MapEntry<String, dynamic> e) => e.value != null)
+            .map((MapEntry<String, dynamic> e) => MapEntry(e.key, e.value)),
       );
 }

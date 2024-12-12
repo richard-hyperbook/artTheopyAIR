@@ -1,17 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'change_password_model.dart';
+
 export 'change_password_model.dart';
 
 class ChangePasswordWidget extends StatefulWidget {
-  const ChangePasswordWidget({Key? key}) : super(key: key);
+  const ChangePasswordWidget({super.key});
 
   @override
   _ChangePasswordWidgetState createState() => _ChangePasswordWidgetState();
@@ -20,7 +21,7 @@ class ChangePasswordWidget extends StatefulWidget {
 class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
   late ChangePasswordModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -45,7 +46,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
 
     return StreamBuilder<UsersRecord>(
       stream: UsersRecord.getDocument(currentUserReference!),
-      builder: (context, snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<UsersRecord> snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
           return Scaffold(
@@ -56,13 +57,12 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                 height: 50.0,
                 child: SpinKitFadingCircle(
                   color: FlutterFlowTheme.of(context).primary,
-                  size: 50.0,
                 ),
               ),
             ),
           );
         }
-        final changePasswordUsersRecord = snapshot.data!;
+        final UsersRecord changePasswordUsersRecord = snapshot.data!;
         return Title(
             title: 'changePassword',
             color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -80,7 +80,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                   onTap: () async {
                     context.pop();
                   },
-                  child: Icon(
+                  child: const Icon(
                     Icons.arrow_back_rounded,
                     color: Colors.black,
                     size: 24.0,
@@ -90,7 +90,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                   'Reset Password',
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         fontFamily: 'Lexend Deca',
-                        color: Color(0xFF14181B),
+                        color: const Color(0xFF14181B),
                         fontSize: 14.0,
                         fontWeight: FontWeight.w500,
                       ),
@@ -100,22 +100,19 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                 elevation: 0.0,
               ),
               body: SafeArea(
-                top: true,
                 child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
+                  children: <Widget>[
                     Padding(
-                      padding: EdgeInsetsDirectional.fromSTEB(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
                           20.0, 12.0, 20.0, 12.0),
                       child: TextFormField(
                         controller: _model.emailAddressController,
-                        obscureText: false,
                         decoration: InputDecoration(
                           labelText: 'Email Address',
                           labelStyle:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Lexend Deca',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.normal,
                                   ),
@@ -123,33 +120,33 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                           hintStyle:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     fontFamily: 'Lexend Deca',
-                                    color: Color(0xFF95A1AC),
+                                    color: const Color(0xFF95A1AC),
                                     fontSize: 14.0,
                                     fontWeight: FontWeight.normal,
                                   ),
                           enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0xFFDBE2E7),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           errorBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Color(0x00000000),
                               width: 2.0,
                             ),
@@ -157,12 +154,12 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                           ),
                           filled: true,
                           fillColor: Colors.white,
-                          contentPadding: EdgeInsetsDirectional.fromSTEB(
+                          contentPadding: const EdgeInsetsDirectional.fromSTEB(
                               20.0, 24.0, 0.0, 24.0),
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               fontFamily: 'Lexend Deca',
-                              color: Color(0xFF14181B),
+                              color: const Color(0xFF14181B),
                               fontSize: 14.0,
                               fontWeight: FontWeight.normal,
                             ),
@@ -172,10 +169,9 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                     ),
                     Padding(
                       padding:
-                          EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
+                          const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
                       child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
+                        children: <Widget>[
                           Expanded(
                             child: Text(
                               'We will send you an email with a link to reset your password, please enter the email associated with your account above.',
@@ -186,15 +182,15 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                       ),
                     ),
                     Align(
-                      alignment: AlignmentDirectional(0.0, 0.05),
+                      alignment: const AlignmentDirectional(0.0, 0.05),
                       child: Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 0.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 0.0),
                         child: FFButtonWidget(
                           onPressed: () async {
                             if (_model.emailAddressController.text.isEmpty) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
+                                const SnackBar(
                                   content: Text(
                                     'Email required!',
                                   ),
@@ -211,9 +207,9 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                           options: FFButtonOptions(
                             width: 340.0,
                             height: 60.0,
-                            padding: EdgeInsetsDirectional.fromSTEB(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
-                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
                             textStyle: FlutterFlowTheme.of(context)
@@ -225,9 +221,8 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                                   fontWeight: FontWeight.normal,
                                 ),
                             elevation: 2.0,
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.transparent,
-                              width: 1.0,
                             ),
                             borderRadius: BorderRadius.circular(8.0),
                           ),

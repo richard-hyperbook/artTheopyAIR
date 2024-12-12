@@ -80,8 +80,8 @@ class FlutterFlowDynamicModels<T extends FlutterFlowModel> {
   FlutterFlowDynamicModels(this.defaultBuilder);
 
   final T Function() defaultBuilder;
-  final Map<String, T> _childrenModels = {};
-  final Map<String, int> _childrenIndexes = {};
+  final Map<String, T> _childrenModels = <String, T>{};
+  final Map<String, int> _childrenIndexes = <String, int>{};
   Set<String>? _activeKeys;
 
   T getModel(String uniqueKey, int index) {
@@ -93,18 +93,18 @@ class FlutterFlowDynamicModels<T extends FlutterFlowModel> {
   List<S> getValues<S>(S? Function(T) getValue) {
     return _childrenIndexes.entries
         // Sort keys by index.
-        .sorted((a, b) => a.value.compareTo(b.value))
-        .where((e) => _childrenModels[e.key] != null)
+        .sorted((MapEntry<String, int> a, MapEntry<String, int> b) => a.value.compareTo(b.value))
+        .where((MapEntry<String, int> e) => _childrenModels[e.key] != null)
         // Map each model to the desired value and return as list. In order
         // to preserve index order, rather than removing null values we provide
         // default values (for types with reasonable defaults).
-        .map((e) => getValue(_childrenModels[e.key]!) ?? _getDefaultValue<S>()!)
+        .map((MapEntry<String, int> e) => getValue(_childrenModels[e.key]!) ?? _getDefaultValue<S>()!)
         .toList();
   }
 
   S? getValueAtIndex<S>(int index, S? Function(T) getValue) {
-    final uniqueKey =
-        _childrenIndexes.entries.firstWhereOrNull((e) => e.value == index)?.key;
+    final String? uniqueKey =
+        _childrenIndexes.entries.firstWhereOrNull((MapEntry<String, int> e) => e.value == index)?.key;
     return getValueForKey(uniqueKey, getValue);
   }
 
@@ -116,8 +116,8 @@ class FlutterFlowDynamicModels<T extends FlutterFlowModel> {
   void dispose() => _childrenModels.values.forEach((model) => model.dispose());
 
   void _updateActiveKeys(String uniqueKey) {
-    final shouldResetActiveKeys = _activeKeys == null;
-    _activeKeys ??= {};
+    final bool shouldResetActiveKeys = _activeKeys == null;
+    _activeKeys ??= <String>{};
     _activeKeys!.add(uniqueKey);
 
     if (shouldResetActiveKeys) {
@@ -125,13 +125,13 @@ class FlutterFlowDynamicModels<T extends FlutterFlowModel> {
       // we're done building, then reset `_activeKeys` to null so we know to do
       // this again next build.
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        _childrenIndexes.removeWhere((k, _) => !_activeKeys!.contains(k));
+        _childrenIndexes.removeWhere((String k, _) => !_activeKeys!.contains(k));
         _childrenModels.keys
             .toSet()
             .difference(_activeKeys!)
             // Remove and dispose of unused models since they are  not being used
             // elsewhere and would not otherwise be disposed.
-            .forEach((k) => _childrenModels.remove(k)?.dispose());
+            .forEach((String k) => _childrenModels.remove(k)?.dispose());
         _activeKeys = null;
       });
     }
@@ -155,5 +155,5 @@ T? _getDefaultValue<T>() {
 
 extension TextValidationExtensions on String? Function(BuildContext, String?)? {
   String? Function(String?)? asValidator(BuildContext context) =>
-      this != null ? (val) => this!(context, val) : null;
+      this != null ? (String? val) => this!(context, val) : null;
 }

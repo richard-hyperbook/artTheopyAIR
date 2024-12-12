@@ -1,16 +1,8 @@
 // Automatic FlutterFlow imports
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
-import '/custom_code/actions/index.dart'; // Imports custom actions
-import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import '/backend/backend.dart';
+import '/flutter_flow/flutter_flow_util.dart';
 import 'permissions.dart';
 
 extension HyperbooksExtra on HyperbooksRecord {
@@ -44,12 +36,12 @@ extension ChaptersExtra on ChaptersRecord {
 
 class BackupHyperbookClass extends StatefulWidget {
   const BackupHyperbookClass({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.hyperbook,
     this.hyperbookTitle,
-  }) : super(key: key);
+  });
 
   final double? width;
   final double? height;
@@ -63,22 +55,22 @@ class BackupHyperbookClass extends StatefulWidget {
 Future<String> populateHyperbook(DocumentReference? hyperbook) async {
   HyperbooksRecord hyperbookRec;
   hyperbookRec = await HyperbooksRecord.getDocumentOnce(hyperbook!);
-  print('(D847-1)${hyperbookRec}');
-  String hypebookJson = jsonEncode(
+  print('(D847-1)$hyperbookRec');
+  final String hypebookJson = jsonEncode(
     hyperbookRec.toJson(),
     toEncodable: (Object? value) => '',
   );
   String chaptersJson = '[';
   for (int i = 0; i < chapterList.length; i++) {
-    var chapter = chapterList[i];
-    String cJson = jsonEncode(
+    final ChaptersRecord chapter = chapterList[i];
+    final String cJson = jsonEncode(
       chapter.toJson(),
       toEncodable: (Object? value) => '',
     );
-    chaptersJson = chaptersJson + cJson + ',';
+    chaptersJson = '$chaptersJson$cJson,';
   }
-  chaptersJson = chaptersJson + ']';
-  return hypebookJson + '\n' + chaptersJson;
+  chaptersJson = '$chaptersJson]';
+  return '$hypebookJson\n$chaptersJson';
 }
 
 class _BackupHyperbookClassState extends State<BackupHyperbookClass> {
@@ -86,13 +78,13 @@ class _BackupHyperbookClassState extends State<BackupHyperbookClass> {
   Widget build(BuildContext context) {
     return FutureBuilder<String>(
         future: populateHyperbook(widget.hyperbook),
-        builder: (BuildContext context, snapshot) {
+        builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
           if (snapshot.hasData) {
             return Center(
                 child: SizedBox(
                     width: 50, height: 50, child: Text(snapshot.data!)));
           } else {
-            return Center(
+            return const Center(
               child: SizedBox(
                 width: 50,
                 height: 50,

@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class MyHyperbooksRecord extends FirestoreRecord {
   MyHyperbooksRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -54,15 +52,15 @@ class MyHyperbooksRecord extends FirestoreRecord {
       parent.collection('myHyperbooks').doc();
 
   static Stream<MyHyperbooksRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => MyHyperbooksRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => MyHyperbooksRecord.fromSnapshot(s));
 
   static Future<MyHyperbooksRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => MyHyperbooksRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => MyHyperbooksRecord.fromSnapshot(s));
 
   static MyHyperbooksRecord fromSnapshot(DocumentSnapshot snapshot) =>
       MyHyperbooksRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static MyHyperbooksRecord getDocumentFromData(
@@ -79,7 +77,7 @@ class MyHyperbooksRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is MyHyperbooksRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -90,7 +88,7 @@ Map<String, dynamic> createMyHyperbooksRecordData({
   String? status,
   bool? sendUpdateNotifications,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'hyperbook': hyperbook,
       'role': role,

@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-final _random = Random();
+final Random _random = Random();
 
 int randomInteger(int min, int max) {
   return _random.nextInt(max - min + 1) + min;
@@ -19,7 +19,7 @@ String randomString(
   bool uppercaseAz,
   bool digits,
 ) {
-  var chars = '';
+  String chars = '';
   if (lowercaseAz) {
     chars += 'abcdefghijklmnopqrstuvwxyz';
   }
@@ -30,7 +30,7 @@ String randomString(
     chars += '0123456789';
   }
   return List.generate(randomInteger(minLength, maxLength),
-      (index) => chars[_random.nextInt(chars.length)]).join();
+      (int index) => chars[_random.nextInt(chars.length)]).join();
 }
 
 // Random date between 1970 and 2025.

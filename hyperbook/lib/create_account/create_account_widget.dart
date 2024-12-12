@@ -1,19 +1,19 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
-import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'create_account_model.dart';
+
 export 'create_account_model.dart';
 
 class CreateAccountWidget extends StatefulWidget {
-  const CreateAccountWidget({Key? key}) : super(key: key);
+  const CreateAccountWidget({super.key});
 
   @override
   _CreateAccountWidgetState createState() => _CreateAccountWidgetState();
@@ -22,7 +22,7 @@ class CreateAccountWidget extends StatefulWidget {
 class _CreateAccountWidgetState extends State<CreateAccountWidget> {
   late CreateAccountModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -50,12 +50,12 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
-          backgroundColor: Color(0xFF262D34),
+          backgroundColor: const Color(0xFF262D34),
           body: Container(
             width: MediaQuery.sizeOf(context).width * 1.0,
             height: MediaQuery.sizeOf(context).height * 1.0,
             decoration: BoxDecoration(
-              color: Color(0xFF262D34),
+              color: const Color(0xFF262D34),
               image: DecorationImage(
                 fit: BoxFit.cover,
                 image: Image.asset(
@@ -64,19 +64,14 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
               ),
             ),
             child: Align(
-              alignment: AlignmentDirectional(0.0, 1.0),
+              alignment: const AlignmentDirectional(0.0, 1.0),
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
+                children: <Widget>[
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
+                      children: <Widget>[
                         Image.asset(
                           'assets/images/LifeLogo1.png',
                           width: 210.0,
@@ -88,7 +83,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
                     child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.9,
                       decoration: BoxDecoration(
@@ -97,17 +92,15 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                       ),
                       child: Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
                         child: Column(
-                          mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
+                          children: <Widget>[
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: AutoSizeText(
                                       'Get Started with Hyperbook',
@@ -131,10 +124,10 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             FlutterFlowTheme.of(context).white,
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: Color(0xFFDBE2E7),
+                                          color: const Color(0xFFDBE2E7),
                                         ),
                                       ),
-                                      child: Icon(
+                                      child: const Icon(
                                         Icons.call_rounded,
                                         color: Color(0xFF090F13),
                                         size: 24.0,
@@ -145,33 +138,31 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: TextFormField(
                                       controller: _model.emailAddressController,
-                                      obscureText: false,
                                       decoration: InputDecoration(
                                         labelText: 'Email Address',
                                         labelStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         hintText: 'Enter your email here...',
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0xFFDBE2E7),
                                             width: 2.0,
                                           ),
@@ -179,7 +170,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -187,7 +178,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -195,7 +186,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -206,14 +197,14 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional.fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                       ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
-                                            color: Color(0xFF2B343A),
+                                            color: const Color(0xFF2B343A),
                                           ),
                                       validator: _model
                                           .emailAddressControllerValidator
@@ -224,12 +215,11 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: TextFormField(
                                       controller: _model.passwordController,
@@ -240,17 +230,17 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         hintText: 'Enter your password here...',
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0xFFDBE2E7),
                                             width: 2.0,
                                           ),
@@ -258,7 +248,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -266,7 +256,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -274,7 +264,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -285,7 +275,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional.fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                         suffixIcon: InkWell(
                                           onTap: () => setState(
@@ -298,7 +288,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             _model.passwordVisibility
                                                 ? Icons.visibility_outlined
                                                 : Icons.visibility_off_outlined,
-                                            color: Color(0xFF95A1AC),
+                                            color: const Color(0xFF95A1AC),
                                             size: 22.0,
                                           ),
                                         ),
@@ -307,7 +297,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
-                                            color: Color(0xFF2B343A),
+                                            color: const Color(0xFF2B343A),
                                           ),
                                       validator: _model
                                           .passwordControllerValidator
@@ -318,17 +308,16 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 12.0, 20.0, 16.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
+                                children: <Widget>[
                                   FFButtonWidget(
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 
-                                      final user = await authManager
+                                      final BaseAuthUser? user = await authManager
                                           .createAccountWithEmail(
                                         context,
                                         _model.emailAddressController.text,
@@ -340,7 +329,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
 
                                       await UsersRecord.collection
                                           .doc(user.uid)
-                                          .update({
+                                          .update(<Object, Object?>{
                                         ...createUsersRecordData(
                                           createdTime: getCurrentTimestamp,
                                           isModerator: true,
@@ -356,10 +345,10 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     options: FFButtonOptions(
                                       width: 170.0,
                                       height: 50.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
@@ -372,9 +361,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             fontWeight: FontWeight.bold,
                                           ),
                                       elevation: 2.0,
-                                      borderSide: BorderSide(
+                                      borderSide: const BorderSide(
                                         color: Colors.transparent,
-                                        width: 1.0,
                                       ),
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
@@ -382,7 +370,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 ],
                               ),
                             ),
-                            Divider(
+                            const Divider(
                               height: 2.0,
                               thickness: 2.0,
                               indent: 20.0,
@@ -390,16 +378,15 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                               color: Color(0xFFDBE2E7),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 12.0, 0.0, 24.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
                                   context.pushNamed(
                                     'login',
                                     extra: <String, dynamic>{
-                                      kTransitionInfoKey: TransitionInfo(
+                                      kTransitionInfoKey: const TransitionInfo(
                                         hasTransition: true,
-                                        transitionType: PageTransitionType.fade,
                                         duration: Duration(milliseconds: 250),
                                       ),
                                     },
@@ -409,9 +396,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 options: FFButtonOptions(
                                   width: 170.0,
                                   height: 40.0,
-                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
@@ -422,9 +409,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             .primary,
                                       ),
                                   elevation: 0.0,
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                     color: Colors.transparent,
-                                    width: 1.0,
                                   ),
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),

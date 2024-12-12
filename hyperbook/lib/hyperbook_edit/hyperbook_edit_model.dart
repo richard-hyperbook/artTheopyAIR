@@ -1,20 +1,12 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_choice_chips.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
-import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/form_field_controller.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
+
+import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/form_field_controller.dart';
 
 class HyperbookEditModel extends FlutterFlowModel {
   ///  State fields for stateful widgets in this page.
 
-  final unfocusNode = FocusNode();
+  final FocusNode unfocusNode = FocusNode();
   // State field(s) for title widget.
   TextEditingController? titleController;
   String? Function(BuildContext, String?)? titleControllerValidator;
@@ -33,8 +25,10 @@ class HyperbookEditModel extends FlutterFlowModel {
 
   /// Initialization and disposal methods.
 
+  @override
   void initState(BuildContext context) {}
 
+  @override
   void dispose() {
     unfocusNode.dispose();
     titleController?.dispose();

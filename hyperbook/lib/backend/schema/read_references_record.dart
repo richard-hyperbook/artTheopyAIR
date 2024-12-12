@@ -4,15 +4,13 @@ import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
 import '/backend/schema/util/schema_util.dart';
-
 import 'index.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class ReadReferencesRecord extends FirestoreRecord {
   ReadReferencesRecord._(
-    DocumentReference reference,
-    Map<String, dynamic> data,
-  ) : super(reference, data) {
+    super.reference,
+    super.data,
+  ) {
     _initializeFields();
   }
 
@@ -48,15 +46,15 @@ class ReadReferencesRecord extends FirestoreRecord {
       parent.collection('readReferences').doc();
 
   static Stream<ReadReferencesRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => ReadReferencesRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) => ReadReferencesRecord.fromSnapshot(s));
 
   static Future<ReadReferencesRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => ReadReferencesRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) => ReadReferencesRecord.fromSnapshot(s));
 
   static ReadReferencesRecord fromSnapshot(DocumentSnapshot snapshot) =>
       ReadReferencesRecord._(
         snapshot.reference,
-        mapFromFirestore(snapshot.data() as Map<String, dynamic>),
+        mapFromFirestore(snapshot.data()! as Map<String, dynamic>),
       );
 
   static ReadReferencesRecord getDocumentFromData(
@@ -73,7 +71,7 @@ class ReadReferencesRecord extends FirestoreRecord {
   int get hashCode => reference.path.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is ReadReferencesRecord &&
       reference.path.hashCode == other.reference.path.hashCode;
 }
@@ -83,7 +81,7 @@ Map<String, dynamic> createReadReferencesRecordData({
   int? readStateIndex,
   DocumentReference? hyperbook,
 }) {
-  final firestoreData = mapToFirestore(
+  final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'chapter': chapter,
       'readStateIndex': readStateIndex,

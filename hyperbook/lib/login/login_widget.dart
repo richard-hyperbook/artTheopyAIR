@@ -1,19 +1,19 @@
+import 'package:auto_size_text/auto_size_text.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '/auth/firebase_auth/auth_util.dart';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/custom_code/actions/index.dart' as actions;
-import '/custom_code/widgets/index.dart' as custom_widgets;
-import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'login_model.dart';
+
 export 'login_model.dart';
 
 class LoginWidget extends StatefulWidget {
-  const LoginWidget({Key? key}) : super(key: key);
+  const LoginWidget({super.key});
 
   @override
   _LoginWidgetState createState() => _LoginWidgetState();
@@ -22,7 +22,7 @@ class LoginWidget extends StatefulWidget {
 class _LoginWidgetState extends State<LoginWidget> {
   late LoginModel _model;
 
-  final scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -54,28 +54,23 @@ class _LoginWidgetState extends State<LoginWidget> {
           body: Container(
             width: MediaQuery.sizeOf(context).width * 1.0,
             height: MediaQuery.sizeOf(context).height * 1.0,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF368BF4), Color(0xFF5B00FF)],
-                stops: [0.0, 1.0],
+                colors: <Color>[Color(0xFF368BF4), Color(0xFF5B00FF)],
+                stops: <double>[0.0, 1.0],
                 begin: AlignmentDirectional(0.0, -1.0),
                 end: AlignmentDirectional(0, 1.0),
               ),
             ),
             child: Align(
-              alignment: AlignmentDirectional(0.0, 1.0),
+              alignment: const AlignmentDirectional(0.0, 1.0),
               child: Column(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Padding(
+                children: <Widget>[
+                  const Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
                     child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [],
+                      
                     ),
                   ),
                   Text(
@@ -84,7 +79,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
+                        const EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
                     child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.9,
                       decoration: BoxDecoration(
@@ -93,17 +88,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                       ),
                       child: Padding(
                         padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
+                            const EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
                         child: Column(
-                          mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
+                          children: <Widget>[
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: AutoSizeText(
                                       'Welcome Back,',
@@ -127,7 +120,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             FlutterFlowTheme.of(context).white,
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: Color(0xFFDBE2E7),
+                                          color: const Color(0xFFDBE2E7),
                                         ),
                                       ),
                                       child: InkWell(
@@ -138,7 +131,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         onTap: () async {
                                           context.pushNamed('phoneSignIn');
                                         },
-                                        child: Icon(
+                                        child: const Icon(
                                           Icons.call_rounded,
                                           color: Color(0xFF090F13),
                                           size: 24.0,
@@ -150,33 +143,31 @@ class _LoginWidgetState extends State<LoginWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: TextFormField(
                                       controller: _model.emailAddressController,
-                                      obscureText: false,
                                       decoration: InputDecoration(
                                         labelText: 'Email Address',
                                         labelStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         hintText: 'Enter your email here...',
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0xFFDBE2E7),
                                             width: 2.0,
                                           ),
@@ -184,7 +175,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -192,7 +183,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -200,7 +191,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -211,14 +202,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional.fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                       ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
-                                            color: Color(0xFF2B343A),
+                                            color: const Color(0xFF2B343A),
                                           ),
                                       validator: _model
                                           .emailAddressControllerValidator
@@ -229,12 +220,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 16.0, 20.0, 0.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
+                                children: <Widget>[
                                   Expanded(
                                     child: TextFormField(
                                       controller: _model.passwordController,
@@ -245,17 +235,17 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         hintText: 'Enter your password here...',
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
                                               fontFamily: 'Rubik',
-                                              color: Color(0xFF95A1AC),
+                                              color: const Color(0xFF95A1AC),
                                             ),
                                         enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0xFFDBE2E7),
                                             width: 2.0,
                                           ),
@@ -263,7 +253,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -271,7 +261,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -279,7 +269,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               BorderRadius.circular(8.0),
                                         ),
                                         focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                             color: Color(0x00000000),
                                             width: 2.0,
                                           ),
@@ -290,7 +280,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional.fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                         suffixIcon: InkWell(
                                           onTap: () => setState(
@@ -303,7 +293,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             _model.passwordVisibility
                                                 ? Icons.visibility_outlined
                                                 : Icons.visibility_off_outlined,
-                                            color: Color(0xFF95A1AC),
+                                            color: const Color(0xFF95A1AC),
                                             size: 22.0,
                                           ),
                                         ),
@@ -312,7 +302,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           .bodyMedium
                                           .override(
                                             fontFamily: 'Rubik',
-                                            color: Color(0xFF2B343A),
+                                            color: const Color(0xFF2B343A),
                                           ),
                                       validator: _model
                                           .passwordControllerValidator
@@ -323,13 +313,12 @@ class _LoginWidgetState extends State<LoginWidget> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   20.0, 12.0, 20.0, 16.0),
                               child: Row(
-                                mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
-                                children: [
+                                children: <Widget>[
                                   FFButtonWidget(
                                     onPressed: () async {
                                       context.pushNamed('changePassword');
@@ -338,23 +327,22 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     options: FFButtonOptions(
                                       width: 120.0,
                                       height: 40.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color: FlutterFlowTheme.of(context).white,
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
                                             fontFamily: 'Rubik',
-                                            color: Color(0xFF090F13),
+                                            color: const Color(0xFF090F13),
                                             fontSize: 12.0,
                                           ),
                                       elevation: 0.0,
-                                      borderSide: BorderSide(
+                                      borderSide: const BorderSide(
                                         color: Colors.transparent,
-                                        width: 1.0,
                                       ),
                                       borderRadius: BorderRadius.circular(12.0),
                                     ),
@@ -363,7 +351,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 
-                                      final user =
+                                      final BaseAuthUser? user =
                                           await authManager.signInWithEmail(
                                         context,
                                         _model.emailAddressController.text,
@@ -376,8 +364,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       await actions.setupUserOnLogin(
                                         context,
                                         (currentUserDocument?.chapterColorsInts
-                                                    ?.toList() ??
-                                                [])
+                                                    .toList() ??
+                                                <int>[])
                                             .toList(),
                                       );
 
@@ -388,10 +376,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     options: FFButtonOptions(
                                       width: 130.0,
                                       height: 50.0,
-                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
                                           0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
-                                          EdgeInsetsDirectional.fromSTEB(
+                                          const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
                                       color:
                                           FlutterFlowTheme.of(context).primary,
@@ -404,9 +392,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             fontWeight: FontWeight.bold,
                                           ),
                                       elevation: 2.0,
-                                      borderSide: BorderSide(
+                                      borderSide: const BorderSide(
                                         color: Colors.transparent,
-                                        width: 1.0,
                                       ),
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
@@ -414,7 +401,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 ],
                               ),
                             ),
-                            Divider(
+                            const Divider(
                               height: 2.0,
                               thickness: 2.0,
                               indent: 20.0,
@@ -422,16 +409,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                               color: Color(0xFFDBE2E7),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 12.0, 0.0, 12.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
                                   context.pushNamed(
                                     'createAccount',
                                     extra: <String, dynamic>{
-                                      kTransitionInfoKey: TransitionInfo(
+                                      kTransitionInfoKey: const TransitionInfo(
                                         hasTransition: true,
-                                        transitionType: PageTransitionType.fade,
                                         duration: Duration(milliseconds: 250),
                                       ),
                                     },
@@ -441,9 +427,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 options: FFButtonOptions(
                                   width: 170.0,
                                   height: 40.0,
-                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
@@ -454,21 +440,20 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             .primary,
                                       ),
                                   elevation: 0.0,
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                     color: Colors.transparent,
-                                    width: 1.0,
                                   ),
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsetsDirectional.fromSTEB(
+                              padding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 12.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
-                                  final user = await authManager
+                                  final BaseAuthUser? user = await authManager
                                       .signInAnonymously(context);
                                   if (user == null) {
                                     return;
@@ -478,16 +463,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       'hyperbook_display', context.mounted);
                                 },
                                 text: 'Continue as Guest',
-                                icon: Icon(
+                                icon: const Icon(
                                   Icons.person_outline,
                                   size: 15.0,
                                 ),
                                 options: FFButtonOptions(
                                   width: 220.0,
                                   height: 40.0,
-                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
@@ -498,16 +483,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             .primary,
                                       ),
                                   elevation: 0.0,
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                     color: Colors.transparent,
-                                    width: 1.0,
                                   ),
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                               ),
                             ),
                             Align(
-                              alignment: AlignmentDirectional(0.95, 0.0),
+                              alignment: const AlignmentDirectional(0.95, 0.0),
                               child: Text(
                                 '49',
                                 style: FlutterFlowTheme.of(context)
@@ -523,7 +507,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                       ),
                     ),
                   ),
-                  Container(
+                  const SizedBox(
                     width: 20.0,
                     height: 20.0,
                     child: custom_widgets.SetIntroductionHyperbook(

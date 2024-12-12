@@ -34,7 +34,7 @@ class FFPlace {
   int get hashCode => latLng.hashCode;
 
   @override
-  bool operator ==(other) =>
+  bool operator ==(Object other) =>
       other is FFPlace &&
       latLng == other.latLng &&
       name == other.name &&
