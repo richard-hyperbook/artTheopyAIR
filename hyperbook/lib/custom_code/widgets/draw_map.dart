@@ -358,13 +358,13 @@ class CurvedPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    print('(XH14)$links%');
+    //print('(XH14A)$links%');
     if (links.isNotEmpty) {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
         final Offset o2 = items![links[index].start!].offset!;
         final Offset o1 = items![links[index].end!].offset!;
-        print('(D42)$o1*$o2&$index?$link');
+        //print('(D42)$o1*$o2&$index?$link');
         canvas.drawLine(
           o1,
           o2,

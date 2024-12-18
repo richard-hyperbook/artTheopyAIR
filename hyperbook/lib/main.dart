@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:provider/provider.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import 'auth/firebase_auth/auth_util.dart';
 import 'auth/firebase_auth/firebase_user_provider.dart';
 import 'backend/firebase/firebase_config.dart';
@@ -15,6 +15,8 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
+
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,16 +59,28 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
+    print('(M5)');
     super.initState();
+    print('(M50)');
     _appStateNotifier = AppStateNotifier.instance;
+    print('(M51)');
     _router = createRouter(_appStateNotifier);
+    print('(M52)');
     userStream = hyperbookFirebaseUserStream()
       ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
+    print('(M53)');
     jwtTokenStream.listen((_) {});
+    print('(M54)');
+    // SharedPreferences.setMockInitialValues({});
     Future.delayed(
       const Duration(seconds: 1),
-      () => _appStateNotifier.stopShowingSplashImage(),
+      () {
+        print('(M55)');
+        _appStateNotifier.stopShowingSplashImage();
+        print('(M56)');
+      },
     );
+    print('(M57)');
   }
 
   @override
@@ -87,6 +101,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    print('(M3)');
     return MaterialApp.router(
       title: 'hyperbook',
       debugShowCheckedModeBanner: false,
@@ -125,6 +140,7 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   void initState() {
+    print('(M4)');
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
@@ -132,6 +148,7 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   Widget build(BuildContext context) {
+    print('(M1)');
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
@@ -141,7 +158,7 @@ class _NavBarPageState extends State<NavBarPage> {
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
     final MediaQueryData queryData = MediaQuery.of(context);
-
+    print('(M2)');
     return Scaffold(
       body: MediaQuery(
           data: queryData

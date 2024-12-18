@@ -26,7 +26,7 @@ class AppStateNotifier extends ChangeNotifier {
 
   BaseAuthUser? initialUser;
   BaseAuthUser? user;
-  bool showSplashImage = true;
+  bool showSplashImage = false/*true*/;
   String? _redirectLocation;
 
   /// Determines whether the app will refresh and build again when a sign
@@ -66,17 +66,29 @@ class AppStateNotifier extends ChangeNotifier {
   }
 
   void stopShowingSplashImage() {
+    print('(M100)');
     showSplashImage = false;
     notifyListeners();
   }
 }
 
 GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
-      initialLocation: '/',
+
+      initialLocation: '/mapDisplay',//'/',
+  /*onException: (_, GoRouterState state, GoRouter router) {
+    print('(N20)');
+    print(state.error);
+    print(router.configuration.routes);
+    print('(N20)');
+  },*/
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
-      errorBuilder: (BuildContext context, GoRouterState state) =>
-          appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget(),
+      errorBuilder: (BuildContext context, GoRouterState state) {
+        print('(N21.1)');
+        print(state.path);
+        print(state.uri);
+        print('(N21.2)');
+          return appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget();},
       routes: <FFRoute>[
         FFRoute(
           name: '_initialize',
