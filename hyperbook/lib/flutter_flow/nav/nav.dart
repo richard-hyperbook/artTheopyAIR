@@ -72,242 +72,235 @@ class AppStateNotifier extends ChangeNotifier {
   }
 }
 
-GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
-
-      initialLocation: '/mapDisplay',//'/',
-  /*onException: (_, GoRouterState state, GoRouter router) {
-    print('(N20)');
-    print(state.error);
-    print(router.configuration.routes);
-    print('(N20)');
-  },*/
-      debugLogDiagnostics: true,
-      refreshListenable: appStateNotifier,
-      errorBuilder: (BuildContext context, GoRouterState state) {
-        print('(N21.1)');
-        print(state.path);
-        print(state.uri);
-        print('(N21.2)');
-          return appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget();},
-      routes: <FFRoute>[
+GoRouter createRouter(AppStateNotifier appStateNotifier) {
+  print('(N40)');
+  return (GoRouter(
+  initialLocation: '/',
+  debugLogDiagnostics: true,
+  refreshListenable: appStateNotifier,
+  errorBuilder: (context, state) =>
+  appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
+  overridePlatformDefaultLocation: true,
+  routes: [
+    FFRoute(
+      name: '_initialize',
+      path: '/',
+      builder: (context, _) =>
+      appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
+      routes: [
         FFRoute(
-          name: '_initialize',
-          path: '/',
-          builder: (BuildContext context, _) =>
-              appStateNotifier.loggedIn ? const NavBarPage() : const IntroductionWidget(),
-          routes: <FFRoute>[
-            FFRoute(
-              name: 'createAccount',
-              path: 'createAccount',
-              builder: (BuildContext context, FFParameters params) => const CreateAccountWidget(),
-            ),
-            FFRoute(
-              name: 'login',
-              path: 'login',
-              builder: (BuildContext context, FFParameters params) => params.isEmpty
-                  ? const NavBarPage(initialPage: 'login')
-                  : const LoginWidget(),
-            ),
-            FFRoute(
-              name: 'editProfile',
-              path: 'editProfile',
-              builder: (BuildContext context, FFParameters params) => const EditProfileWidget(),
-            ),
-            FFRoute(
-              name: 'profilePage',
-              path: 'profilePage',
-              builder: (BuildContext context, FFParameters params) => params.isEmpty
-                  ? const NavBarPage(initialPage: 'profilePage')
-                  : const ProfilePageWidget(),
-            ),
-            FFRoute(
-              name: 'changePassword',
-              path: 'changePassword',
-              builder: (BuildContext context, FFParameters params) => const ChangePasswordWidget(),
-            ),
-            FFRoute(
-              name: 'registerPage',
-              path: 'registerPage',
-              builder: (BuildContext context, FFParameters params) => const RegisterPageWidget(),
-            ),
-            FFRoute(
-              name: 'phoneSignIn',
-              path: 'phoneSignIn',
-              builder: (BuildContext context, FFParameters params) => const PhoneSignInWidget(),
-            ),
-            FFRoute(
-              name: 'verifyPhone',
-              path: 'verifyPhone',
-              builder: (BuildContext context, FFParameters params) => const VerifyPhoneWidget(),
-            ),
-            FFRoute(
-              name: 'chapterEdit',
-              path: 'chapterEdit',
-              builder: (BuildContext context, FFParameters params) => ChapterEditWidget(
-                chapter: params.getParam(
-                    'chapter',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
-                title: params.getParam('title', ParamType.String) as String?,
-                body: params.getParam('body', ParamType.String) as String?,
-                hyperbook: params.getParam(
-                    'hyperbook',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks']) as DocumentReference<Object?>?,
-                user: params.getParam(
-                        'user', ParamType.DocumentReference, false, <String>['users'])
-                    as DocumentReference<Object?>?,
-              ),
-            ),
-            FFRoute(
-              name: 'settings',
-              path: 'settings',
-              builder: (BuildContext context, FFParameters params) => const SettingsWidget(),
-            ),
-            FFRoute(
-              name: 'map_display',
-              path: 'mapDisplay',
-              builder: (BuildContext context, FFParameters params) => NavBarPage(
-                initialPage: '',
-                page: MapDisplayWidget(
-                  hyperbook: params.getParam(
-                      'hyperbook',
-                      ParamType.DocumentReference,
-                      false,
-                      <String>['hyperbooks']) as DocumentReference<Object?>?,
-                  hyperbookTitle: params.getParam(
-                      'hyperbookTitle', ParamType.String) as String?,
-                  moderator: params.getParam(
-                      'moderator',
-                      ParamType.DocumentReference,
-                      false,
-                      <String>['users']) as DocumentReference<Object?>?,
-                ),
-              ),
-            ),
-            FFRoute(
-              name: 'hyperbook_edit',
-              path: 'hyperbookEdit',
-              builder: (BuildContext context, FFParameters params) => HyperbookEditWidget(
-                hyperbook: params.getParam(
-                    'hyperbook',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks']) as DocumentReference<Object?>?,
-                hyperbookTitle: params.getParam(
-                    'hyperbookTitle', ParamType.String) as String,
-                hyperbookBlurb: params.getParam(
-                    'hyperbookBlurb', ParamType.String) as String,
-                hyperbookType:
-                    params.getParam('hyperbookType', ParamType.int) as int,
-                requresReaderApproval: params.getParam(
-                    'requresReaderApproval', ParamType.String) as String,
-                requiresWriterApproval: params.getParam(
-                    'requiresWriterApproval', ParamType.String) as String,
-                visibility:
-                    params.getParam('visibility', ParamType.String) as String,
-                startChapter: params.getParam(
-                    'startChapter',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
-                collaboratorPriviledges: params.getParam(
-                    'collaboratorPriviledges', ParamType.String) as String,
-                moderator: params.getParam(
-                    'moderator',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['users']) as DocumentReference<Object?>?,
-              ),
-            ),
-            FFRoute(
-              name: 'tutorial',
-              path: 'tutorial',
-              builder: (BuildContext context, FFParameters params) => const NavBarPage(
-                initialPage: '',
-                page: TutorialWidget(),
-              ),
-            ),
-            FFRoute(
-              name: 'chapterRead',
-              path: 'chapterRead',
-              builder: (BuildContext context, FFParameters params) => ChapterReadWidget(
-                chapter: params.getParam(
-                    'chapter',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
-                title: params.getParam('title', ParamType.String) as String,
-                body: params.getParam('body', ParamType.String) as String,
-                hyperbookTitle: params.getParam(
-                    'hyperbookTitle', ParamType.String) as String,
-                hyperbook: params.getParam(
-                    'hyperbook',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks']) as DocumentReference<Object?>?,
-                chapterState:
-                    params.getParam('chapterState', ParamType.int) as int,
-                chosenColors: params.getParam<Color>(
-                    'chosenColors', ParamType.Color, true) as List<Color>,
-                chapterReaderIndex:
-                    params.getParam('chapterReaderIndex', ParamType.int) as int,
-                readReference: params.getParam(
-                    'readReference',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['users', 'readReferences']) as DocumentReference<Object?>?,
-              ),
-            ),
-            FFRoute(
-              name: 'chapter_display',
-              path: 'chapterDisplay',
-              builder: (BuildContext context, FFParameters params) => ChapterDisplayWidget(
-                hyperbook: params.getParam(
-                    'hyperbook',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks']) as DocumentReference<Object?>?,
-                hyperbookTitle: params.getParam(
-                    'hyperbookTitle', ParamType.String) as String,
-              ),
-            ),
-            FFRoute(
-              name: 'introduction',
-              path: 'introduction',
-              builder: (BuildContext context, FFParameters params) => params.isEmpty
-                  ? const NavBarPage(initialPage: 'introduction')
-                  : const NavBarPage(
-                      initialPage: 'introduction',
-                      page: IntroductionWidget(),
-                    ),
-            ),
-            FFRoute(
-              name: 'backup_hyperbook',
-              path: 'backupHyperbook',
-              builder: (BuildContext context, FFParameters params) => BackupHyperbookWidget(
-                hyperbook: params.getParam(
-                    'hyperbook',
-                    ParamType.DocumentReference,
-                    false,
-                    <String>['hyperbooks']) as DocumentReference<Object?>?,
-                hyperbookTitle: params.getParam(
-                    'hyperbookTitle', ParamType.String) as String,
-              ),
-            ),
-            FFRoute(
-              name: 'hyperbook_display',
-              path: 'hyperbookDisplay',
-              builder: (BuildContext context, FFParameters params) => params.isEmpty
-                  ? const NavBarPage(initialPage: 'hyperbook_display')
-                  : const HyperbookDisplayWidget(),
-            )
-          ].map((FFRoute r) => r.toRoute(appStateNotifier)).toList(),
+          name: 'createAccount',
+          path: 'createAccount',
+          builder: (context, params) => CreateAccountWidget(),
         ),
-      ].map((FFRoute r) => r.toRoute(appStateNotifier)).toList(),
-    );
+        FFRoute(
+          name: 'login',
+          path: 'login',
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'login')
+              : LoginWidget(),
+        ),
+        FFRoute(
+          name: 'editProfile',
+          path: 'editProfile',
+          builder: (context, params) => EditProfileWidget(),
+        ),
+        FFRoute(
+          name: 'profilePage',
+          path: 'profilePage',
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'profilePage')
+              : ProfilePageWidget(),
+        ),
+        FFRoute(
+          name: 'changePassword',
+          path: 'changePassword',
+          builder: (context, params) => ChangePasswordWidget(),
+        ),
+        FFRoute(
+          name: 'registerPage',
+          path: 'registerPage',
+          builder: (context, params) => RegisterPageWidget(),
+        ),
+        FFRoute(
+          name: 'phoneSignIn',
+          path: 'phoneSignIn',
+          builder: (context, params) => PhoneSignInWidget(),
+        ),
+        FFRoute(
+          name: 'verifyPhone',
+          path: 'verifyPhone',
+          builder: (context, params) => VerifyPhoneWidget(),
+        ),
+        FFRoute(
+          name: 'chapterEdit',
+          path: 'chapterEdit',
+          builder: (context, params) => ChapterEditWidget(
+            chapter: params.getParam(
+                'chapter',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+            title: params.getParam('title', ParamType.String) as String?,
+            body: params.getParam('body', ParamType.String) as String?,
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference<Object?>?,
+            user: params.getParam(
+                'user', ParamType.DocumentReference, false, ['users'])
+            as DocumentReference<Object?>?,
+          ),
+        ),
+        FFRoute(
+          name: 'settings',
+          path: 'settings',
+          builder: (context, params) => SettingsWidget(),
+        ),
+        FFRoute(
+          name: 'map_display',
+          path: 'mapDisplay',
+          builder: (context, params) => NavBarPage(
+            initialPage: '',
+            page: MapDisplayWidget(
+              hyperbook: params.getParam(
+                  'hyperbook',
+                  ParamType.DocumentReference,
+                  false,
+                  ['hyperbooks']) as DocumentReference<Object?>?,
+              hyperbookTitle: params.getParam(
+                  'hyperbookTitle', ParamType.String) as String?,
+              moderator: params.getParam(
+                  'moderator',
+                  ParamType.DocumentReference,
+                  false,
+                  ['users']) as DocumentReference<Object?>?,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: 'hyperbook_edit',
+          path: 'hyperbookEdit',
+          builder: (context, params) => HyperbookEditWidget(
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference<Object?>?,
+            hyperbookTitle: params.getParam(
+                'hyperbookTitle', ParamType.String) as String,
+            hyperbookBlurb: params.getParam(
+                'hyperbookBlurb', ParamType.String) as String,
+            hyperbookType:
+            params.getParam('hyperbookType', ParamType.int) as int,
+            requresReaderApproval: params.getParam(
+                'requresReaderApproval', ParamType.String) as String,
+            requiresWriterApproval: params.getParam(
+                'requiresWriterApproval', ParamType.String) as String,
+            visibility:
+            params.getParam('visibility', ParamType.String) as String,
+            startChapter: params.getParam(
+                'startChapter',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+            collaboratorPriviledges: params.getParam(
+                'collaboratorPriviledges', ParamType.String) as String,
+            moderator: params.getParam(
+                'moderator',
+                ParamType.DocumentReference,
+                false,
+                ['users']) as DocumentReference<Object?>?,
+          ),
+        ),
+        FFRoute(
+          name: 'tutorial',
+          path: 'tutorial',
+          builder: (context, params) => NavBarPage(
+            initialPage: '',
+            page: TutorialWidget(),
+          ),
+        ),
+        FFRoute(
+          name: 'chapterRead',
+          path: 'chapterRead',
+          builder: (context, params) => ChapterReadWidget(
+            chapter: params.getParam(
+                'chapter',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+            title: params.getParam('title', ParamType.String) as String,
+            body: params.getParam('body', ParamType.String) as String,
+            hyperbookTitle: params.getParam(
+                'hyperbookTitle', ParamType.String) as String,
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference<Object?>?,
+            chapterState:
+            params.getParam('chapterState', ParamType.int) as int,
+            chosenColors: params.getParam<Color>(
+                'chosenColors', ParamType.Color, true) as List<Color>,
+            chapterReaderIndex:
+            params.getParam('chapterReaderIndex', ParamType.int) as int,
+            readReference: params.getParam(
+                'readReference',
+                ParamType.DocumentReference,
+                false,
+                ['users', 'readReferences']) as DocumentReference<Object?>?,
+          ),
+        ),
+        FFRoute(
+          name: 'chapter_display',
+          path: 'chapterDisplay',
+          builder: (context, params) => ChapterDisplayWidget(
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference<Object?>?,
+            hyperbookTitle: params.getParam(
+                'hyperbookTitle', ParamType.String) as String,
+          ),
+        ),
+        FFRoute(
+          name: 'introduction',
+          path: 'introduction',
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'introduction')
+              : NavBarPage(
+            initialPage: 'introduction',
+            page: IntroductionWidget(),
+          ),
+        ),
+        FFRoute(
+          name: 'backup_hyperbook',
+          path: 'backupHyperbook',
+          builder: (context, params) => BackupHyperbookWidget(
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference<Object?>?,
+            hyperbookTitle: params.getParam(
+                'hyperbookTitle', ParamType.String) as String,
+          ),
+        ),
+        FFRoute(
+          name: 'hyperbook_display',
+          path: 'hyperbookDisplay',
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'hyperbook_display')
+              : HyperbookDisplayWidget(),
+        )
+      ].map((r) => r.toRoute(appStateNotifier)).toList(),
+    ),
+  ].map((r) => r.toRoute(appStateNotifier)).toList(),
+));}
+
 
 extension NavParamExtensions on Map<String, String?> {
   Map<String, String> get withoutNulls => Map.fromEntries(
@@ -379,9 +372,10 @@ extension GoRouterExtensions on GoRouter {
 extension _GoRouterStateExtensions on GoRouterState {
   Map<String, dynamic> get extraMap =>
       extra != null ? extra! as Map<String, dynamic> : {};
+  Map<String, String> get queryParameters => uri.queryParameters;
   Map<String, dynamic> get allParams => <String, dynamic>{}
     ..addAll(pathParameters)
-   //+ ..addAll(queryParameters)
+    ..addAll(queryParameters)
     ..addAll(extraMap);
   TransitionInfo get transitionInfo => extraMap.containsKey(kTransitionInfoKey)
       ? extraMap[kTransitionInfoKey] as TransitionInfo
@@ -483,14 +477,19 @@ class FFRoute {
                   builder: (BuildContext context, _) => builder(context, ffParams),
                 )
               : builder(context, ffParams);
-          final Widget child = appStateNotifier.loading
-              ? Container(
+          print('(N60)${appStateNotifier.loggedIn}');
+          print('(N)');
+          final Widget child = appStateNotifier.loading ?
+          //NavBarPage(initialPage: 'login')
+          appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget()
+          /*Container(
                   color: Colors.transparent,
                   child: Image.asset(
-                    'assets/images/hyperbook1.png',
+                   // 'assets/images/hyperbook1.png',
+                    'assets/images/LifeLogo1.png',
                     fit: BoxFit.fitWidth,
                   ),
-                )
+                ) */
               : PushNotificationsHandler(child: page);
 
           final TransitionInfo transitionInfo = state.transitionInfo;

@@ -315,3 +315,5 @@ Color? _colorFromIntValue(int? val) {
   }
   return Color(val);
 }
+
+final int versionNumber = 62;

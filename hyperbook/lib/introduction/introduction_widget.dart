@@ -42,7 +42,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
     context.watch<FFAppState>();
     print('(M11)');
     return Title(
-        title: 'Intrroduction',
+        title: 'Introduction',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,

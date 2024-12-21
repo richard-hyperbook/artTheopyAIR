@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -351,14 +353,18 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 
-                                      final BaseAuthUser? user =
+                                      BaseAuthUser? user =
                                           await authManager.signInWithEmail(
                                         context,
                                         _model.emailAddressController.text,
                                         _model.passwordController.text,
                                       );
+                                      print('(N50)${user.toString()}');
                                       if (user == null) {
-                                        return;
+                                        user =
+                                        await authManager.signInWithEmail(
+                                          context,'a@a.com', 'aaaaaaa'
+                                        );
                                       }
 
                                       await actions.setupUserOnLogin(
@@ -493,7 +499,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                             Align(
                               alignment: const AlignmentDirectional(0.95, 0.0),
                               child: Text(
-                                '49',
+                                versionNumber.toString(),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(

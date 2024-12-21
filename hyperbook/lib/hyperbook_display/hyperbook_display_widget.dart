@@ -374,7 +374,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                       listViewHyperbooksRecord
                                                           .reference;
                                                 });
-
+                                                print('(N62)$listViewHyperbooksRecord');
                                                 context.pushNamed(
                                                   'hyperbook_edit',
                                                   queryParameters: <String, String?>{

@@ -77,10 +77,12 @@ class _MyAppState extends State<MyApp> {
       () {
         print('(M55)');
         _appStateNotifier.stopShowingSplashImage();
+
         print('(M56)');
       },
     );
     print('(M57)');
+
   }
 
   @override
@@ -102,6 +104,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     print('(M3)');
+
     return MaterialApp.router(
       title: 'hyperbook',
       debugShowCheckedModeBanner: false,
@@ -285,6 +288,13 @@ TODO
 * sort out headings to make sure title is shown
 * correct buttons in editor
 * unexpected null on profile page
+* remember last login
+* version number on login page
+* sort out moderator pull down on Hyperbooks page (show blank if all moderators)
+* Choosing a moderator should make the page refresh
+
+*
+
 
 
 
