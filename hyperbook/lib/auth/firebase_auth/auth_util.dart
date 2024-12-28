@@ -65,3 +65,12 @@ class AuthUserStreamWidget extends StatelessWidget {
         builder: (BuildContext context, _) => builder(context),
       );
 }
+
+List<ReadReferencesRecord> currentReadReferences =[];
+Future<void> setCurrentReadReferences() async {
+  currentReadReferences = await queryReadReferencesRecordOnce(
+    parent: currentUserDocument!.reference,
+    queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord
+        .orderBy('xCoord'),
+  );
+}

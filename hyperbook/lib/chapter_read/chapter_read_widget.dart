@@ -140,7 +140,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   },
                 ),
                 Container(
-                  width: 100.0,
+                  width: 130.0,
                   height: 100.0,
                   constraints: const BoxConstraints(
                     maxWidth: 20.0,
@@ -178,13 +178,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     buttonIcon: const Icon(
                       FFIcons.kprogressOne,
                       size: 30.0,
-                      color: Colors.black,
                     ),
                     hyperbook: widget.hyperbook,
                     readReference: widget.readReference,
                     chapter: widget.chapter,
                     user: currentUserReference,
-                    customIconString: 'V',
+                    customIconString: ' ',
                     tooltipMessage: 'Visited',
                   ),
                 ),
@@ -244,7 +243,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     readReference: widget.readReference,
                     chapter: widget.chapter,
                     user: currentUserReference,
-                    customIconString: '  ',
+                    customIconString: ' ',
                     tooltipMessage: 'Highlighted',
                   ),
                 ),
@@ -259,6 +258,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     buttonIcon: const Icon(
                       FFIcons.kthumbsDown,
                       size: 30.0,
+                      color: Colors.white,
                     ),
                     hyperbook: widget.hyperbook,
                     readReference: widget.readReference,
@@ -268,6 +268,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     tooltipMessage: 'Depreciated',
                   ),
                 ),
+                SizedBox(width: 15),
                 SizedBox(
                   width: 40.0,
                   height: 40.0,
@@ -279,6 +280,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     chapter: widget.chapter,
                     icon: const Icon(
                       FFIcons.kdocNew,
+                      color: Colors.white,
                     ),
                   ),
                 ),

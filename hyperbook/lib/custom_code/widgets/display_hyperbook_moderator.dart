@@ -25,7 +25,7 @@ class _DisplayHyperbookModeratorState extends State<DisplayHyperbookModerator> {
   UsersRecord? moderatorRec;
 
   Future<UsersRecord> populateModerator() async {
-    print('(D211-2)${widget.moderator!.path}');
+    //print('(D211-2)${widget.moderator!.path}');
     return moderatorRec = await UsersRecord.getDocumentOnce(widget.moderator!);
     print('(D211-3)$moderatorRec');
   }
@@ -36,7 +36,7 @@ class _DisplayHyperbookModeratorState extends State<DisplayHyperbookModerator> {
         future: populateModerator(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            print('(D211-4)$snapshot@${widget.moderator}%$moderatorRec>');
+           // print('(D211-4)$snapshot@${widget.moderator}%$moderatorRec>');
             return Text(
               moderatorRec!.displayName,
               style: FlutterFlowTheme.of(context).bodyText1,

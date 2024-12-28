@@ -1,20 +1,51 @@
 # hyperbook
 
-A new Flutter project.
+TODO
+* sort out headings to make sure title is shown
+* unexpected null on profile page
+* remember last login
+* sort out moderator pull down on Hyperbooks page (show blank if all moderators)
+* Choosing a moderator should make the page refresh
+* Store map coords in CONNECTED USERS tables but allow moderators to set default values in CHAPTERS
+    * allow readers to reset their coords to moderator's values
+* <4> Make sure all pages work on different screen sizes
+* Submit to Play and Apple stores
+* <3> Sort out editor
+* Investigate monetization
+* <2> Add request access button on Hyperbook
+* 
 
-## Getting Started
+ENHANCEMENTS
 
-FlutterFlow projects are built to run on the Flutter _stable_ release.
+* work out Whatsapp group emulation
+* Change to hyperbook types with predefined schemes
+* <1> Allow users to add comments by creating new chapters & allow create new chapter
+  when adding link in editor
+* <5> Add return button in chapter read when arrive from other chapter (implies push
+  and pop)
+* Add voting facility with publicly visible results
+* Allow moderator to see readers' and writers' maps
+* Decide whether shapes and sizes of nodes should carry meaning
+* Add notification system on hyperbook changes
+* Add facility in Chapter Edit to insert standard icons in chapters
 
-### Getting started continued:
+CONNECTEDUSER STATUS: Moderator, Reader, Writer (modify only own chapters, add chapters as comments),
+Editor (modify all chapters)
 
-This project is a starting point for a Flutter application.
+HYPERBOOK VISIBILITY: Open, Only to Readers and Writers, Only to Moderator, Only Title and Blurb 
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+1. Discussion Group: Moderator invites writers who can create, edit and delete own
+   chspters, add link to new chapter as comment. Hyperbook hidden.
+2. Collaborative Document: Moderator invites readers and writers who can create,
+   edit all chapters. Hyperbook hidden.
+3. Open Forum: Writers can request to be admitted; they can then create, edit and delete own
+   chspters, add link to new chapter as comment.  Open to all readers. Hyperbook on public list.
+4. Open Document: Open to all readers, only moderator creates content.  Hyperbook on public list.
+5. Commentable Document: Open to all writers who can create, edit and delete chapters, but only as comments to
+   existing chapters. Hyperbook on public list
+6. Available Document: Readers can request to be gain access. Hyperbook on public list.
+7. Closed Document: Moderator invites readers. Hyperbook hidden.
+
+

@@ -1,3 +1,5 @@
+import 'package:hyperbook/backend/backend.dart';
+import 'auth_manager.dart';
 class AuthUserInfo {
   const AuthUserInfo({
     this.uid,
@@ -32,4 +34,8 @@ abstract class BaseAuthUser {
 }
 
 BaseAuthUser? currentUser;
+
+
+
 bool get loggedIn => currentUser?.loggedIn ?? false;
+

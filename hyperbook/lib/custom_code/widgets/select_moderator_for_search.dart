@@ -56,7 +56,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
                       color: const Color(0xFF323B45),
                     ),
               ),
-              Switch(
+             /* Switch(
                   key: ValueKey<int>(_keyValue),
                   value: filterByModerator ??= true,
                   onChanged: (bool newValue) {
@@ -65,7 +65,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
                       FFAppState().filterByModerator = newValue;
                       _keyValue++;
                     });
-                  }),
+                  }),*/
               Expanded(
                 flex: 5,
                 child: DropdownButton<UsersRecord>(

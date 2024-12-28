@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'hyperbook_display_model.dart';
+import 'package:hyperbook/app_state.dart';
 
 export 'hyperbook_display_model.dart';
 
@@ -85,10 +86,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                         child: custom_widgets.Permissions(
                           width: MediaQuery.sizeOf(context).width * 1.0,
                           height: 20.0,
-                          currentColorsIntsFromDatabase: currentUserDocument
-                                  ?.chapterColorsInts
-                                  .toList() ??
-                              <int>[],
+                          currentColorsIntsFromDatabase:
+                              currentUserDocument?.chapterColorsInts.toList() ??
+                                  <int>[],
                         ),
                       ),
                     ),
@@ -101,38 +101,54 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
                           children: <Widget>[
-                            Text(
-                              ' ',
-                              style: FlutterFlowTheme.of(context).bodyMedium,
+/*
+                            SizedBox(
+                              width: 450.0,
+                              height: 20.0,
+                              child: custom_widgets.SelectModeratorForSearch(
+                                width: 450.0,
+                                height: 20.0,
+                                user: currentUserReference,
+                              ),
                             ),
+*/
+
                             FFButtonWidget(
                               onPressed: () async {
-                                final bool confirmDialogResponse = await showDialog<
-                                        bool>(
-                                      context: context,
-                                      builder: (BuildContext alertDialogContext) {
-                                        return AlertDialog(
-                                          title: const Text('Create new hyperbook?'),
-                                          content: const Text(' '),
-                                          actions: <Widget>[
-                                            TextButton(
-                                              onPressed: () => Navigator.pop(
-                                                  alertDialogContext, false),
-                                              child: const Text('Cancel'),
-                                            ),
-                                            TextButton(
-                                              onPressed: () => Navigator.pop(
-                                                  alertDialogContext, true),
-                                              child: const Text('Confirm'),
-                                            ),
-                                          ],
-                                        );
-                                      },
-                                    ) ??
-                                    false;
+                                final bool confirmDialogResponse =
+                                    await showDialog<bool>(
+                                          context: context,
+                                          builder: (BuildContext
+                                              alertDialogContext) {
+                                            return AlertDialog(
+                                              title: const Text(
+                                                  'Create new hyperbook?'),
+                                              content: const Text(' '),
+                                              actions: <Widget>[
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                          alertDialogContext,
+                                                          false),
+                                                  child: const Text('Cancel'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(
+                                                          alertDialogContext,
+                                                          true),
+                                                  child: const Text('Confirm'),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        ) ??
+                                        false;
                                 if (confirmDialogResponse) {
-                                  final DocumentReference<Object?> hyperbooksRecordReference =
+                                  final DocumentReference<Object?>
+                                      hyperbooksRecordReference =
                                       HyperbooksRecord.collection.doc();
                                   await hyperbooksRecordReference
                                       .set(createHyperbooksRecordData(
@@ -162,7 +178,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     isModerator: true,
                                   ));
 
-                                  final DocumentReference<Object?> chaptersRecordReference =
+                                  final DocumentReference<Object?>
+                                      chaptersRecordReference =
                                       ChaptersRecord.createDoc(
                                           _model.createdHyperbook!.reference);
                                   await chaptersRecordReference
@@ -205,8 +222,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 height: 50.0,
                                 padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
-                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding:
+                                    const EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
                                 color: FlutterFlowTheme.of(context).primary,
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
@@ -223,19 +241,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-                            Text(
-                              ' ',
-                              style: FlutterFlowTheme.of(context).bodyMedium,
-                            ),
-                            SizedBox(
-                              width: 450.0,
-                              height: 20.0,
-                              child: custom_widgets.SelectModeratorForSearch(
-                                width: 450.0,
-                                height: 20.0,
-                                user: currentUserReference,
-                              ),
-                            ),
                           ],
                         ),
                       ),
@@ -247,10 +252,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                         child: StreamBuilder<List<HyperbooksRecord>>(
                           stream: queryHyperbooksRecord(
                             queryBuilder: (Query<Object?> hyperbooksRecord) =>
-                                hyperbooksRecord.orderBy('moderator'),
+                                hyperbooksRecord.orderBy('title'),
                             limit: 100,
                           ),
-                          builder: (BuildContext context, AsyncSnapshot<List<HyperbooksRecord>> snapshot) {
+                          builder: (BuildContext context,
+                              AsyncSnapshot<List<HyperbooksRecord>> snapshot) {
                             // Customize what your widget looks like when it's loading.
                             if (!snapshot.hasData) {
                               return Center(
@@ -269,354 +275,290 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               padding: EdgeInsets.zero,
                               shrinkWrap: true,
                               itemCount: listViewHyperbooksRecordList.length,
-                              itemBuilder: (BuildContext context, int listViewIndex) {
-                                final HyperbooksRecord listViewHyperbooksRecord =
+                              itemBuilder:
+                                  (BuildContext context, int listViewIndex) {
+                                final HyperbooksRecord
+                                    listViewHyperbooksRecord =
                                     listViewHyperbooksRecordList[listViewIndex];
-                                return Material(
-                                  color: Colors.transparent,
-                                  elevation: 5.0,
-                                  child: Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 1.0,
-                                    height: 110.0,
-                                    decoration: BoxDecoration(
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryBackground,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          blurRadius: 4.0,
-                                          color: Color(0x33000000),
-                                          offset: Offset(0.0, 2.0),
-                                        )
-                                      ],
-                                      border: Border.all(
-                                        width: 2.0,
+                     print('(N231)${currentUserDocument}%%%${currentReadReferences}£££${listViewHyperbooksRecord}');
+                                if (isHyperbookVisible(
+                                    currentUserDocument,
+                                    currentReadReferences,
+                                    listViewHyperbooksRecord)) {
+                                  return Material(
+                                    color: Colors.transparent,
+                                    elevation: 5.0,
+                                    child: Container(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          1.0,
+                                      height: 110.0,
+                                      decoration: BoxDecoration(
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            blurRadius: 4.0,
+                                            color: Color(0x33000000),
+                                            offset: Offset(0.0, 2.0),
+                                          )
+                                        ],
+                                        border: Border.all(
+                                          width: 2.0,
+                                        ),
                                       ),
-                                    ),
-                                    child: Column(
-                                      children: <Widget>[
-                                        Row(
-                                          children: <Widget>[
-                                            Text(
-                                              'Title: ',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium,
-                                            ),
-                                            Text(
-                                              listViewHyperbooksRecord.title,
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium,
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          children: <Widget>[
-                                            Text(
-                                              'Blurb: ',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium,
-                                            ),
-                                            Text(
-                                              listViewHyperbooksRecord.blurb,
-                                              maxLines: 4,
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium,
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          children: <Widget>[
-                                            Text(
-                                              'Moderator: ',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium,
-                                            ),
-                                            SizedBox(
-                                              width: MediaQuery.sizeOf(context)
-                                                      .width *
-                                                  0.7,
-                                              height: 20.0,
-                                              child: custom_widgets
-                                                  .DisplayHyperbookModerator(
+                                      child: Column(
+                                        children: <Widget>[
+                                          Row(
+                                            children: <Widget>[
+                                              Text(
+                                                'Title: ',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium,
+                                              ),
+                                              Text(
+                                                listViewHyperbooksRecord.title,
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium,
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: <Widget>[
+                                              Text(
+                                                'Blurb: ',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium,
+                                              ),
+                                              Text(
+                                                listViewHyperbooksRecord.blurb,
+                                                maxLines: 4,
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium,
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: <Widget>[
+                                              Text(
+                                                'Moderator: ',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium,
+                                              ),
+                                              SizedBox(
                                                 width:
                                                     MediaQuery.sizeOf(context)
                                                             .width *
                                                         0.7,
                                                 height: 20.0,
-                                                moderator:
-                                                    listViewHyperbooksRecord
-                                                        .moderator,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Row(
-                                          children: <Widget>[
-                                            FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 30.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                FFIcons.kcog1,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
-                                              ),
-                                              onPressed: () async {
-                                                FFAppState().update(() {
-                                                  FFAppState()
-                                                          .currentHyperbook =
-                                                      listViewHyperbooksRecord
-                                                          .reference;
-                                                });
-                                                print('(N62)$listViewHyperbooksRecord');
-                                                context.pushNamed(
-                                                  'hyperbook_edit',
-                                                  queryParameters: <String, String?>{
-                                                    'hyperbook': serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'hyperbookTitle':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .title,
-                                                      ParamType.String,
-                                                    ),
-                                                    'hyperbookBlurb':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .blurb,
-                                                      ParamType.String,
-                                                    ),
-                                                    'hyperbookType':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .type,
-                                                      ParamType.int,
-                                                    ),
-                                                    'requresReaderApproval':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .requiresReaderApproval,
-                                                      ParamType.String,
-                                                    ),
-                                                    'visibility':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .visibility,
-                                                      ParamType.String,
-                                                    ),
-                                                    'startChapter':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .startChapter,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'collaboratorPriviledges':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .collabratorPriviledges,
-                                                      ParamType.String,
-                                                    ),
-                                                    'requiresWriterApproval':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .requiresWriterApproval,
-                                                      ParamType.String,
-                                                    ),
-                                                    'moderator': serializeParam(
+                                                child: custom_widgets
+                                                    .DisplayHyperbookModerator(
+                                                  width:
+                                                      MediaQuery.sizeOf(context)
+                                                              .width *
+                                                          0.7,
+                                                  height: 20.0,
+                                                  moderator:
                                                       listViewHyperbooksRecord
                                                           .moderator,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                            ),
-                                            FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 0.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                FFIcons.kshare,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
+                                                ),
                                               ),
-                                              onPressed: () async {
-                                                FFAppState().update(() {
-                                                  FFAppState()
-                                                          .currentHyperbook =
-                                                      listViewHyperbooksRecord
-                                                          .reference;
-                                                });
+                                            ],
+                                          ),
+                                          Row(
+                                            children: <Widget>[
+                                              FlutterFlowIconButton(
+                                                borderColor: Colors.transparent,
+                                                borderRadius: 30.0,
+                                                borderWidth: 1.0,
+                                                buttonSize: 40.0,
+                                                icon: const Icon(
+                                                  FFIcons.kcog1,
+                                                  color: Color(0xD5000000),
+                                                  size: 30.0,
+                                                ),
+                                                onPressed: () async {
+                                                  FFAppState().update(() {
+                                                    FFAppState()
+                                                            .currentHyperbook =
+                                                        listViewHyperbooksRecord
+                                                            .reference;
+                                                  });
+                                                  print(
+                                                      '(N62)$listViewHyperbooksRecord');
+                                                  context.pushNamed(
+                                                    'hyperbook_edit',
+                                                    queryParameters:
+                                                        <String, String?>{
+                                                      'hyperbook':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .reference,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                      'hyperbookTitle':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .title,
+                                                        ParamType.String,
+                                                      ),
+                                                      'hyperbookBlurb':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .blurb,
+                                                        ParamType.String,
+                                                      ),
+                                                      'hyperbookType':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .type,
+                                                        ParamType.int,
+                                                      ),
+                                                      'requresReaderApproval':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .requiresReaderApproval,
+                                                        ParamType.String,
+                                                      ),
+                                                      'visibility':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .visibility,
+                                                        ParamType.String,
+                                                      ),
+                                                      'startChapter':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .startChapter,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                      'collaboratorPriviledges':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .collabratorPriviledges,
+                                                        ParamType.String,
+                                                      ),
+                                                      'requiresWriterApproval':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .requiresWriterApproval,
+                                                        ParamType.String,
+                                                      ),
+                                                      'moderator':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .moderator,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
+                                                },
+                                              ),
+                                              FlutterFlowIconButton(
+                                                borderColor: Colors.transparent,
+                                                borderRadius: 0.0,
+                                                borderWidth: 1.0,
+                                                buttonSize: 40.0,
+                                                icon: const Icon(
+                                                  FFIcons.kshare,
+                                                  color: Color(0xD5000000),
+                                                  size: 30.0,
+                                                ),
+                                                onPressed: () async {
+                                                  FFAppState().update(() {
+                                                    FFAppState()
+                                                            .currentHyperbook =
+                                                        listViewHyperbooksRecord
+                                                            .reference;
+                                                  });
 
-                                                context.pushNamed(
-                                                  'map_display',
-                                                  queryParameters: <String, String?>{
-                                                    'hyperbook': serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'hyperbookTitle':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .title,
-                                                      ParamType.String,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                            ),
-                                            FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 0.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                FFIcons.kclipboard,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
+                                                  context.pushNamed(
+                                                    'map_display',
+                                                    queryParameters:
+                                                        <String, String?>{
+                                                      'hyperbook':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .reference,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                      'hyperbookTitle':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .title,
+                                                        ParamType.String,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
+                                                },
                                               ),
-                                              onPressed: () async {
-                                                FFAppState().update(() {
-                                                  FFAppState()
-                                                          .currentHyperbook =
-                                                      listViewHyperbooksRecord
-                                                          .reference;
-                                                });
+                                              FlutterFlowIconButton(
+                                                borderColor: Colors.transparent,
+                                                borderRadius: 0.0,
+                                                borderWidth: 1.0,
+                                                buttonSize: 40.0,
+                                                icon: const Icon(
+                                                  FFIcons.kclipboard,
+                                                  color: Color(0xD5000000),
+                                                  size: 30.0,
+                                                ),
+                                                onPressed: () async {
+                                                  FFAppState().update(() {
+                                                    FFAppState()
+                                                            .currentHyperbook =
+                                                        listViewHyperbooksRecord
+                                                            .reference;
+                                                  });
 
-                                                context.pushNamed(
-                                                  'chapter_display',
-                                                  queryParameters: <String, String?>{
-                                                    'hyperbook': serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'hyperbookTitle':
-                                                        serializeParam(
-                                                      listViewHyperbooksRecord
-                                                          .title,
-                                                      ParamType.String,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                            ),
-                                            FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 0.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                Icons.delete,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
+                                                  context.pushNamed(
+                                                    'chapter_display',
+                                                    queryParameters:
+                                                        <String, String?>{
+                                                      'hyperbook':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .reference,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                      'hyperbookTitle':
+                                                          serializeParam(
+                                                        listViewHyperbooksRecord
+                                                            .title,
+                                                        ParamType.String,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
+                                                },
                                               ),
-                                              onPressed: () async {
-                                                final bool confirmDialogResponse =
-                                                    await showDialog<bool>(
-                                                          context: context,
-                                                          builder:
-                                                              (BuildContext alertDialogContext) {
-                                                            return AlertDialog(
-                                                              title: const Text(
-                                                                  'Delete Hyperbook?'),
-                                                              actions: <Widget>[
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          false),
-                                                                  child: const Text(
-                                                                      'Cancel'),
-                                                                ),
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          true),
-                                                                  child: const Text(
-                                                                      'Confirm'),
-                                                                ),
-                                                              ],
-                                                            );
-                                                          },
-                                                        ) ??
-                                                        false;
-                                                if (confirmDialogResponse) {
-                                                  await listViewHyperbooksRecord
-                                                      .reference
-                                                      .delete();
-                                                }
-                                              },
-                                            ),
-                                            FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 0.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                FFIcons.kbookReader,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
-                                              ),
-                                              onPressed: () async {
-                                                bool confirmDialogResponse =
-                                                    await showDialog<bool>(
-                                                          context: context,
-                                                          builder:
-                                                              (BuildContext alertDialogContext) {
-                                                            return AlertDialog(
-                                                              title: const Text(
-                                                                  'Request Read or Write Approval?'),
-                                                              content: const Text(
-                                                                  'Request moderator to approve access'),
-                                                              actions: <Widget>[
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          false),
-                                                                  child: const Text(
-                                                                      'Write'),
-                                                                ),
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          true),
-                                                                  child: const Text(
-                                                                      'Read'),
-                                                                ),
-                                                              ],
-                                                            );
-                                                          },
-                                                        ) ??
-                                                        false;
-                                                if (confirmDialogResponse) {
-                                                  confirmDialogResponse =
+                                              FlutterFlowIconButton(
+                                                borderColor: Colors.transparent,
+                                                borderRadius: 0.0,
+                                                borderWidth: 1.0,
+                                                buttonSize: 40.0,
+                                                icon: const Icon(
+                                                  Icons.delete,
+                                                  color: Color(0xD5000000),
+                                                  size: 30.0,
+                                                ),
+                                                onPressed: () async {
+                                                  final bool
+                                                      confirmDialogResponse =
                                                       await showDialog<bool>(
                                                             context: context,
-                                                            builder:
-                                                                (BuildContext alertDialogContext) {
+                                                            builder: (BuildContext
+                                                                alertDialogContext) {
                                                               return AlertDialog(
                                                                 title: const Text(
-                                                                    'Request Read Approval'),
+                                                                    'Delete Hyperbook?'),
                                                                 actions: <Widget>[
                                                                   TextButton(
                                                                     onPressed: () =>
@@ -640,46 +582,33 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           ) ??
                                                           false;
                                                   if (confirmDialogResponse) {
-                                                    await ConnectedUsersRecord
-                                                            .createDoc(
-                                                                listViewHyperbooksRecord
-                                                                    .reference)
-                                                        .set(
-                                                            createConnectedUsersRecordData(
-                                                      user:
-                                                          currentUserReference,
-                                                      status:
-                                                          'Requesting Reader',
-                                                      displayName:
-                                                          currentUserDisplayName,
-                                                    ));
-                                                    triggerPushNotification(
-                                                      notificationTitle:
-                                                          'Read request for Hyperbook: ${listViewHyperbooksRecord.title}',
-                                                      notificationText:
-                                                          'from: $currentUserDisplayName',
-                                                      notificationSound:
-                                                          'default',
-                                                      userRefs: <DocumentReference<Object?>>[
-                                                        listViewHyperbooksRecord
-                                                            .moderator!
-                                                      ],
-                                                      initialPageName:
-                                                          'hyperbook_display',
-                                                      parameterData:{},
-                                                    );
+                                                    await listViewHyperbooksRecord
+                                                        .reference
+                                                        .delete();
                                                   }
-                                                } else {
-                                                  confirmDialogResponse =
+                                                },
+                                              ),
+                                              FlutterFlowIconButton(
+                                                borderColor: Colors.transparent,
+                                                borderRadius: 0.0,
+                                                borderWidth: 1.0,
+                                                buttonSize: 40.0,
+                                                icon: const Icon(
+                                                  FFIcons.kbookReader,
+                                                  color: Color(0xD5000000),
+                                                  size: 30.0,
+                                                ),
+                                                onPressed: () async {
+                                                  bool confirmDialogResponse =
                                                       await showDialog<bool>(
                                                             context: context,
-                                                            builder:
-                                                                (BuildContext alertDialogContext) {
+                                                            builder: (BuildContext
+                                                                alertDialogContext) {
                                                               return AlertDialog(
                                                                 title: const Text(
-                                                                    'Requsest Write approval'),
-                                                                content:
-                                                                    const Text('?'),
+                                                                    'Request Read or Write Approval?'),
+                                                                content: const Text(
+                                                                    'Request moderator to approve access'),
                                                                 actions: <Widget>[
                                                                   TextButton(
                                                                     onPressed: () =>
@@ -687,7 +616,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                             alertDialogContext,
                                                                             false),
                                                                     child: const Text(
-                                                                        'Cancel'),
+                                                                        'Write'),
                                                                   ),
                                                                   TextButton(
                                                                     onPressed: () =>
@@ -695,7 +624,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                             alertDialogContext,
                                                                             true),
                                                                     child: const Text(
-                                                                        'Confirm'),
+                                                                        'Read'),
                                                                   ),
                                                                 ],
                                                               );
@@ -703,44 +632,140 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           ) ??
                                                           false;
                                                   if (confirmDialogResponse) {
-                                                    await ConnectedUsersRecord
-                                                            .createDoc(
-                                                                listViewHyperbooksRecord
-                                                                    .reference)
-                                                        .set(
-                                                            createConnectedUsersRecordData(
-                                                      user:
-                                                          currentUserReference,
-                                                      status:
-                                                          'Requesting Writer',
-                                                      displayName:
-                                                          currentUserDisplayName,
-                                                    ));
-                                                    triggerPushNotification(
-                                                      notificationTitle:
-                                                          'Write request for Hyperbook: ${listViewHyperbooksRecord.title}',
-                                                      notificationText:
-                                                          'from: $currentUserDisplayName',
-                                                      notificationSound:
-                                                          'default',
-                                                      userRefs: <DocumentReference<Object?>>[
-                                                        listViewHyperbooksRecord
-                                                            .moderator!
-                                                      ],
-                                                      initialPageName:
-                                                          'hyperbook_display',
-                                                      parameterData: {},
-                                                    );
+                                                    confirmDialogResponse =
+                                                        await showDialog<bool>(
+                                                              context: context,
+                                                              builder: (BuildContext
+                                                                  alertDialogContext) {
+                                                                return AlertDialog(
+                                                                  title: const Text(
+                                                                      'Request Read Approval'),
+                                                                  actions: <Widget>[
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          false),
+                                                                      child: const Text(
+                                                                          'Cancel'),
+                                                                    ),
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          true),
+                                                                      child: const Text(
+                                                                          'Confirm'),
+                                                                    ),
+                                                                  ],
+                                                                );
+                                                              },
+                                                            ) ??
+                                                            false;
+                                                    if (confirmDialogResponse) {
+                                                      await ConnectedUsersRecord
+                                                              .createDoc(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference)
+                                                          .set(
+                                                              createConnectedUsersRecordData(
+                                                        user:
+                                                            currentUserReference,
+                                                        status:
+                                                            'Requesting Reader',
+                                                        displayName:
+                                                            currentUserDisplayName,
+                                                      ));
+                                                      triggerPushNotification(
+                                                        notificationTitle:
+                                                            'Read request for Hyperbook: ${listViewHyperbooksRecord.title}',
+                                                        notificationText:
+                                                            'from: $currentUserDisplayName',
+                                                        notificationSound:
+                                                            'default',
+                                                        userRefs: <DocumentReference<
+                                                            Object?>>[
+                                                          listViewHyperbooksRecord
+                                                              .moderator!
+                                                        ],
+                                                        initialPageName:
+                                                            'hyperbook_display',
+                                                        parameterData: {},
+                                                      );
+                                                    }
+                                                  } else {
+                                                    confirmDialogResponse =
+                                                        await showDialog<bool>(
+                                                              context: context,
+                                                              builder: (BuildContext
+                                                                  alertDialogContext) {
+                                                                return AlertDialog(
+                                                                  title: const Text(
+                                                                      'Requsest Write approval'),
+                                                                  content:
+                                                                      const Text(
+                                                                          '?'),
+                                                                  actions: <Widget>[
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          false),
+                                                                      child: const Text(
+                                                                          'Cancel'),
+                                                                    ),
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          alertDialogContext,
+                                                                          true),
+                                                                      child: const Text(
+                                                                          'Confirm'),
+                                                                    ),
+                                                                  ],
+                                                                );
+                                                              },
+                                                            ) ??
+                                                            false;
+                                                    if (confirmDialogResponse) {
+                                                      await ConnectedUsersRecord
+                                                              .createDoc(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference)
+                                                          .set(
+                                                              createConnectedUsersRecordData(
+                                                        user:
+                                                            currentUserReference,
+                                                        status:
+                                                            'Requesting Writer',
+                                                        displayName:
+                                                            currentUserDisplayName,
+                                                      ));
+                                                      triggerPushNotification(
+                                                        notificationTitle:
+                                                            'Write request for Hyperbook: ${listViewHyperbooksRecord.title}',
+                                                        notificationText:
+                                                            'from: $currentUserDisplayName',
+                                                        notificationSound:
+                                                            'default',
+                                                        userRefs: <DocumentReference<
+                                                            Object?>>[
+                                                          listViewHyperbooksRecord
+                                                              .moderator!
+                                                        ],
+                                                        initialPageName:
+                                                            'hyperbook_display',
+                                                        parameterData: {},
+                                                      );
+                                                    }
                                                   }
-                                                }
-                                              },
-                                            ),
-                                          ],
-                                        ),
-                                      ],
+                                                },
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                );
+                                  );
+                                } else {
+                                  return Text('XXX');
+                                }
                               },
                             );
                           },
@@ -757,7 +782,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     isEqualTo: FFAppState().chosenModerator),
                             limit: 100,
                           ),
-                          builder: (BuildContext context, AsyncSnapshot<List<HyperbooksRecord>> snapshot) {
+                          builder: (BuildContext context,
+                              AsyncSnapshot<List<HyperbooksRecord>> snapshot) {
                             // Customize what your widget looks like when it's loading.
                             if (!snapshot.hasData) {
                               return Center(
@@ -776,8 +802,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               padding: EdgeInsets.zero,
                               shrinkWrap: true,
                               itemCount: listViewHyperbooksRecordList.length,
-                              itemBuilder: (BuildContext context, int listViewIndex) {
-                                final HyperbooksRecord listViewHyperbooksRecord =
+                              itemBuilder:
+                                  (BuildContext context, int listViewIndex) {
+                                final HyperbooksRecord
+                                    listViewHyperbooksRecord =
                                     listViewHyperbooksRecordList[listViewIndex];
                                 return Material(
                                   color: Colors.transparent,
@@ -879,7 +907,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
                                                 context.pushNamed(
                                                   'hyperbook_edit',
-                                                  queryParameters: <String, String?>{
+                                                  queryParameters:
+                                                      <String, String?>{
                                                     'hyperbook': serializeParam(
                                                       listViewHyperbooksRecord
                                                           .reference,
@@ -940,7 +969,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
                                                 context.pushNamed(
                                                   'map_display',
-                                                  queryParameters: <String, String?>{
+                                                  queryParameters:
+                                                      <String, String?>{
                                                     'hyperbook': serializeParam(
                                                       listViewHyperbooksRecord
                                                           .reference,
@@ -977,7 +1007,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
                                                 context.pushNamed(
                                                   'chapter_display',
-                                                  queryParameters: <String, String?>{
+                                                  queryParameters:
+                                                      <String, String?>{
                                                     'hyperbook': serializeParam(
                                                       listViewHyperbooksRecord
                                                           .reference,
@@ -1005,11 +1036,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                 size: 30.0,
                                               ),
                                               onPressed: () async {
-                                                final bool confirmDialogResponse =
+                                                final bool
+                                                    confirmDialogResponse =
                                                     await showDialog<bool>(
                                                           context: context,
-                                                          builder:
-                                                              (BuildContext alertDialogContext) {
+                                                          builder: (BuildContext
+                                                              alertDialogContext) {
                                                             return AlertDialog(
                                                               title: const Text(
                                                                   'Delete Hyperbook?'),

@@ -192,7 +192,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbookTitle', ParamType.String) as String,
             hyperbookBlurb: params.getParam(
                 'hyperbookBlurb', ParamType.String) as String,
-            hyperbookType:
+            hyperbookTypeNumber:
             params.getParam('hyperbookType', ParamType.int) as int,
             requresReaderApproval: params.getParam(
                 'requresReaderApproval', ParamType.String) as String,

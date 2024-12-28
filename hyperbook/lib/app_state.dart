@@ -4,8 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
-class FFAppState extends ChangeNotifier {
+final int versionNumber = 63;
 
+class FFAppState extends ChangeNotifier {
   factory FFAppState() {
     return _instance;
   }
@@ -156,11 +157,11 @@ class FFAppState extends ChangeNotifier {
     int index,
     Color Function(Color) updateFn,
   ) {
-    _chaptersReadStateColors[index] =
-        updateFn(_chaptersReadStateColors[index]);
+    _chaptersReadStateColors[index] = updateFn(_chaptersReadStateColors[index]);
   }
 
-  List<DocumentReference> _chaptersReadReferences = <DocumentReference<Object?>>[];
+  List<DocumentReference> _chaptersReadReferences =
+      <DocumentReference<Object?>>[];
   List<DocumentReference> get chaptersReadReferences => _chaptersReadReferences;
   set chaptersReadReferences(List<DocumentReference> value) {
     _chaptersReadReferences = value;
@@ -189,6 +190,12 @@ class FFAppState extends ChangeNotifier {
   DocumentReference? get chosenModerator => _chosenModerator;
   set chosenModerator(DocumentReference? value) {
     _chosenModerator = value;
+  }
+
+  HyperbookType? _chosenHyperbookType;
+  HyperbookType? get chosenHyperbookType => _chosenHyperbookType;
+  set chosenHyperbookType(HyperbookType? value) {
+    _chosenHyperbookType = value;
   }
 
   DocumentReference? _currentChapter;
@@ -316,4 +323,118 @@ Color? _colorFromIntValue(int? val) {
   return Color(val);
 }
 
-final int versionNumber = 62;
+/*
+
+
+CONNECTEDUSER STATUS: Moderator, Reader, Writer (modify only own chapters, add chapters as comments),
+Editor (modify all chapters)
+
+HYPERBOOK VISIBILITY: Open, Only to Readers and Writers, Only to Moderator, Only Title and Blurb
+
+1. Discussion Group: Moderator invites writers who can create, edit and delete own
+   chspters, add link to new chapter as comment. Hyperbook hidden.
+2. Collaborative Document: Moderator invites readers and writers who can create,
+   edit all chapters. Hyperbook hidden.
+3. Open Forum: Writers can request to be admitted; they can then create, edit and delete own
+   chspters, add link to new chapter as comment.  Open to all readers. Hyperbook on public list.
+
+4. Open for comments: Open to all writers who can create, edit and delete chapters, but only as comments to
+   existing chapters. Hyperbook on public list
+5. Frozen Document: Readers can request to gain access. Hyperbook on public list.
+6. Closed Document: Moderator invites readers. Hyperbook hidden.
+
+*/
+
+enum HyperbookVisibiliy {
+  visibleToAll,
+  visibleToReadersAndWriters,
+  VisibleOnlyToModerator,
+  TitleAndBlurbVisible
+}
+
+class HyperbookType {
+  HyperbookType(
+    this.typeNumber,
+    this.name,
+    this.hyperbookVisibleToAll,
+    this.hyperbookVisibleToReaders,
+    this.hyperbookVisibleToWriters,
+    this.requestButtonsVisibleToAll,
+    this.writersCanEditOwnChapters,
+    this.writerCanEditAllChapters,
+    this.moderatorMustInviteReaders,
+    this.moderatorMustInviteWriters,
+    this.readersCanRequest,
+    this.writersCanRequest,
+  );
+  int typeNumber = 0; //1
+  String name = ''; //2
+  bool hyperbookVisibleToAll = false; //3
+  bool hyperbookVisibleToReaders = false; //4
+  bool hyperbookVisibleToWriters = false; //5
+  bool requestButtonsVisibleToAll = false; //6
+  bool writersCanEditOwnChapters = false; //7
+  bool writerCanEditAllChapters = false; //8
+  bool moderatorMustInviteReaders = false; //9
+  bool moderatorMustInviteWriters = false; //10
+  bool readersCanRequest = false; //11
+  bool writersCanRequest = false; //12
+}
+
+const kHItypeNumber = 0;
+const kHIname = 1;
+const kHIhyperbookVisibleToAll = 2;
+const kHIhyperbookVisibleToReaders = 3;
+const kHIhyperbookVisibleToWriters = 4;
+const kHIrequestButtonsVisibleToAll = 5;
+const kHIwritersCanEditOwnChapters = 6;
+const kHIwriterCanEditAllChapters = 7;
+const kHImoderatorMustInviteReaders = 8;
+const kHImoderatorMustInviteWriters = 9;
+const kHIreadersCanRequest = 10;
+const kHIwritersCanRequest = 11;
+
+const bool _t = true;
+const bool _f = false;
+
+final List<HyperbookType> hyperbookTypes = [
+  //             1 2                         3  4  5  6  7  8  9 10 11 12
+  HyperbookType(0, '', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f),
+  HyperbookType(1, 'Discussion Group', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f),
+  HyperbookType(
+      2, 'Collaborative Document', _f, _t, _t, _f, _t, _t, _t, _t, _f, _f),
+  HyperbookType(3, 'Open_forum', _t, _t, _t, _t, _t, _f, _f, _t, _f, _t),
+  HyperbookType(4, 'Open_for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f),
+  HyperbookType(5, 'Frozen Document', _t, _t, _t, _f, _f, _f, _f, _f, _f, _f),
+  HyperbookType(6, 'Closed Document', _f, _t, _t, _f, _f, _f, _t, _f, _f, _f),
+];
+
+bool isHyperbookVisible(UsersRecord? user,
+    List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
+  if(user == null) return true;
+  if(readreferences == null) return true;
+  if(hyperbook == null) return true;
+  HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
+  if (hyperbookType.hyperbookVisibleToAll) return true;
+  if (hyperbook.moderator == user.reference) return true;
+  bool found = false;
+  for (var readReference in readreferences) {
+    if (hyperbook.reference == readReference.hyperbook) {
+      if (hyperbookType.hyperbookVisibleToReaders) {
+        if (user.reference == readReference.canRead) {
+          found = true;
+          break;
+        }
+        if (hyperbookType.hyperbookVisibleToWriters) {
+          if ((user.reference == readReference.canWrite) ||
+              ((user.reference == readReference.canComment))) {
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  if (found) return true;
+  return false;
+}

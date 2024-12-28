@@ -17,54 +17,31 @@ class CustomIcons {
   static const String _kFontFam = 'CustomIcons';
   static const String? _kFontPkg = null;
 
-  static const IconData book_1 =
-      IconData(0xe800, fontFamily: _kFontFam);
+  static const IconData book_1 = IconData(0xe800, fontFamily: _kFontFam);
   static const IconData remove_red_eye =
       IconData(0xe801, fontFamily: _kFontFam);
-  static const IconData trash =
-      IconData(0xe802, fontFamily: _kFontFam);
-  static const IconData edit_1 =
-      IconData(0xe803, fontFamily: _kFontFam);
-  static const IconData local_see =
-      IconData(0xe804, fontFamily: _kFontFam);
-  static const IconData doc_new =
-      IconData(0xe805, fontFamily: _kFontFam);
-  static const IconData share =
-      IconData(0xe806, fontFamily: _kFontFam);
-  static const IconData eye_2 =
-      IconData(0xe807, fontFamily: _kFontFam);
-  static const IconData thumbs_up =
-      IconData(0xe86d, fontFamily: _kFontFam);
-  static const IconData thumbs_down =
-      IconData(0xe86e, fontFamily: _kFontFam);
-  static const IconData highlight =
-      IconData(0xe897, fontFamily: _kFontFam);
-  static const IconData heart =
-      IconData(0xf004, fontFamily: _kFontFam);
-  static const IconData book =
-      IconData(0xf02d, fontFamily: _kFontFam);
-  static const IconData edit =
-      IconData(0xf044, fontFamily: _kFontFam);
-  static const IconData eye =
-      IconData(0xf06e, fontFamily: _kFontFam);
-  static const IconData eye_slash =
-      IconData(0xf070, fontFamily: _kFontFam);
-  static const IconData share_alt =
-      IconData(0xf1e0, fontFamily: _kFontFam);
-  static const IconData trash_alt =
-      IconData(0xf2ed, fontFamily: _kFontFam);
-  static const IconData eye_closed =
-      IconData(0xf366, fontFamily: _kFontFam);
-  static const IconData eye_1 =
-      IconData(0xf3a8, fontFamily: _kFontFam);
-  static const IconData book_open =
-      IconData(0xf518, fontFamily: _kFontFam);
-  static const IconData spread =
-      IconData(0xf527, fontFamily: _kFontFam);
-  static const IconData highlighter =
-      IconData(0xf591, fontFamily: _kFontFam);
-  static const IconData book_reader =
-      IconData(0xf5da, fontFamily: _kFontFam);
+  static const IconData trash = IconData(0xe802, fontFamily: _kFontFam);
+  static const IconData edit_1 = IconData(0xe803, fontFamily: _kFontFam);
+  static const IconData local_see = IconData(0xe804, fontFamily: _kFontFam);
+  static const IconData doc_new = IconData(0xe805, fontFamily: _kFontFam);
+  static const IconData share = IconData(0xe806, fontFamily: _kFontFam);
+  static const IconData eye_2 = IconData(0xe807, fontFamily: _kFontFam);
+  static const IconData thumbs_up = IconData(0xe86d, fontFamily: _kFontFam);
+  static const IconData thumbs_down = IconData(0xe86e, fontFamily: _kFontFam);
+  static const IconData highlight = IconData(0xe897, fontFamily: _kFontFam);
+  static const IconData heart = IconData(0xf004, fontFamily: _kFontFam);
+  static const IconData book = IconData(0xf02d, fontFamily: _kFontFam);
+  static const IconData edit = IconData(0xf044, fontFamily: _kFontFam);
+  static const IconData eye = IconData(0xf06e, fontFamily: _kFontFam);
+  static const IconData eye_slash = IconData(0xf070, fontFamily: _kFontFam);
+  static const IconData share_alt = IconData(0xf1e0, fontFamily: _kFontFam);
+  static const IconData trash_alt = IconData(0xf2ed, fontFamily: _kFontFam);
+  static const IconData eye_closed = IconData(0xf366, fontFamily: _kFontFam);
+  static const IconData eye_1 = IconData(0xf3a8, fontFamily: _kFontFam);
+  static const IconData book_open = IconData(0xf518, fontFamily: _kFontFam);
+  static const IconData spread = IconData(0xf527, fontFamily: _kFontFam);
+  static const IconData highlighter = IconData(0xf591, fontFamily: _kFontFam);
+  static const IconData book_reader = IconData(0xf5da, fontFamily: _kFontFam);
 
   static const Map<String, IconData> iconMap = <String, IconData>{
     'book_1': book_1,
@@ -139,20 +116,25 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
     print(
         '(D230-11)${FFAppState().currentChapterStateIndex}£${FFAppState().chosenColors}');
     Widget icon = widget.buttonIcon!;
-    if ((widget.customIconString != null) && (widget.customIconString! != '')) {
+    if ((widget.customIconString != null) &&
+        (widget.customIconString! != '') &&
+        (widget.customIconString! != ' ')) {
+      print('(N71)${0}');
       icon = Icon(
         CustomIcons.iconMap[widget.customIconString!],
         size: iconSize,
         color: iconColor,
       );
     }
+    print('(N70)${icon}¤${widget.buttonIcon}!${widget.customIconString}');
     return Tooltip(
         message: widget.tooltipMessage,
         child: FlutterFlowIconButton(
-            fillColor: FFAppState().chosenColors[widget.newState!],
-            borderRadius: 20,
-            borderWidth: 1,
-            buttonSize: 40,
+                fillColor: FFAppState().chosenColors[widget.newState!],
+                borderRadius: 20,
+                borderWidth: 1,
+                buttonSize: 40,
+            //color: Colors.amber, //FFAppState().chosenColors[widget.newState!],
             icon: icon,
             onPressed: () async {
               print(
@@ -173,12 +155,13 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
                   return AlertDialog(
                     backgroundColor:
                         FFAppState().chosenColors[widget.newState!],
-                    title: Text('Chapter state now = ${kChapterStateList[widget.newState!]}'),
+                    title: Text(
+                        'Chapter state now = ${kChapterStateList[widget.newState!]}'),
                     actions: <Widget>[
                       TextButton(
                         onPressed: () => Navigator.pop(alertDialogContext),
-                        child:
-                            const Text('OK', style: TextStyle(color: Colors.black)),
+                        child: const Text('OK',
+                            style: TextStyle(color: Colors.black)),
                       ),
                     ],
                   );
@@ -203,7 +186,8 @@ Future<void> changeChapterState(
   print('(D231)$newState?$chapter£$ifExistNoChange+$ifReadNewChapter');
   bool isNewState = false;
   if (readReference != null) {
-    final Map<String, dynamic> readReferencesUpdateData = createReadReferencesRecordData(
+    final Map<String, dynamic> readReferencesUpdateData =
+        createReadReferencesRecordData(
       readStateIndex: newState,
     );
     print('(D232-1)');
@@ -226,7 +210,8 @@ Future<void> changeChapterState(
     if ((readReferenceList == null) || (readReferenceList.isEmpty)) {
       print('(D235)');
 
-      final Map<String, dynamic> readReferencesCreateData = createReadReferencesRecordData(
+      final Map<String, dynamic> readReferencesCreateData =
+          createReadReferencesRecordData(
         chapter: chapter,
         readStateIndex: newState,
         hyperbook: hyperbook,
@@ -237,7 +222,8 @@ Future<void> changeChapterState(
       isNewState = true;
       print('(D237)');
     } else {
-      final Map<String, dynamic> readReferencesUpdateData = createReadReferencesRecordData(
+      final Map<String, dynamic> readReferencesUpdateData =
+          createReadReferencesRecordData(
         readStateIndex: newState,
       );
       print('(D238)$newState');

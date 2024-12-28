@@ -22,7 +22,7 @@ class HyperbookEditModel extends FlutterFlowModel {
   // State field(s) for ChoiceChipsCollaborator widget.
   String? choiceChipsCollaboratorValue;
   FormFieldController<List<String>>? choiceChipsCollaboratorValueController;
-
+  int? choiceHyperbookTypeNumber;
   /// Initialization and disposal methods.
 
   @override

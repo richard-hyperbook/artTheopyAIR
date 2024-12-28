@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/random_data_util.dart' as random_data;
 import 'chapter_display_model.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 
 export 'chapter_display_model.dart';
 
@@ -46,6 +47,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
 
     super.dispose();
   }
+
+  List<ChaptersRecord> listViewChaptersRecordList = [];
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +161,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       stream: queryChaptersRecord(
                         parent: FFAppState().currentHyperbook,
                       ),
-                      builder: (BuildContext context, AsyncSnapshot<List<ChaptersRecord>> snapshot) {
+                      builder: (BuildContext context,
+                          AsyncSnapshot<List<ChaptersRecord>> snapshot) {
                         // Customize what your widget looks like when it's loading.
                         if (!snapshot.hasData) {
                           return Center(
@@ -171,13 +175,14 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                             ),
                           );
                         }
-                        final List<ChaptersRecord> listViewChaptersRecordList =
+                        /*final List<ChaptersRecord>*/ listViewChaptersRecordList =
                             snapshot.data!;
                         return ListView.builder(
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
                           itemCount: listViewChaptersRecordList.length,
-                          itemBuilder: (BuildContext context, int listViewIndex) {
+                          itemBuilder:
+                              (BuildContext context, int listViewIndex) {
                             final ChaptersRecord listViewChaptersRecord =
                                 listViewChaptersRecordList[listViewIndex];
                             return Material(
@@ -189,12 +194,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context)
                                       .secondaryBackground,
-                                  boxShadow:
-                                    [BoxShadow(
+                                  boxShadow: [
+                                    BoxShadow(
                                       blurRadius: 4.0,
                                       color: Color(0x33000000),
                                       offset: Offset(0.0, 2.0),
-                                    )],
+                                    )
+                                  ],
                                   border: Border.all(
                                     width: 2.0,
                                   ),
@@ -259,8 +265,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             ),
                                           ),
                                           Align(
-                                            alignment: const AlignmentDirectional(
-                                                0.0, -0.05),
+                                            alignment:
+                                                const AlignmentDirectional(
+                                                    0.0, -0.05),
                                             child: FlutterFlowIconButton(
                                               borderColor: Colors.transparent,
                                               borderRadius: 30.0,
@@ -280,7 +287,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
 
                                                 context.pushNamed(
                                                   'chapterEdit',
-                                                  queryParameters: <String, String?>{
+                                                  queryParameters:
+                                                      <String, String?>{
                                                     'chapter': serializeParam(
                                                       listViewChaptersRecord
                                                           .reference,
@@ -344,12 +352,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               final bool confirmDialogResponse =
                                                   await showDialog<bool>(
                                                         context: context,
-                                                        builder:
-                                                            (BuildContext alertDialogContext) {
+                                                        builder: (BuildContext
+                                                            alertDialogContext) {
                                                           return AlertDialog(
                                                             title: const Text(
                                                                 'Delete chapter?'),
-                                                            content: const Text(' '),
+                                                            content:
+                                                                const Text(' '),
                                                             actions: <Widget>[
                                                               TextButton(
                                                                 onPressed: () =>
@@ -389,6 +398,50 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                           },
                         );
                       },
+                    ),
+                    FFButtonWidget(
+                      onPressed: () async {
+                        for (var chapter in listViewChaptersRecordList) {
+                          final Map<String, dynamic> readReferenceCreateData =
+                              createReadReferencesRecordData(
+                            chapter: chapter.reference,
+                            hyperbook: widget.hyperbook,
+                            readStateIndex: 1,
+                            canRead: false,
+                            canWrite: false,
+                            canComment: false,
+                            xCoord: chapter.xCoord,
+                            yCoord: chapter.yCoord,
+                          );
+
+                          await ReadReferencesRecord.createDoc(
+                                  currentUserReference!)
+                              .set(readReferenceCreateData);
+                          print('(N210)${readReferenceCreateData}');
+                        }
+                      },
+                      text: 'Add fields',
+                      options: FFButtonOptions(
+                        width: 90.0,
+                        height: 40.0,
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            0.0, 0.0, 0.0, 0.0),
+                        iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                            0.0, 0.0, 0.0, 0.0),
+                        color: Colors.white,
+                        textStyle:
+                            FlutterFlowTheme.of(context).bodySmall.override(
+                                  fontFamily: 'Lexend Deca',
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  fontSize: 14.0,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                        elevation: 2.0,
+                        borderSide: const BorderSide(
+                          color: Colors.transparent,
+                        ),
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                     ),
                   ],
                 ),

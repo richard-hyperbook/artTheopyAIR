@@ -375,6 +375,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             .toList(),
                                       );
 
+                                      await setCurrentReadReferences();
+                                      print('(N230)${currentReadReferences}');
                                       context.goNamedAuth(
                                           'hyperbook_display', context.mounted);
                                     },

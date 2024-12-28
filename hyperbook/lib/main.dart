@@ -16,8 +16,6 @@ import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
 
-
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
@@ -54,8 +52,10 @@ class _MyAppState extends State<MyApp> {
   late AppStateNotifier _appStateNotifier;
   late GoRouter _router;
 
-  final StreamSubscription<UsersRecord?> authUserSub = authenticatedUserStream.listen((_) {});
-  final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub = fcmTokenUserStream.listen((_) {});
+  final StreamSubscription<UsersRecord?> authUserSub =
+      authenticatedUserStream.listen((_) {});
+  final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub =
+      fcmTokenUserStream.listen((_) {});
 
   @override
   void initState() {
@@ -82,7 +82,6 @@ class _MyAppState extends State<MyApp> {
       },
     );
     print('(M57)');
-
   }
 
   @override
@@ -284,16 +283,7 @@ class _NavBarPageState extends State<NavBarPage> {
   }
 }
 /*
-TODO
-* sort out headings to make sure title is shown
-* correct buttons in editor
-* unexpected null on profile page
-* remember last login
-* version number on login page
-* sort out moderator pull down on Hyperbooks page (show blank if all moderators)
-* Choosing a moderator should make the page refresh
 
-*
 
 
 

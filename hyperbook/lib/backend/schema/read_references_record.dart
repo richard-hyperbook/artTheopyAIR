@@ -29,12 +29,42 @@ class ReadReferencesRecord extends FirestoreRecord {
   DocumentReference? get hyperbook => _hyperbook;
   bool hasHyperbook() => _hyperbook != null;
 
+  // "canRead" field.
+  bool? _canRead;
+  bool get canRead => _canRead ?? false;
+  bool hasCanRead() => _canRead != null;
+
+  // "canWrite" field.
+  bool? _canWrite;
+  bool get canWrite => _canWrite ?? false;
+  bool hasCanWrite() => _canWrite != null;
+
+  // "canComment" field.
+  bool? _canComment;
+  bool get canComment => _canComment ?? false;
+  bool hasCanComment() => _canComment != null;
+
+  // "xCoord" field.
+  double? _xCoord;
+  double get xCoord => _xCoord ?? 0.0;
+  bool hasXCoord() => _xCoord != null;
+
+  // "yCoord" field.
+  double? _yCoord;
+  double get yCoord => _yCoord ?? 0.0;
+  bool hasYCoord() => _yCoord != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
     _chapter = snapshotData['chapter'] as DocumentReference?;
     _readStateIndex = castToType<int>(snapshotData['readStateIndex']);
     _hyperbook = snapshotData['hyperbook'] as DocumentReference?;
+    _canRead = castToType<bool>(snapshotData['canRead']);
+    _canWrite = castToType<bool>(snapshotData['canWrite']);
+    _canComment = castToType<bool>(snapshotData['canComment']);
+    _xCoord = castToType<double>(snapshotData['xCoord']);
+    _yCoord = castToType<double>(snapshotData['yCoord']);
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -80,12 +110,22 @@ Map<String, dynamic> createReadReferencesRecordData({
   DocumentReference? chapter,
   int? readStateIndex,
   DocumentReference? hyperbook,
+  bool? canRead,
+  bool? canWrite,
+  bool? canComment,
+  double? xCoord,
+  double? yCoord,
 }) {
   final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'chapter': chapter,
       'readStateIndex': readStateIndex,
       'hyperbook': hyperbook,
+  'canRead' : canRead,
+  'canWrite' : canWrite,
+  'canComment': canComment,
+  'xCoord': xCoord,
+  'yCoord': yCoord,
     }.withoutNulls,
   );
 
@@ -100,7 +140,12 @@ class ReadReferencesRecordDocumentEquality
   bool equals(ReadReferencesRecord? e1, ReadReferencesRecord? e2) {
     return e1?.chapter == e2?.chapter &&
         e1?.readStateIndex == e2?.readStateIndex &&
-        e1?.hyperbook == e2?.hyperbook;
+        e1?.hyperbook == e2?.hyperbook &&
+        e1?.canRead == e2?.canRead &&
+        e1?.canWrite == e2?.canWrite &&
+        e1?.canComment == e2?.canComment &&
+        e1?.xCoord == e2?.xCoord &&
+        e1?.yCoord == e2?.yCoord;
   }
 
   @override
