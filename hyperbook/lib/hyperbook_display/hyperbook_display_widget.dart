@@ -13,6 +13,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'hyperbook_display_model.dart';
 import 'package:hyperbook/app_state.dart';
+import '/app_state.dart';
 
 export 'hyperbook_display_model.dart';
 
@@ -280,7 +281,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 final HyperbooksRecord
                                     listViewHyperbooksRecord =
                                     listViewHyperbooksRecordList[listViewIndex];
-                     print('(N231)${currentUserDocument}%%%${currentReadReferences}£££${listViewHyperbooksRecord}');
+                                print(
+                                    '(N231)${currentUserDocument}%%%${currentReadReferences}£££${listViewHyperbooksRecord}');
+                                bool iAmModerator =
+                                (listViewHyperbooksRecord.moderator ==
+                                    currentUserReference);
                                 if (isHyperbookVisible(
                                     currentUserDocument,
                                     currentReadReferences,
@@ -371,6 +376,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                           ),
                                           Row(
                                             children: <Widget>[
+                                              !iAmModerator ? Container() :
                                               FlutterFlowIconButton(
                                                 borderColor: Colors.transparent,
                                                 borderRadius: 30.0,
@@ -539,6 +545,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                   );
                                                 },
                                               ),
+                                              !iAmModerator ? Container() :
                                               FlutterFlowIconButton(
                                                 borderColor: Colors.transparent,
                                                 borderRadius: 0.0,
@@ -588,6 +595,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                   }
                                                 },
                                               ),
+                                              iAmModerator ? Container() :
                                               FlutterFlowIconButton(
                                                 borderColor: Colors.transparent,
                                                 borderRadius: 0.0,
@@ -661,34 +669,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                             ) ??
                                                             false;
                                                     if (confirmDialogResponse) {
-                                                      await ConnectedUsersRecord
-                                                              .createDoc(
-                                                                  listViewHyperbooksRecord
-                                                                      .reference)
-                                                          .set(
-                                                              createConnectedUsersRecordData(
-                                                        user:
-                                                            currentUserReference,
-                                                        status:
-                                                            'Requesting Reader',
-                                                        displayName:
-                                                            currentUserDisplayName,
-                                                      ));
-                                                      triggerPushNotification(
-                                                        notificationTitle:
-                                                            'Read request for Hyperbook: ${listViewHyperbooksRecord.title}',
-                                                        notificationText:
-                                                            'from: $currentUserDisplayName',
-                                                        notificationSound:
-                                                            'default',
-                                                        userRefs: <DocumentReference<
-                                                            Object?>>[
-                                                          listViewHyperbooksRecord
-                                                              .moderator!
-                                                        ],
-                                                        initialPageName:
-                                                            'hyperbook_display',
-                                                        parameterData: {},
+                                                      await updateConnectedUsers(
+                                                        listViewHyperbooksRecord
+                                                            .reference,
+                                                        true,
                                                       );
                                                     }
                                                   } else {
@@ -724,34 +708,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                             ) ??
                                                             false;
                                                     if (confirmDialogResponse) {
-                                                      await ConnectedUsersRecord
-                                                              .createDoc(
-                                                                  listViewHyperbooksRecord
-                                                                      .reference)
-                                                          .set(
-                                                              createConnectedUsersRecordData(
-                                                        user:
-                                                            currentUserReference,
-                                                        status:
-                                                            'Requesting Writer',
-                                                        displayName:
-                                                            currentUserDisplayName,
-                                                      ));
-                                                      triggerPushNotification(
-                                                        notificationTitle:
-                                                            'Write request for Hyperbook: ${listViewHyperbooksRecord.title}',
-                                                        notificationText:
-                                                            'from: $currentUserDisplayName',
-                                                        notificationSound:
-                                                            'default',
-                                                        userRefs: <DocumentReference<
-                                                            Object?>>[
-                                                          listViewHyperbooksRecord
-                                                              .moderator!
-                                                        ],
-                                                        initialPageName:
-                                                            'hyperbook_display',
-                                                        parameterData: {},
+                                                      await updateConnectedUsers(
+                                                        listViewHyperbooksRecord
+                                                            .reference,
+                                                        false,
                                                       );
                                                     }
                                                   }
@@ -764,7 +724,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     ),
                                   );
                                 } else {
-                                  return Text('XXX');
+                                  return Text(listViewHyperbooksRecord.title);
                                 }
                               },
                             );
@@ -807,6 +767,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 final HyperbooksRecord
                                     listViewHyperbooksRecord =
                                     listViewHyperbooksRecordList[listViewIndex];
+
                                 return Material(
                                   color: Colors.transparent,
                                   elevation: 5.0,

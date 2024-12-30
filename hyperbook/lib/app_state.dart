@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/backend/push_notifications/push_notifications_util.dart';
 
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
-final int versionNumber = 63;
+final int versionNumber = 64;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -411,9 +413,9 @@ final List<HyperbookType> hyperbookTypes = [
 
 bool isHyperbookVisible(UsersRecord? user,
     List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
-  if(user == null) return true;
-  if(readreferences == null) return true;
-  if(hyperbook == null) return true;
+  if (user == null) return true;
+  if (readreferences == null) return true;
+  if (hyperbook == null) return true;
   HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
   if (hyperbookType.hyperbookVisibleToAll) return true;
   if (hyperbook.moderator == user.reference) return true;
@@ -438,3 +440,135 @@ bool isHyperbookVisible(UsersRecord? user,
   if (found) return true;
   return false;
 }
+
+Future<void>? updateReadReferences(
+  DocumentReference hyperbookReference,
+  List<ChaptersRecord> chapters,
+  bool isRequestingReader, // if false the isRequestingWriter
+) async {
+  print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
+  for (var chapter in chapters) {
+    print('(N261)${hyperbookReference}¤${chapter.reference}');
+    List<ReadReferencesRecord> readReferences =
+        await queryReadReferencesRecordOnce(
+      parent: currentUserReference,
+      queryBuilder: (Query<Object?> ReadReferencesRecord) =>
+          ReadReferencesRecord.where('chapter', isEqualTo: chapter.reference),
+    );
+    final Map<String, dynamic> readReferenceCreateData =
+        createReadReferencesRecordData(
+      chapter: chapter.reference,
+      hyperbook: hyperbookReference,
+      readStateIndex: 1,
+      canRead: true,
+      canWrite: !isRequestingReader,
+      canComment: !isRequestingReader,
+      xCoord: chapter.xCoord,
+      yCoord: chapter.yCoord,
+    );
+    print('(N262)${readReferences}¤${readReferenceCreateData}');
+    if (readReferences.length == 0) {
+      await ReadReferencesRecord.createDoc(currentUserReference!)
+          .set(readReferenceCreateData);
+      print('(N213)${readReferenceCreateData}');
+    } else {
+      DocumentReference firstReadReference = readReferences[0].reference;
+      await firstReadReference.update(readReferenceCreateData);
+      print('(N214)${readReferenceCreateData}');
+    }
+  }
+}
+
+Future<void> updateConnectedUsers(
+  DocumentReference hyperbookReference,
+  bool isRequestingReader, // if false the isRequestingWriter
+) async {
+  String status = 'Requesting Writer';
+  if (isRequestingReader) status = 'Requesting Reader';
+  final Map<String, dynamic> connectedUsersCreateData =
+      createConnectedUsersRecordData(
+    user: currentUserReference,
+    status: status,
+    displayName: currentUserDisplayName,
+  );
+  List<ConnectedUsersRecord> connectedUsers =
+      await queryConnectedUsersRecordOnce(
+    parent: hyperbookReference,
+    queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+        ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
+  );
+
+  if (connectedUsers.length == 0) {
+    await ConnectedUsersRecord.createDoc(hyperbookReference)
+        .set(connectedUsersCreateData);
+    print('(N273)${connectedUsersCreateData}');
+  } else {
+    if (connectedUsers[0].status == 'Reader') {
+      connectedUsersCreateData['status'] = 'Reader - Requesting Writer';
+    }
+    DocumentReference firstConnectedUser = connectedUsers[0].reference;
+    await firstConnectedUser.update(connectedUsersCreateData);
+    print('(N274)${connectedUsersCreateData}');
+  }
+/*
+triggerPushNotification(
+notificationTitle:
+'Write request for Hyperbook: ${hyperbookReference}',
+notificationText:
+'from: $currentUserDisplayName',
+notificationSound:
+'default',
+userRefs: <DocumentReference<
+Object?>>[
+currentUser
+],
+initialPageName:
+'hyperbook_display',
+parameterData: {},
+);
+*/
+}
+
+/*
+
+ await ConnectedUsersRecord
+                                                              .createDoc(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference)
+                                                          .set(
+                                                              createConnectedUsersRecordData(
+                                                        user:
+                                                            currentUserReference,
+                                                        status:
+                                                            'Requesting Reader',
+                                                        displayName:
+                                                            currentUserDisplayName,
+                                                      ));
+                                                       triggerPushNotification(
+                                                        notificationTitle:
+                                                            'Read request for Hyperbook: ${listViewHyperbooksRecord.title}',
+                                                        notificationText:
+                                                            'from: $currentUserDisplayName',
+                                                        notificationSound:
+                                                            'default',
+                                                        userRefs: <DocumentReference<
+                                                            Object?>>[
+                                                          listViewHyperbooksRecord
+                                                              .moderator!
+                                                        ],
+                                                        initialPageName:
+                                                            'hyperbook_display',
+                                                        parameterData: {},
+                                                      );
+TODO
+* sort out headings to make sure title is shown
+* correct buttons in editor
+* unexpected null on profile page
+* remember last login
+* version number on login page
+* sort out moderator pull down on Hyperbooks page (show blank if all moderators)
+* Choosing a moderator should make the page refresh
+
+*
+
+*/

@@ -399,50 +399,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                         );
                       },
                     ),
-                    FFButtonWidget(
-                      onPressed: () async {
-                        for (var chapter in listViewChaptersRecordList) {
-                          final Map<String, dynamic> readReferenceCreateData =
-                              createReadReferencesRecordData(
-                            chapter: chapter.reference,
-                            hyperbook: widget.hyperbook,
-                            readStateIndex: 1,
-                            canRead: false,
-                            canWrite: false,
-                            canComment: false,
-                            xCoord: chapter.xCoord,
-                            yCoord: chapter.yCoord,
-                          );
 
-                          await ReadReferencesRecord.createDoc(
-                                  currentUserReference!)
-                              .set(readReferenceCreateData);
-                          print('(N210)${readReferenceCreateData}');
-                        }
-                      },
-                      text: 'Add fields',
-                      options: FFButtonOptions(
-                        width: 90.0,
-                        height: 40.0,
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                            0.0, 0.0, 0.0, 0.0),
-                        iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                            0.0, 0.0, 0.0, 0.0),
-                        color: Colors.white,
-                        textStyle:
-                            FlutterFlowTheme.of(context).bodySmall.override(
-                                  fontFamily: 'Lexend Deca',
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.normal,
-                                ),
-                        elevation: 2.0,
-                        borderSide: const BorderSide(
-                          color: Colors.transparent,
-                        ),
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                    ),
                   ],
                 ),
               ),

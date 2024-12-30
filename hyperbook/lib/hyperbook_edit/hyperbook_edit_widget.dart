@@ -60,7 +60,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     _model.blurbController ??=
         TextEditingController(text: widget.hyperbookBlurb);
     _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
-    FFAppState().chosenHyperbookType = hyperbookTypes[widget.hyperbookTypeNumber!];
+    FFAppState().chosenHyperbookType =
+        hyperbookTypes[widget.hyperbookTypeNumber!];
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -70,7 +71,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
     super.dispose();
   }
-
 
   Widget showHyperbookTypeDropdown() {
     print('(N351)&$_model');
@@ -84,9 +84,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               Text(
                 'Hyperbook type: ',
                 style: FlutterFlowTheme.of(context).bodyText2.override(
-                  fontFamily: 'Rubik',
-                  color: const Color(0xFF323B45),
-                ),
+                      fontFamily: 'Rubik',
+                      color: const Color(0xFF323B45),
+                    ),
               ),
               Expanded(
                 flex: 5,
@@ -97,8 +97,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     value: hyperbookTypes[_model.choiceHyperbookTypeNumber!],
                     hint: const Text('Please select hyperbook type'),
 
-                    items: hyperbookTypes
-                        .map<DropdownMenuItem<HyperbookType>>((HyperbookType item) {
+                    items: hyperbookTypes.map<DropdownMenuItem<HyperbookType>>(
+                        (HyperbookType item) {
                       return DropdownMenuItem<HyperbookType>(
                         value: item,
                         child: Text(
@@ -130,8 +130,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             ])));
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -162,8 +160,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 child: Column(
                   children: <Widget>[
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          20.0, 16.0, 20.0, 0.0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
@@ -215,8 +213,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 ),
                                 filled: true,
                                 fillColor: FlutterFlowTheme.of(context).white,
-                                contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 24.0, 0.0, 24.0),
+                                contentPadding:
+                                    const EdgeInsetsDirectional.fromSTEB(
+                                        16.0, 24.0, 0.0, 24.0),
                               ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -232,8 +231,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          20.0, 16.0, 20.0, 0.0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
@@ -285,8 +284,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 ),
                                 filled: true,
                                 fillColor: FlutterFlowTheme.of(context).white,
-                                contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 24.0, 0.0, 24.0),
+                                contentPadding:
+                                    const EdgeInsetsDirectional.fromSTEB(
+                                        16.0, 24.0, 0.0, 24.0),
                               ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
@@ -301,21 +301,17 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ],
                       ),
                     ),
-
                     Padding(
                       padding: const EdgeInsets.all(15.0),
                       child: SizedBox(
                         width: 450.0,
                         height: 20.0,
-                        child: showHyperbookTypeDropdown(
-                        ),
+                        child: showHyperbookTypeDropdown(),
                       ),
                     ),
-
-
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(20.0, 12.0, 20.0, 16.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          20.0, 12.0, 20.0, 16.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -337,7 +333,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   .titleSmall
                                   .override(
                                     fontFamily: 'Rubik',
-                                    color: FlutterFlowTheme.of(context).secondary,
+                                    color:
+                                        FlutterFlowTheme.of(context).secondary,
                                     fontSize: 18.0,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -365,7 +362,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                     blurb: _model.blurbController.text,
                                     moderator: currentUserReference,
                                     type: _model.choiceHyperbookTypeNumber,
-
                                   ));
                               context.pop();
                             },
@@ -449,16 +445,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: 500.0,
                         decoration: BoxDecoration(
-                          color: FlutterFlowTheme.of(context).secondaryBackground,
+                          color:
+                              FlutterFlowTheme.of(context).secondaryBackground,
                         ),
                         child: SingleChildScrollView(
                           child: Column(
                             children: <Widget>[
                               Align(
-                                alignment: const AlignmentDirectional(0.05, 0.0),
+                                alignment:
+                                    const AlignmentDirectional(0.05, 0.0),
                                 child: Text(
                                   'Readers and Writers',
-                                  style: FlutterFlowTheme.of(context).bodyMedium,
+                                  style:
+                                      FlutterFlowTheme.of(context).bodyMedium,
                                 ),
                               ),
                               Container(
@@ -468,15 +467,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   color: FlutterFlowTheme.of(context)
                                       .secondaryBackground,
                                 ),
-                                child: FutureBuilder<List<ConnectedUsersRecord>>(
+                                child:
+                                    FutureBuilder<List<ConnectedUsersRecord>>(
                                   future: queryConnectedUsersRecordOnce(
                                     parent: widget.hyperbook,
-                                    queryBuilder: (Query<Object?> connectedUsersRecord) =>
-                                        connectedUsersRecord
-                                            .orderBy('display_name'),
+                                    queryBuilder:
+                                        (Query<Object?> connectedUsersRecord) =>
+                                            connectedUsersRecord
+                                                .orderBy('display_name'),
                                     limit: 100,
                                   ),
-                                  builder: (BuildContext context, AsyncSnapshot<List<ConnectedUsersRecord>> snapshot) {
+                                  builder: (BuildContext context,
+                                      AsyncSnapshot<List<ConnectedUsersRecord>>
+                                          snapshot) {
                                     // Customize what your widget looks like when it's loading.
                                     if (!snapshot.hasData) {
                                       return Center(
@@ -496,9 +499,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                     return ListView.builder(
                                       padding: EdgeInsets.zero,
                                       itemCount:
-                                          listViewConnectedUsersRecordList.length,
-                                      itemBuilder: (BuildContext context, int listViewIndex) {
-                                        final ConnectedUsersRecord listViewConnectedUsersRecord =
+                                          listViewConnectedUsersRecordList
+                                              .length,
+                                      itemBuilder: (BuildContext context,
+                                          int listViewIndex) {
+                                        final ConnectedUsersRecord
+                                            listViewConnectedUsersRecord =
                                             listViewConnectedUsersRecordList[
                                                 listViewIndex];
                                         return Material(
@@ -508,8 +514,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                             width: 100.0,
                                             height: 30.0,
                                             decoration: BoxDecoration(
-                                              color: FlutterFlowTheme.of(context)
-                                                  .secondaryBackground,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryBackground,
                                               border: Border.all(
                                                 color:
                                                     FlutterFlowTheme.of(context)
@@ -521,13 +528,15 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                               splashColor: Colors.transparent,
                                               focusColor: Colors.transparent,
                                               hoverColor: Colors.transparent,
-                                              highlightColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
                                               onTap: () async {
-                                                final bool confirmDialogResponse =
+                                                final bool
+                                                    confirmDialogResponse =
                                                     await showDialog<bool>(
                                                           context: context,
-                                                          builder:
-                                                              (BuildContext alertDialogContext) {
+                                                          builder: (BuildContext
+                                                              alertDialogContext) {
                                                             return AlertDialog(
                                                               title: const Text(
                                                                   'Approve request?'),
@@ -554,17 +563,41 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                         ) ??
                                                         false;
                                                 if (confirmDialogResponse) {
+                                                  String status = 'Reader';
+                                                  if ((listViewConnectedUsersRecord
+                                                              .status ==
+                                                          'Requesting Writer') ||
+                                                      (listViewConnectedUsersRecord
+                                                              .status ==
+                                                          'Reader - Requesting Writer')) {
+                                                    status = 'Writer';
+                                                  }
                                                   await listViewConnectedUsersRecord
                                                       .reference
                                                       .update(
                                                           createConnectedUsersRecordData(
-                                                    status:
-                                                        listViewConnectedUsersRecord
-                                                                    .status ==
-                                                                'Requesting Reader'
-                                                            ? 'Reader'
-                                                            : 'Collaborator',
+                                                    status: status,
                                                   ));
+                                                  bool isRequestingReader =
+                                                      (listViewConnectedUsersRecord
+                                                              .status ==
+                                                          'Requesting Reader');
+                                                  await listViewConnectedUsersRecord
+                                                      .reference
+                                                      .update(createConnectedUsersRecordData(
+                                                          status:
+                                                              isRequestingReader
+                                                                  ? 'Reader'
+                                                                  : 'Writer'));
+                                                  List<ChaptersRecord>
+                                                      chapters =
+                                                      await queryChaptersRecordOnce(
+                                                          parent:
+                                                              widget.hyperbook);
+                                                  await updateReadReferences(
+                                                      widget.hyperbook!,
+                                                      chapters,
+                                                      isRequestingReader);
                                                 }
                                               },
                                               child: Text(
