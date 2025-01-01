@@ -232,6 +232,7 @@ Future<void> changeChapterState(
         finalState = newState;
       } else {
         if (readReferenceList.isNotEmpty) {
+        //  print('(N99)${0}');
           finalState = readReferenceList[0].readStateIndex;
         }
       }

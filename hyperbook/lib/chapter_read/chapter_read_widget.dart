@@ -89,18 +89,6 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
                automaticallyImplyLeading: false,
-/*
-              leading: Builder(
-                builder: (BuildContext context) {
-                  return IconButton(
-                    icon: const Icon(Icons.arrow_left),
-                    onPressed: () { Navigator.pop(context); },
-                    tooltip: 'Return',
-                  );
-                },
-              ),
-*/
-
               title: AutoSizeText(
                 'Hyperbook: ${widget.hyperbookTitle}'.maybeHandleOverflow(
                   maxChars: 45,

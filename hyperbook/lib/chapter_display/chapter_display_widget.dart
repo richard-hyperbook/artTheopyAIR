@@ -8,7 +8,7 @@ import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/random_data_util.dart' as random_data;
+
 import 'chapter_display_model.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 
@@ -118,44 +118,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Text(
-                            ' ',
-                            style: FlutterFlowTheme.of(context).headlineMedium,
-                          ),
-                          Align(
-                            alignment: const AlignmentDirectional(0.0, 0.0),
-                            child: FlutterFlowIconButton(
-                              borderColor: Colors.transparent,
-                              borderRadius: 0.0,
-                              borderWidth: 1.0,
-                              buttonSize: 40.0,
-                              icon: const Icon(
-                                FFIcons.kdocNew,
-                                color: Color(0xD5000000),
-                                size: 30.0,
-                              ),
-                              onPressed: () async {
-                                await ChaptersRecord.createDoc(
-                                        FFAppState().currentHyperbook!)
-                                    .set(createChaptersRecordData(
-                                  title: 'Unknown',
-                                  body: '',
-                                  author: currentUserReference,
-                                  xCoord: random_data.randomDouble(10.0, 500.0),
-                                  yCoord:
-                                      random_data.randomDouble(10.0, 1000.0),
-                                  chapterSymbol: ' ',
-                                  awaitingApproval: false,
-                                  isStartChapter: false,
-                                ));
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
+
                     ),
                     StreamBuilder<List<ChaptersRecord>>(
                       stream: queryChaptersRecord(
@@ -283,6 +246,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                   FFAppState().currentChapter =
                                                       listViewChaptersRecord
                                                           .reference;
+                                                });
+                                                FFAppState().update(() {
+                                                  FFAppState().currentChapterTitle =
+                                                      listViewChaptersRecord
+                                                          .title;
                                                 });
 
                                                 context.pushNamed(

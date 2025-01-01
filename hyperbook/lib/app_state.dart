@@ -6,7 +6,7 @@ import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
-final int versionNumber = 64;
+final int versionNumber = 65;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -79,6 +79,7 @@ class FFAppState extends ChangeNotifier {
   String get currentChapterTitle => _currentChapterTitle;
   set currentChapterTitle(String value) {
     _currentChapterTitle = value;
+    notifyListeners();
   }
 
   String _currentBody = '';

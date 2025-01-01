@@ -12,6 +12,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 import 'button_change_chapter_state.dart';
 import 'permissions.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 
 class DisplayChapterHtml extends StatefulWidget {
   const DisplayChapterHtml({
@@ -35,6 +37,8 @@ class DisplayChapterHtml extends StatefulWidget {
   _DisplayChapterHtmlState createState() => _DisplayChapterHtmlState();
 }
 
+final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
 class MyWidgetFactory extends WidgetFactory with WebViewFactory {
   // optional: override getter to configure how WebViews are built
   @override
@@ -43,7 +47,8 @@ class MyWidgetFactory extends WidgetFactory with WebViewFactory {
   String? get webViewUserAgent => 'My app';
 }
 
-const String _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
+const String _chars =
+    'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
 Random _rnd = Random();
 
 String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
@@ -63,11 +68,14 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         child: HtmlWidget(
       widget.body!,
       onTapUrl: (String value) async {
-        // chapterList = List.from(FFAppState().hyperbookChapterList);
-        // readReferenceList = List.from(FFAppState().userReadReferenceList);
+      //  chapterList = List.from(FFAppState().hyperbookChapterList);
+        //readReferenceList = List.from(FFAppState().userReadReferenceList);
         print(
-            '(D44-1)$readReferenceList£$value*${widget.hyperbook}%$chapterList');
-
+            '(D44-0)$value');
+        String correctedValue = value.replaceAll('#', '/');
+        var doc = _firestore.doc(correctedValue);
+        print(
+            '(D44-1)$correctedValue*************${doc}');
         int chapterIndex = -1;
         if ((chapterList != null) && (chapterList.isNotEmpty)) {
           for (int i = 0; i < chapterList.length; i++) {
@@ -78,13 +86,11 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
             }
           }
         }
-
-        print(
-            '(D44-10)$chapterIndex*${chapterList[chapterIndex].reference}%$chapterList');
+        chapterIndex = 1;
         if (chapterIndex != -1) {
           changeChapterState(
             context,
-            chapterList[chapterIndex].reference,
+            doc,//chapterList[chapterIndex].reference,
             widget.hyperbook,
             null,
             widget.user,

@@ -88,10 +88,10 @@ class _GetChaptersState extends State<GetChapters> {
             populateChaptersAndReadReferences(widget.hyperbook, widget.user),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           bool approvedToRead = false;
-          print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
+         // print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
           if (connectedUsersList.isNotEmpty) {
             for (int i = 0; i < connectedUsersList.length; i++) {
-              print('(D876-0A)$connectedUsersList^$i');
+            //  print('(D876-0A)$connectedUsersList^$i');
               if (connectedUsersList[i].user == widget.user) {
                 if ((connectedUsersList[i].status == kReader) ||
                     (connectedUsersList[i].status == kWriter)) {
@@ -101,13 +101,13 @@ class _GetChaptersState extends State<GetChapters> {
               }
             }
           }
-          print('(D876-1)$currentHyperbook^$widget*${widget.user}');
+         // print('(D876-1)$currentHyperbook^$widget*${widget.user}');
           bool okToRead = true;
           if ((currentHyperbook != null) &&
               (currentHyperbook!.requiresReaderApproval != null) &&
               (widget.moderator != null) &&
               (widget.user != null)) {
-            print('(D876-1A)$currentHyperbook^$widget*${widget.user}');
+        //    print('(D876-1A)$currentHyperbook^$widget*${widget.user}');
             okToRead = (approvedToRead &&
                         (currentHyperbook!.requiresReaderApproval == kRRA1) ||
                     (currentHyperbook!.requiresReaderApproval == kRRA2)) ||
@@ -118,19 +118,19 @@ class _GetChaptersState extends State<GetChapters> {
           //   approvedToCollaborate = widget.approvedHyperbookCollaborates!
           //       .contains(widget.hyperbook);
           // }
-          print('(D876-2)$currentHyperbook^$widget*${widget.user}');
+       //   print('(D876-2)$currentHyperbook^$widget*${widget.user}');
           bool okToWrite = true;
           if ((currentHyperbook != null) &&
               (currentHyperbook!.requiresWriterApproval != null) &&
               (widget.moderator != null) &&
               (widget.user != null)) {
-            print('(D876-2A)$currentHyperbook^$widget*${widget.user}');
+         //   print('(D876-2A)$currentHyperbook^$widget*${widget.user}');
             okToWrite = (approvedToWrite &&
                         (currentHyperbook!.requiresWriterApproval == kRWA1) ||
                     (currentHyperbook!.requiresWriterApproval == kRWA2)) ||
                 (widget.user == widget.moderator);
           }
-          print('(D876-3)$currentHyperbook^$widget*${widget.user}');
+       //   print('(D876-3)$currentHyperbook^$widget*${widget.user}');
           if (snapshot.hasData) {
             areChaptersLoaded = true;
             if (widget.drawMapWhenComplete!) {

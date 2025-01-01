@@ -69,7 +69,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
               title: Text(
-                'Edit Chapter',
+                'Edit Chapter: ' + FFAppState().currentChapterTitle,
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       fontFamily: 'Rubik',
                       color: Colors.white,
@@ -84,7 +84,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                   buttonSize: 60.0,
                   icon: Icon(
                     Icons.list_alt,
-                    color: FlutterFlowTheme.of(context).primaryText,
+                    color: FlutterFlowTheme.of(context).alternate,
                     size: 30.0,
                   ),
                   onPressed: () async {
@@ -110,7 +110,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                   buttonSize: 60.0,
                   icon: Icon(
                     FFIcons.kshare,
-                    color: FlutterFlowTheme.of(context).primaryText,
+                    color: FlutterFlowTheme.of(context).alternate,
                     size: 30.0,
                   ),
                   onPressed: () async {
@@ -160,6 +160,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                         ),
                       ),
                     ),
+                   /*
                     FFButtonWidget(
                       onPressed: () async {
                         final List<SelectedFile>? selectedMedia =
@@ -231,6 +232,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
+
+                    */
                   ],
                 ),
               ),
