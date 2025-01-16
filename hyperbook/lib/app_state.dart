@@ -6,7 +6,7 @@ import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
-final int versionNumber = 65;
+final int versionNumber = 66;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -332,17 +332,12 @@ Color? _colorFromIntValue(int? val) {
 CONNECTEDUSER STATUS: Moderator, Reader, Writer (modify only own chapters, add chapters as comments),
 Editor (modify all chapters)
 
-HYPERBOOK VISIBILITY: Open, Only to Readers and Writers, Only to Moderator, Only Title and Blurb
+HYPERBOOK VISIBILITY: Open, Only to Readers, Writers and Editors, Only to Moderator, Only Title and Blurb
 
-1. Discussion Group: Moderator invites writers who can create, edit and delete own
-   chspters, add link to new chapter as comment. Hyperbook hidden.
-2. Collaborative Document: Moderator invites readers and writers who can create,
-   edit all chapters. Hyperbook hidden.
-3. Open Forum: Writers can request to be admitted; they can then create, edit and delete own
-   chspters, add link to new chapter as comment.  Open to all readers. Hyperbook on public list.
-
-4. Open for comments: Open to all writers who can create, edit and delete chapters, but only as comments to
-   existing chapters. Hyperbook on public list
+1. Discussion Group: Moderator invites writers. Hyperbook hidden.
+2. Collaborative Document: Moderator invites writers and editors. Hyperbook hidden.
+3. Invited Forum: Writers can request to be admitted; Open to all readers. Hyperbook on public list.
+4. Open for comments: Open to all as writers. Hyperbook on public list
 5. Frozen Document: Readers can request to gain access. Hyperbook on public list.
 6. Closed Document: Moderator invites readers. Hyperbook hidden.
 
@@ -364,7 +359,7 @@ class HyperbookType {
     this.hyperbookVisibleToWriters,
     this.requestButtonsVisibleToAll,
     this.writersCanEditOwnChapters,
-    this.writerCanEditAllChapters,
+    this.writerCanEditAllChapters, //????
     this.moderatorMustInviteReaders,
     this.moderatorMustInviteWriters,
     this.readersCanRequest,
@@ -401,27 +396,27 @@ const bool _t = true;
 const bool _f = false;
 
 final List<HyperbookType> hyperbookTypes = [
-  //             1 2                         3  4  5  6  7  8  9 10 11 12
+  //            1 2                      3  4  5  6  7  8  9 10 11 12
   HyperbookType(0, '', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f),
   HyperbookType(1, 'Discussion Group', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f),
   HyperbookType(
       2, 'Collaborative Document', _f, _t, _t, _f, _t, _t, _t, _t, _f, _f),
-  HyperbookType(3, 'Open_forum', _t, _t, _t, _t, _t, _f, _f, _t, _f, _t),
-  HyperbookType(4, 'Open_for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f),
+  HyperbookType(3, 'Open forum', _t, _t, _t, _t, _t, _f, _f, _t, _f, _t),
+  HyperbookType(4, 'Open for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f),
   HyperbookType(5, 'Frozen Document', _t, _t, _t, _f, _f, _f, _f, _f, _f, _f),
   HyperbookType(6, 'Closed Document', _f, _t, _t, _f, _f, _f, _t, _f, _f, _f),
 ];
 
 bool isHyperbookVisible(UsersRecord? user,
-    List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
+    List<ReadReferencesRecord>? readReferences, HyperbooksRecord? hyperbook) {
+  print('(N401)${user}');
   if (user == null) return true;
-  if (readreferences == null) return true;
   if (hyperbook == null) return true;
   HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
   if (hyperbookType.hyperbookVisibleToAll) return true;
   if (hyperbook.moderator == user.reference) return true;
   bool found = false;
-  for (var readReference in readreferences) {
+  for (var readReference in readReferences!) {
     if (hyperbook.reference == readReference.hyperbook) {
       if (hyperbookType.hyperbookVisibleToReaders) {
         if (user.reference == readReference.canRead) {
@@ -438,8 +433,103 @@ bool isHyperbookVisible(UsersRecord? user,
       }
     }
   }
-  if (found) return true;
-  return false;
+  return found;
+}
+
+bool isUserTheModerator(UsersRecord user, HyperbooksRecord hyperbook) {
+  print('(N403)${user}');
+  return (hyperbook.moderator == user.reference);
+}
+
+bool canUserReadHyperbook(UsersRecord? user,
+    List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
+  print('(N404A)${user}');
+  if (user == null) return true;
+  if (readreferences == null) return true;
+  if (hyperbook == null) return true;
+  HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
+  if (hyperbook.moderator == user.reference) return true;
+  bool found = false;
+  print('(N404B)');
+  for (var readReference in readreferences) {
+    print('(N404C)${readReference}');
+    if (hyperbook.reference == readReference.hyperbook) {
+      print('(N404D)${hyperbookType}');
+      if (hyperbookType.hyperbookVisibleToReaders) {
+        print('(N404E)${readReference.canRead}');
+        if (user.reference == readReference.canRead) {
+          found = true;
+          break;
+        }
+        print('(N404F)${readReference.canWrite}');
+        if (hyperbookType.hyperbookVisibleToWriters) {
+          if ((user.reference == readReference.canWrite) ||
+              ((user.reference == readReference.canComment))) {
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  print('(N405)${found}');
+  return found;
+}
+
+bool canUserRequestHyperbook(UsersRecord? user,
+    List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
+  print('(N406)${user}');
+  if (user == null) return true;
+  if (readreferences == null) return true;
+  if (hyperbook == null) return true;
+  HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
+  if (hyperbook.moderator == user.reference) return false;
+  bool found = false;
+  for (var readReference in readreferences) {
+    if (hyperbook.reference == readReference.hyperbook) {
+      if (hyperbookType.requestButtonsVisibleToAll) {
+        found = true;
+        break;
+      }
+    }
+  }
+  print('(N407)${found}');
+  return found;
+}
+
+bool canUserReadChapter(
+    UsersRecord? user,
+    List<ReadReferencesRecord>? readreferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter) {
+  print('(N408)${user}');
+  if (user == null) return true;
+  if (readreferences == null) return true;
+  if (hyperbook == null) return true;
+  if (!canUserReadHyperbook(user, readreferences, hyperbook)) return false;
+  HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
+  if (hyperbook.moderator == user.reference) return true;
+  bool found = false;
+  for (var readReference in readreferences) {
+    if ((hyperbook.reference == readReference.hyperbook) &&
+        (chapter!.reference == readReference.chapter)) {
+      if (hyperbookType.hyperbookVisibleToReaders) {
+        if (user.reference == readReference.canRead) {
+          found = true;
+          break;
+        }
+        if (hyperbookType.hyperbookVisibleToWriters) {
+          if ((user.reference == readReference.canWrite) ||
+              ((user.reference == readReference.canComment))) {
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+  }
+  print('(N409)${found}');
+  return found;
 }
 
 Future<void>? updateReadReferences(
@@ -474,7 +564,7 @@ Future<void>? updateReadReferences(
       print('(N213)${readReferenceCreateData}');
     } else {
       DocumentReference firstReadReference = readReferences[0].reference;
-      await firstReadReference.update(readReferenceCreateData);
+    //  await firstReadReference.update(readReferenceCreateData);
       print('(N214)${readReferenceCreateData}');
     }
   }
@@ -511,65 +601,4 @@ Future<void> updateConnectedUsers(
     await firstConnectedUser.update(connectedUsersCreateData);
     print('(N274)${connectedUsersCreateData}');
   }
-/*
-triggerPushNotification(
-notificationTitle:
-'Write request for Hyperbook: ${hyperbookReference}',
-notificationText:
-'from: $currentUserDisplayName',
-notificationSound:
-'default',
-userRefs: <DocumentReference<
-Object?>>[
-currentUser
-],
-initialPageName:
-'hyperbook_display',
-parameterData: {},
-);
-*/
 }
-
-/*
-
- await ConnectedUsersRecord
-                                                              .createDoc(
-                                                                  listViewHyperbooksRecord
-                                                                      .reference)
-                                                          .set(
-                                                              createConnectedUsersRecordData(
-                                                        user:
-                                                            currentUserReference,
-                                                        status:
-                                                            'Requesting Reader',
-                                                        displayName:
-                                                            currentUserDisplayName,
-                                                      ));
-                                                       triggerPushNotification(
-                                                        notificationTitle:
-                                                            'Read request for Hyperbook: ${listViewHyperbooksRecord.title}',
-                                                        notificationText:
-                                                            'from: $currentUserDisplayName',
-                                                        notificationSound:
-                                                            'default',
-                                                        userRefs: <DocumentReference<
-                                                            Object?>>[
-                                                          listViewHyperbooksRecord
-                                                              .moderator!
-                                                        ],
-                                                        initialPageName:
-                                                            'hyperbook_display',
-                                                        parameterData: {},
-                                                      );
-TODO
-* sort out headings to make sure title is shown
-* correct buttons in editor
-* unexpected null on profile page
-* remember last login
-* version number on login page
-* sort out moderator pull down on Hyperbooks page (show blank if all moderators)
-* Choosing a moderator should make the page refresh
-
-*
-
-*/

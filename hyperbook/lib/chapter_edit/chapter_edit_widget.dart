@@ -69,7 +69,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
               title: Text(
-                'Edit Chapter: ' + FFAppState().currentChapterTitle,
+                'Edit Chapter: ' + widget.title!,
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       fontFamily: 'Rubik',
                       color: Colors.white,

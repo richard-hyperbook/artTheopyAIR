@@ -1,7 +1,7 @@
 // Automatic FlutterFlow imports
 import 'dart:math';
-
 import 'package:flutter/material.dart';
+
 
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -56,6 +56,8 @@ List<ItemModel>? items;
 class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
 
+  TransformationController _transformationController = TransformationController();
+
   @override
   void initState() {
     super.initState();
@@ -75,19 +77,53 @@ class _DrawMapState extends State<DrawMap> {
   Widget makeScreen() {
     return Scaffold(
       //   key: _keyScreen,
-      body: Column(children: <Widget>[
+
+        body:
+        InteractiveViewer(
+          // constrained: false,
+          transformationController: _transformationController,
+          // boundaryMargin: const EdgeInsets.all(20.0),
+          boundaryMargin: const EdgeInsets.all(double.infinity),
+          minScale: 0.05,
+          maxScale: 3.0,
+          clipBehavior: Clip.none,
+
+
+    child: Column(children: <Widget>[
         if (widget.isIntroductionMap!) Container() else ElevatedButton(
                 child: const Text('Save'),
                 onPressed: () async {
                   print('(D10-1)');
+                  final List<ReadReferencesRecord> readReferenceList =
+                  await queryReadReferencesRecordOnce(
+                    parent: widget.user,
+                    queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord
+                        .where('hyperbook', isEqualTo: widget.hyperbook),
+                  );
                   for (int i = 0; i < items!.length; i++) {
-                    final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
-                      xCoord: items![i].offset!.dx,
-                      yCoord: items![i].offset!.dy,
-                    );
-                    print(
-                        '(D10-2)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
-                    await items![i].chapter!.update(chaptersUpdateData);
+                    for(ReadReferencesRecord rr in readReferenceList){
+                      print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
+                      if(rr.chapter == items![i].chapter!){
+                        final Map<String, dynamic> readReferencesUpdateData =
+                        createReadReferencesRecordData(
+                          xCoord: items![i].offset!.dx,
+                          yCoord: items![i].offset!.dy,
+                        );
+                        await rr.reference.update(readReferencesUpdateData);
+                        print('(N300)${rr}??????${readReferencesUpdateData}');
+                      }
+                    }
+                    if(widget.user == currentHyperbook!.moderator) {
+                      final Map<String,
+                          dynamic> chaptersUpdateData = createChaptersRecordData(
+                        xCoord: items![i].offset!.dx,
+                        yCoord: items![i].offset!.dy,
+                      );
+                      print(
+                          '(N301)$i@${items![i].text}%${items![i]
+                              .chapter}?$chaptersUpdateData');
+                      await items![i].chapter!.update(chaptersUpdateData);
+                    }
                   }
                 },
               ),
@@ -109,6 +145,7 @@ class _DrawMapState extends State<DrawMap> {
           ),
         )
       ]),
+        )
     );
   }
 
@@ -135,8 +172,8 @@ class _DrawMapState extends State<DrawMap> {
         Colors.blueGrey,
       ];
 
-      final double x = chapterList[i].xCoord;
-      final double y = chapterList[i].yCoord;
+      double x = chapterList[i].xCoord;
+      double y = chapterList[i].yCoord;
       final String title = chapterList[i].title;
       final DocumentReference<Object?> chapterRef = chapterList[i].reference;
       final String body = chapterList[i].body;
@@ -153,6 +190,8 @@ class _DrawMapState extends State<DrawMap> {
         if (readReferenceList[j].chapter == chapter.reference) {
           readReference = readReferenceList[j].reference;
           state = readReferenceList[j].readStateIndex;
+          x = readReferenceList[j].xCoord;
+          y = readReferenceList[j].yCoord;
           if ((FFAppState().chosenColors == null) ||
               (FFAppState().chosenColors.isEmpty)) {
             FFAppState().chosenColors = List.from(defaultColors);
@@ -169,7 +208,7 @@ class _DrawMapState extends State<DrawMap> {
         text: title,
         chapter: chapterRef,
         body: body,
-        color: color,
+        color: color, 
         chapterState: state,
         readReference: readReference,
         borderRadius: isStartChapter ? 20 : 0,

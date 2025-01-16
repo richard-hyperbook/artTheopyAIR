@@ -55,7 +55,9 @@ class _ButtonCreateChapterWithLinkTitleState
     //const String after = '" target="_blank">LINK</a>';
     //<br><a href="#hyperbooks/CT3ZqDTUNj0xgTWmTqWL/chapters/K5bXnfKhWPa9s1FddmFE" target="_blank">TITLE</a>
     final String h = targetChapter!.path;
-    final String hyperlink = before + h + middle + 'Comment: ' + title! + after;
+    final String currentUserDisplay = (currentUser == null) ? '' :
+     (currentUser!.displayName == null) ? '' : currentUser!.displayName!;
+    final String hyperlink = before + h + middle + 'Comment by ' + currentUserDisplay + ': ' + title! + after;
     final String newBody = sourceChapterBody! + hyperlink;
     final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
       body: newBody,

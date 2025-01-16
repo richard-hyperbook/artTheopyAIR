@@ -13,7 +13,12 @@ TODO
 * <3> Sort out editor
 * Investigate monetization
 * <2> Add request access button on Hyperbook
-* 
+* Sort out visibility and permissions
+* add tooltips to Chapter Read, Hyperbook Display, etc.
+* add Info to Chapter Read
+* add Info to Chapter Edit
+* New database fields:
+*   createdDateTime, modifiedDateTime on chapters
 
 ENHANCEMENTS
 

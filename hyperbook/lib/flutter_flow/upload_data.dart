@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime_type/mime_type.dart';
-import 'package:video_player/video_player.dart';
+//import 'package:video_player/video_player.dart';
 
 import '../auth/firebase_auth/auth_util.dart';
 import 'flutter_flow_util.dart';
@@ -176,9 +176,9 @@ Future<List<SelectedFile>?> selectMedia({
       final Uint8List mediaBytes = await media.readAsBytes();
       final String path = _getStoragePath(storageFolderPath, media.name, false, index);
       final Future<MediaDimensions>? dimensions = includeDimensions
-          ? isVideo
-              ? _getVideoDimensions(media.path)
-              : _getImageDimensions(mediaBytes)
+          ? /*isVideo*/
+              /*? _getVideoDimensions(media.path)
+              :*/ _getImageDimensions(mediaBytes)
           : null;
 
       return SelectedFile(
@@ -193,9 +193,9 @@ Future<List<SelectedFile>?> selectMedia({
   final ImageSource source = mediaSource == MediaSource.camera
       ? ImageSource.camera
       : ImageSource.gallery;
-  final Future<XFile?> pickedMediaFuture = isVideo
+  final Future<XFile?> pickedMediaFuture = /*isVideo
       ? picker.pickVideo(source: source)
-      : picker.pickImage(
+      :*/ picker.pickImage(
           maxWidth: maxWidth,
           maxHeight: maxHeight,
           imageQuality: imageQuality,
@@ -208,9 +208,9 @@ Future<List<SelectedFile>?> selectMedia({
   }
   final String path = _getStoragePath(storageFolderPath, pickedMedia!.name, isVideo);
   final Future<MediaDimensions>? dimensions = includeDimensions
-      ? isVideo
+      ? /*isVideo
           ? _getVideoDimensions(pickedMedia.path)
-          : _getImageDimensions(mediaBytes)
+          :*/ _getImageDimensions(mediaBytes)
       : null;
 
   return <SelectedFile>[
@@ -312,6 +312,7 @@ Future<MediaDimensions> _getImageDimensions(Uint8List mediaBytes) async {
     height: image.height.toDouble(),
   );
 }
+/*
 
 Future<MediaDimensions> _getVideoDimensions(String path) async {
   final VideoPlayerController videoPlayerController =
@@ -320,6 +321,7 @@ Future<MediaDimensions> _getVideoDimensions(String path) async {
   final Size size = videoPlayerController.value.size;
   return MediaDimensions(width: size.width, height: size.height);
 }
+*/
 
 String _getStoragePath(
   String? pathPrefix,
@@ -332,7 +334,7 @@ String _getStoragePath(
   final int timestamp = DateTime.now().microsecondsSinceEpoch;
   // Workaround fixed by https://github.com/flutter/plugins/pull/3685
   // (not yet in stable).
-  final String ext = isVideo ? 'mp4' : filePath.split('.').last;
+  final String ext = /*isVideo ? 'mp4' :*/ filePath.split('.').last;
   final String indexStr = index != null ? '_$index' : '';
   return '$pathPrefix/$timestamp$indexStr.$ext';
 }

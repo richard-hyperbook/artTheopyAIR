@@ -88,7 +88,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
               backgroundColor: FlutterFlowTheme.of(context).primary,
-               automaticallyImplyLeading: false,
+              // automaticallyImplyLeading: false,
               title: AutoSizeText(
                 'Hyperbook: ${widget.hyperbookTitle}'.maybeHandleOverflow(
                   maxChars: 45,
@@ -127,6 +127,52 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     );
                   },
                 ),
+                FlutterFlowIconButton(
+                  borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                  borderRadius: 30.0,
+                  borderWidth: 2.0,
+                  buttonSize: 60.0,
+                  icon: Icon(
+                    FFIcons.kedit1,
+                    color: FlutterFlowTheme.of(context).cultured,
+                    size: 30.0,
+                  ),
+                  onPressed: () async {
+
+
+                    context.pushNamed(
+                      'chapterEdit',
+                      queryParameters:
+                      <String, String?>{
+                        'chapter': serializeParam(
+                          widget.chapter,
+                          ParamType
+                              .DocumentReference,
+                        ),
+                        'title': serializeParam(
+                          widget.title,
+                          ParamType.String,
+                        ),
+                        'body': serializeParam(
+                          widget.body,
+                          ParamType.String,
+                        ),
+                        'hyperbook': serializeParam(
+                          widget.hyperbook,
+                          ParamType
+                              .DocumentReference,
+                        ),
+                        'user': serializeParam(
+                          currentUserReference,
+                          ParamType
+                              .DocumentReference,
+                        ),
+                      }.withoutNulls,
+                    );
+
+                  },
+                ),
+
                 Container(
                   width: 130.0,
                   height: 100.0,

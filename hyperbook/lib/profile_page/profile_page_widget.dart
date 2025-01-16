@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'profile_page_model.dart';
 
 export 'profile_page_model.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 class ProfilePageWidget extends StatefulWidget {
   const ProfilePageWidget({super.key});
@@ -356,12 +357,29 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),
                               ),
+                              TextButton(
+                                onPressed: () async {
+                                  FirebaseMessaging messaging = FirebaseMessaging.instance;
+                                  NotificationSettings settings = await messaging.requestPermission(
+                                    alert: true,
+                                    announcement: false,
+                                    badge: true,
+                                    carPlay: false,
+                                    criticalAlert: false,
+                                    provisional: false,
+                                    sound: true,
+                                  );
+                                  print('(N400)User granted permission: ${settings.authorizationStatus}');
+                                },
+                                child: const Text('Request permission'),
+                              ),
                             ],
                           ),
                         ),
                       ],
                     ),
                   ),
+
                 ],
               ),
             ));

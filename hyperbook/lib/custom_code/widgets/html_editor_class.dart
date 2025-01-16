@@ -20,6 +20,8 @@ import '/flutter_flow/random_data_util.dart' as random_data;
 
 export '/chapter_edit/chapter_edit_model.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:hyperbook/backend/push_notifications/push_notifications_util.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 final HtmlEditorController controller = HtmlEditorController();
 
@@ -87,8 +89,25 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             createChaptersRecordData(
           body: FFAppState().currentBody,
         );
-        print('(D720)$chaptersUpdateData');
+        print('(D720A)');
+
         await FFAppState().currentChapter!.update(chaptersUpdateData);
+        print('(D720)$chaptersUpdateData');
+        triggerPushNotification(
+          notificationTitle:
+          'Write request for Hyperbook: ${widget.title}',
+          notificationText:
+          'from: $currentUserDisplayName',
+          notificationSound:
+          'default',
+          userRefs: <DocumentReference<
+              Object?>>[
+            currentUserReference!
+          ],
+          initialPageName:
+          'hyperbook_display',
+          parameterData: {},
+        );
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -97,6 +116,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             ),
           ),
         );
+        String? token = await FirebaseMessaging.instance.getToken();
+        print('(N401)${token}');
       },
       child: const Text('Save', style: TextStyle(color: Colors.white)),
     );
@@ -522,11 +543,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
+                  insertSaveButton(),
                   insertChangeTitle(),
                   insertChapterDropdown(),
                   insertNewChapter(),
                   insertImageButton(),
-                  insertSaveButton(),
+
                 ],
               ),
             ),
