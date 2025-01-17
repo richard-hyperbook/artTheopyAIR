@@ -156,6 +156,8 @@ List<HyperbooksRecord> hyperbookList = <HyperbooksRecord>[];
 HyperbooksRecord? currentHyperbook;
 List<ChaptersRecord> chapterList = <ChaptersRecord>[];
 List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
+//List<ReadReferencesRecord> readReferenceListCurrentHyperbook = <ReadReferencesRecord>[];
+
 bool filterByModerator = false;
 const String before = ' <a href="#';
 const String middle =

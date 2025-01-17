@@ -73,11 +73,11 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                   children: <Widget>[
                     Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: 50.0,
+                     // height: 50.0,
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
-                      child: Row(
+                      child: Wrap(
                         children: <Widget>[
                           Text(
                             "Double-click the 'Introduction' circle or ",

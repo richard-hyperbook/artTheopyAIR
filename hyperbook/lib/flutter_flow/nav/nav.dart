@@ -11,10 +11,11 @@ import '../../backend/push_notifications/push_notifications_handler.dart'
 import '../../index.dart';
 import '../../main.dart';
 import 'serialization_util.dart';
-
+import 'package:hyperbook/custom_code/widgets/get_hyperbooks.dart';
 export 'package:go_router/go_router.dart';
 
 export 'serialization_util.dart';
+
 
 const String kTransitionInfoKey = '__transition_info__';
 
@@ -292,9 +293,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
         FFRoute(
           name: 'hyperbook_display',
           path: 'hyperbookDisplay',
-          builder: (context, params) => params.isEmpty
+          builder: (context, params) {
+            print('(N810)${params.isEmpty}');
+            return params.isEmpty
               ? NavBarPage(initialPage: 'hyperbook_display')
-              : HyperbookDisplayWidget(),
+          //    : HyperbookDisplayWidget(),
+            : GetHyperbooks();}
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     ),

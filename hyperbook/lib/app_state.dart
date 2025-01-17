@@ -5,8 +5,9 @@ import '/backend/push_notifications/push_notifications_util.dart';
 
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
+import 'package:hyperbook/custom_code/widgets/permissions.dart';
 
-final int versionNumber = 66;
+final int versionNumber = 67;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -407,16 +408,15 @@ final List<HyperbookType> hyperbookTypes = [
   HyperbookType(6, 'Closed Document', _f, _t, _t, _f, _f, _f, _t, _f, _f, _f),
 ];
 
-bool isHyperbookVisible(UsersRecord? user,
-    List<ReadReferencesRecord>? readReferences, HyperbooksRecord? hyperbook) {
-  print('(N401)${user}');
+bool isHyperbookVisible(UsersRecord? user, HyperbooksRecord? hyperbook) {
+  //+print('(N401)${user}');
   if (user == null) return true;
   if (hyperbook == null) return true;
   HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
   if (hyperbookType.hyperbookVisibleToAll) return true;
   if (hyperbook.moderator == user.reference) return true;
   bool found = false;
-  for (var readReference in readReferences!) {
+  for (var readReference in readReferenceList) {
     if (hyperbook.reference == readReference.hyperbook) {
       if (hyperbookType.hyperbookVisibleToReaders) {
         if (user.reference == readReference.canRead) {
@@ -437,34 +437,34 @@ bool isHyperbookVisible(UsersRecord? user,
 }
 
 bool isUserTheModerator(UsersRecord user, HyperbooksRecord hyperbook) {
-  print('(N403)${user}');
+  //+print('(N403)${user}');
   return (hyperbook.moderator == user.reference);
 }
 
 bool canUserReadHyperbook(UsersRecord? user,
     List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
-  print('(N404A)${user}');
+ // //+print('(N404A)${user}');
   if (user == null) return true;
   if (readreferences == null) return true;
   if (hyperbook == null) return true;
   HyperbookType hyperbookType = hyperbookTypes[hyperbook.type];
   if (hyperbook.moderator == user.reference) return true;
   bool found = false;
-  print('(N404B)');
+ print('(N404B)');
   for (var readReference in readreferences) {
     print('(N404C)${readReference}');
     if (hyperbook.reference == readReference.hyperbook) {
       print('(N404D)${hyperbookType}');
       if (hyperbookType.hyperbookVisibleToReaders) {
         print('(N404E)${readReference.canRead}');
-        if (user.reference == readReference.canRead) {
+        if (readReference.canRead) {
           found = true;
           break;
         }
         print('(N404F)${readReference.canWrite}');
         if (hyperbookType.hyperbookVisibleToWriters) {
-          if ((user.reference == readReference.canWrite) ||
-              ((user.reference == readReference.canComment))) {
+          if ((readReference.canWrite) ||
+              ((readReference.canComment))) {
             found = true;
             break;
           }
@@ -478,7 +478,7 @@ bool canUserReadHyperbook(UsersRecord? user,
 
 bool canUserRequestHyperbook(UsersRecord? user,
     List<ReadReferencesRecord>? readreferences, HyperbooksRecord? hyperbook) {
-  print('(N406)${user}');
+  //+print('(N406)${user}');
   if (user == null) return true;
   if (readreferences == null) return true;
   if (hyperbook == null) return true;
@@ -493,7 +493,7 @@ bool canUserRequestHyperbook(UsersRecord? user,
       }
     }
   }
-  print('(N407)${found}');
+  //+print('(N407)${found}');
   return found;
 }
 
@@ -502,7 +502,7 @@ bool canUserReadChapter(
     List<ReadReferencesRecord>? readreferences,
     HyperbooksRecord? hyperbook,
     ChaptersRecord? chapter) {
-  print('(N408)${user}');
+  //+print('(N408)${user}');
   if (user == null) return true;
   if (readreferences == null) return true;
   if (hyperbook == null) return true;
@@ -528,7 +528,7 @@ bool canUserReadChapter(
       }
     }
   }
-  print('(N409)${found}');
+  //+print('(N409)${found}');
   return found;
 }
 
@@ -537,9 +537,9 @@ Future<void>? updateReadReferences(
   List<ChaptersRecord> chapters,
   bool isRequestingReader, // if false the isRequestingWriter
 ) async {
-  print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
+  //+print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
   for (var chapter in chapters) {
-    print('(N261)${hyperbookReference}¤${chapter.reference}');
+    //+print('(N261)${hyperbookReference}¤${chapter.reference}');
     List<ReadReferencesRecord> readReferences =
         await queryReadReferencesRecordOnce(
       parent: currentUserReference,
@@ -557,7 +557,7 @@ Future<void>? updateReadReferences(
       xCoord: chapter.xCoord,
       yCoord: chapter.yCoord,
     );
-    print('(N262)${readReferences}¤${readReferenceCreateData}');
+    //+print('(N262)${readReferences}¤${readReferenceCreateData}');
     if (readReferences.length == 0) {
       await ReadReferencesRecord.createDoc(currentUserReference!)
           .set(readReferenceCreateData);
@@ -592,13 +592,13 @@ Future<void> updateConnectedUsers(
   if (connectedUsers.length == 0) {
     await ConnectedUsersRecord.createDoc(hyperbookReference)
         .set(connectedUsersCreateData);
-    print('(N273)${connectedUsersCreateData}');
+    //+print('(N273)${connectedUsersCreateData}');
   } else {
     if (connectedUsers[0].status == 'Reader') {
       connectedUsersCreateData['status'] = 'Reader - Requesting Writer';
     }
     DocumentReference firstConnectedUser = connectedUsers[0].reference;
     await firstConnectedUser.update(connectedUsersCreateData);
-    print('(N274)${connectedUsersCreateData}');
+    //+print('(N274)${connectedUsersCreateData}');
   }
 }

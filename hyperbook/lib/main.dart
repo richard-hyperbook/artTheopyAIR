@@ -15,6 +15,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
+import 'package:hyperbook/custom_code/widgets/get_hyperbooks.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -155,7 +156,7 @@ class _NavBarPageState extends State<NavBarPage> {
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),
-      'hyperbook_display': const HyperbookDisplayWidget(),
+      'hyperbook_display': const GetHyperbooks(), //HyperbookDisplayWidget(),
     };
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 

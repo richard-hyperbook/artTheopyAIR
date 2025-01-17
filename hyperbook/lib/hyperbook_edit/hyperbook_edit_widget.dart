@@ -12,6 +12,7 @@ import '/flutter_flow/form_field_controller.dart';
 import 'hyperbook_edit_model.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/app_state.dart';
+import 'package:flutter_intro/flutter_intro.dart';
 
 export 'hyperbook_edit_model.dart';
 
@@ -50,6 +51,37 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
+
+  Intro? intro;
+  _HyperbookEditWidgetState() {
+    print('(XI3)');
+    intro = Intro(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+      stepCount: 7,
+      maskClosable: true,
+      widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+        texts: [
+          'Enter hyperbook title',
+          'Enter hyperbook blurb (short description)',
+          'Choose hyperbook type',
+          'Click to cancel changes',
+          'Click to save changes',
+          'Click to backup hyperbook',
+          'List of readers and writers, including approval requests',
+        ],
+        buttonTextBuilder: (currPage, totalPage) {
+          //--////print('(XI1)${currPage}%${totalPage}');
+          return currPage < totalPage - 1 ? 'Next' : 'Finish';
+        },
+      ),
+    );
+    intro!.setStepConfig(
+      0,
+      borderRadius: BorderRadius.circular(64),
+    );
+  }
+
+
   @override
   void initState() {
     super.initState();
@@ -76,6 +108,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     print('(N351)&$_model');
 
     return SizedBox(
+        key: intro!.keys[2],
         width: 250,
         child: Form(
 //key: formKey,
@@ -151,7 +184,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       color: FlutterFlowTheme.of(context).white,
                     ),
               ),
-              actions: [],
+              actions: [
+                InkWell(
+                  onTap: () async {
+                    intro!.start(context);
+                    //--////print('(XI5)');
+                  },
+                  child: Icon(
+                    Icons.help_center_rounded,
+                    color: Colors.white,
+                    size: 24,
+                  ),
+                ),
+              ],
               centerTitle: false,
               elevation: 2.0,
             ),
@@ -167,6 +212,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         children: <Widget>[
                           Expanded(
                             child: TextFormField(
+                              key: intro!.keys[0],
                               controller: _model.titleController,
                               decoration: InputDecoration(
                                 labelText: 'Title',
@@ -238,6 +284,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         children: <Widget>[
                           Expanded(
                             child: TextFormField(
+                              key: intro!.keys[1],
                               controller: _model.blurbController,
                               decoration: InputDecoration(
                                 labelText: 'Blurb',
@@ -317,6 +364,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
                           FFButtonWidget(
+                            key: intro!.keys[3],
                             onPressed: () async {
                               context.pop();
                             },
@@ -354,6 +402,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             ),
                           ),
                           FFButtonWidget(
+                            key: intro!.keys[4],
                             onPressed: () async {
                               await FFAppState()
                                   .currentHyperbook!
@@ -398,6 +447,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             ),
                           ),
                           FFButtonWidget(
+                            key: intro!.keys[5],
                             onPressed: () async {
                               context.pushNamed(
                                 'backup_hyperbook',
@@ -450,6 +500,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                         child: SingleChildScrollView(
                           child: Column(
+                            key: intro!.keys[6],
                             children: <Widget>[
                               Align(
                                 alignment:
@@ -525,6 +576,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                               ),
                                             ),
                                             child: InkWell(
+
                                               splashColor: Colors.transparent,
                                               focusColor: Colors.transparent,
                                               hoverColor: Colors.transparent,

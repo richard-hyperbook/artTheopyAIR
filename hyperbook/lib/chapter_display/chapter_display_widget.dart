@@ -11,6 +11,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 import 'chapter_display_model.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'package:flutter_intro/flutter_intro.dart';
+
 
 export 'chapter_display_model.dart';
 
@@ -32,7 +34,33 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   late ChapterDisplayModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
+  Intro? intro;
+  _ChapterDisplayWidgetState() {
+    print('(XI3)');
+    intro = Intro(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+      stepCount: 6,
+      maskClosable: true,
+      widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+        texts: [
+          '\nClick to see hyperbook map',
+          'Chapter title',
+          'Chapter author',
+          'Edit chapter',
+          'Read chapter',
+          'Delete chapter',
+        ],
+        buttonTextBuilder: (currPage, totalPage) {
+          print('(XI1)${currPage}%${totalPage}');
+          return currPage < totalPage - 1 ? 'Next' : 'Finish';
+        },
+      ),
+    );
+    intro!.setStepConfig(
+        0,
+        borderRadius: BorderRadius.circular(64),
+    );
+  }
   @override
   void initState() {
     super.initState();
@@ -49,7 +77,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   }
 
   List<ChaptersRecord> listViewChaptersRecordList = [];
-
+  int infoCount = 0;
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
@@ -72,6 +100,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
             ),
             actions: <Widget>[
               FlutterFlowIconButton(
+                key: intro!.keys[0],
                 borderColor: Colors.transparent,
                 borderRadius: 30.0,
                 borderWidth: 1.0,
@@ -96,6 +125,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                     }.withoutNulls,
                   );
                 },
+              ),
+              InkWell(
+                onTap: () async {
+                  print('(XI5)${intro!.stepCount}');
+                  intro!.start(context);
+
+                },
+                child: Icon(
+                  Icons.help_center_rounded,
+                  color: Colors.white,
+                  size: 24,
+                ),
               ),
             ],
             centerTitle: false,
@@ -148,12 +189,15 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                               (BuildContext context, int listViewIndex) {
                             final ChaptersRecord listViewChaptersRecord =
                                 listViewChaptersRecordList[listViewIndex];
+                            infoCount++;
                             return Material(
                               color: Colors.transparent,
                               elevation: 5.0,
                               child: Container(
+                                margin: EdgeInsets.all(5),
+                                padding: EdgeInsets.all(5),
                                 width: MediaQuery.sizeOf(context).width * 1.0,
-                                height: 70.0,
+                                height: 80.0,
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context)
                                       .secondaryBackground,
@@ -168,198 +212,188 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                     width: 2.0,
                                   ),
                                 ),
-                                child: InkWell(
-                                  splashColor: Colors.transparent,
-                                  focusColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () async {
-                                    context.pushNamed(
-                                      'chapterEdit',
-                                      queryParameters: <String, String?>{
-                                        'chapter': serializeParam(
-                                          listViewChaptersRecord.reference,
-                                          ParamType.DocumentReference,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    Row(
+                                      key: infoCount == 1
+                                          ? intro!.keys[1]
+                                          : UniqueKey(),
+                                      children: <Widget>[
+                                        Text(
+                                          'Title: ',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium,
                                         ),
-                                        'title': serializeParam(
+                                        Text(
                                           listViewChaptersRecord.title,
-                                          ParamType.String,
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium,
                                         ),
-                                        'body': serializeParam(
-                                          listViewChaptersRecord.body,
-                                          ParamType.String,
+                                      ],
+                                    ),
+                                    Row(
+                                      key: infoCount == 1
+                                          ? intro!.keys[2]
+                                          : UniqueKey(),
+                                      children: <Widget>[
+                                        Text(
+                                          'Author: ',
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium,
                                         ),
-                                      }.withoutNulls,
-                                    );
-                                  },
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: <Widget>[
-                                      Row(
-                                        children: <Widget>[
-                                          Text(
-                                            'Title: ',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium,
-                                          ),
-                                          Text(
-                                            listViewChaptersRecord.title,
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium,
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: <Widget>[
-                                          Text(
-                                            'Author: ',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium,
-                                          ),
-                                          SizedBox(
+                                        SizedBox(
+                                          width: 150.0,
+                                          height: 20.0,
+                                          child: custom_widgets
+                                              .DisplayChapterAuthor(
                                             width: 150.0,
                                             height: 20.0,
-                                            child: custom_widgets
-                                                .DisplayChapterAuthor(
-                                              width: 150.0,
-                                              height: 20.0,
-                                              author: currentUserReference,
-                                            ),
+                                            author: currentUserReference,
                                           ),
-                                          Align(
-                                            alignment:
-                                                const AlignmentDirectional(
-                                                    0.0, -0.05),
-                                            child: FlutterFlowIconButton(
-                                              borderColor: Colors.transparent,
-                                              borderRadius: 30.0,
-                                              borderWidth: 1.0,
-                                              buttonSize: 40.0,
-                                              icon: const Icon(
-                                                FFIcons.kedit1,
-                                                color: Color(0xD5000000),
-                                                size: 30.0,
-                                              ),
-                                              onPressed: () async {
-                                                FFAppState().update(() {
-                                                  FFAppState().currentChapter =
-                                                      listViewChaptersRecord
-                                                          .reference;
-                                                });
-                                                FFAppState().update(() {
-                                                  FFAppState().currentChapterTitle =
-                                                      listViewChaptersRecord
-                                                          .title;
-                                                });
-
-                                                context.pushNamed(
-                                                  'chapterEdit',
-                                                  queryParameters:
-                                                      <String, String?>{
-                                                    'chapter': serializeParam(
-                                                      listViewChaptersRecord
-                                                          .reference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'title': serializeParam(
-                                                      listViewChaptersRecord
-                                                          .title,
-                                                      ParamType.String,
-                                                    ),
-                                                    'body': serializeParam(
-                                                      listViewChaptersRecord
-                                                          .body,
-                                                      ParamType.String,
-                                                    ),
-                                                    'hyperbook': serializeParam(
-                                                      widget.hyperbook,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                    'user': serializeParam(
-                                                      currentUserReference,
-                                                      ParamType
-                                                          .DocumentReference,
-                                                    ),
-                                                  }.withoutNulls,
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                          SizedBox(
-                                            width: 40.0,
-                                            height: 40.0,
-                                            child: custom_widgets
-                                                .IconButtonChapterRead(
-                                              width: 40.0,
-                                              height: 40.0,
-                                              hyperbookTitle:
-                                                  widget.hyperbookTitle,
-                                              chapterTitle:
-                                                  listViewChaptersRecord.title,
-                                              body: listViewChaptersRecord.body,
-                                              hyperbook: widget.hyperbook,
-                                              chapter: listViewChaptersRecord
-                                                  .reference,
-                                              user: currentUserReference,
-                                            ),
-                                          ),
-                                          FlutterFlowIconButton(
+                                        ),
+                                        Align(
+                                          alignment:
+                                              const AlignmentDirectional(
+                                                  0.0, -0.05),
+                                          child: FlutterFlowIconButton(
+                                            key: infoCount == 1
+                                                ? intro!.keys[3]
+                                                : UniqueKey(),
                                             borderColor: Colors.transparent,
                                             borderRadius: 30.0,
                                             borderWidth: 1.0,
                                             buttonSize: 40.0,
                                             icon: const Icon(
-                                              Icons.delete,
+                                              FFIcons.kedit1,
                                               color: Color(0xD5000000),
                                               size: 30.0,
                                             ),
                                             onPressed: () async {
-                                              final bool confirmDialogResponse =
-                                                  await showDialog<bool>(
-                                                        context: context,
-                                                        builder: (BuildContext
-                                                            alertDialogContext) {
-                                                          return AlertDialog(
-                                                            title: const Text(
-                                                                'Delete chapter?'),
-                                                            content:
-                                                                const Text(' '),
-                                                            actions: <Widget>[
-                                                              TextButton(
-                                                                onPressed: () =>
-                                                                    Navigator.pop(
-                                                                        alertDialogContext,
-                                                                        false),
-                                                                child: const Text(
-                                                                    'Cancel'),
-                                                              ),
-                                                              TextButton(
-                                                                onPressed: () =>
-                                                                    Navigator.pop(
-                                                                        alertDialogContext,
-                                                                        true),
-                                                                child: const Text(
-                                                                    'Confirm'),
-                                                              ),
-                                                            ],
-                                                          );
-                                                        },
-                                                      ) ??
-                                                      false;
-                                              if (confirmDialogResponse) {
-                                                await listViewChaptersRecord
-                                                    .reference
-                                                    .delete();
-                                              }
+                                              FFAppState().update(() {
+                                                FFAppState().currentChapter =
+                                                    listViewChaptersRecord
+                                                        .reference;
+                                              });
+                                              FFAppState().update(() {
+                                                FFAppState().currentChapterTitle =
+                                                    listViewChaptersRecord
+                                                        .title;
+                                              });
+
+                                              context.pushNamed(
+                                                'chapterEdit',
+                                                queryParameters:
+                                                    <String, String?>{
+                                                  'chapter': serializeParam(
+                                                    listViewChaptersRecord
+                                                        .reference,
+                                                    ParamType
+                                                        .DocumentReference,
+                                                  ),
+                                                  'title': serializeParam(
+                                                    listViewChaptersRecord
+                                                        .title,
+                                                    ParamType.String,
+                                                  ),
+                                                  'body': serializeParam(
+                                                    listViewChaptersRecord
+                                                        .body,
+                                                    ParamType.String,
+                                                  ),
+                                                  'hyperbook': serializeParam(
+                                                    widget.hyperbook,
+                                                    ParamType
+                                                        .DocumentReference,
+                                                  ),
+                                                  'user': serializeParam(
+                                                    currentUserReference,
+                                                    ParamType
+                                                        .DocumentReference,
+                                                  ),
+                                                }.withoutNulls,
+                                              );
                                             },
                                           ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
+                                        ),
+                                        SizedBox(
+                                          key: infoCount == 1
+                                              ? intro!.keys[4]
+                                              : UniqueKey(),
+                                          width: 40.0,
+                                          height: 40.0,
+                                          child: custom_widgets
+                                              .IconButtonChapterRead(
+                                            width: 40.0,
+                                            height: 40.0,
+                                            hyperbookTitle:
+                                                widget.hyperbookTitle,
+                                            chapterTitle:
+                                                listViewChaptersRecord.title,
+                                            body: listViewChaptersRecord.body,
+                                            hyperbook: widget.hyperbook,
+                                            chapter: listViewChaptersRecord
+                                                .reference,
+                                            user: currentUserReference,
+                                          ),
+                                        ),
+                                        FlutterFlowIconButton(
+                                          key: infoCount == 1
+                                              ? intro!.keys[5]
+                                              : UniqueKey(),
+                                          borderColor: Colors.transparent,
+                                          borderRadius: 30.0,
+                                          borderWidth: 1.0,
+                                          buttonSize: 40.0,
+                                          icon: const Icon(
+                                            Icons.delete,
+                                            color: Color(0xD5000000),
+                                            size: 30.0,
+                                          ),
+                                          onPressed: () async {
+                                            final bool confirmDialogResponse =
+                                                await showDialog<bool>(
+                                                      context: context,
+                                                      builder: (BuildContext
+                                                          alertDialogContext) {
+                                                        return AlertDialog(
+                                                          title: const Text(
+                                                              'Delete chapter?'),
+                                                          content:
+                                                              const Text(' '),
+                                                          actions: <Widget>[
+                                                            TextButton(
+                                                              onPressed: () =>
+                                                                  Navigator.pop(
+                                                                      alertDialogContext,
+                                                                      false),
+                                                              child: const Text(
+                                                                  'Cancel'),
+                                                            ),
+                                                            TextButton(
+                                                              onPressed: () =>
+                                                                  Navigator.pop(
+                                                                      alertDialogContext,
+                                                                      true),
+                                                              child: const Text(
+                                                                  'Confirm'),
+                                                            ),
+                                                          ],
+                                                        );
+                                                      },
+                                                    ) ??
+                                                    false;
+                                            if (confirmDialogResponse) {
+                                              await listViewChaptersRecord
+                                                  .reference
+                                                  .delete();
+                                            }
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ],
                                 ),
                               ),
                             );

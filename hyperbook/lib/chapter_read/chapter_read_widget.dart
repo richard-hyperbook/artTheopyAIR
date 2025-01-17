@@ -76,7 +76,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       );
     }
 
-
+    int infoCount = 0;
 
     return Title(
         title: 'chapterRead',

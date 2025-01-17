@@ -11,6 +11,7 @@ import 'profile_page_model.dart';
 
 export 'profile_page_model.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_intro/flutter_intro.dart';
 
 class ProfilePageWidget extends StatefulWidget {
   const ProfilePageWidget({super.key});
@@ -23,7 +24,33 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   late ProfilePageModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
+  Intro? intro;
+  _ProfilePageWidgetState() {
+    print('(XI3)');
+    intro = Intro(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+      stepCount: 6,
+      maskClosable: true,
+      widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+        texts: [
+          'Avatar of user',
+          "User's display name",
+          "User's email adddress",
+          "Click to change user's details",
+          'Click to reset password',
+          'Click to logout',
+        ],
+        buttonTextBuilder: (currPage, totalPage) {
+          //--////print('(XI1)${currPage}%${totalPage}');
+          return currPage < totalPage - 1 ? 'Next' : 'Finish';
+        },
+      ),
+    );
+    intro!.setStepConfig(
+      0,
+      borderRadius: BorderRadius.circular(64),
+    );
+  }
   @override
   void initState() {
     super.initState();
@@ -67,32 +94,50 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
             color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
             child: Scaffold(
               key: scaffoldKey,
+              appBar: AppBar(
+                backgroundColor: FlutterFlowTheme.of(context).primary,
+                automaticallyImplyLeading: true,
+                title: Text(
+                  'User Profile',
+                  style: FlutterFlowTheme.of(context).headlineMedium.override(
+                        fontFamily: 'Rubik',
+                        color: Colors.white,
+                        fontSize: 22.0,
+                      ),
+                ),
+                actions: [
+                  InkWell(
+                    onTap: () async {
+                      intro!.start(context);
+                      //--////print('(XI5)');
+                    },
+                    child: Icon(
+                      Icons.help_center_rounded,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                  ),
+                ],
+                centerTitle: false,
+                elevation: 2.0,
+              ),
               backgroundColor: const Color(0xFFF1F4F8),
               body: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Container(
                     width: MediaQuery.sizeOf(context).width * 1.0,
-                    height: 220.0,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      image: DecorationImage(
-                        fit: BoxFit.fitWidth,
-                        image: Image.asset(
-                          'assets/images/bballHero@2x.png',
-                        ).image,
-                      ),
-                    ),
+                    height: 210.0,
                     child: Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(24.0, 0.0, 0.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          24.0, 0.0, 0.0, 0.0),
                       child: Column(
                         children: <Widget>[
                           Row(
                             children: <Widget>[
                               Padding(
                                 padding: const EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 50.0, 0.0, 0.0),
+                                    0.0, 10.0, 0.0, 0.0),
                                 child: Card(
                                   clipBehavior: Clip.antiAliasWithSaveLayer,
                                   color: FlutterFlowTheme.of(context).primary,
@@ -100,9 +145,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     borderRadius: BorderRadius.circular(70.0),
                                   ),
                                   child: Padding(
-                                    padding: const EdgeInsetsDirectional.fromSTEB(
-                                        2.0, 2.0, 2.0, 2.0),
+                                    padding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                            2.0, 2.0, 2.0, 2.0),
                                     child: Container(
+                                      key: intro!.keys[0],
                                       width: 76.0,
                                       height: 76.0,
                                       clipBehavior: Clip.antiAlias,
@@ -128,6 +175,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 8.0, 0.0, 0.0),
                                 child: Text(
+                                  key: intro!.keys[1],
                                   valueOrDefault<String>(
                                     profilePageUsersRecord.displayName,
                                     'Balla #1',
@@ -136,8 +184,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                       .displaySmall
                                       .override(
                                         fontFamily: 'Lexend Deca',
-                                        color:
-                                            FlutterFlowTheme.of(context).white,
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
                                         fontSize: 24.0,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -151,12 +199,14 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 8.0, 0.0, 0.0),
                                 child: Text(
+                                  key: intro!.keys[2],
                                   profilePageUsersRecord.email,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
                                         fontFamily: 'Lexend Deca',
-                                        color: const Color(0xFFEE8B60),
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary,
                                         fontSize: 14.0,
                                         fontWeight: FontWeight.normal,
                                       ),
@@ -174,7 +224,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                         children: <Widget>[
                           Padding(
                             padding: const EdgeInsetsDirectional.fromSTEB(
-                                24.0, 12.0, 0.0, 12.0),
+                                24.0, 5.0, 0.0, 12.0),
                             child: Text(
                               'Account Settings',
                               style: FlutterFlowTheme.of(context)
@@ -202,6 +252,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               InkWell(
+                                key: intro!.keys[3],
                                 splashColor: Colors.transparent,
                                 focusColor: Colors.transparent,
                                 hoverColor: Colors.transparent,
@@ -224,8 +275,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   child: Row(
                                     children: <Widget>[
                                       Padding(
-                                        padding: const EdgeInsetsDirectional.fromSTEB(
-                                            24.0, 0.0, 0.0, 0.0),
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(24.0, 0.0, 0.0, 0.0),
                                         child: Text(
                                           'Edit Profile',
                                           style: FlutterFlowTheme.of(context)
@@ -263,6 +314,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               InkWell(
+                                key: intro!.keys[4],
                                 splashColor: Colors.transparent,
                                 focusColor: Colors.transparent,
                                 hoverColor: Colors.transparent,
@@ -285,8 +337,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   child: Row(
                                     children: <Widget>[
                                       Padding(
-                                        padding: const EdgeInsetsDirectional.fromSTEB(
-                                            24.0, 0.0, 0.0, 0.0),
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(24.0, 0.0, 0.0, 0.0),
                                         child: Text(
                                           'Reset Password',
                                           style: FlutterFlowTheme.of(context)
@@ -324,6 +376,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               FFButtonWidget(
+                                key: intro!.keys[5],
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
                                   await authManager.signOut();
@@ -338,8 +391,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   height: 40.0,
                                   padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
                                   color: Colors.white,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .bodySmall
@@ -359,8 +413,10 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                               ),
                               TextButton(
                                 onPressed: () async {
-                                  FirebaseMessaging messaging = FirebaseMessaging.instance;
-                                  NotificationSettings settings = await messaging.requestPermission(
+                                  FirebaseMessaging messaging =
+                                      FirebaseMessaging.instance;
+                                  NotificationSettings settings =
+                                      await messaging.requestPermission(
                                     alert: true,
                                     announcement: false,
                                     badge: true,
@@ -369,7 +425,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     provisional: false,
                                     sound: true,
                                   );
-                                  print('(N400)User granted permission: ${settings.authorizationStatus}');
+                                  print(
+                                      '(N400)User granted permission: ${settings.authorizationStatus}');
                                 },
                                 child: const Text('Request permission'),
                               ),
@@ -379,7 +436,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       ],
                     ),
                   ),
-
                 ],
               ),
             ));
