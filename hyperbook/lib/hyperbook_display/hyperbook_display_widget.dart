@@ -34,18 +34,19 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
-      stepCount: 8,
+      stepCount: 9,
       maskClosable: true,
       widgetBuilder: StepWidgetBuilder.useDefaultTheme(
         texts: [
           'Click to create new hyperbook',
           'Hyperbook title',
           'Hyperbook blurb (short description)',
-          'Hyperbook moderator (creator and manager',
+          'Hyperbook moderator (creator and manager(',
           'Click to edit hyperbook details',
           'Click to see hyperbook map',
           'Click for list of chapters',
           'Click to delete hyperbook',
+          'Click to request access to hyperbook'
         ],
         buttonTextBuilder: (currPage, totalPage) {
           //--////print('(XI1)${currPage}%${totalPage}');
@@ -61,6 +62,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   void initState() {
+    print('(N703)${0}');
     super.initState();
     _model = createModel(context, () => HyperbookDisplayModel());
 
@@ -76,10 +78,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
+    print('(N702)${0}');
     context.watch<FFAppState>();
     List<HyperbooksRecord> visiibleHyperbookList = [];
     for (HyperbooksRecord hyperbook in hyperbookList) {
-      if (isHyperbookVisible(currentUserDocument, hyperbook)) {
+      if (isHyperbookVisible(currentUserReference, hyperbook)) {
         visiibleHyperbookList.add(hyperbook);
       }
     }
@@ -93,6 +96,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           key: scaffoldKey,
           backgroundColor: const Color(0xFFF5F5F5),
           appBar: AppBar(
+            leading: BackButton(color: Colors.white),
             backgroundColor: FlutterFlowTheme.of(context).primary,
             automaticallyImplyLeading: false,
             title: Text(
@@ -303,6 +307,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               width: MediaQuery.sizeOf(context).width * 1.0,
                               // height: 110.0,
                               decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(5)),
                                 color: FlutterFlowTheme.of(context)
                                     .secondaryBackground,
                                 boxShadow: [
@@ -363,31 +368,22 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium,
                                       ),
-                                      SizedBox(
-                                        width:
-                                            MediaQuery.sizeOf(context).width *
-                                                0.7,
-                                        height: 20.0,
-                                        child: custom_widgets
-                                            .DisplayHyperbookModerator(
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  0.7,
-                                          height: 20.0,
-                                          moderator: listViewHyperbooksRecord
-                                              .moderator,
-                                        ),
+                                      custom_widgets.DisplayHyperbookModerator(
+                                        moderator:
+                                            listViewHyperbooksRecord.moderator,
                                       ),
                                     ],
                                   ),
                                   Row(
                                     children: <Widget>[
-                                      isUserTheModerator(currentUserDocument!,
+                                      isUserTheModerator(currentUserReference!,
                                               listViewHyperbooksRecord)
                                           ? FlutterFlowIconButton(
                                               key: infoCount == 1
                                                   ? intro!.keys[4]
                                                   : UniqueKey(),
+                                              tooltipMessage:
+                                                  'Hyperbook settings',
                                               borderColor: Colors.transparent,
                                               borderRadius: 30.0,
                                               borderWidth: 1.0,
@@ -477,13 +473,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             )
                                           : Container(),
                                       canUserReadHyperbook(
-                                              currentUserDocument,
+                                              currentUserReference,
                                               currentReadReferences,
                                               listViewHyperbooksRecord)
                                           ? FlutterFlowIconButton(
                                               key: infoCount == 1
                                                   ? intro!.keys[5]
                                                   : UniqueKey(),
+                                              tooltipMessage:
+                                                  'Go to hyperbook map',
                                               borderColor: Colors.transparent,
                                               borderRadius: 0.0,
                                               borderWidth: 1.0,
@@ -500,7 +498,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                       listViewHyperbooksRecord
                                                           .reference;
                                                 });
-
+                                                await createMissingReadReferences(
+                                                    listViewHyperbooksRecord,
+                                                    false,
+                                                    false);
                                                 context.pushNamed(
                                                   'map_display',
                                                   queryParameters:
@@ -523,13 +524,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             )
                                           : Container(),
                                       canUserReadHyperbook(
-                                              currentUserDocument,
+                                              currentUserReference,
                                               currentReadReferences,
                                               listViewHyperbooksRecord)
                                           ? FlutterFlowIconButton(
                                               key: infoCount == 1
                                                   ? intro!.keys[6]
                                                   : UniqueKey(),
+                                              tooltipMessage:
+                                                  'Go to list of chapters of this hyperbook',
                                               borderColor: Colors.transparent,
                                               borderRadius: 0.0,
                                               borderWidth: 1.0,
@@ -546,7 +549,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                       listViewHyperbooksRecord
                                                           .reference;
                                                 });
-
+                                                await createMissingReadReferences(
+                                                    listViewHyperbooksRecord,
+                                                    false,
+                                                    false);
                                                 context.pushNamed(
                                                   'chapter_display',
                                                   queryParameters:
@@ -573,6 +579,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                               key: infoCount == 1
                                                   ? intro!.keys[7]
                                                   : UniqueKey(),
+                                              tooltipMessage:
+                                                  'Delete this hyperbook',
                                               borderColor: Colors.transparent,
                                               borderRadius: 0.0,
                                               borderWidth: 1.0,
@@ -623,7 +631,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             )
                                           : Container(),
                                       canUserRequestHyperbook(
-                                              currentUserDocument,
+                                              currentUserReference,
                                               currentReadReferences,
                                               listViewHyperbooksRecord)
                                           ? FlutterFlowIconButton(

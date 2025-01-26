@@ -424,7 +424,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         Row(
                                           children: <Widget>[
                                             isUserTheModerator(
-                                                currentUserDocument!,
+                                                currentUserReference!,
                                                 listViewHyperbooksRecord)
                                                 ? FlutterFlowIconButton(
                                               key: infoCount == 1
@@ -523,7 +523,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             )
                                                 : Container(),
                                             canUserReadHyperbook(
-                                                currentUserDocument,
+                                                currentUserReference,
                                                 currentReadReferences,
                                                 listViewHyperbooksRecord)
                                                 ? FlutterFlowIconButton(
@@ -572,7 +572,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             )
                                                 : Container(),
                                             canUserReadHyperbook(
-                                                currentUserDocument,
+                                                currentUserReference,
                                                 currentReadReferences,
                                                 listViewHyperbooksRecord)
                                                 ? FlutterFlowIconButton(
@@ -677,7 +677,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                               },
                                             ) : Container(),
                                             canUserRequestHyperbook(
-                                                currentUserDocument,
+                                                currentUserReference,
                                                 currentReadReferences,
                                                 listViewHyperbooksRecord)
                                                 ? FlutterFlowIconButton(

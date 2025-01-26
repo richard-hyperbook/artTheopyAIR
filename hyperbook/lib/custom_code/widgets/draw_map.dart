@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 import '../../chapter_read/chapter_read_widget.dart';
 import 'permissions.dart';
+import 'package:infinity_view/infinity_view.dart';
 
 GlobalKey _keyScreen = GlobalKey();
 
@@ -26,6 +27,9 @@ List<Link> links = <Link>[
   // Link(start: 1, end: 2),
   // Link(start: 1, end: 3),
 ];
+
+
+bool _enableTranslation = false;
 
 class DrawMap extends StatefulWidget {
   const DrawMap({
@@ -62,7 +66,7 @@ class _DrawMapState extends State<DrawMap> {
   void initState() {
     super.initState();
     // setuptUserList(context);
-
+    _enableTranslation = true;
     items = <ItemModel>[
       // ItemModel(offset: Offset(70, 100), text: 'text1A'),
       //  ItemModel(offset: Offset(200, 100), text: 'text2A'),
@@ -76,10 +80,18 @@ class _DrawMapState extends State<DrawMap> {
 
   Widget makeScreen() {
     return Scaffold(
-      //   key: _keyScreen,
+         key: _keyScreen,
 
-        body:
-        InteractiveViewer(
+     //   body:
+      //  InfinityView(
+      //    shouldTranslate: _enableTranslation,
+        //  translationTest: (details){
+         //   print('(N1002)${_enableTranslation}%${details.localFocalPoint}');
+        //    return  _enableTranslation;
+       //   },
+
+    body: InteractiveViewer(
+
           // constrained: false,
           transformationController: _transformationController,
           // boundaryMargin: const EdgeInsets.all(20.0),
@@ -130,8 +142,9 @@ class _DrawMapState extends State<DrawMap> {
         Expanded(
           child: SizedBox(
             height: 500,
-            width: 1000,
+            width: 2000,
             child: Stack(
+              clipBehavior: Clip.none,
               children: <Widget>[
                 CustomPaint(
                   size: const Size(double.infinity, double.infinity),
@@ -145,7 +158,8 @@ class _DrawMapState extends State<DrawMap> {
           ),
         )
       ]),
-        )
+     //   )
+    )
     );
   }
 
@@ -157,8 +171,8 @@ class _DrawMapState extends State<DrawMap> {
     // List<ReadReferencesRecord> readReferenceList =
     //     await queryReadReferencesRecordOnce(parent: widget.user);
 
-    print('(C87-0)$chapterList');
-    print('(C87-1)$readReferenceList');
+    //+print('(C87-0)$chapterList');
+    //+print('(C87-1)$readReferenceList');
     areChaptersLoaded = true;
     for (int i = 0; i < chapterList.length; i++) {
       final ChaptersRecord chapter = chapterList[i];
@@ -277,7 +291,7 @@ class _DrawMapState extends State<DrawMap> {
     final List<Widget> res = <Widget>[];
     print('(D21)${items!.length}');
     items!.asMap().forEach((int ind, ItemModel item) {
-      print('(D26)${item.text}+${item.chapter}#${item.offset}@');
+      print('(D26)${item.text}#${item.offset}@');
       res.add(_Item(
         onDragStart: onDragStart(ind),
         offset: item.offset,
@@ -331,7 +345,7 @@ class _Item extends StatelessWidget {
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
-    print('(D23)$details£${details.globalPosition}');
+    print('(D23-0)$details£${details.globalPosition}');
     final x = details.globalPosition.dx;
     final y = details.globalPosition.dy - 100;
     onDragStart!(x, y);
@@ -339,13 +353,21 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('(D27)${offset!.dx}^${offset!.dy}&$text');
+    print('(D27)$textÄ${offset!.dx}^${offset!.dy}');
     return Positioned(
       left: offset!.dx - size! / 2,
       top: offset!.dy - size! / 2,
       child: GestureDetector(
-          onPanStart: _handleDrag,
-          onPanUpdate: _handleDrag,
+          onPanStart: (details) {
+            print('(N1000)${details}');
+            _enableTranslation = false;
+            _handleDrag(details);
+          },
+          onPanUpdate:  (details) {
+            print('(N1001)${details}');
+            _handleDrag(details);
+            _enableTranslation = true;
+          },
           onDoubleTap: () async {
             print('(D24)$body%$chapter*$text+');
             await Navigator.push(

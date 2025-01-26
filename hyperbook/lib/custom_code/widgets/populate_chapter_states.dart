@@ -36,8 +36,8 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
       //     .where('hyperbook', isEqualTo: widget.hyperbook),
     );
 
-    print('(C87A-0)$chapterList');
-    print('(C87A-1)$readReferenceList');
+    //+print('(C87A-0)$chapterList');
+    //+print('(C87A-1)$readReferenceList');
     FFAppState().chaptersRead.clear();
     FFAppState().chaptersReadState.clear();
     FFAppState().chaptersReadStateColors.clear();
@@ -68,8 +68,8 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
           break;
         }
       }
-      print(
-          '(C87-2)${FFAppState().chosenColors}$chapter%$title*$chapter>$body');
+    //  print(
+    //      '(C87-2)${FFAppState().chosenColors}$chapter%$title*$chapter>$body');
       //	FFAppState().chaptersRead.add(chapter.ffRef);
       FFAppState().chaptersReadState.add(state);
       FFAppState().chaptersReadStateColors.add(color);

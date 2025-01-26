@@ -37,6 +37,7 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
 
   Widget readIconButton() {
     return FlutterFlowIconButton(
+      tooltipMessage: 'Read chapter',
       borderColor: Colors.transparent,
       borderRadius: 30,
       borderWidth: 1,

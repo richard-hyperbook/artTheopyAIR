@@ -16,6 +16,7 @@ class FlutterFlowIconButton extends StatefulWidget {
     this.hoverIconColor,
     this.onPressed,
     this.showLoadingIndicator = false,
+    this.tooltipMessage,
   });
 
   final Widget icon;
@@ -30,6 +31,7 @@ class FlutterFlowIconButton extends StatefulWidget {
   final double? borderWidth;
   final bool showLoadingIndicator;
   final Function()? onPressed;
+  final String? tooltipMessage;
 
   @override
   State<FlutterFlowIconButton> createState() => _FlutterFlowIconButtonState();
@@ -117,43 +119,45 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
       ),
     );
 
-    return SizedBox(
-      width: widget.buttonSize,
-      height: widget.buttonSize,
-      child: Theme(
-        data: Theme.of(context).copyWith(),
-        child: IgnorePointer(
-          ignoring: widget.showLoadingIndicator && loading,
-          child: IconButton(
-           // color: Colors.red,
-            icon: (widget.showLoadingIndicator && loading)
-                ? SizedBox(
-                    width: iconSize,
-                    height: iconSize,
-                    child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        iconColor ?? Colors.white,
+    return Tooltip(message: widget.tooltipMessage ?? '???',
+      child: SizedBox(
+        width: widget.buttonSize,
+        height: widget.buttonSize,
+        child: Theme(
+          data: Theme.of(context).copyWith(),
+          child: IgnorePointer(
+            ignoring: widget.showLoadingIndicator && loading,
+            child: IconButton(
+             // color: Colors.red,
+              icon: (widget.showLoadingIndicator && loading)
+                  ? SizedBox(
+                      width: iconSize,
+                      height: iconSize,
+                      child: CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          iconColor ?? Colors.white,
+                        ),
                       ),
-                    ),
-                  )
-                : effectiveIcon,
-            onPressed: widget.onPressed == null
-                ? null
-                : () async {
-                    if (loading) {
-                      return;
-                    }
-                    setState(() => loading = true);
-                    try {
-                      await widget.onPressed!();
-                    } finally {
-                      if (mounted) {
-                        setState(() => loading = false);
+                    )
+                  : effectiveIcon,
+              onPressed: widget.onPressed == null
+                  ? null
+                  : () async {
+                      if (loading) {
+                        return;
                       }
-                    }
-                  },
-            splashRadius: widget.buttonSize,
-            style: style,
+                      setState(() => loading = true);
+                      try {
+                        await widget.onPressed!();
+                      } finally {
+                        if (mounted) {
+                          setState(() => loading = false);
+                        }
+                      }
+                    },
+              splashRadius: widget.buttonSize,
+              style: style,
+            ),
           ),
         ),
       ),

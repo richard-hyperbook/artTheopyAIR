@@ -95,6 +95,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
             child: Scaffold(
               key: scaffoldKey,
               appBar: AppBar(
+                leading: BackButton(
+                    color: Colors.white
+                ),
                 backgroundColor: FlutterFlowTheme.of(context).primary,
                 automaticallyImplyLeading: true,
                 title: Text(

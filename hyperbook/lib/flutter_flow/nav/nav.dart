@@ -322,16 +322,20 @@ extension NavigationExtensions on BuildContext {
     Map<String, String> queryParameters = const <String, String>{},
     Object? extra,
     bool ignoreRedirect = false,
-  }) =>
-      !mounted || GoRouter.of(this).shouldRedirect(ignoreRedirect)
-          ? null
-          : goNamed(
-              name,
-              pathParameters: pathParameters,
-              queryParameters: queryParameters,
-              extra: extra,
-            );
-
+  }) {
+    print('(N770)${mounted}&${GoRouter.of(this).shouldRedirect(ignoreRedirect)}');
+    !mounted || GoRouter.of(this).shouldRedirect(ignoreRedirect)
+        ? null
+        : {
+     // print('(N775)${name}%${pathParameters}&${extra}'),
+      goNamed(
+      name,
+      pathParameters: pathParameters,
+      queryParameters: queryParameters,
+      extra: extra,
+    )
+    };
+  }
   void pushNamedAuth(
     String name,
     bool mounted, {

@@ -62,8 +62,8 @@ Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
   connectedUsersList.clear();
   connectedUsersList = await queryConnectedUsersRecordOnce(parent: hyperbook);
 
-  print('(C87A-0)$chapterList');
-  print('(C87A-1)$readReferenceList');
+  //+print('(C87A-0)$chapterList');
+  //+print('(C87A-1)$readReferenceList');
   return chapterList;
 }
 /*

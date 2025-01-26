@@ -26,7 +26,7 @@ Future<List<HyperbooksRecord>> populateIntroductionHyperbook() async {
   List<HyperbooksRecord> hypebookList = <HyperbooksRecord>[];
   hypebookList = await queryHyperbooksRecordOnce(
     queryBuilder: (Query<Object?> HyperbooksRecord) =>
-        HyperbooksRecord.where('title', isEqualTo: 'Hyperbook Introduction'),
+        HyperbooksRecord.where('type', isEqualTo: kHyperbookTutorialTypeNumber),
   );
   if (hypebookList.isNotEmpty) {
     FFAppState().introductionHyperbook = hypebookList[0].reference;

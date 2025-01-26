@@ -45,6 +45,9 @@ class _SettingsWidgetState extends State<SettingsWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
+            leading: BackButton(
+                color: Colors.white
+            ),
             backgroundColor: FlutterFlowTheme.of(context).primary,
             automaticallyImplyLeading: false,
             title: Text(

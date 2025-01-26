@@ -56,6 +56,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
+
             backgroundColor: Colors.white,
             automaticallyImplyLeading: false,
             leading: InkWell(

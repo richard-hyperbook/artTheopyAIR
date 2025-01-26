@@ -20,6 +20,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
     this.chapter,
     this.body,
     this.icon,
+    this.tooltipMessage,
   });
 
   final double? width;
@@ -28,6 +29,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
   final DocumentReference? chapter;
   final String? body;
   final Widget? icon;
+  final String? tooltipMessage;
 
   @override
   _ButtonCreateChapterWithLinkTitleState createState() =>
@@ -121,6 +123,7 @@ class _ButtonCreateChapterWithLinkTitleState
   @override
   Widget build(BuildContext context) {
     return FlutterFlowIconButton(
+      tooltipMessage: widget.tooltipMessage,
       borderColor: Colors.white, //FlutterFlowTheme.of(context).cultured,
       borderRadius: 30,
       borderWidth: 1,

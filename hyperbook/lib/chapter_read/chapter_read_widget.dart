@@ -11,6 +11,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'chapter_read_model.dart';
 
 export 'chapter_read_model.dart';
+import 'package:flutter_intro/flutter_intro.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -44,6 +45,36 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   late ChapterReadModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  Intro? intro;
+  _ChapterReadWidgetState() {
+    print('(XI3)');
+    intro = Intro(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+      stepCount: 9,
+      maskClosable: true,
+      widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+        texts: [
+          '\nClick to see hyperbook map',
+          '\nClick to edit this chapter',
+          "\nClick to change chapter state to 'Not visited'",
+          "\nClick to change chapter state to 'Visited'",
+          "\nClick to change chapter state to 'Partially read'",
+          "\nClick to change chapter state to 'Fully read'",
+          "\nClick to change chapter state to 'Highlighted'",
+          "\nClick to change chapter state to 'Deprecated'",
+          "\nClick to post comment on this chapter",
+        ],
+        buttonTextBuilder: (currPage, totalPage) {
+          print('(XI1)${currPage}%${totalPage}');
+          return currPage < totalPage - 1 ? 'Next' : 'Finish';
+        },
+      ),
+    );
+    intro!.setStepConfig(
+      0,
+      borderRadius: BorderRadius.circular(64),
+    );
+  }
 
   @override
   void initState() {
@@ -63,14 +94,15 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    if(widget.chapterState == 0 /*Not seen*/) {
+    if (widget.chapterState == 0 /*Not seen*/) {
       changeChapterState(
         context,
         widget.chapter,
         widget.hyperbook,
         widget.readReference,
         currentUserDocument?.reference,
-        1, /*Visited*/
+        1,
+        /*Visited*/
         false,
         false,
       );
@@ -87,6 +119,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
+              leading: BackButton(color: Colors.white),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               // automaticallyImplyLeading: false,
               title: AutoSizeText(
@@ -102,6 +135,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ),
               actions: <Widget>[
                 FlutterFlowIconButton(
+                  key: intro!.keys[0],
+                  tooltipMessage: 'Go to see hyperbook map',
                   borderColor: FlutterFlowTheme.of(context).primaryBtnText,
                   borderRadius: 30.0,
                   borderWidth: 2.0,
@@ -128,6 +163,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   },
                 ),
                 FlutterFlowIconButton(
+                  key: intro!.keys[1],
+                  tooltipMessage: 'Edit this chapter',
                   borderColor: FlutterFlowTheme.of(context).primaryBtnText,
                   borderRadius: 30.0,
                   borderWidth: 2.0,
@@ -138,16 +175,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     size: 30.0,
                   ),
                   onPressed: () async {
-
-
                     context.pushNamed(
                       'chapterEdit',
-                      queryParameters:
-                      <String, String?>{
+                      queryParameters: <String, String?>{
                         'chapter': serializeParam(
                           widget.chapter,
-                          ParamType
-                              .DocumentReference,
+                          ParamType.DocumentReference,
                         ),
                         'title': serializeParam(
                           widget.title,
@@ -159,20 +192,16 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                         ),
                         'hyperbook': serializeParam(
                           widget.hyperbook,
-                          ParamType
-                              .DocumentReference,
+                          ParamType.DocumentReference,
                         ),
                         'user': serializeParam(
                           currentUserReference,
-                          ParamType
-                              .DocumentReference,
+                          ParamType.DocumentReference,
                         ),
                       }.withoutNulls,
                     );
-
                   },
                 ),
-
                 Container(
                   width: 130.0,
                   height: 100.0,
@@ -182,6 +211,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   decoration: const BoxDecoration(),
                 ),
                 SizedBox(
+                  key: intro!.keys[2],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -202,6 +232,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   ),
                 ),
                 SizedBox(
+                  key: intro!.keys[3],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -222,6 +253,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   ),
                 ),
                 SizedBox(
+                  key: intro!.keys[4],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -242,6 +274,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   ),
                 ),
                 SizedBox(
+                  key: intro!.keys[5],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -262,6 +295,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   ),
                 ),
                 SizedBox(
+                  key: intro!.keys[6],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -282,6 +316,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                   ),
                 ),
                 SizedBox(
+                  key: intro!.keys[7],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonChangeChapterState(
@@ -304,9 +339,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 ),
                 SizedBox(width: 15),
                 SizedBox(
+                  key: intro!.keys[8],
                   width: 40.0,
                   height: 40.0,
                   child: custom_widgets.ButtonCreateChapterWithLinkTitle(
+                    tooltipMessage: 'Post comment on this chapter',
                     width: 40.0,
                     height: 40.0,
                     body: widget.body,
@@ -316,6 +353,17 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       FFIcons.kdocNew,
                       color: Colors.white,
                     ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () async {
+                    //  print('(XI5)${intro!.stepCount}');
+                    intro!.start(context);
+                  },
+                  child: Icon(
+                    Icons.help_center_rounded,
+                    color: Colors.white,
+                    size: 24,
                   ),
                 ),
               ],
@@ -352,8 +400,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       ),
                     ),
                     Padding(
-                      padding:
-                          const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 0.0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          20.0, 0.0, 20.0, 0.0),
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).height * 0.9,

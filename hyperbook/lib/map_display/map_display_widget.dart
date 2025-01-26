@@ -57,6 +57,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
           key: scaffoldKey,
           backgroundColor: const Color(0xFFF5F5F5),
           appBar: AppBar(
+            leading: BackButton(
+                color: Colors.white
+            ),
             backgroundColor: FlutterFlowTheme.of(context).primary,
             title: Text(
               '${widget.hyperbookTitle}',

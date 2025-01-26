@@ -191,7 +191,7 @@ class _NavBarPageState extends State<NavBarPage> {
                   color: currentIndex == 0
                       ? FlutterFlowTheme.of(context).tertiary
                       : FlutterFlowTheme.of(context).iconGray,
-                  size: 24.0,
+                  size: 22.0,
                 ),
                 Text(
                   'Introduction',
@@ -215,7 +215,7 @@ class _NavBarPageState extends State<NavBarPage> {
                   color: currentIndex == 1
                       ? FlutterFlowTheme.of(context).tertiary
                       : FlutterFlowTheme.of(context).iconGray,
-                  size: 24.0,
+                  size: 22.0,
                 ),
                 Text(
                   'Login',
@@ -239,7 +239,7 @@ class _NavBarPageState extends State<NavBarPage> {
                   color: currentIndex == 2
                       ? FlutterFlowTheme.of(context).tertiary
                       : FlutterFlowTheme.of(context).iconGray,
-                  size: 24.0,
+                  size: 22.0,
                 ),
                 Text(
                   'Profile',
@@ -263,7 +263,7 @@ class _NavBarPageState extends State<NavBarPage> {
                   color: currentIndex == 3
                       ? FlutterFlowTheme.of(context).tertiary
                       : FlutterFlowTheme.of(context).iconGray,
-                  size: 24.0,
+                  size: 22.0,
                 ),
                 Text(
                   'Hyperbooks',

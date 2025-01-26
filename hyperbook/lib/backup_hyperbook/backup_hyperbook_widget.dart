@@ -56,9 +56,13 @@ class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
+              leading: BackButton(
+                  color: Colors.white
+              ),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               automaticallyImplyLeading: false,
               title: Text(
+
                 'Backup Hyperbook',
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       fontFamily: 'Rubik',

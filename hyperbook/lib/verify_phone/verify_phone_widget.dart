@@ -48,6 +48,9 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
+            leading: BackButton(
+                color: Colors.white
+            ),
             backgroundColor: Colors.transparent,
             iconTheme:
                 IconThemeData(color: FlutterFlowTheme.of(context).secondary),

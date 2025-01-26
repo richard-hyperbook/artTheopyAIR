@@ -58,109 +58,23 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
-    return Title(
-        title: 'chapterEdit',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).requestFocus(_model.unfocusNode),
-          child: Scaffold(
-            key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-            appBar: AppBar(
-              backgroundColor: FlutterFlowTheme.of(context).primary,
-              title: Text(
-                'Edit Chapter: ' + widget.title!,
-                style: FlutterFlowTheme.of(context).headlineMedium.override(
-                      fontFamily: 'Rubik',
-                      color: Colors.white,
-                      fontSize: 22.0,
-                    ),
-              ),
-              actions: <Widget>[
-                FlutterFlowIconButton(
-                  borderColor: Colors.transparent,
-                  borderRadius: 30.0,
-                  borderWidth: 1.0,
-                  buttonSize: 60.0,
-                  icon: Icon(
-                    Icons.list_alt,
-                    color: FlutterFlowTheme.of(context).alternate,
-                    size: 30.0,
-                  ),
-                  onPressed: () async {
-                    context.pushNamed(
-                      'chapter_display',
-                      queryParameters: <String, String?>{
-                        'hyperbook': serializeParam(
-                          widget.hyperbook,
-                          ParamType.DocumentReference,
-                        ),
-                        'hyperbookTitle': serializeParam(
-                          FFAppState().currentHyperbookTitle,
-                          ParamType.String,
-                        ),
-                      }.withoutNulls,
-                    );
-                  },
-                ),
-                FlutterFlowIconButton(
-                  borderColor: Colors.transparent,
-                  borderRadius: 30.0,
-                  borderWidth: 1.0,
-                  buttonSize: 60.0,
-                  icon: Icon(
-                    FFIcons.kshare,
-                    color: FlutterFlowTheme.of(context).alternate,
-                    size: 30.0,
-                  ),
-                  onPressed: () async {
-                    context.pushNamed(
-                      'map_display',
-                      queryParameters: <String, String?>{
-                        'hyperbook': serializeParam(
-                          widget.hyperbook,
-                          ParamType.DocumentReference,
-                        ),
-                        'hyperbookTitle': serializeParam(
-                          FFAppState().currentHyperbookTitle,
-                          ParamType.String,
-                        ),
-                      }.withoutNulls,
-                    );
-                  },
-                ),
-              ],
-              centerTitle: false,
-              elevation: 2.0,
-            ),
-            body: SafeArea(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: <Widget>[
-                    Container(
-                      width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: MediaQuery.sizeOf(context).height * 1.0,
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
-                      ),
-                      child: SizedBox(
-                        width: MediaQuery.sizeOf(context).width * 1.0,
-                        height: MediaQuery.sizeOf(context).height * 0.95,
-                        child: custom_widgets.GetChapters(
-                          width: MediaQuery.sizeOf(context).width * 1.0,
-                          height: MediaQuery.sizeOf(context).height * 0.95,
-                          drawMapWhenComplete: functions.returnFalse(),
-                          hyperbookTitle: 'HYPERBOOK TITLE',
-                          editHtmlWhenComplete: functions.returnTrue(),
-                          body: widget.body,
-                          hyperbook: widget.hyperbook,
-                          user: currentUserReference,
-                          chapter: widget.chapter,
-                          chapterTitle: widget.title,
-                        ),
-                      ),
-                    ),
-                   /*
+    return SizedBox(
+      width: MediaQuery.sizeOf(context).width * 1.0,
+      height: MediaQuery.sizeOf(context).height * 0.95,
+      child: custom_widgets.GetChapters(
+        width: MediaQuery.sizeOf(context).width * 1.0,
+        height: MediaQuery.sizeOf(context).height * 0.95,
+        drawMapWhenComplete: functions.returnFalse(),
+        hyperbookTitle: 'HYPERBOOK TITLE',
+        editHtmlWhenComplete: functions.returnTrue(),
+        body: widget.body,
+        hyperbook: widget.hyperbook,
+        user: currentUserReference,
+        chapter: widget.chapter,
+        chapterTitle: widget.title,
+      ),
+
+      /*
                     FFButtonWidget(
                       onPressed: () async {
                         final List<SelectedFile>? selectedMedia =
@@ -234,11 +148,6 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
                     ),
 
                     */
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ));
+    );
   }
 }

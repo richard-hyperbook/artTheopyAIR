@@ -130,6 +130,7 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
     return Tooltip(
         message: widget.tooltipMessage,
         child: FlutterFlowIconButton(
+                tooltipMessage: widget.tooltipMessage,
                 fillColor: FFAppState().chosenColors[widget.newState!],
                 borderRadius: 20,
                 borderWidth: 1,

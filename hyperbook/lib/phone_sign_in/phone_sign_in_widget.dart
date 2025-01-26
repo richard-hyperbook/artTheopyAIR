@@ -49,6 +49,9 @@ class _PhoneSignInWidgetState extends State<PhoneSignInWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
+            leading: BackButton(
+                color: Colors.white
+            ),
             backgroundColor: Colors.transparent,
             iconTheme:
                 IconThemeData(color: FlutterFlowTheme.of(context).secondary),

@@ -116,8 +116,8 @@ class _DrawMapState extends State<DrawMap> {
     // List<ReadReferencesRecord> readReferenceList =
     //     await queryReadReferencesRecordOnce(parent: widget.user);
 
-    print('(C87-0)$chapterList');
-    print('(C87-1)$readReferenceList');
+    ////+print('(C87-0)$chapterList');
+    ////+print('(C87-1)$readReferenceList');
     areChaptersLoaded = true;
     for (int i = 0; i < chapterList.length; i++) {
       final ChaptersRecord chapter = chapterList[i];
@@ -152,8 +152,8 @@ class _DrawMapState extends State<DrawMap> {
           break;
         }
       }
-      print(
-          '(C87-2)${FFAppState().chosenColors}\${x}|$y;$chapter%$title*$chapter>$body');
+     //print(
+     //     '(C87-2)${FFAppState().chosenColors}\${x}|$y;$chapter%$title*$chapter>$body');
       items!.add(ItemModel(
         offset: Offset(x, y),
         text: title,
@@ -166,10 +166,10 @@ class _DrawMapState extends State<DrawMap> {
         chapterSymbol: chapterSymbol,
       ));
     }
-    print('(D43-1)${links.length}');
+    //+print('(D43-1)${links.length}');
     links.clear();
     for (int i = 0; i < chapterList.length; i++) {
-      //print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
+      ////+print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
       int stringPos = 0;
       final String body = chapterList[i].body;
       int subStartPos = 0;
@@ -186,28 +186,28 @@ class _DrawMapState extends State<DrawMap> {
               //        '(D43-1)${i}%${j}£${chapterList[j].ffRef!.path}&&&${targetRef}');
               if (chapterList[j].reference.path == targetRef) {
                 links.add(Link(start: i, end: j));
-                print('(D43-2)${links.length}');
+                //+print('(D43-2)${links.length}');
                 break;
               }
             }
-            print('(D43-3)$subEndPos');
+            //+print('(D43-3)$subEndPos');
             subStartPos = subEndPos;
           }
-          print('(D43-)$subEndPos');
+          //+print('(D43-)$subEndPos');
           if (subEndPos > 0) {
             stringPos = subEndPos;
           } else {
             stringPos = -1;
           }
-          print('(D43-5)$subEndPos');
+          //+print('(D43-5)$subEndPos');
         } else {
           stringPos = -1;
         }
-        print('(D43-6)$subEndPos');
+        //+print('(D43-6)$subEndPos');
       }
-      print('(D43-7)$subEndPos');
+      //+print('(D43-7)$subEndPos');
     }
-    print('(D43-8)${links.length}');
+    //+print('(D43-8)${links.length}');
 
     return;
   }
@@ -348,7 +348,7 @@ class CurvedPainter extends CustomPainter {
         // if (index == 0) return;
         final Offset o2 = items![links[index].start!].offset!;
         final Offset o1 = items![links[index].end!].offset!;
-        //print('(D42A)$o1*$o2&$index?$link');
+        ////+print('(D42A)$o1*$o2&$index?$link');
         canvas.drawLine(
           o1,
           o2,

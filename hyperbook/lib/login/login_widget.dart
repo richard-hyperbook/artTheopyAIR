@@ -378,7 +378,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       await setCurrentReadReferences();
                                       print('(N230)${currentReadReferences}');
                                       context.goNamedAuth(
-                                          'hyperbook_display', context.mounted);
+                                          'hyperbook_display', /*true*/ context.mounted);
                                     },
                                     text: 'Login',
                                     options: FFButtonOptions(
@@ -406,6 +406,42 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
                                   ),
+
+/*
+                                  FFButtonWidget(
+                                    onPressed: () async {
+
+                                      authManager.signOut();
+                                    },
+                                    text: 'Logout',
+                                    options: FFButtonOptions(
+                                      width: 130.0,
+                                      height: 50.0,
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      iconPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      color:
+                                      FlutterFlowTheme.of(context).primary,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                        fontFamily: 'Rubik',
+                                        color: Colors.white,
+                                        fontSize: 18.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      elevation: 2.0,
+                                      borderSide: const BorderSide(
+                                        color: Colors.transparent,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                  ),
+
+*/
+
                                 ],
                               ),
                             ),

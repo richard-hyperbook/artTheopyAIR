@@ -93,7 +93,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         TextEditingController(text: widget.hyperbookBlurb);
     _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
     FFAppState().chosenHyperbookType =
-        hyperbookTypes[widget.hyperbookTypeNumber!];
+    getHyperbookType(widget.hyperbookTypeNumber!);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -127,10 +127,11 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   decoration: BoxDecoration(border: Border.all()),
                   child: DropdownButton<HyperbookType>(
                     key: ValueKey(widget),
-                    value: hyperbookTypes[_model.choiceHyperbookTypeNumber!],
+                    value: getHyperbookType(_model.choiceHyperbookTypeNumber!),
                     hint: const Text('Please select hyperbook type'),
 
-                    items: hyperbookTypes.map<DropdownMenuItem<HyperbookType>>(
+                    items: kHyperbookTypes.sublist(0, kMaxUserHyperbookType)
+                             .map<DropdownMenuItem<HyperbookType>>(
                         (HyperbookType item) {
                       return DropdownMenuItem<HyperbookType>(
                         value: item,
@@ -176,6 +177,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
+              leading: BackButton(
+                  color: Colors.white
+              ),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               title: Text(
                 'Hyperbook',
@@ -359,9 +363,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           20.0, 12.0, 20.0, 16.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: Wrap(
+                       // mainAxisSize: MainAxisSize.min,
+                       // mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
                           FFButtonWidget(
                             key: intro!.keys[3],
@@ -373,7 +377,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               width: 170.0,
                               height: 50.0,
                               padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
+                                  5.0, 5.0, 5.0, 5.0),
                               iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
                               color: FlutterFlowTheme.of(context).alternate,
@@ -419,7 +423,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               width: 170.0,
                               height: 50.0,
                               padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
+                                  5.0, 5.0, 5.0, 5.0),
                               iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
                               color: FlutterFlowTheme.of(context).primary,
@@ -468,7 +472,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               width: 170.0,
                               height: 50.0,
                               padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
+                                  5.0, 5.0, 5.0, 5.0),
                               iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                   0.0, 0.0, 0.0, 0.0),
                               color: FlutterFlowTheme.of(context).primary,
