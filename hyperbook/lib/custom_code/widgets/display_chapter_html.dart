@@ -7,8 +7,6 @@ import 'package:fwfh_webview/fwfh_webview.dart';
 
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-// Begin custom widget code
-// DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'button_change_chapter_state.dart';
 import 'permissions.dart';

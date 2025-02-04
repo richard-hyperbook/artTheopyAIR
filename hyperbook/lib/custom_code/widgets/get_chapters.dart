@@ -1,6 +1,7 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
+import '../../auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom widgets
@@ -61,6 +62,13 @@ Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
   // readReferenceList = await queryReadReferencesRecordOnce(parent: user);
   connectedUsersList.clear();
   connectedUsersList = await queryConnectedUsersRecordOnce(parent: hyperbook);
+  currentConnectedUsersRecord = null;
+  for(ConnectedUsersRecord connectedUser in connectedUsersList){
+    if(connectedUser.user == currentUserReference){
+      currentConnectedUsersRecord = connectedUser;
+      break;
+    }
+  }
 
   //+print('(C87A-0)$chapterList');
   //+print('(C87A-1)$readReferenceList');
@@ -150,14 +158,15 @@ class _GetChaptersState extends State<GetChapters> {
                 return const Center(child: Text('Access denied'));
               }
             }
-            print('(D502-2)${widget.chapter}');
+            print('(D502-2)${widget.hyperbookTitle}');
             if (widget.editHtmlWhenComplete!) {
               if (okToWrite) {
                 return HtmlEditorClass(
                   title: widget.chapterTitle,
                   chapter: widget.chapter,
                   body: widget.body,
-                  //     hyperbook: widget.hyperbook,
+                  hyperbook: widget.hyperbook,
+                  hyperbookTitle: widget.hyperbookTitle,
                 );
               }
               print('(D502-3)${widget.hyperbook}@${widget.hyperbookTitle}');

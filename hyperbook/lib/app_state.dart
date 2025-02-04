@@ -6,8 +6,9 @@ import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/backend.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
+import '../../flutter_flow/random_data_util.dart' as random_data;
 
-final int versionNumber = 68;
+final int versionNumber = 69;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -351,6 +352,20 @@ enum HyperbookVisibiliy {
   TitleAndBlurbVisible
 }
 
+const kRoleReader = 'Reader';
+const kRoleContributor = 'Contributor';
+const kRoleReviewer = 'Reviewer';
+const kRoleEditor = 'Editor';
+const kRoleAuthor = 'Author';
+
+const List<String> kRoleList = [
+  '',
+  kRoleReader,
+  kRoleContributor,
+  kRoleReviewer,
+  kRoleEditor
+];
+
 class HyperbookType {
   HyperbookType(
     this.typeNumber,
@@ -380,7 +395,6 @@ class HyperbookType {
   bool readersCanRequest = false; //11
   bool writersCanRequest = false; //12
   bool hyperbookVisibleToAllPlusLoggedOut = false;
-
 }
 
 const kHItypeNumber = 0;
@@ -397,8 +411,6 @@ const kHIreadersCanRequest = 10;
 const kHIwritersCanRequest = 11;
 const kHIhyperbookVisibleToAllPlusLoggedOut = 12;
 
-
-
 const bool _t = true;
 const bool _f = false;
 
@@ -407,30 +419,33 @@ const kHiddenTypeNumber = 102;
 
 final List<HyperbookType> kHyperbookTypes = [
   //.............................1.......2...3...4...5...6...7...8...9..10..11..12
-  HyperbookType(0, '',                  _f, _t, _t, _f, _t, _f, _t, _t, _f, _f, _f),
-  HyperbookType(1, 'Discussion Group',  _f, _t, _t, _f, _t, _f, _t, _t, _f, _f, _f),
+  HyperbookType(0, '', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f, _f),
   HyperbookType(
-      2, 'Collaborative Document',      _f, _t, _t, _f, _t, _t, _t, _t, _f, _f, _f),
-  HyperbookType(3, 'Open forum',        _t, _t, _t, _t, _t, _f, _f, _t, _f, _t, _f),
-  HyperbookType(4, 'Open for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f, _f),
-  HyperbookType(5, 'Frozen Document',   _t, _t, _t, _f, _f, _f, _f, _f, _f, _f, _f),
-  HyperbookType(6, 'Closed Document',   _f, _t, _t, _f, _f, _f, _t, _f, _f, _f, _f),
- HyperbookType(kHyperbookTutorialTypeNumber,
-     'Hyperbook Tutorial',              _t, _t, _t, _f, _f, _f, _t, _f, _f, _f, _t),
-  HyperbookType(kHiddenTypeNumber,
-                     'Hidden'          ,_f, _f, _f, _f, _f, _f, _f, _f, _f, _f, _f),
+      1, 'Discussion Group', _f, _t, _t, _f, _t, _f, _t, _t, _f, _f, _f),
+  HyperbookType(
+      2, 'Collaborative Document', _f, _t, _t, _f, _t, _t, _t, _t, _f, _f, _f),
+  HyperbookType(3, 'Open forum', _t, _t, _t, _t, _t, _f, _f, _t, _f, _t, _f),
+  HyperbookType(
+      4, 'Open for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f, _f),
+  HyperbookType(
+      5, 'Frozen Document', _t, _t, _t, _f, _f, _f, _f, _f, _f, _f, _f),
+  HyperbookType(
+      6, 'Closed Document', _f, _t, _t, _f, _f, _f, _t, _f, _f, _f, _f),
+  HyperbookType(kHyperbookTutorialTypeNumber, 'Hyperbook Tutorial', _t, _t, _t,
+      _f, _f, _f, _t, _f, _f, _f, _t),
+  HyperbookType(
+      kHiddenTypeNumber, 'Hidden', _f, _f, _f, _f, _f, _f, _f, _f, _f, _f, _f),
 ];
 const kMaxUserHyperbookType = 7;
 
-HyperbookType getHyperbookType(int type){
-  for(HyperbookType ht in kHyperbookTypes){
-    if (ht.typeNumber == type){
+HyperbookType getHyperbookType(int type) {
+  for (HyperbookType ht in kHyperbookTypes) {
+    if (ht.typeNumber == type) {
       return ht;
     }
   }
   return kHyperbookTypes[0];
 }
-
 
 bool isHyperbookVisible(DocumentReference? user, HyperbooksRecord? hyperbook) {
   //+print('(N401)${user}');
@@ -468,16 +483,15 @@ bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
 
 bool canUserReadHyperbook(DocumentReference? user,
     List<ReadReferencesRecord>? readReferences, HyperbooksRecord? hyperbook) {
- // //+print('(N404A)${user}');
+  // //+print('(N404A)${user}');
   HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
-  if (user == null)
-    return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
+  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
   if (readReferences == null) return true;
   if (hyperbook == null) return true;
   if (hyperbook.moderator == user) return true;
   bool found = false;
   bool foundReadReference = false;
- print('(N404B)');
+  print('(N404B)');
   for (var readReference in readReferences) {
     print('(N404C)${readReference}');
     if (hyperbook.reference == readReference.hyperbook) {
@@ -491,8 +505,7 @@ bool canUserReadHyperbook(DocumentReference? user,
         }
         print('(N404F)${readReference.canWrite}');
         if (hyperbookType.hyperbookVisibleToWriters) {
-          if ((readReference.canWrite) ||
-              ((readReference.canComment))) {
+          if ((readReference.canWrite) || ((readReference.canComment))) {
             found = true;
             break;
           }
@@ -501,7 +514,7 @@ bool canUserReadHyperbook(DocumentReference? user,
     }
   }
   print('(N405)${found}');
-  if(found) {
+  if (found) {
     return true;
   } else {
     if (foundReadReference) {
@@ -534,44 +547,7 @@ bool canUserRequestHyperbook(DocumentReference? user,
   return found;
 }
 
-bool canUserReadChapter(
-    DocumentReference? user,
-    List<ReadReferencesRecord>? readreferences,
-    HyperbooksRecord? hyperbook,
-    ChaptersRecord? chapter) {
-  //+print('(N408)${user}');
-  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
-  if (user == null)
-    return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
-  if (readreferences == null) return true;
-  if (hyperbook == null) return true;
-  if (!canUserReadHyperbook(user, readreferences, hyperbook)) return false;
-
-  if (hyperbook.moderator == user) return true;
-  bool found = false;
-  for (var readReference in readreferences) {
-    if ((hyperbook.reference == readReference.hyperbook) &&
-        (chapter!.reference == readReference.chapter)) {
-      if (hyperbookType.hyperbookVisibleToReaders) {
-        if (user == readReference.canRead) {
-          found = true;
-          break;
-        }
-        if (hyperbookType.hyperbookVisibleToWriters) {
-          if ((user == readReference.canWrite) ||
-              ((user == readReference.canComment))) {
-            found = true;
-            break;
-          }
-        }
-      }
-    }
-  }
-  //+print('(N409)${found}');
-  return found;
-}
-
-bool canUserWriteChapter(
+bool OLDcanUserWriteChapter(
     DocumentReference? user,
     List<ReadReferencesRecord>? readreferences,
     HyperbooksRecord? hyperbook,
@@ -579,7 +555,89 @@ bool canUserWriteChapter(
   //+print('(N408)${user}');
   if (user == null) return false;
   HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  if (readreferences == null) return true;
+  if (hyperbook == null) return true;
+  if (!canUserReadHyperbook(user, readreferences, hyperbook)) return false;
+  if (hyperbook.moderator == user) return true;
+  bool found = false;
+  for (var readReference in readreferences) {
+    if ((hyperbook.reference == readReference.hyperbook) &&
+        (chapter!.reference == readReference.chapter)) {
+      if (hyperbookType.hyperbookVisibleToWriters) {
+        if (user == readReference.canWrite) {
+          found = true;
+          break;
+        }
+      }
+    }
+  }
+  //+print('(N409B)${found}');
+  return found;
+}
 
+bool canUserWriteChapter(
+    DocumentReference? user,
+    List<ReadReferencesRecord>? readReferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter) {
+  //+print('(N408)${user}');
+  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  if (user == null) return false;
+  if (readReferences == null) return true;
+  if (hyperbook == null) return true;
+  if (!canUserReadHyperbook(user, readReferences, hyperbook)) return false;
+  if (hyperbook.moderator == user) return true;
+  bool found = false;
+  bool canWrite = false;
+  for (var readReference in readReferences) {
+    if ((hyperbook.reference == readReference.hyperbook) &&
+        (chapter!.reference == readReference.chapter)) {
+      if (hyperbookType.hyperbookVisibleToReaders) {
+        found = true;
+        if (user == readReference.canWrite) {
+          canWrite = true;
+        }
+        break;
+      }
+    }
+  }
+  if (!found) {
+    createReadReference(hyperbook.reference,
+        chapter!); // deliberately not waiting for readReference to be created
+    String role = currentConnectedUsersRecord!.status;
+    return ((role != null) &&
+        ((role == kRoleEditor) ||
+            (role == kRoleContributor) ||
+            (role == kRoleAuthor)));
+  }
+  //+print('(N409A)${found}');
+  return canWrite;
+}
+
+bool canUserDeleteChapter(
+    DocumentReference? user,
+    List<ReadReferencesRecord>? readReferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter) {
+  //+print('(N408)${user}');
+  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  if (user == null) return false;
+  if (readReferences == null) return true;
+  if (hyperbook == null) return true;
+  if (!canUserReadHyperbook(user, readReferences, hyperbook)) return false;
+  if (hyperbook.moderator == user) return true;
+  if (chapter!.author == user) return true;
+  return false;
+}
+
+bool canUserInsertLinkChapter(
+    DocumentReference? user,
+    List<ReadReferencesRecord>? readreferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter) {
+  //+print('(N408)${user}');
+  if (user == null) return false;
+  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
   if (readreferences == null) return true;
   if (hyperbook == null) return true;
   if (!canUserReadHyperbook(user, readreferences, hyperbook)) return false;
@@ -589,33 +647,33 @@ bool canUserWriteChapter(
     if ((hyperbook.reference == readReference.hyperbook) &&
         (chapter!.reference == readReference.chapter)) {
       if (hyperbookType.hyperbookVisibleToReaders) {
-        if (user == readReference.canWrite) {
+        if (user == readReference.canInsertLink) {
           found = true;
           break;
         }
       }
     }
   }
-  //+print('(N409)${found}');
+  //+print('(N409C)${found}');
   return found;
 }
 
 Future<void>? updateReadReferences(
-    DocumentReference hyperbookReference,
-    List<ChaptersRecord> chapters,
-    bool isRequestingReader, // if false the isRequestingWriter
-    ) async {
+  DocumentReference hyperbookReference,
+  List<ChaptersRecord> chapters,
+  bool isRequestingReader, // if false the isRequestingWriter
+) async {
   //+print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
   for (var chapter in chapters) {
     //+print('(N261)${hyperbookReference}¤${chapter.reference}');
     List<ReadReferencesRecord> readReferences =
-    await queryReadReferencesRecordOnce(
+        await queryReadReferencesRecordOnce(
       parent: currentUserReference,
       queryBuilder: (Query<Object?> ReadReferencesRecord) =>
           ReadReferencesRecord.where('chapter', isEqualTo: chapter.reference),
     );
     final Map<String, dynamic> readReferenceCreateData =
-    createReadReferencesRecordData(
+        createReadReferencesRecordData(
       chapter: chapter.reference,
       hyperbook: hyperbookReference,
       readStateIndex: 1,
@@ -633,31 +691,31 @@ Future<void>? updateReadReferences(
     } else {
       DocumentReference firstReadReference = readReferences[0].reference;
       //  await firstReadReference.update(readReferenceCreateData);
-     //print('(N214)${readReferenceCreateData}');
+      //print('(N214)${readReferenceCreateData}');
     }
   }
 }
 
 Future<void>? createMissingReadReferences(
-    HyperbooksRecord hyperbook,
-    bool canWrite,
-    bool canComment,
-
-    ) async {
+  HyperbooksRecord hyperbook,
+  bool canWrite,
+  bool canComment,
+) async {
   print('(N900)${currentUserReference}?????${hyperbook}');
   bool found = false;
-  for (ReadReferencesRecord readReference in readReferenceList){
-    if(readReference.hyperbook == hyperbook.reference){
+  for (ReadReferencesRecord readReference in readReferenceList) {
+    if (readReference.hyperbook == hyperbook.reference) {
       found = true;
       break;
     }
   }
-  if(found) return;
-  List<ChaptersRecord> chapterList = await queryChaptersRecordOnce(parent: hyperbook.reference);
+  if (found) return;
+  List<ChaptersRecord> chapterList =
+      await queryChaptersRecordOnce(parent: hyperbook.reference);
   for (var chapter in chapterList) {
     print('(N901)${hyperbook}¤${chapter.reference}');
     final Map<String, dynamic> readReferenceCreateData =
-    createReadReferencesRecordData(
+        createReadReferencesRecordData(
       chapter: chapter.reference,
       hyperbook: hyperbook.reference,
       readStateIndex: 1,
@@ -668,9 +726,9 @@ Future<void>? createMissingReadReferences(
       yCoord: chapter.yCoord,
     );
     print('(N902)${readReferenceCreateData}');
-      await ReadReferencesRecord.createDoc(currentUserReference!)
-          .set(readReferenceCreateData);
-      print('(N903)');
+    await ReadReferencesRecord.createDoc(currentUserReference!)
+        .set(readReferenceCreateData);
+    print('(N903)');
   }
 }
 
@@ -681,13 +739,13 @@ Future<void> updateConnectedUsers(
   String status = 'Requesting Writer';
   if (isRequestingReader) status = 'Requesting Reader';
   final Map<String, dynamic> connectedUsersCreateData =
-  createConnectedUsersRecordData(
+      createConnectedUsersRecordData(
     user: currentUserReference,
     status: status,
     displayName: currentUserDisplayName,
   );
   List<ConnectedUsersRecord> connectedUsers =
-  await queryConnectedUsersRecordOnce(
+      await queryConnectedUsersRecordOnce(
     parent: hyperbookReference,
     queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
         ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
@@ -705,3 +763,304 @@ Future<void> updateConnectedUsers(
     await firstConnectedUser.update(connectedUsersCreateData);
   }
 }
+
+Future<void> updateConnectedUsersWithRequestedRole(
+  DocumentReference hyperbookReference,
+  String requestedRole,
+) async {
+  final Map<String, dynamic> connectedUsersCreateData =
+      createConnectedUsersRecordData(
+    user: currentUserReference,
+    requesting: requestedRole,
+    displayName: currentUserDisplayName,
+  );
+  List<ConnectedUsersRecord> connectedUsers =
+      await queryConnectedUsersRecordOnce(
+    parent: hyperbookReference,
+    queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+        ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
+  );
+  if (connectedUsers.length == 0) {
+    await ConnectedUsersRecord.createDoc(hyperbookReference)
+        .set(connectedUsersCreateData);
+    //+print('(N273)${connectedUsersCreateData}');
+  } else {
+    DocumentReference firstConnectedUser = connectedUsers[0].reference;
+    await firstConnectedUser.update(connectedUsersCreateData);
+  }
+}
+
+//***********************************************************
+
+Future<ChaptersRecord>? createChapter(
+  String? title,
+  String? body,
+) async {
+  print('(N885)${title}');
+  final Map<String, dynamic> chaptersCreateData = createChaptersRecordData(
+    title: title,
+    body: body,
+    xCoord: random_data.randomDouble(20, 400),
+    yCoord: random_data.randomDouble(20, 500),
+    author: currentUserReference,
+  );
+  print('(N91)${chaptersCreateData}');
+  DocumentReference doc =
+      ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
+  await doc.set(chaptersCreateData);
+  ChaptersRecord chapterJustCreated =
+      ChaptersRecord.getDocumentFromData(chaptersCreateData, doc);
+  print('(N892)${doc}');
+  print('(N893)$chapterJustCreated');
+  return chapterJustCreated;
+}
+
+Future<void> createReadReference(
+  DocumentReference hyperbook,
+  ChaptersRecord chapter,
+) async {
+  bool canRead = false;
+  bool canWrite = false;
+  bool canComment = false;
+  bool canInsertLink = false;
+  String role = kRoleReader;
+  if (currentConnectedUsersRecord != null) {
+    role = currentConnectedUsersRecord!.status;
+  }
+  if (chapter.author == currentUserReference) {
+    canRead = true;
+    canWrite = true;
+    canComment = true;
+    canInsertLink = true;
+    role = kRoleAuthor;
+  } else {
+    switch (role) {
+      case kRoleEditor:
+        canRead = true;
+        canWrite = true;
+        canComment = true;
+        canInsertLink = true;
+        break;
+      case kRoleContributor:
+        canRead = true;
+        canWrite = false;
+        canComment = true;
+        canInsertLink = true;
+        break;
+      case kRoleReviewer:
+        canRead = true;
+        canWrite = false;
+        canComment = true;
+        canInsertLink = false;
+        break;
+      case kRoleReader:
+        canRead = true;
+        canWrite = false;
+        canComment = false;
+        canInsertLink = false;
+        break;
+      default:
+        canRead = false;
+        canWrite = false;
+        canComment = false;
+        canInsertLink = false;
+    }
+  }
+  final Map<String, dynamic> readReferenceCreateData =
+      createReadReferencesRecordData(
+    chapter: chapter.reference,
+    readStateIndex: 1,
+    hyperbook: hyperbook,
+    xCoord: chapter.xCoord,
+    yCoord: chapter.yCoord,
+    role: role,
+    canRead: canRead,
+    canWrite: canWrite,
+    canComment: canComment,
+    canInsertLink: canInsertLink,
+  );
+  await ReadReferencesRecord.createDoc(currentUserReference!)
+      .set(readReferenceCreateData);
+}
+
+Future<DocumentReference> createConnectedUsersRecord(
+    {String? role = kRoleAuthor, DocumentReference? hyperbook}) async {
+  final Map<String, dynamic> connectedUsersCreateData =
+      createConnectedUsersRecordData(
+    user: currentUserReference,
+    requesting: '',
+    status: role,
+    displayName: currentUserDisplayName,
+  );
+  List<ConnectedUsersRecord> connectedUsers =
+      await queryConnectedUsersRecordOnce(
+    parent: hyperbook,
+    queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+        ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
+  );
+  if (connectedUsers.length == 0) {
+    await ConnectedUsersRecord.createDoc(hyperbook!)
+        .set(connectedUsersCreateData);
+//+print('(N273)${connectedUsersCreateData}');
+  }
+  DocumentReference firstConnectedUser = connectedUsers[0].reference;
+  await firstConnectedUser.update(connectedUsersCreateData);
+  return firstConnectedUser;
+}
+
+Future<DocumentReference> getOrCreateConnectedUsersRecord(
+    {String? role = kRoleAuthor, DocumentReference? hyperbook}) async {
+  List<ConnectedUsersRecord> connectedUsers;
+  connectedUsers = await queryConnectedUsersRecordOnce(
+    parent: hyperbook,
+    queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+        ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
+  );
+  if (connectedUsers.length == 0) {
+    createConnectedUsersRecord(role: role, hyperbook: hyperbook);
+    connectedUsers = await queryConnectedUsersRecordOnce(
+        parent: hyperbook,
+        queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+            ConnectedUsersRecord.where('user',
+                isEqualTo: currentUserReference));
+  }
+  return connectedUsers[0].reference;
+}
+
+Future<void> setHyperbookPermissions(DocumentReference hyperbook,
+    String requestedRole, ConnectedUsersRecord connectedUser) async {
+  List<ChaptersRecord> chapters =
+      await queryChaptersRecordOnce(parent: hyperbook);
+  for (ChaptersRecord chapter in chapters) {
+    bool canRead = false;
+    bool canWrite = false;
+    bool canComment = false;
+    bool canInsertLink = false;
+    String role = requestedRole;
+    for (ReadReferencesRecord readReference in currentReadReferences) {
+      if (chapter.reference == readReference.chapter) {
+        if (chapter.author == currentUserReference) {
+          canRead = true;
+          canWrite = true;
+          canComment = true;
+          canInsertLink = true;
+          role = kRoleAuthor;
+        } else {
+          switch (requestedRole) {
+            //const List<String> kRoleList = ['', kRoleReader, kRoleContribuor, kRoleReviewer,
+            //kRoleEditor];
+            case kRoleEditor:
+              canRead = true;
+              canWrite = true;
+              canComment = true;
+              canInsertLink = true;
+              break;
+            case kRoleContributor:
+              canRead = true;
+              canWrite = false;
+              canComment = true;
+              canInsertLink = true;
+              break;
+            case kRoleReviewer:
+              canRead = true;
+              canWrite = false;
+              canComment = true;
+              canInsertLink = false;
+              break;
+            case kRoleReader:
+              canRead = true;
+              canWrite = false;
+              canComment = false;
+              canInsertLink = false;
+              break;
+            default:
+              canRead = false;
+              canWrite = false;
+              canComment = false;
+              canInsertLink = false;
+          }
+        }
+        final Map<String, dynamic> readReferenceCreateData =
+            createReadReferencesRecordData(
+          canRead: canRead,
+          canWrite: canWrite,
+          canComment: canComment,
+          canInsertLink: canInsertLink,
+          role: role,
+        );
+        await readReference.reference.update(readReferenceCreateData);
+      }
+    }
+  }
+  final Map<String, dynamic> connectedUsersCreateData =
+      createConnectedUsersRecordData(
+    user: currentUserReference,
+    requesting: '',
+    status: requestedRole,
+    displayName: currentUserDisplayName,
+  );
+  await connectedUser.reference.update(connectedUsersCreateData);
+}
+
+bool canUserReadChapter(
+    {DocumentReference? user,
+    List<ReadReferencesRecord>? readReferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter}) {
+  //+print('(N408)${user}');
+  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
+  if (readReferences == null) return true;
+  if (hyperbook == null) return true;
+  if (!canUserReadHyperbook(user, readReferences, hyperbook)) return false;
+  if (hyperbook.moderator == user) return true;
+  bool found = false;
+  bool canRead = false;
+  for (var readReference in readReferences) {
+    if ((hyperbook.reference == readReference.hyperbook) &&
+        (chapter!.reference == readReference.chapter)) {
+      if (hyperbookType.hyperbookVisibleToReaders) {
+        found = true;
+        if (user == readReference.canRead) {
+          canRead = true;
+        }
+        break;
+      }
+    }
+  }
+  if (!found) {
+    createReadReference(hyperbook.reference,
+        chapter!); // deliberately not waiting for readReference to be created
+    return (currentConnectedUsersRecord!.status != null);
+  }
+  //+print('(N409A)${found}');
+  return canRead;
+}
+
+bool canUserCommentChapter(
+    DocumentReference? user,
+    List<ReadReferencesRecord>? readreferences,
+    HyperbooksRecord? hyperbook,
+    ChaptersRecord? chapter) {
+  //+print('(N408)${user}');
+
+  bool canRead = canUserReadChapter(
+    user: user,
+    readReferences: readreferences,
+    hyperbook: hyperbook,
+    chapter: chapter,
+  );
+  if (!canRead) {
+    return false;
+  }
+  if ((currentConnectedUsersRecord!.status == kRoleReviewer) ||
+      (currentConnectedUsersRecord!.status == kRoleContributor) ||
+      (currentConnectedUsersRecord!.status == kRoleAuthor)) {
+    return true;
+  }
+  return false;
+}
+
+const double kPhonewWidthThreashold = 650;
+const double kIntroductionChapterXCoord = 50;
+const double kIntroductionChapterYCoord = 50;

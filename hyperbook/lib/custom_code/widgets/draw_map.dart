@@ -56,11 +56,11 @@ class DrawMap extends StatefulWidget {
 // List<ChaptersRecord> chapterDocs = [];
 
 List<ItemModel>? items;
-
+TransformationController _transformationController = TransformationController();
 class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
 
-  TransformationController _transformationController = TransformationController();
+
 
   @override
   void initState() {
@@ -80,7 +80,7 @@ class _DrawMapState extends State<DrawMap> {
 
   Widget makeScreen() {
     return Scaffold(
-         key: _keyScreen,
+      //   key: _keyScreen,
 
      //   body:
       //  InfinityView(
@@ -91,8 +91,9 @@ class _DrawMapState extends State<DrawMap> {
        //   },
 
     body: InteractiveViewer(
-
-          // constrained: false,
+      scaleEnabled: true,
+      panEnabled: true,
+          //constrained: false,
           transformationController: _transformationController,
           // boundaryMargin: const EdgeInsets.all(20.0),
           boundaryMargin: const EdgeInsets.all(double.infinity),
@@ -296,7 +297,7 @@ class _DrawMapState extends State<DrawMap> {
         onDragStart: onDragStart(ind),
         offset: item.offset,
         text: item.text,
-        chapter: item.chapter,
+        chapterReference: item.chapter,
         body: item.body,
         color: item.color,
         hyperbook: widget.hyperbook,
@@ -317,7 +318,7 @@ class _Item extends StatelessWidget {
     this.offset,
     this.onDragStart,
     this.text,
-    this.chapter,
+    this.chapterReference,
     this.body,
     this.color,
     this.hyperbook,
@@ -326,13 +327,14 @@ class _Item extends StatelessWidget {
     this.borderRadius,
     this.chapterSymbol,
     this.hyperbookTitle,
+    this.chapter,
   });
 
   final double? size = 40;
   final Offset? offset;
   final Function? onDragStart;
   final String? text;
-  final DocumentReference<Object?>? chapter;
+  final DocumentReference<Object?>? chapterReference;
   final String? body;
   final Color? color;
   final DocumentReference? hyperbook;
@@ -341,6 +343,7 @@ class _Item extends StatelessWidget {
   final double? borderRadius;
   final String? chapterSymbol;
   final String? hyperbookTitle;
+  final ChaptersRecord? chapter;
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -364,17 +367,17 @@ class _Item extends StatelessWidget {
             _handleDrag(details);
           },
           onPanUpdate:  (details) {
-            print('(N1001)${details}');
+            print('(N1001)${details}%${_transformationController.value}');
             _handleDrag(details);
             _enableTranslation = true;
           },
           onDoubleTap: () async {
-            print('(D24)$body%$chapter*$text+');
+            print('(D24)$body%$chapterReference*$text+');
             await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (BuildContext context) => ChapterReadWidget(
-                    chapter: chapter,
+                    chapterReference: chapterReference,
                     title: text,
                     body: body,
                     hyperbook: hyperbook,
@@ -382,6 +385,7 @@ class _Item extends StatelessWidget {
                     readReference: readReference,
                     chosenColors: FFAppState().chosenColors.toList(),
                     hyperbookTitle: hyperbookTitle,
+                    chapter: chapter,
                   ),
                 )).then((_){
                   print('(D1001)');
@@ -390,19 +394,22 @@ class _Item extends StatelessWidget {
           child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Container(
-                  width: size,
-                  height: size,
-                  decoration: BoxDecoration(
-                    color: color,
-                    border: Border.all(
-                      color: Colors.grey,
+                MouseRegion(
+                  cursor: SystemMouseCursors.precise,
+                  child: Container(
+                    width: size,
+                    height: size,
+                    decoration: BoxDecoration(
+                      color: color,
+                      border: Border.all(
+                        color: Colors.grey,
+                      ),
+                      borderRadius: BorderRadius.circular(borderRadius!),
                     ),
-                    borderRadius: BorderRadius.circular(borderRadius!),
-                  ),
-                  child: Text(
-                    chapterSymbol!,
-                    textAlign: TextAlign.center,
+                    child: Text(
+                      chapterSymbol!,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
                 Text(text!),

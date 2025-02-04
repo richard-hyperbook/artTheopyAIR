@@ -265,7 +265,7 @@ Future<void> changeChapterState(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 300),
         child: ChapterReadWidget(
-          chapter: chapter,
+          chapterReference: chapter,
           title: chapterRec.title,
           body: chapterRec.body,
           hyperbookTitle: hyperbookRec.title,
@@ -273,6 +273,7 @@ Future<void> changeChapterState(
           chapterState: finalState,
           readReference: readReference,
           chosenColors: FFAppState().chosenColors.toList(),
+          chapter: chapterRec,
         ),
       ),
     );

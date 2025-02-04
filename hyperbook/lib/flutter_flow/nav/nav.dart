@@ -144,6 +144,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
             title: params.getParam('title', ParamType.String) as String?,
             body: params.getParam('body', ParamType.String) as String?,
+            hyperbookTitle: params.getParam('hyperbookTitle', ParamType.String) as String?,
             hyperbook: params.getParam(
                 'hyperbook',
                 ParamType.DocumentReference,
@@ -227,7 +228,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
           name: 'chapterRead',
           path: 'chapterRead',
           builder: (context, params) => ChapterReadWidget(
-            chapter: params.getParam(
+            chapterReference: params.getParam(
                 'chapter',
                 ParamType.DocumentReference,
                 false,
@@ -252,6 +253,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 ParamType.DocumentReference,
                 false,
                 ['users', 'readReferences']) as DocumentReference<Object?>?,
+          //  chapter: params.getParam(
+          //      'chapter',
+          //      ParamType.ChaptersRecord,
+          //      false,
+          //      ['hyperbooks', 'chapters']) as ChaptersRecord<Object?>?,
           ),
         ),
         FFRoute(

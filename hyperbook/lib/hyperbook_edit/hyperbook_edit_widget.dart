@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
+import '../custom_code/widgets/permissions.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_choice_chips.dart';
@@ -51,7 +52,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-
   Intro? intro;
   _HyperbookEditWidgetState() {
     print('(XI3)');
@@ -81,7 +81,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -93,7 +92,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         TextEditingController(text: widget.hyperbookBlurb);
     _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
     FFAppState().chosenHyperbookType =
-    getHyperbookType(widget.hyperbookTypeNumber!);
+        getHyperbookType(widget.hyperbookTypeNumber!);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -130,8 +129,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     value: getHyperbookType(_model.choiceHyperbookTypeNumber!),
                     hint: const Text('Please select hyperbook type'),
 
-                    items: kHyperbookTypes.sublist(0, kMaxUserHyperbookType)
-                             .map<DropdownMenuItem<HyperbookType>>(
+                    items: kHyperbookTypes.map<DropdownMenuItem<HyperbookType>>(
                         (HyperbookType item) {
                       return DropdownMenuItem<HyperbookType>(
                         value: item,
@@ -177,9 +175,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
-              leading: BackButton(
-                  color: Colors.white
-              ),
+              leading: BackButton(color: Colors.white),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               title: Text(
                 'Hyperbook',
@@ -364,8 +360,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           20.0, 12.0, 20.0, 16.0),
                       child: Wrap(
-                       // mainAxisSize: MainAxisSize.min,
-                       // mainAxisAlignment: MainAxisAlignment.center,
+                        // mainAxisSize: MainAxisSize.min,
+                        // mainAxisAlignment: MainAxisAlignment.center,
                         children: <Widget>[
                           FFButtonWidget(
                             key: intro!.keys[3],
@@ -562,6 +558,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                             listViewConnectedUsersRecord =
                                             listViewConnectedUsersRecordList[
                                                 listViewIndex];
+                                        String requesting =
+                                            listViewConnectedUsersRecord
+                                                .requesting;
+                                        bool isRequesting = (requesting != '');
                                         return Material(
                                           color: Colors.transparent,
                                           elevation: 5.0,
@@ -579,90 +579,82 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                 width: 2.0,
                                               ),
                                             ),
-                                            child: InkWell(
+                                            child: isRequesting
+                                                ? InkWell(
+                                                    splashColor:
+                                                        Colors.transparent,
+                                                    focusColor:
+                                                        Colors.transparent,
+                                                    hoverColor:
+                                                        Colors.transparent,
+                                                    highlightColor:
+                                                        Colors.transparent,
+                                                    onTap: () async {
+                                                      final bool
+                                                          confirmDialogResponse =
+                                                          await showDialog<
+                                                                  bool>(
+                                                                context:
+                                                                    context,
+                                                                builder:
+                                                                    (BuildContext
+                                                                        alertDialogContext) {
+                                                                  return AlertDialog(
+                                                                    title: const Text(
+                                                                        'Approve request?'),
+                                                                    actions: <Widget>[
+                                                                      TextButton(
+                                                                        onPressed: () => Navigator.pop(
+                                                                            alertDialogContext,
+                                                                            false),
+                                                                        child: const Text(
+                                                                            'Cancel'),
+                                                                      ),
+                                                                      TextButton(
+                                                                        onPressed: () => Navigator.pop(
+                                                                            alertDialogContext,
+                                                                            true),
+                                                                        child: const Text(
+                                                                            'Confirm'),
+                                                                      ),
+                                                                    ],
+                                                                  );
+                                                                },
+                                                              ) ??
+                                                              false;
+                                                      if (confirmDialogResponse) {
 
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                final bool
-                                                    confirmDialogResponse =
-                                                    await showDialog<bool>(
-                                                          context: context,
-                                                          builder: (BuildContext
-                                                              alertDialogContext) {
-                                                            return AlertDialog(
-                                                              title: const Text(
-                                                                  'Approve request?'),
-                                                              actions: <Widget>[
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          false),
-                                                                  child: const Text(
-                                                                      'Cancel'),
-                                                                ),
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          true),
-                                                                  child: const Text(
-                                                                      'Confirm'),
-                                                                ),
-                                                              ],
-                                                            );
-                                                          },
-                                                        ) ??
-                                                        false;
-                                                if (confirmDialogResponse) {
-                                                  String status = 'Reader';
-                                                  if ((listViewConnectedUsersRecord
-                                                              .status ==
-                                                          'Requesting Writer') ||
-                                                      (listViewConnectedUsersRecord
-                                                              .status ==
-                                                          'Reader - Requesting Writer')) {
-                                                    status = 'Writer';
-                                                  }
-                                                  await listViewConnectedUsersRecord
-                                                      .reference
-                                                      .update(
-                                                          createConnectedUsersRecordData(
-                                                    status: status,
-                                                  ));
-                                                  bool isRequestingReader =
-                                                      (listViewConnectedUsersRecord
-                                                              .status ==
-                                                          'Requesting Reader');
-                                                  await listViewConnectedUsersRecord
-                                                      .reference
-                                                      .update(createConnectedUsersRecordData(
-                                                          status:
-                                                              isRequestingReader
-                                                                  ? 'Reader'
-                                                                  : 'Writer'));
-                                                  List<ChaptersRecord>
-                                                      chapters =
-                                                      await queryChaptersRecordOnce(
-                                                          parent:
-                                                              widget.hyperbook);
-                                                  await updateReadReferences(
-                                                      widget.hyperbook!,
-                                                      chapters,
-                                                      isRequestingReader);
-                                                }
-                                              },
-                                              child: Text(
-                                                '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
+
+                                                        if (listViewConnectedUsersRecord
+                                                                .requesting !=
+                                                            '') {
+                                                    //      setHyperbookPermissions(
+                                                    //          widget.hyperbook!,
+                                                    //          listViewConnectedUsersRecord
+                                                    //              .requesting,
+                                                    //          listViewConnectedUsersRecord);
+                                                          String requesting = listViewConnectedUsersRecord.requesting;
+                                                          getOrCreateConnectedUsersRecord(
+                                                            role: requesting,
+                                                            hyperbook: currentHyperbook!.reference);
+
+                                                        }
+                                                      }
+                                                    },
+                                                    child: Text(
+                                                      '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}, requesting; ${requesting}',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium,
+                                                    ),
+                                                  )
+                                                : Text(
+                                                    '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
                                                         .bodyMedium,
-                                              ),
-                                            ),
+                                                  ),
                                           ),
                                         );
                                       },

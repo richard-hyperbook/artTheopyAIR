@@ -34,7 +34,8 @@ class HtmlEditorClass extends StatefulWidget {
     this.title,
     this.chapter,
     this.body,
-    //this.hyperbook,
+    this.hyperbook,
+    this.hyperbookTitle,
   });
 
   final double? width;
@@ -42,7 +43,8 @@ class HtmlEditorClass extends StatefulWidget {
   final String? title;
   final DocumentReference? chapter;
   final String? body;
-  // final DocumentReference? hyperbook;
+  final DocumentReference? hyperbook;
+  final String? hyperbookTitle;
 
   @override
   _HtmlEditorClassState createState() => _HtmlEditorClassState();
@@ -98,6 +100,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     super.initState();
     _model = createModel(context, () => ChapterEditModel());
 
+
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -113,6 +116,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         style: TextButton.styleFrom(
             backgroundColor: FlutterFlowTheme.of(context).primaryColor),
         onPressed: () async {
+          FFAppState().currentChapter = widget.chapter;
+
+
           FFAppState().currentBody = await controller.getText();
           FFAppState().currentChapterTitle = titleController.text;
           final Map<String, dynamic> chaptersCreateData =
@@ -125,10 +131,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               createChaptersRecordData(
             body: FFAppState().currentBody,
           );
-          print('(D720A)');
+          print('(D720A)${FFAppState().currentChapter}@${chaptersUpdateData}');
 
           await FFAppState().currentChapter!.update(chaptersUpdateData);
-          print('(D720)$chaptersUpdateData');
+          print('(D720B)$chaptersUpdateData');
           triggerPushNotification(
             notificationTitle: 'Write request for Hyperbook: ${widget.title}',
             notificationText: 'from: $currentUserDisplayName',
@@ -464,7 +470,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
           )),
-      key: GlobalKey(),
+      //key: GlobalKey(),
       dropdownMenuEntries: listOfEntries,
       onSelected: (ChaptersRecord? value) {
         setState(() {
@@ -532,6 +538,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   @override
   Widget build(BuildContext context) {
     print('(D1)');
+
+
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -539,7 +547,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             onTap: () =>
                 FocusScope.of(context).requestFocus(_model.unfocusNode),
             child: Scaffold(
-                key: scaffoldKey,
+              //  key: scaffoldKey,
                 backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
                 appBar: AppBar(
                   leading: BackButton(color: Colors.white),
@@ -570,11 +578,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           'chapter_display',
                           queryParameters: <String, String?>{
                             'hyperbook': serializeParam(
-                              currentHyperbook, //widget.hyperbook,
+                              widget.hyperbook,
                               ParamType.DocumentReference,
                             ),
                             'hyperbookTitle': serializeParam(
-                              FFAppState().currentHyperbookTitle,
+                              widget.hyperbookTitle,
                               ParamType.String,
                             ),
                           }.withoutNulls,
@@ -594,15 +602,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         size: 30.0,
                       ),
                       onPressed: () async {
+                        print('(N1101)${widget.hyperbookTitle}');
                         context.pushNamed(
                           'map_display',
                           queryParameters: <String, String?>{
                             'hyperbook': serializeParam(
-                              currentHyperbook, //widget.hyperbook,
+                              widget.hyperbook,
                               ParamType.DocumentReference,
                             ),
                             'hyperbookTitle': serializeParam(
-                              FFAppState().currentHyperbookTitle,
+                              widget.hyperbookTitle,
                               ParamType.String,
                             ),
                           }.withoutNulls,
@@ -641,10 +650,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         },
                         child: SingleChildScrollView(
                           child: Column(
+                            key: intro!.keys[2],
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                               HtmlEditor(
-                                key: intro!.keys[2],
                                 controller: controller,
                                 htmlEditorOptions: HtmlEditorOptions(
                                   //hint: 'Your text here...',
@@ -688,7 +697,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                 child: Wrap(
                                   // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    insertSaveButton(),
+                                   insertSaveButton(),
                                     insertChangeTitle(),
                                     insertChapterDropdown(),
                                     insertNewChapter(),

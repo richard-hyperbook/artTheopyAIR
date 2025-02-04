@@ -165,3 +165,5 @@ const String middle =
 const String after = '</a> ';
 Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference<Object?>, int>{};
 List<ConnectedUsersRecord> connectedUsersList = <ConnectedUsersRecord>[];
+ConnectedUsersRecord? currentConnectedUsersRecord;
+DocumentReference? hyperbookTutorialReference;

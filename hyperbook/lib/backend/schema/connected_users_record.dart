@@ -29,12 +29,18 @@ class ConnectedUsersRecord extends FirestoreRecord {
   String get displayName => _displayName ?? '';
   bool hasDisplayName() => _displayName != null;
 
+  // "requesting" field.
+  String? _requesting;
+  String get requesting => _requesting ?? '';
+  bool hasRequesting() => _requesting != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
     _user = snapshotData['user'] as DocumentReference?;
     _status = snapshotData['status'] as String?;
     _displayName = snapshotData['display_name'] as String?;
+    _requesting = snapshotData['requesting'] as String?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -80,12 +86,14 @@ Map<String, dynamic> createConnectedUsersRecordData({
   DocumentReference? user,
   String? status,
   String? displayName,
+  String? requesting,
 }) {
   final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'user': user,
       'status': status,
       'display_name': displayName,
+      'requesting': requesting,
     }.withoutNulls,
   );
 
@@ -100,7 +108,8 @@ class ConnectedUsersRecordDocumentEquality
   bool equals(ConnectedUsersRecord? e1, ConnectedUsersRecord? e2) {
     return e1?.user == e2?.user &&
         e1?.status == e2?.status &&
-        e1?.displayName == e2?.displayName;
+        e1?.displayName == e2?.displayName &&
+        e1?.requesting == e2?.requesting;
   }
 
   @override

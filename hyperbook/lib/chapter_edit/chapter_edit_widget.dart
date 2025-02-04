@@ -22,6 +22,7 @@ class ChapterEditWidget extends StatefulWidget {
     this.body,
     this.hyperbook,
     this.user,
+    this.hyperbookTitle
   });
 
   final DocumentReference? chapter;
@@ -29,6 +30,7 @@ class ChapterEditWidget extends StatefulWidget {
   final String? body;
   final DocumentReference? hyperbook;
   final DocumentReference? user;
+  final String? hyperbookTitle;
 
   @override
   _ChapterEditWidgetState createState() => _ChapterEditWidgetState();
@@ -57,7 +59,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-
+print('(N1103)${widget.hyperbookTitle}');
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
@@ -65,7 +67,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,
         drawMapWhenComplete: functions.returnFalse(),
-        hyperbookTitle: 'HYPERBOOK TITLE',
+        hyperbookTitle: widget.hyperbookTitle,
         editHtmlWhenComplete: functions.returnTrue(),
         body: widget.body,
         hyperbook: widget.hyperbook,

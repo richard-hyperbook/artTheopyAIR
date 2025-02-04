@@ -54,6 +54,16 @@ class ReadReferencesRecord extends FirestoreRecord {
   double get yCoord => _yCoord ?? 0.0;
   bool hasYCoord() => _yCoord != null;
 
+  // "role" field.
+  String? _role;
+  String get role => _role ?? '';
+  bool hasRole() => _role != null;
+
+  // "canInsertLink" field.
+  bool? _canInsertLink;
+  bool get canInsertLink => _canInsertLink ?? false;
+  bool hasCanInsertLink() => _canInsertLink != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
@@ -65,6 +75,8 @@ class ReadReferencesRecord extends FirestoreRecord {
     _canComment = castToType<bool>(snapshotData['canComment']);
     _xCoord = castToType<double>(snapshotData['xCoord']);
     _yCoord = castToType<double>(snapshotData['yCoord']);
+    _role = snapshotData['role'] as String?;
+    _canInsertLink = castToType<bool>(snapshotData['canInsertLink']);
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -76,10 +88,12 @@ class ReadReferencesRecord extends FirestoreRecord {
       parent.collection('readReferences').doc();
 
   static Stream<ReadReferencesRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((DocumentSnapshot<Object?> s) => ReadReferencesRecord.fromSnapshot(s));
+      ref.snapshots().map((DocumentSnapshot<Object?> s) =>
+          ReadReferencesRecord.fromSnapshot(s));
 
   static Future<ReadReferencesRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((DocumentSnapshot<Object?> s) => ReadReferencesRecord.fromSnapshot(s));
+      ref.get().then((DocumentSnapshot<Object?> s) =>
+          ReadReferencesRecord.fromSnapshot(s));
 
   static ReadReferencesRecord fromSnapshot(DocumentSnapshot snapshot) =>
       ReadReferencesRecord._(
@@ -115,17 +129,21 @@ Map<String, dynamic> createReadReferencesRecordData({
   bool? canComment,
   double? xCoord,
   double? yCoord,
+  String? role,
+  bool? canInsertLink,
 }) {
   final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
       'chapter': chapter,
       'readStateIndex': readStateIndex,
       'hyperbook': hyperbook,
-  'canRead' : canRead,
-  'canWrite' : canWrite,
-  'canComment': canComment,
-  'xCoord': xCoord,
-  'yCoord': yCoord,
+      'canRead': canRead,
+      'canWrite': canWrite,
+      'canComment': canComment,
+      'xCoord': xCoord,
+      'yCoord': yCoord,
+      'role': role,
+      'canInsertLink': canInsertLink,
     }.withoutNulls,
   );
 
@@ -145,7 +163,9 @@ class ReadReferencesRecordDocumentEquality
         e1?.canWrite == e2?.canWrite &&
         e1?.canComment == e2?.canComment &&
         e1?.xCoord == e2?.xCoord &&
-        e1?.yCoord == e2?.yCoord;
+        e1?.yCoord == e2?.yCoord &&
+        e1?.role == e2?.role &&
+         e1?.canInsertLink == e2?.canInsertLink;
   }
 
   @override

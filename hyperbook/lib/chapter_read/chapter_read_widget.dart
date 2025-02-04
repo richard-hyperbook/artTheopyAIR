@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../custom_code/widgets/permissions.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -12,11 +13,12 @@ import 'chapter_read_model.dart';
 
 export 'chapter_read_model.dart';
 import 'package:flutter_intro/flutter_intro.dart';
+import '/backend/backend.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
     super.key,
-    this.chapter,
+    this.chapterReference,
     this.title,
     this.body,
     this.hyperbookTitle,
@@ -25,9 +27,10 @@ class ChapterReadWidget extends StatefulWidget {
     this.chosenColors,
     this.chapterReaderIndex,
     this.readReference,
+    this.chapter,
   });
 
-  final DocumentReference? chapter;
+  final DocumentReference? chapterReference;
   final String? title;
   final String? body;
   final String? hyperbookTitle;
@@ -36,6 +39,7 @@ class ChapterReadWidget extends StatefulWidget {
   final List<Color>? chosenColors;
   final int? chapterReaderIndex;
   final DocumentReference? readReference;
+  final ChaptersRecord? chapter;
 
   @override
   _ChapterReadWidgetState createState() => _ChapterReadWidgetState();
@@ -46,34 +50,66 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
+
   _ChapterReadWidgetState() {
-    print('(XI3)');
-    intro = Intro(
-      borderRadius: BorderRadius.all(Radius.circular(10)),
-      stepCount: 9,
-      maskClosable: true,
-      widgetBuilder: StepWidgetBuilder.useDefaultTheme(
-        texts: [
-          '\nClick to see hyperbook map',
-          '\nClick to edit this chapter',
-          "\nClick to change chapter state to 'Not visited'",
-          "\nClick to change chapter state to 'Visited'",
-          "\nClick to change chapter state to 'Partially read'",
-          "\nClick to change chapter state to 'Fully read'",
-          "\nClick to change chapter state to 'Highlighted'",
-          "\nClick to change chapter state to 'Deprecated'",
-          "\nClick to post comment on this chapter",
-        ],
-        buttonTextBuilder: (currPage, totalPage) {
-          print('(XI1)${currPage}%${totalPage}');
-          return currPage < totalPage - 1 ? 'Next' : 'Finish';
-        },
-      ),
-    );
+    print('(XI3A)');
+    if (MediaQueryData.fromWindow(WidgetsBinding.instance.window)
+            .size
+            .width
+            .toInt() <
+        kPhonewWidthThreashold) {
+      intro = Intro(
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+        stepCount: 9,
+        maskClosable: true,
+        widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+          texts: [
+            '\nClick to see hyperbook map',
+            '\nClick to edit this chapter',
+            "\nClick to change chapter state",
+            "\nClick to post comment on this chapter",
+            "",
+            "",
+            "",
+            "",
+            "",
+          ],
+          buttonTextBuilder: (currPage, totalPage) {
+            print('(XI1A)${currPage}%${totalPage}');
+            return currPage < totalPage - 1 ? 'Next' : 'Finish';
+          },
+        ),
+      );
+    } else {
+      intro = Intro(
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+        stepCount: 9,
+        maskClosable: true,
+        widgetBuilder: StepWidgetBuilder.useDefaultTheme(
+          texts: [
+            '\nClick to see hyperbook map',
+            '\nClick to edit this chapter',
+            "\nClick to change chapter state to 'Not visited'",
+            "\nClick to change chapter state to 'Visited'",
+            "\nClick to change chapter state to 'Partially read'",
+            "\nClick to change chapter state to 'Fully read'",
+            "\nClick to change chapter state to 'Highlighted'",
+            "\nClick to change chapter state to 'Deprecated'",
+            "\nClick to post comment on this chapter",
+          ],
+          buttonTextBuilder: (currPage, totalPage) {
+            print('(XI1B)${currPage}%${totalPage}');
+            return currPage < totalPage - 1 ? 'Next' : 'Finish';
+          },
+        ),
+      );
+    }
     intro!.setStepConfig(
       0,
       borderRadius: BorderRadius.circular(64),
     );
+    print(
+        '(N1200)${MediaQueryData.fromWindow(WidgetsBinding.instance.window).size.width.toInt()}');
   }
 
   @override
@@ -91,13 +127,187 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     super.dispose();
   }
 
+  Widget insertStateChangeButtons() {
+    return Container(
+      width: 500,
+      child: Row(children: [
+        SizedBox(
+          key: intro!.keys[2],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 0,
+            buttonLabel: 'Not visited',
+            buttonIcon: const Icon(
+              FFIcons.keyeClosed,
+              size: 30.0,
+            ),
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            hyperbook: widget.hyperbook,
+            customIconString: ' ',
+            tooltipMessage: 'Not visited',
+          ),
+        ),
+        SizedBox(
+          key: intro!.keys[3],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 1,
+            buttonLabel: 'Visited',
+            buttonIcon: const Icon(
+              FFIcons.kprogressOne,
+              size: 30.0,
+            ),
+            hyperbook: widget.hyperbook,
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            customIconString: ' ',
+            tooltipMessage: 'Visited',
+          ),
+        ),
+        SizedBox(
+          key: intro!.keys[4],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 2,
+            buttonLabel: 'Partially read',
+            buttonIcon: const Icon(
+              FFIcons.kprogressTwo,
+              size: 30.0,
+            ),
+            hyperbook: widget.hyperbook,
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            customIconString: ' ',
+            tooltipMessage: 'Partially read',
+          ),
+        ),
+        SizedBox(
+          key: intro!.keys[5],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 3,
+            buttonLabel: 'Fully read',
+            buttonIcon: const Icon(
+              FFIcons.kprogressFull,
+              size: 30.0,
+            ),
+            hyperbook: widget.hyperbook,
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            customIconString: ' ',
+            tooltipMessage: 'Fully read',
+          ),
+        ),
+        SizedBox(
+          key: intro!.keys[6],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 4,
+            buttonLabel: 'Highlighted',
+            buttonIcon: const Icon(
+              FFIcons.khighlighter,
+              size: 30.0,
+            ),
+            hyperbook: widget.hyperbook,
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            customIconString: ' ',
+            tooltipMessage: 'Highlighted',
+          ),
+        ),
+        SizedBox(
+          key: intro!.keys[7],
+          width: 40.0,
+          height: 40.0,
+          child: custom_widgets.ButtonChangeChapterState(
+            width: 40.0,
+            height: 40.0,
+            newState: 5,
+            buttonLabel: 'Depreciated',
+            buttonIcon: const Icon(
+              FFIcons.kthumbsDown,
+              size: 30.0,
+              color: Colors.white,
+            ),
+            hyperbook: widget.hyperbook,
+            readReference: widget.readReference,
+            chapter: widget.chapterReference,
+            user: currentUserReference,
+            customIconString: ' ',
+            tooltipMessage: 'Depreciated',
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget stateChangeButtons() {
+    if (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold) {
+      return SizedBox(
+          width: 40,
+          height: 40,
+          child: FlutterFlowIconButton(
+              key: intro!.keys[2],
+              tooltipMessage: 'Change chapter state',
+              borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+              borderRadius: 30,
+              borderWidth: 1,
+              buttonSize: 60,
+              icon: Icon(
+                FFIcons.kspread,
+                color: FlutterFlowTheme.of(context).cultured,
+                size: 30.0,
+              ),
+              onPressed: () async {
+                await showDialog<bool>(
+                  context: context,
+                  builder: (BuildContext alertDialogContext) {
+                    return AlertDialog(
+                        title: const Text('Set state of chapter'),
+                        content: insertStateChangeButtons(),
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () =>
+                                Navigator.pop(alertDialogContext, false),
+                            child: const Text('OK'),
+                          ),
+                        ]);
+                  },
+                );
+              }));
+    } else {
+      return insertStateChangeButtons();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     if (widget.chapterState == 0 /*Not seen*/) {
       changeChapterState(
         context,
-        widget.chapter,
+        widget.chapterReference,
         widget.hyperbook,
         widget.readReference,
         currentUserDocument?.reference,
@@ -134,227 +344,118 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     ),
               ),
               actions: <Widget>[
-                FlutterFlowIconButton(
-                  key: intro!.keys[0],
-                  tooltipMessage: 'Go to see hyperbook map',
-                  borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                  borderRadius: 30.0,
-                  borderWidth: 2.0,
-                  buttonSize: 60.0,
-                  icon: Icon(
-                    FFIcons.kshare,
-                    color: FlutterFlowTheme.of(context).cultured,
-                    size: 30.0,
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: FlutterFlowIconButton(
+                    key: intro!.keys[0],
+                    tooltipMessage: 'Go to see hyperbook map',
+                    borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                    borderRadius: 30,
+                    borderWidth: 1,
+                    buttonSize: 60,
+                    icon: Icon(
+                      FFIcons.kshare,
+                      color: FlutterFlowTheme.of(context).cultured,
+                      size: 30.0,
+                    ),
+                    onPressed: () async {
+                      context.pushNamed(
+                        'map_display',
+                        queryParameters: <String, String?>{
+                          'hyperbook': serializeParam(
+                            widget.hyperbook,
+                            ParamType.DocumentReference,
+                          ),
+                          'hyperbookTitle': serializeParam(
+                            widget.hyperbookTitle,
+                            ParamType.String,
+                          ),
+                        }.withoutNulls,
+                      );
+                    },
                   ),
-                  onPressed: () async {
-                    context.pushNamed(
-                      'map_display',
-                      queryParameters: <String, String?>{
-                        'hyperbook': serializeParam(
-                          widget.hyperbook,
-                          ParamType.DocumentReference,
-                        ),
-                        'hyperbookTitle': serializeParam(
-                          widget.hyperbookTitle,
-                          ParamType.String,
-                        ),
-                      }.withoutNulls,
-                    );
-                  },
                 ),
-                FlutterFlowIconButton(
-                  key: intro!.keys[1],
-                  tooltipMessage: 'Edit this chapter',
-                  borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                  borderRadius: 30.0,
-                  borderWidth: 2.0,
-                  buttonSize: 60.0,
-                  icon: Icon(
-                    FFIcons.kedit1,
-                    color: FlutterFlowTheme.of(context).cultured,
-                    size: 30.0,
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: FlutterFlowIconButton(
+                    key: intro!.keys[1],
+                    tooltipMessage: 'Edit this chapter',
+                    borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                    borderRadius: 30,
+                    borderWidth: 1,
+                    buttonSize: 60,
+                    icon: Icon(
+                      FFIcons.kedit1,
+                      color: FlutterFlowTheme.of(context).cultured,
+                      size: 30.0,
+                    ),
+                    onPressed: () async {
+                      print('(N1105)${widget.hyperbookTitle}');
+                      context.pushNamed(
+                        'chapterEdit',
+                        queryParameters: <String, String?>{
+                          'chapter': serializeParam(
+                            widget.chapterReference,
+                            ParamType.DocumentReference,
+                          ),
+                          'title': serializeParam(
+                            widget.title,
+                            ParamType.String,
+                          ),
+                          'body': serializeParam(
+                            widget.body,
+                            ParamType.String,
+                          ),
+                          'hyperbookTitle': serializeParam(
+                            widget.hyperbookTitle,
+                            ParamType.String,
+                          ),
+                          'hyperbook': serializeParam(
+                            widget.hyperbook,
+                            ParamType.DocumentReference,
+                          ),
+                          'user': serializeParam(
+                            currentUserReference,
+                            ParamType.DocumentReference,
+                          ),
+                        }.withoutNulls,
+                      );
+                    },
                   ),
-                  onPressed: () async {
-                    context.pushNamed(
-                      'chapterEdit',
-                      queryParameters: <String, String?>{
-                        'chapter': serializeParam(
-                          widget.chapter,
-                          ParamType.DocumentReference,
-                        ),
-                        'title': serializeParam(
-                          widget.title,
-                          ParamType.String,
-                        ),
-                        'body': serializeParam(
-                          widget.body,
-                          ParamType.String,
-                        ),
-                        'hyperbook': serializeParam(
-                          widget.hyperbook,
-                          ParamType.DocumentReference,
-                        ),
-                        'user': serializeParam(
-                          currentUserReference,
-                          ParamType.DocumentReference,
-                        ),
-                      }.withoutNulls,
-                    );
-                  },
                 ),
-                Container(
+                /*Container(
                   width: 130.0,
                   height: 100.0,
                   constraints: const BoxConstraints(
                     maxWidth: 20.0,
                   ),
                   decoration: const BoxDecoration(),
-                ),
-                SizedBox(
-                  key: intro!.keys[2],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 0,
-                    buttonLabel: 'Not visited',
-                    buttonIcon: const Icon(
-                      FFIcons.keyeClosed,
-                      size: 30.0,
-                    ),
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    hyperbook: widget.hyperbook,
-                    customIconString: ' ',
-                    tooltipMessage: 'Not visited',
-                  ),
-                ),
-                SizedBox(
-                  key: intro!.keys[3],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 1,
-                    buttonLabel: 'Visited',
-                    buttonIcon: const Icon(
-                      FFIcons.kprogressOne,
-                      size: 30.0,
-                    ),
-                    hyperbook: widget.hyperbook,
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'Visited',
-                  ),
-                ),
-                SizedBox(
-                  key: intro!.keys[4],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 2,
-                    buttonLabel: 'Partially read',
-                    buttonIcon: const Icon(
-                      FFIcons.kprogressTwo,
-                      size: 30.0,
-                    ),
-                    hyperbook: widget.hyperbook,
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'Partially read',
-                  ),
-                ),
-                SizedBox(
-                  key: intro!.keys[5],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 3,
-                    buttonLabel: 'Fully read',
-                    buttonIcon: const Icon(
-                      FFIcons.kprogressFull,
-                      size: 30.0,
-                    ),
-                    hyperbook: widget.hyperbook,
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'Fully read',
-                  ),
-                ),
-                SizedBox(
-                  key: intro!.keys[6],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 4,
-                    buttonLabel: 'Highlighted',
-                    buttonIcon: const Icon(
-                      FFIcons.khighlighter,
-                      size: 30.0,
-                    ),
-                    hyperbook: widget.hyperbook,
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'Highlighted',
-                  ),
-                ),
-                SizedBox(
-                  key: intro!.keys[7],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonChangeChapterState(
-                    width: 40.0,
-                    height: 40.0,
-                    newState: 5,
-                    buttonLabel: 'Depreciated',
-                    buttonIcon: const Icon(
-                      FFIcons.kthumbsDown,
-                      size: 30.0,
-                      color: Colors.white,
-                    ),
-                    hyperbook: widget.hyperbook,
-                    readReference: widget.readReference,
-                    chapter: widget.chapter,
-                    user: currentUserReference,
-                    customIconString: ' ',
-                    tooltipMessage: 'Depreciated',
-                  ),
-                ),
+                ),*/
+                stateChangeButtons(),
                 SizedBox(width: 15),
-                SizedBox(
-                  key: intro!.keys[8],
-                  width: 40.0,
-                  height: 40.0,
-                  child: custom_widgets.ButtonCreateChapterWithLinkTitle(
-                    tooltipMessage: 'Post comment on this chapter',
-                    width: 40.0,
-                    height: 40.0,
-                    body: widget.body,
-                    hyperbook: widget.hyperbook,
-                    chapter: widget.chapter,
-                    icon: const Icon(
-                      FFIcons.kdocNew,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                canUserCommentChapter(currentUserReference,
+                        currentReadReferences, currentHyperbook, widget.chapter)
+                    ? SizedBox(
+                        key: intro!.keys[8],
+                        width: 40.0,
+                        height: 40.0,
+                        child: custom_widgets.ButtonCreateChapterWithLinkTitle(
+                          tooltipMessage: 'Post comment on this chapter',
+                          width: 40.0,
+                          height: 40.0,
+                          body: widget.body,
+                          hyperbook: widget.hyperbook,
+                          chapter: widget.chapterReference,
+                          hyperbookTitle: widget.hyperbookTitle,
+                          icon: const Icon(
+                            FFIcons.kdocNew,
+                            color: Colors.white,
+                          ),
+                        ),
+                      )
+                    : Container(),
                 InkWell(
                   onTap: () async {
                     //  print('(XI5)${intro!.stepCount}');
@@ -380,23 +481,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
-                      child: Row(
-                        children: <Widget>[
-                          Text(
-                            'Chapter: ',
-                            style: FlutterFlowTheme.of(context).headlineMedium,
-                          ),
-                          Text(
-                            widget.title!,
-                            style: FlutterFlowTheme.of(context)
-                                .headlineMedium
-                                .override(
-                                  fontFamily: 'Rubik',
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                ),
-                          ),
-                        ],
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          'Chapter: ${widget.title!}',
+                          overflow: TextOverflow.visible,
+                          style: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .override(
+                                fontFamily: 'Rubik',
+                                color: FlutterFlowTheme.of(context).primaryText,
+                              ),
+                        ),
                       ),
                     ),
                     Padding(

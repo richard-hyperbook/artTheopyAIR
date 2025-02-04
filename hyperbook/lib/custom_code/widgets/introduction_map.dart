@@ -82,8 +82,8 @@ class _DrawMapState extends State<DrawMap> {
                 yCoord: items![i].offset!.dy,
               );
               print(
-                  '(D10-2)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
-              await items![i].chapter!.update(chaptersUpdateData);
+                  '(D10-2)$i@${items![i].text}%${items![i].chapterReference}?$chaptersUpdateData');
+              await items![i].chapterReference!.update(chaptersUpdateData);
             }
           },
         ),
@@ -157,7 +157,7 @@ class _DrawMapState extends State<DrawMap> {
       items!.add(ItemModel(
         offset: Offset(x, y),
         text: title,
-        chapter: chapterRef,
+        chapterReference: chapterRef,
         body: body,
         color: color,
         chapterState: state,
@@ -228,12 +228,12 @@ class _DrawMapState extends State<DrawMap> {
     final List<Widget> res = <Widget>[];
     print('(D21)${items!.length}');
     items!.asMap().forEach((int ind, ItemModel item) {
-      print('(D26)${item.text}+${item.chapter}#${item.offset}@');
+      print('(D26)${item.text}+${item.chapterReference}#${item.offset}@');
       res.add(_Item(
         onDragStart: onDragStart(ind),
         offset: item.offset,
         text: item.text,
-        chapter: item.chapter,
+        chapterReference: item.chapterReference,
         body: item.body,
         color: item.color,
         hyperbook: widget.hyperbook,
@@ -241,6 +241,7 @@ class _DrawMapState extends State<DrawMap> {
         readReference: item.readReference,
         borderRadius: item.borderRadius,
         chapterSymbol: item.chapterSymbol,
+        chapter: item.chapter,
       ));
     });
     print('(D22)$res%$items');
@@ -253,7 +254,7 @@ class _Item extends StatelessWidget {
     this.offset,
     this.onDragStart,
     this.text,
-    this.chapter,
+    this.chapterReference,
     this.body,
     this.color,
     this.hyperbook,
@@ -261,13 +262,14 @@ class _Item extends StatelessWidget {
     this.readReference,
     this.borderRadius,
     this.chapterSymbol,
+    this.chapter,
   });
 
   final double? size = 40;
   final Offset? offset;
   final Function? onDragStart;
   final String? text;
-  final DocumentReference<Object?>? chapter;
+  final DocumentReference<Object?>? chapterReference;
   final String? body;
   final Color? color;
   final DocumentReference? hyperbook;
@@ -275,6 +277,7 @@ class _Item extends StatelessWidget {
   final DocumentReference? readReference;
   final double? borderRadius;
   final String? chapterSymbol;
+  final ChaptersRecord? chapter;
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -295,18 +298,19 @@ class _Item extends StatelessWidget {
           onPanStart: _handleDrag,
           onPanUpdate: _handleDrag,
           onDoubleTap: () async {
-            print('(D24)$body%$chapter*$text+');
+            print('(D24)$body%$chapterReference*$text+');
             await Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (BuildContext context) => ChapterReadWidget(
-                    chapter: chapter,
+                    chapterReference: chapterReference,
                     title: text,
                     body: body,
                     hyperbook: hyperbook,
                     chapterState: chapterState,
                     readReference: readReference,
                     chosenColors: FFAppState().chosenColors.toList(),
+                    chapter: chapter,
                   ),
                 ));
           },
@@ -387,29 +391,31 @@ class ItemModel {
   ItemModel(
       {this.offset,
       this.text,
-      this.chapter,
+      this.chapterReference,
       this.body,
       this.color,
       this.chapterState,
       this.readReference,
       this.borderRadius,
-      this.chapterSymbol});
+      this.chapterSymbol,
+      this.chapter});
 
   final Offset? offset;
   final String? text;
-  final DocumentReference<Object?>? chapter;
+  final DocumentReference<Object?>? chapterReference;
   final String? body;
   final Color? color;
   final int? chapterState;
   final DocumentReference? readReference;
   final double? borderRadius;
   final String? chapterSymbol;
+  final ChaptersRecord? chapter;
 
   ItemModel copyWithNewOffset(Offset offset) {
     return ItemModel(
         offset: offset,
         text: text,
-        chapter: chapter,
+        chapterReference: chapterReference,
         body: body,
         color: color,
         chapterState: chapterState,

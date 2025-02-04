@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../custom_code/widgets/permissions.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
@@ -68,8 +69,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
               child: Column(
                 children: <Widget>[
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        24.0, 70.0, 0.0, 0.0),
                     child: Row(
                       children: <Widget>[
                         Image.asset(
@@ -82,8 +83,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                     ),
                   ),
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 36.0, 0.0, 0.0),
                     child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.9,
                       decoration: BoxDecoration(
@@ -91,8 +92,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                         borderRadius: BorderRadius.circular(16.0),
                       ),
                       child: Padding(
-                        padding:
-                            const EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            0.0, 3.0, 0.0, 0.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -197,7 +198,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            const EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional
+                                                .fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                       ),
                                       style: FlutterFlowTheme.of(context)
@@ -275,7 +277,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            const EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional
+                                                .fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                         suffixIcon: InkWell(
                                           onTap: () => setState(
@@ -317,8 +320,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 
-                                      final BaseAuthUser? user = await authManager
-                                          .createAccountWithEmail(
+                                      final BaseAuthUser? user =
+                                          await authManager
+                                              .createAccountWithEmail(
                                         context,
                                         _model.emailAddressController.text,
                                         _model.passwordController.text,
@@ -327,7 +331,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         return;
                                       }
 
-                                      await UsersRecord.collection
+                                      UsersRecord.collection
                                           .doc(user.uid)
                                           .update(<Object, Object?>{
                                         ...createUsersRecordData(
@@ -337,7 +341,32 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         'chapter_colors_ints': functions
                                             .returnDefaultChapterColorsInts(),
                                       });
-
+                                      List<HyperbooksRecord> hypebookList =
+                                          <HyperbooksRecord>[];
+                                      hypebookList =
+                                          await queryHyperbooksRecordOnce(
+                                        queryBuilder: (Query<Object?>
+                                                HyperbooksRecord) =>
+                                            HyperbooksRecord.where('type',
+                                                isEqualTo:
+                                                    kHyperbookTutorialTypeNumber),
+                                      );
+                                      if (hypebookList.isNotEmpty) {
+                                        FFAppState().introductionHyperbook =
+                                            hypebookList[0].reference;
+                                        hyperbookTutorialReference =
+                                            hypebookList[0].reference;
+                                        ChaptersRecord chapterRec =
+                                            await ChaptersRecord
+                                                .getDocumentOnce(hypebookList[0]
+                                                    .startChapter!);
+                                        await createReadReference(
+                                            hyperbookTutorialReference!,
+                                            chapterRec);
+                                      } else {
+                                        FFAppState().introductionHyperbook =
+                                            null;
+                                      }
                                       context.pushNamedAuth(
                                           'profilePage', context.mounted);
                                     },
@@ -345,8 +374,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     options: FFButtonOptions(
                                       width: 170.0,
                                       height: 50.0,
-                                      padding: const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
                                           const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
@@ -398,8 +428,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                   height: 40.0,
                                   padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall

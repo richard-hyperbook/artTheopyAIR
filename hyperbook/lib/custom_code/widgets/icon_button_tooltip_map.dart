@@ -45,6 +45,7 @@ class _IconButtonTooltipMapState extends State<IconButtonTooltipMap> {
           onPressed: () async {
             setState(
                 () => FFAppState().currentHyperbook = widget.currentHyperbook);
+            print('(N1102)${0}');
             await Navigator.push(
               context,
               MaterialPageRoute(

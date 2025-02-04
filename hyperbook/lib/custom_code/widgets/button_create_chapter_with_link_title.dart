@@ -21,6 +21,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
     this.body,
     this.icon,
     this.tooltipMessage,
+    this.hyperbookTitle,
   });
 
   final double? width;
@@ -30,6 +31,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
   final String? body;
   final Widget? icon;
   final String? tooltipMessage;
+  final String? hyperbookTitle;
 
   @override
   _ButtonCreateChapterWithLinkTitleState createState() =>
@@ -194,6 +196,7 @@ class _ButtonCreateChapterWithLinkTitleState
                               title: titleController!.text,
                               body: ' ',
                               hyperbook: widget.hyperbook,
+                              hyperbookTitle: widget.hyperbookTitle,
                             ),
                           ),
                         );
