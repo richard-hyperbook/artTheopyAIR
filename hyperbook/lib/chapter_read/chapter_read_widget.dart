@@ -27,7 +27,9 @@ class ChapterReadWidget extends StatefulWidget {
     this.chosenColors,
     this.chapterReaderIndex,
     this.readReference,
-    this.chapter,
+    this.chapterAuthor,
+    this.chapterXCoord,
+    this.chapterYCoord,
   });
 
   final DocumentReference? chapterReference;
@@ -39,7 +41,9 @@ class ChapterReadWidget extends StatefulWidget {
   final List<Color>? chosenColors;
   final int? chapterReaderIndex;
   final DocumentReference? readReference;
-  final ChaptersRecord? chapter;
+  final DocumentReference? chapterAuthor;
+  final double? chapterXCoord;
+  final double? chapterYCoord;
 
   @override
   _ChapterReadWidgetState createState() => _ChapterReadWidgetState();
@@ -130,7 +134,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   Widget insertStateChangeButtons() {
     return Container(
       width: 500,
-      child: Row(children: [
+      child: Wrap(children: [
         SizedBox(
           key: intro!.keys[2],
           width: 40.0,
@@ -304,6 +308,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
+    print('(N2050)${widget.chapterAuthor}');
     if (widget.chapterState == 0 /*Not seen*/) {
       changeChapterState(
         context,
@@ -435,8 +440,13 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 ),*/
                 stateChangeButtons(),
                 SizedBox(width: 15),
-                canUserCommentChapter(currentUserReference,
-                        currentReadReferences, currentHyperbook, widget.chapter)
+                canUserCommentChapter(
+                        user: currentUserReference,
+                        visibleHyperbook: currentVisibleHyperbook,
+                        chapterAuthor: widget.chapterAuthor,
+                        chapter: widget.chapterReference,
+                        chapterXCoord: widget.chapterXCoord,
+                        chapterYCoord: widget.chapterYCoord)
                     ? SizedBox(
                         key: intro!.keys[8],
                         width: 40.0,

@@ -55,8 +55,24 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   //UsersRecord currentUser= await UsersRecord.getDocumentOnce(user!);
 
   hyperbookList.clear();
+  visibleHyperbookList.clear();
   //print('(N210-1)$hyperbook%${FFAppState().introductionHyperbook}');
   hyperbookList = await queryHyperbooksRecordOnce();
+
+  for (HyperbooksRecord hyperbook in hyperbookList){
+    List<ConnectedUsersRecord> connectedUsers =
+    await queryConnectedUsersRecordOnce(
+      parent: hyperbook.reference,
+      queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
+          ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
+    );
+    if(connectedUsers.length > 0){
+      visibleHyperbookList.add(VisibleHyperbook(hyperbook, connectedUsers.first));
+    } else {
+      visibleHyperbookList.add(VisibleHyperbook(hyperbook,null));
+    }
+
+  }
   //updateReadReferences(hyperbook, chapterList, true);
   readReferenceList.clear();
   readReferenceList = await queryReadReferencesRecordOnce(parent: user);

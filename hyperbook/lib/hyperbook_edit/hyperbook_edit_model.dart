@@ -23,7 +23,9 @@ class HyperbookEditModel extends FlutterFlowModel {
   String? choiceChipsCollaboratorValue;
   FormFieldController<List<String>>? choiceChipsCollaboratorValueController;
   int? choiceHyperbookTypeNumber;
-  /// Initialization and disposal methods.
+  /// // State field(s) for email widget.
+     TextEditingController? emailController;
+    // String? Function(BuildContext, String?)? titleControllerValidator;
 
   @override
   void initState(BuildContext context) {}

@@ -273,7 +273,9 @@ Future<void> changeChapterState(
           chapterState: finalState,
           readReference: readReference,
           chosenColors: FFAppState().chosenColors.toList(),
-          chapter: chapterRec,
+          chapterAuthor: chapterRec.author,
+          chapterXCoord: chapterRec.xCoord,
+          chapterYCoord: chapterRec.yCoord,
         ),
       ),
     );

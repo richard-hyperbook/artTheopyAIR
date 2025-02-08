@@ -51,6 +51,7 @@ class GetChapters extends StatefulWidget {
 Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
     DocumentReference? hyperbook, DocumentReference? user) async {
   currentHyperbook = await HyperbooksRecord.getDocumentOnce(hyperbook!);
+  setVisibleHyperbookAndChapterList(hyperbook);
 
   chapterList.clear();
   print('(D210-1)$hyperbook%${FFAppState().introductionHyperbook}');
@@ -98,18 +99,24 @@ class _GetChaptersState extends State<GetChapters> {
             populateChaptersAndReadReferences(widget.hyperbook, widget.user),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           bool approvedToRead = false;
-          // print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
+          print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
           if (connectedUsersList.isNotEmpty) {
             for (int i = 0; i < connectedUsersList.length; i++) {
               //  print('(D876-0A)$connectedUsersList^$i');
               if (connectedUsersList[i].user == widget.user) {
-                if ((connectedUsersList[i].status == kReader) ||
-                    (connectedUsersList[i].status == kWriter)) {
+                if (connectedUsersList[i].status != '') {
                   approvedToRead = true;
                   break;
                 }
               }
             }
+          } else {
+            createConnectedUsersRecord(
+              role: kRoleReader,
+              hyperbook: widget.hyperbook,
+              user: currentUserReference,
+              displayName: currentUserDisplayName,
+            );
           }
           // print('(D876-1)$currentHyperbook^$widget*${widget.user}');
           bool okToRead = true;

@@ -10,6 +10,7 @@ import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import 'login_model.dart';
 
 export 'login_model.dart';
@@ -374,7 +375,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 <int>[])
                                             .toList(),
                                       );
-
+                                      await loadVisibleHyperbookLists(currentUserReference!);
                                       await setCurrentReadReferences();
                                       print('(N230)${currentReadReferences}');
                                       context.goNamedAuth(

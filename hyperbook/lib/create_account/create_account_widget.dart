@@ -360,9 +360,20 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             await ChaptersRecord
                                                 .getDocumentOnce(hypebookList[0]
                                                     .startChapter!);
-                                        await createReadReference(
+                                      /*  await createReadReference(
                                             hyperbookTutorialReference!,
-                                            chapterRec);
+                                          chapter: chapterRec.reference,
+                                          chapterAuthor: listViewChaptersRecord.author,
+                                          chapterXCoord:  listViewChaptersRecord.xCoord,
+                                          chapterYCoord:  listViewChaptersRecord.yCoord,); */
+
+                                        await createReadReference(
+                                          hyperbookTutorialReference!,
+                                          chapterRec.reference,
+                                          chapterRec.author,
+                                          chapterRec.xCoord,
+                                          chapterRec.yCoord,);
+
                                       } else {
                                         FFAppState().introductionHyperbook =
                                             null;

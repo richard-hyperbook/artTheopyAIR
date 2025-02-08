@@ -167,3 +167,4 @@ Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference<Obje
 List<ConnectedUsersRecord> connectedUsersList = <ConnectedUsersRecord>[];
 ConnectedUsersRecord? currentConnectedUsersRecord;
 DocumentReference? hyperbookTutorialReference;
+

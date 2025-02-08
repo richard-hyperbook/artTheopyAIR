@@ -310,7 +310,9 @@ class _Item extends StatelessWidget {
                     chapterState: chapterState,
                     readReference: readReference,
                     chosenColors: FFAppState().chosenColors.toList(),
-                    chapter: chapter,
+                    chapterAuthor: chapter!.author,
+                    chapterXCoord: chapter!.xCoord,
+                    chapterYCoord: chapter!.yCoord,
                   ),
                 ));
           },

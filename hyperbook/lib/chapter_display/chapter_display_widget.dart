@@ -13,6 +13,8 @@ import 'chapter_display_model.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
+import 'package:hyperbook/custom_code/widgets/toast.dart';
+import 'package:hyperbook/app_state.dart';
 
 export 'chapter_display_model.dart';
 
@@ -81,7 +83,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-
+    setVisibleHyperbookAndChapterList(widget.hyperbook!);
     return Title(
         title: 'chapter_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -154,43 +156,46 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: 40.0,
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
-                      ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Container(
+                    width: MediaQuery.sizeOf(context).width * 1.0,
+                    height: 40.0,
+                    decoration: BoxDecoration(
+                      color: FlutterFlowTheme.of(context).secondaryBackground,
                     ),
-                    StreamBuilder<List<ChaptersRecord>>(
-                      stream: queryChaptersRecord(
-                        parent: FFAppState().currentHyperbook,
-                      ),
-                      builder: (BuildContext context,
-                          AsyncSnapshot<List<ChaptersRecord>> snapshot) {
-                        // Customize what your widget looks like when it's loading.
-                        if (!snapshot.hasData) {
-                          return Center(
-                            child: SizedBox(
-                              width: 50.0,
-                              height: 50.0,
-                              child: SpinKitFadingCircle(
-                                color: FlutterFlowTheme.of(context).primary,
-                              ),
+                  ),
+                  StreamBuilder<List<ChaptersRecord>>(
+                    stream: queryChaptersRecord(
+                      parent: FFAppState().currentHyperbook,
+                    ),
+                    builder: (BuildContext context,
+                        AsyncSnapshot<List<ChaptersRecord>> snapshot) {
+                      // Customize what your widget looks like when it's loading.
+                      if (!snapshot.hasData) {
+                        return Center(
+                          child: SizedBox(
+                            width: 50.0,
+                            height: 50.0,
+                            child: SpinKitFadingCircle(
+                              color: FlutterFlowTheme.of(context).primary,
                             ),
-                          );
-                        }
-                        /*final List<ChaptersRecord>*/ listViewChaptersRecordList =
-                            snapshot.data!;
-                        return ListView.builder(
+                          ),
+                        );
+                      }
+                      /*final List<ChaptersRecord>*/ listViewChaptersRecordList =
+                          snapshot.data!;
+                      return
+                        Expanded(
+                          flex: 1,
+                          child: ListView.builder(
+                          physics: BouncingScrollPhysics(),
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
                           itemCount: listViewChaptersRecordList.length,
                           itemBuilder:
-                               (BuildContext context, int listViewIndex) {
+                              (BuildContext context, int listViewIndex) {
                             final ChaptersRecord listViewChaptersRecord =
                                 listViewChaptersRecordList[listViewIndex];
                             infoCount++;
@@ -270,10 +275,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 const AlignmentDirectional(
                                                     0.0, -0.05),
                                             child: canUserWriteChapter(
-                                                    currentUserReference,
-                                                    readReferenceList,
-                                                    currentHyperbook,
-                                                    listViewChaptersRecord)
+                                              user: currentUserReference,
+                                              visibleHyperbook:
+                                                  currentVisibleHyperbook,
+                                              chapter: listViewChaptersRecord
+                                                  .reference,
+                                              chapterAuthor:
+                                                  listViewChaptersRecord.author,
+                                              chapterXCoord:
+                                                  listViewChaptersRecord.xCoord,
+                                              chapterYCoord:
+                                                  listViewChaptersRecord.yCoord,
+                                            )
                                                 ? FlutterFlowIconButton(
                                                     key: infoCount == 1
                                                         ? intro!.keys[3]
@@ -353,10 +366,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 : Container(),
                                           ),
                                           canUserReadChapter(
-                                                  user: currentUserReference,
-                                                  readReferences: currentReadReferences,
-                                                  hyperbook: currentHyperbook,
-                                                  chapter: listViewChaptersRecord)
+                                            user: currentUserReference,
+                                            visibleHyperbook:
+                                                currentVisibleHyperbook,
+                                            chapter: listViewChaptersRecord
+                                                .reference,
+                                            chapterAuthor:
+                                                listViewChaptersRecord.author,
+                                            chapterXCoord:
+                                                listViewChaptersRecord.xCoord,
+                                            chapterYCoord:
+                                                listViewChaptersRecord.yCoord,
+                                          )
                                               ? SizedBox(
                                                   key: infoCount == 1
                                                       ? intro!.keys[4]
@@ -383,10 +404,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 )
                                               : Container(),
                                           canUserDeleteChapter(
-                                                  currentUserReference,
-                                                  currentReadReferences,
-                                                  currentHyperbook,
-                                                  listViewChaptersRecord)
+                                            user: currentUserReference,
+                                            visibleHyperbook:
+                                                currentVisibleHyperbook,
+                                            chapter: listViewChaptersRecord!
+                                                .reference!,
+                                            chapterAuthor:
+                                                listViewChaptersRecord.author,
+                                            chapterXCoord:
+                                                listViewChaptersRecord.xCoord,
+                                            chapterYCoord:
+                                                listViewChaptersRecord.yCoord,
+                                          )
                                               ? FlutterFlowIconButton(
                                                   key: infoCount == 1
                                                       ? intro!.keys[5]
@@ -404,6 +433,17 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     size: 30.0,
                                                   ),
                                                   onPressed: () async {
+                                                    if (currentVisibleHyperbook!
+                                                            .hyperbook!
+                                                            .startChapter ==
+                                                        listViewChaptersRecord
+                                                            .reference) {
+                                                      toast(
+                                                          context!,
+                                                          'Deleting start chapter not allowed',
+                                                          ToastKind.warning);
+                                                      return;
+                                                    }
                                                     final bool
                                                         confirmDialogResponse =
                                                         await showDialog<bool>(
@@ -452,11 +492,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                               ),
                             );
                           },
+                                                ),
                         );
-                      },
-                    ),
-                  ],
-                ),
+                    },
+                  ),
+                ],
               ),
             ),
           ),

@@ -2,7 +2,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 
-
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 // Begin custom widget code
@@ -27,7 +26,6 @@ List<Link> links = <Link>[
   // Link(start: 1, end: 2),
   // Link(start: 1, end: 3),
 ];
-
 
 bool _enableTranslation = false;
 
@@ -57,10 +55,9 @@ class DrawMap extends StatefulWidget {
 
 List<ItemModel>? items;
 TransformationController _transformationController = TransformationController();
+
 class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
-
-
 
   @override
   void initState() {
@@ -80,66 +77,68 @@ class _DrawMapState extends State<DrawMap> {
 
   Widget makeScreen() {
     return Scaffold(
-      //   key: _keyScreen,
+        //   key: _keyScreen,
 
-     //   body:
-      //  InfinityView(
-      //    shouldTranslate: _enableTranslation,
+        //   body:
+        //  InfinityView(
+        //    shouldTranslate: _enableTranslation,
         //  translationTest: (details){
-         //   print('(N1002)${_enableTranslation}%${details.localFocalPoint}');
+        //   print('(N1002)${_enableTranslation}%${details.localFocalPoint}');
         //    return  _enableTranslation;
-       //   },
+        //   },
 
-    body: InteractiveViewer(
+        body: InteractiveViewer(
       scaleEnabled: true,
       panEnabled: true,
-          //constrained: false,
-          transformationController: _transformationController,
-          // boundaryMargin: const EdgeInsets.all(20.0),
-          boundaryMargin: const EdgeInsets.all(double.infinity),
-          minScale: 0.05,
-          maxScale: 3.0,
-          clipBehavior: Clip.none,
+      //constrained: false,
+      transformationController: _transformationController,
+      // boundaryMargin: const EdgeInsets.all(20.0),
+      boundaryMargin: const EdgeInsets.all(double.infinity),
+      minScale: 0.05,
+      maxScale: 3.0,
+      clipBehavior: Clip.none,
 
-
-    child: Column(children: <Widget>[
-        if (widget.isIntroductionMap!) Container() else ElevatedButton(
-                child: const Text('Save'),
-                onPressed: () async {
-                  print('(D10-1)');
-                  final List<ReadReferencesRecord> readReferenceList =
+      child: Column(children: <Widget>[
+        if (widget.isIntroductionMap!)
+          Container()
+        else
+          ElevatedButton(
+            child: const Text('Save'),
+            onPressed: () async {
+              print('(D10-1)');
+              final List<ReadReferencesRecord> readReferenceList =
                   await queryReadReferencesRecordOnce(
-                    parent: widget.user,
-                    queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord
-                        .where('hyperbook', isEqualTo: widget.hyperbook),
-                  );
-                  for (int i = 0; i < items!.length; i++) {
-                    for(ReadReferencesRecord rr in readReferenceList){
-                      print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
-                      if(rr.chapter == items![i].chapter!){
-                        final Map<String, dynamic> readReferencesUpdateData =
+                parent: widget.user,
+                queryBuilder: (ReadReferencesRecord) =>
+                    ReadReferencesRecord.where('hyperbook',
+                        isEqualTo: widget.hyperbook),
+              );
+              for (int i = 0; i < items!.length; i++) {
+                for (ReadReferencesRecord rr in readReferenceList) {
+                  print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
+                  if (rr.chapter == items![i].chapter!) {
+                    final Map<String, dynamic> readReferencesUpdateData =
                         createReadReferencesRecordData(
-                          xCoord: items![i].offset!.dx,
-                          yCoord: items![i].offset!.dy,
-                        );
-                        await rr.reference.update(readReferencesUpdateData);
-                        print('(N300)${rr}??????${readReferencesUpdateData}');
-                      }
-                    }
-                    if(widget.user == currentHyperbook!.moderator) {
-                      final Map<String,
-                          dynamic> chaptersUpdateData = createChaptersRecordData(
-                        xCoord: items![i].offset!.dx,
-                        yCoord: items![i].offset!.dy,
-                      );
-                      print(
-                          '(N301)$i@${items![i].text}%${items![i]
-                              .chapter}?$chaptersUpdateData');
-                      await items![i].chapter!.update(chaptersUpdateData);
-                    }
+                      xCoord: items![i].offset!.dx,
+                      yCoord: items![i].offset!.dy,
+                    );
+                    await rr.reference.update(readReferencesUpdateData);
+                    print('(N300)${rr}??????${readReferencesUpdateData}');
                   }
-                },
-              ),
+                }
+                if (widget.user == currentHyperbook!.moderator) {
+                  final Map<String, dynamic> chaptersUpdateData =
+                      createChaptersRecordData(
+                    xCoord: items![i].offset!.dx,
+                    yCoord: items![i].offset!.dy,
+                  );
+                  print(
+                      '(N301)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
+                  await items![i].chapter!.update(chaptersUpdateData);
+                }
+              }
+            },
+          ),
         Expanded(
           child: SizedBox(
             height: 500,
@@ -159,9 +158,8 @@ class _DrawMapState extends State<DrawMap> {
           ),
         )
       ]),
-     //   )
-    )
-    );
+      //   )
+    ));
   }
 
   void populateChapters(
@@ -196,7 +194,7 @@ class _DrawMapState extends State<DrawMap> {
       final bool isStartChapter = chapterList[i].isStartChapter;
       String chapterSymbol = ' ';
       chapterSymbol = chapterList[i].chapterSymbol;
-          int state = 0;
+      int state = 0;
       DocumentReference? readReference;
       print('(D69-40)');
 
@@ -223,7 +221,7 @@ class _DrawMapState extends State<DrawMap> {
         text: title,
         chapter: chapterRef,
         body: body,
-        color: color, 
+        color: color,
         chapterState: state,
         readReference: readReference,
         borderRadius: isStartChapter ? 20 : 0,
@@ -306,6 +304,10 @@ class _DrawMapState extends State<DrawMap> {
         borderRadius: item.borderRadius,
         chapterSymbol: item.chapterSymbol,
         hyperbookTitle: widget.hyperbookTitle,
+        // chapter: item.
+        chapterAuthor: item.chapterAuthor,
+        chapterXCoord: item.chapterXCoord,
+        chapterYCoord: item.chapterYCoord,
       ));
     });
     print('(D22)$res%$items');
@@ -328,6 +330,9 @@ class _Item extends StatelessWidget {
     this.chapterSymbol,
     this.hyperbookTitle,
     this.chapter,
+    this.chapterAuthor,
+    this.chapterXCoord,
+    this.chapterYCoord,
   });
 
   final double? size = 40;
@@ -344,6 +349,9 @@ class _Item extends StatelessWidget {
   final String? chapterSymbol;
   final String? hyperbookTitle;
   final ChaptersRecord? chapter;
+  final DocumentReference? chapterAuthor;
+  final double? chapterXCoord;
+  final double? chapterYCoord;
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -366,13 +374,13 @@ class _Item extends StatelessWidget {
             _enableTranslation = false;
             _handleDrag(details);
           },
-          onPanUpdate:  (details) {
+          onPanUpdate: (details) {
             print('(N1001)${details}%${_transformationController.value}');
             _handleDrag(details);
             _enableTranslation = true;
           },
           onDoubleTap: () async {
-            print('(D24)$body%$chapterReference*$text+');
+            print('(D24)$body%$chapterReference*$chapter+');
             await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -385,10 +393,12 @@ class _Item extends StatelessWidget {
                     readReference: readReference,
                     chosenColors: FFAppState().chosenColors.toList(),
                     hyperbookTitle: hyperbookTitle,
-                    chapter: chapter,
+                    chapterAuthor: chapterAuthor,
+                    chapterXCoord: chapterXCoord,
+                    chapterYCoord: chapterYCoord,
                   ),
-                )).then((_){
-                  print('(D1001)');
+                )).then((_) {
+              print('(D1001)');
             });
           },
           child: Column(
@@ -456,7 +466,8 @@ class CurvedPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 4.0;
         canvas.drawLine(const Offset(0.0, 0.0), const Offset(10.0, 5.0), paint);
-        canvas.drawLine(const Offset(0.0, 0.0), const Offset(10.0, -5.0), paint);
+        canvas.drawLine(
+            const Offset(0.0, 0.0), const Offset(10.0, -5.0), paint);
         canvas.rotate(-angle);
         canvas.translate(-transx, -transy);
       });
@@ -468,16 +479,20 @@ class CurvedPainter extends CustomPainter {
 }
 
 class ItemModel {
-  ItemModel(
-      {this.offset,
-      this.text,
-      this.chapter,
-      this.body,
-      this.color,
-      this.chapterState,
-      this.readReference,
-      this.borderRadius,
-      this.chapterSymbol});
+  ItemModel({
+    this.offset,
+    this.text,
+    this.chapter,
+    this.body,
+    this.color,
+    this.chapterState,
+    this.readReference,
+    this.borderRadius,
+    this.chapterSymbol,
+    this.chapterAuthor,
+    this.chapterXCoord,
+    this.chapterYCoord,
+  });
 
   final Offset? offset;
   final String? text;
@@ -488,17 +503,24 @@ class ItemModel {
   final DocumentReference? readReference;
   final double? borderRadius;
   final String? chapterSymbol;
+  final DocumentReference? chapterAuthor;
+  final double? chapterXCoord;
+  final double? chapterYCoord;
 
   ItemModel copyWithNewOffset(Offset offset) {
     return ItemModel(
-        offset: offset,
-        text: text,
-        chapter: chapter,
-        body: body,
-        color: color,
-        chapterState: chapterState,
-        readReference: readReference,
-        borderRadius: borderRadius,
-        chapterSymbol: chapterSymbol);
+      offset: offset,
+      text: text,
+      chapter: chapter,
+      body: body,
+      color: color,
+      chapterState: chapterState,
+      readReference: readReference,
+      borderRadius: borderRadius,
+      chapterSymbol: chapterSymbol,
+      chapterAuthor: chapterAuthor,
+      chapterXCoord: chapterXCoord,
+      chapterYCoord: chapterYCoord,
+    );
   }
 }

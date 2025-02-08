@@ -196,19 +196,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbookBlurb', ParamType.String) as String,
             hyperbookTypeNumber:
             params.getParam('hyperbookType', ParamType.int) as int,
-            requresReaderApproval: params.getParam(
-                'requresReaderApproval', ParamType.String) as String,
-            requiresWriterApproval: params.getParam(
-                'requiresWriterApproval', ParamType.String) as String,
-            visibility:
-            params.getParam('visibility', ParamType.String) as String,
             startChapter: params.getParam(
                 'startChapter',
                 ParamType.DocumentReference,
                 false,
                 ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
-            collaboratorPriviledges: params.getParam(
-                'collaboratorPriviledges', ParamType.String) as String,
             moderator: params.getParam(
                 'moderator',
                 ParamType.DocumentReference,
@@ -229,7 +221,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
           path: 'chapterRead',
           builder: (context, params) => ChapterReadWidget(
             chapterReference: params.getParam(
-                'chapter',
+                'chapterReference',
                 ParamType.DocumentReference,
                 false,
                 ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
