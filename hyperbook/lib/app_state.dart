@@ -9,7 +9,7 @@ import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import '../../flutter_flow/random_data_util.dart' as random_data;
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 
-final int versionNumber = 70;
+final int versionNumber = 71 ;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -1083,6 +1083,7 @@ Future<void> loadVisibleHyperbookLists(DocumentReference user) async {
   visibleHyperbookList.clear();
   print('(N2060)$user%${FFAppState().introductionHyperbook}');
   hyperbookList = await queryHyperbooksRecordOnce();
+  print('(N2061)${0}');
   for (HyperbooksRecord hyperbook in hyperbookList) {
     List<ConnectedUsersRecord> connectedUsers =
         await queryConnectedUsersRecordOnce(
@@ -1090,17 +1091,19 @@ Future<void> loadVisibleHyperbookLists(DocumentReference user) async {
       queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
           ConnectedUsersRecord.where('user', isEqualTo: user),
     );
+    print('(N2062)${0}');
     if (connectedUsers.length > 0) {
       visibleHyperbookList
           .add(VisibleHyperbook(hyperbook, connectedUsers.first));
     } else {
       visibleHyperbookList.add(VisibleHyperbook(hyperbook, null));
     }
+    print('(N2063)${0}');
   }
   //updateReadReferences(hyperbook, chapterList, true);
   visibleReadReferenceList.clear();
   visibleReadReferenceList = await queryReadReferencesRecordOnce(parent: user);
-  print('(N2070)${visibleReadReferenceList}');
+  print('(N2070)');
   //for(VisibleHyperbook v in visibleHyperbookList){
   //  print('(N2071)${v.hyperbook}&&&&&&&&&&${v.connectedUser}');
   //}

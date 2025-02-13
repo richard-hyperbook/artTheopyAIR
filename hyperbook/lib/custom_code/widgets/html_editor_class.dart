@@ -23,6 +23,7 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:hyperbook/backend/push_notifications/push_notifications_util.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_intro/flutter_intro.dart';
+import 'package:hyperbook/custom_code/widgets/toast.dart';
 
 final HtmlEditorController controller = HtmlEditorController();
 
@@ -130,29 +131,33 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           final Map<String, dynamic> chaptersUpdateData =
               createChaptersRecordData(
             body: FFAppState().currentBody,
+                modifiedTime: DateTime.now(),
+                title: FFAppState().currentChapterTitle,
           );
           print('(D720A)${FFAppState().currentChapter}@${chaptersUpdateData}');
 
           await FFAppState().currentChapter!.update(chaptersUpdateData);
-          print('(D720B)$chaptersUpdateData');
+          print('(D720B)${<DocumentReference<Object?>>[currentUserReference!]}');
+
           triggerPushNotification(
             notificationTitle: 'Write request for Hyperbook: ${widget.title}',
             notificationText: 'from: $currentUserDisplayName',
             notificationSound: 'default',
-            userRefs: <DocumentReference<Object?>>[currentUserReference!],
-            initialPageName: 'hyperbook_display',
+            userRefs: [currentUserReference!],
+            initialPageName: 'chapter_edit',
             parameterData: {},
           );
-
-          ScaffoldMessenger.of(context).showSnackBar(
+          toast(context, 'Chapter Saved', ToastKind.success);
+       /*   ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text(
                 'Chapter saved',
               ),
             ),
-          );
+          ); */
           String? token = await FirebaseMessaging.instance.getToken();
           print('(N401)${token}');
+          // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
         },
         child: const Text('Save', style: TextStyle(color: Colors.white)),
       ),
@@ -213,6 +218,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                 chapterSymbol: ' ',
                                 awaitingApproval: false,
                                 isStartChapter: false,
+                                    createdTime: DateTime.now(),
+                                    modifiedTime: DateTime.now(),
+
                               );
                               DocumentReference doc = ChaptersRecord.createDoc(
                                   FFAppState().currentHyperbook!);
@@ -301,7 +309,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                 // blurb: newBlurbController,
                               );
                               print(
-                                  '(N81)${FFAppState().currentChapterTitle}%%%%%$chaptersUpdateData');
+                                  '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
                               await FFAppState()
                                   .currentChapter!
                                   .update(chaptersUpdateData);
@@ -538,8 +546,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   @override
   Widget build(BuildContext context) {
     print('(D1)');
-
-
+    FFAppState().currentChapter = widget.chapter;
+    //currentVisibleChapter = widget.chapter;
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),

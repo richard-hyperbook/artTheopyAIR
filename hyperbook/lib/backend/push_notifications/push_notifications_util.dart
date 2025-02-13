@@ -78,6 +78,7 @@ void triggerPushNotification({
     'sender': currentUserReference,
     'timestamp': DateTime.now(),
   };
+  print('(N2200)${pushNotificationData}');
   FirebaseFirestore.instance
       .collection(kUserPushNotificationsCollectionName)
       .doc()

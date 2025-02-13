@@ -54,6 +54,17 @@ class ChaptersRecord extends FirestoreRecord {
   bool get isStartChapter => _isStartChapter ?? false;
   bool hasIsStartChapter() => _isStartChapter != null;
 
+  // "created_time" field.
+  DateTime? _createdTime;
+  DateTime? get createdTime => _createdTime;
+  bool hasCreatedTime() => _createdTime != null;
+
+  // "created_time" field.
+  DateTime? _modifiedTime;
+  DateTime? get modifiedTime => _modifiedTime;
+  bool hasModifiedTime() => _modifiedTime != null;
+
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
@@ -65,6 +76,8 @@ class ChaptersRecord extends FirestoreRecord {
     _chapterSymbol = snapshotData['chapterSymbol'] as String?;
     _awaitingApproval = snapshotData['awaitingApproval'] as bool?;
     _isStartChapter = snapshotData['isStartChapter'] as bool?;
+    _createdTime = snapshotData['createdTime'] as DateTime?;
+    _modifiedTime = snapshotData['modifiedTime'] as DateTime?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -115,6 +128,8 @@ Map<String, dynamic> createChaptersRecordData({
   String? chapterSymbol,
   bool? awaitingApproval,
   bool? isStartChapter,
+  DateTime? createdTime,
+  DateTime? modifiedTime,
 }) {
   final Map<String, dynamic> firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -126,6 +141,9 @@ Map<String, dynamic> createChaptersRecordData({
       'chapterSymbol': chapterSymbol,
       'awaitingApproval': awaitingApproval,
       'isStartChapter': isStartChapter,
+      'createdTime': createdTime,
+      'modifiedTime': modifiedTime,
+
     }.withoutNulls,
   );
 
@@ -144,7 +162,10 @@ class ChaptersRecordDocumentEquality implements Equality<ChaptersRecord> {
         e1?.yCoord == e2?.yCoord &&
         e1?.chapterSymbol == e2?.chapterSymbol &&
         e1?.awaitingApproval == e2?.awaitingApproval &&
-        e1?.isStartChapter == e2?.isStartChapter;
+        e1?.isStartChapter == e2?.isStartChapter &&
+        e1?.createdTime == e2?.createdTime &&
+        e1?.modifiedTime == e2?.modifiedTime;
+    ;
   }
 
   @override
@@ -156,7 +177,9 @@ class ChaptersRecordDocumentEquality implements Equality<ChaptersRecord> {
         e?.yCoord,
         e?.chapterSymbol,
         e?.awaitingApproval,
-        e?.isStartChapter
+        e?.isStartChapter,
+        e?.createdTime,
+    e?.modifiedTime,
       ]);
 
   @override

@@ -8,6 +8,7 @@ Future<Map<String, dynamic>> makeCloudCall(
     final HttpsCallableResult response = await FirebaseFunctions.instance
         .httpsCallable(callName, options: HttpsCallableOptions())
         .call(input);
+    print('(N2401)${callName}%%%%${input}&&&&&${response.data}');
     return response.data is Map
         ? Map<String, dynamic>.from(response.data as Map)
         : {};
@@ -20,4 +21,5 @@ Future<Map<String, dynamic>> makeCloudCall(
     );
       return {};
   }
+
 }

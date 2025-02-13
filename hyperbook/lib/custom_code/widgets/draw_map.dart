@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+import 'package:hyperbook/flutter_flow/flutter_flow_theme.dart';
+import 'package:hyperbook/flutter_flow/flutter_flow_widgets.dart';
+import 'package:number_inc_dec/number_inc_dec.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -55,9 +59,13 @@ class DrawMap extends StatefulWidget {
 
 List<ItemModel>? items;
 TransformationController _transformationController = TransformationController();
+TextEditingController _numberInputTextController = TextEditingController();
+int _previousDaysToHighlight = 0;
 
 class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
+
+  TextEditingController numberInputTextController = TextEditingController();
 
   @override
   void initState() {
@@ -69,10 +77,138 @@ class _DrawMapState extends State<DrawMap> {
       //  ItemModel(offset: Offset(200, 100), text: 'text2A'),
       //   ItemModel(offset: Offset(200, 230), text: 'text3'),
     ];
+    _previousDaysToHighlight = 0;
 
     populateChapters();
     areChaptersLoaded = false;
     print('(D1000)${items!.length}');
+  }
+
+  void updateNumber(int value) {
+    print('(N2100)${_previousDaysToHighlight}&&&&${value}');
+    _previousDaysToHighlight = value;
+  }
+
+  Widget insertRecentHighlightControl() {
+    return Container(
+      width: 400,
+      height: 100,
+      child: Wrap(
+        children: [
+          Text('Indicate changes more recent than '),
+          Container(
+            width: 70,
+            child: NumberInputPrefabbed.directionalButtons(
+              initialValue: _previousDaysToHighlight,
+              onChanged: (value) {
+                updateNumber(value.toInt());
+              },
+              onIncrement: (value) {
+                updateNumber(value.toInt());
+              },
+              onDecrement: (value) {
+                updateNumber(value.toInt());
+              },
+              isInt: true,
+              scaleHeight: 0.8,
+              controller: numberInputTextController,
+            ),
+          ),
+          Text(' days'),
+        ],
+      ),
+    );
+  }
+
+  Widget insertMapSaveButton() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: FFButtonWidget(
+        onPressed: () async {
+          final List<ReadReferencesRecord> readReferenceList =
+              await queryReadReferencesRecordOnce(
+            parent: widget.user,
+            queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord.where(
+                'hyperbook',
+                isEqualTo: widget.hyperbook),
+          );
+          for (int i = 0; i < items!.length; i++) {
+            for (ReadReferencesRecord rr in readReferenceList) {
+              print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
+              if (rr.chapter == items![i].chapter!) {
+                final Map<String, dynamic> readReferencesUpdateData =
+                    createReadReferencesRecordData(
+                  xCoord: items![i].offset!.dx,
+                  yCoord: items![i].offset!.dy,
+                );
+                await rr.reference.update(readReferencesUpdateData);
+                print('(N300)${rr}??????${readReferencesUpdateData}');
+              }
+            }
+            if (widget.user == currentHyperbook!.moderator) {
+              final Map<String, dynamic> chaptersUpdateData =
+                  createChaptersRecordData(
+                xCoord: items![i].offset!.dx,
+                yCoord: items![i].offset!.dy,
+              );
+              print(
+                  '(N301)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
+              await items![i].chapter!.update(chaptersUpdateData);
+            }
+          }
+          setState(() {});
+          context.pop();
+        },
+        text: 'Save',
+        options: FFButtonOptions(
+          width: 120.0,
+          height: 40.0,
+          padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          color: FlutterFlowTheme.of(context).primary,
+          textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
+          elevation: 0.0,
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+      ),
+    );
+  }
+
+  Widget insertMapCancelButton() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: FFButtonWidget(
+        onPressed: () async {
+          setState(() {});
+          context.pop();
+        },
+        text: 'Cancel',
+        options: FFButtonOptions(
+          width: 120.0,
+          height: 40.0,
+          padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          color: FlutterFlowTheme.of(context).primary,
+          textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
+          elevation: 0.0,
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+      ),
+    );
   }
 
   Widget makeScreen() {
@@ -102,42 +238,43 @@ class _DrawMapState extends State<DrawMap> {
         if (widget.isIntroductionMap!)
           Container()
         else
-          ElevatedButton(
-            child: const Text('Save'),
-            onPressed: () async {
-              print('(D10-1)');
-              final List<ReadReferencesRecord> readReferenceList =
-                  await queryReadReferencesRecordOnce(
-                parent: widget.user,
-                queryBuilder: (ReadReferencesRecord) =>
-                    ReadReferencesRecord.where('hyperbook',
-                        isEqualTo: widget.hyperbook),
-              );
-              for (int i = 0; i < items!.length; i++) {
-                for (ReadReferencesRecord rr in readReferenceList) {
-                  print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
-                  if (rr.chapter == items![i].chapter!) {
-                    final Map<String, dynamic> readReferencesUpdateData =
-                        createReadReferencesRecordData(
-                      xCoord: items![i].offset!.dx,
-                      yCoord: items![i].offset!.dy,
-                    );
-                    await rr.reference.update(readReferencesUpdateData);
-                    print('(N300)${rr}??????${readReferencesUpdateData}');
-                  }
-                }
-                if (widget.user == currentHyperbook!.moderator) {
-                  final Map<String, dynamic> chaptersUpdateData =
-                      createChaptersRecordData(
-                    xCoord: items![i].offset!.dx,
-                    yCoord: items![i].offset!.dy,
+          SizedBox(
+            width: 40,
+            height: 40,
+            child: FlutterFlowIconButton(
+                tooltipMessage: 'Map preferences',
+                borderColor: Colors.black,
+                borderRadius: 30,
+                borderWidth: 1,
+                buttonSize: 60,
+                icon: Icon(
+                  FFIcons.kcog,
+                  color: Colors.black,
+                  size: 30.0,
+                ),
+                onPressed: () async {
+                  print('(D10-1)');
+                  showDialog<ChaptersRecord>(
+                    context: context,
+                    builder: (context) {
+                      bool chapterCreateRequested = false;
+                      return StatefulBuilder(builder: (context, setState) {
+                        return AlertDialog(
+                            title: Text('Map preferences'),
+                            content: SingleChildScrollView(
+                              child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: <Widget>[
+                                    insertRecentHighlightControl(),
+                                    insertMapCancelButton(),
+                                    insertMapSaveButton(),
+                                  ]),
+                            ));
+                      });
+                    },
                   );
-                  print(
-                      '(N301)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
-                  await items![i].chapter!.update(chaptersUpdateData);
-                }
-              }
-            },
+                }),
           ),
         Expanded(
           child: SizedBox(
@@ -187,6 +324,8 @@ class _DrawMapState extends State<DrawMap> {
 
       double x = chapterList[i].xCoord;
       double y = chapterList[i].yCoord;
+      DateTime createdTime = chapterList[i].createdTime ?? DateTime.now();
+      DateTime modifiedTime = chapterList[i].modifiedTime ?? DateTime.now();
       final String title = chapterList[i].title;
       final DocumentReference<Object?> chapterRef = chapterList[i].reference;
       final String body = chapterList[i].body;
@@ -226,6 +365,8 @@ class _DrawMapState extends State<DrawMap> {
         readReference: readReference,
         borderRadius: isStartChapter ? 20 : 0,
         chapterSymbol: chapterSymbol,
+        createdTime: createdTime,
+        modifiedTime: modifiedTime,
       ));
     }
     print('(D43-1)${links.length}');
@@ -308,6 +449,8 @@ class _DrawMapState extends State<DrawMap> {
         chapterAuthor: item.chapterAuthor,
         chapterXCoord: item.chapterXCoord,
         chapterYCoord: item.chapterYCoord,
+        createdTime: item.createdTime,
+        modifiedTime: item.modifiedTime,
       ));
     });
     print('(D22)$res%$items');
@@ -333,6 +476,8 @@ class _Item extends StatelessWidget {
     this.chapterAuthor,
     this.chapterXCoord,
     this.chapterYCoord,
+    this.createdTime,
+    this.modifiedTime,
   });
 
   final double? size = 40;
@@ -352,6 +497,8 @@ class _Item extends StatelessWidget {
   final DocumentReference? chapterAuthor;
   final double? chapterXCoord;
   final double? chapterYCoord;
+  final DateTime? createdTime;
+  final DateTime? modifiedTime;
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -362,9 +509,16 @@ class _Item extends StatelessWidget {
     onDragStart!(x, y);
   }
 
+  bool highlightChapter(DateTime modifiedTime) {
+    int days = DateTime.now().difference(modifiedTime).inDays;
+    print('(N2110)${days}#${DateTime.now()}&${modifiedTime}');
+    return (days < _previousDaysToHighlight);
+  }
+
   @override
   Widget build(BuildContext context) {
     print('(D27)$textÄ${offset!.dx}^${offset!.dy}');
+    bool isRecentChangesZero = _previousDaysToHighlight == 0;
     return Positioned(
       left: offset!.dx - size! / 2,
       top: offset!.dy - size! / 2,
@@ -412,13 +566,33 @@ class _Item extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: color,
                       border: Border.all(
-                        color: Colors.grey,
+                        color: Colors.black,
+                        width: 1,
                       ),
                       borderRadius: BorderRadius.circular(borderRadius!),
                     ),
-                    child: Text(
-                      chapterSymbol!,
-                      textAlign: TextAlign.center,
+                    child: Center(
+                      child: Container(
+                        width: size! - 8.0,
+                        height: size! - 8.0,
+                        child: Text(
+                          chapterSymbol!,
+                          textAlign: TextAlign.center,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color,
+                          border: Border.all(
+                            color: isRecentChangesZero
+                                ? Colors.transparent
+                                : highlightChapter(
+                                        modifiedTime ?? DateTime.now())
+                                    ? Colors.black
+                                    : Colors.transparent,
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(borderRadius!),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -492,6 +666,8 @@ class ItemModel {
     this.chapterAuthor,
     this.chapterXCoord,
     this.chapterYCoord,
+    this.createdTime,
+    this.modifiedTime,
   });
 
   final Offset? offset;
@@ -506,6 +682,8 @@ class ItemModel {
   final DocumentReference? chapterAuthor;
   final double? chapterXCoord;
   final double? chapterYCoord;
+  final DateTime? createdTime;
+  final DateTime? modifiedTime;
 
   ItemModel copyWithNewOffset(Offset offset) {
     return ItemModel(
@@ -521,6 +699,8 @@ class ItemModel {
       chapterAuthor: chapterAuthor,
       chapterXCoord: chapterXCoord,
       chapterYCoord: chapterYCoord,
+      createdTime: createdTime,
+      modifiedTime: modifiedTime,
     );
   }
 }

@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
 Future initFirebase() async {
-  if (true/*kIsWeb*/) {
+  if (kIsWeb) {
     await Firebase.initializeApp(
         options: const FirebaseOptions(
             apiKey: 'AIzaSyCR5_zkGNYVi_G5PR0g-KaCaBdBkg2Ck7c',

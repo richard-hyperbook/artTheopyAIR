@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../custom_code/widgets/toast.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/push_notifications/push_notifications_util.dart';
+//import '/backend/push_notifications/push_notifications_util.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -17,7 +17,9 @@ import 'package:hyperbook/app_state.dart';
 import '/app_state.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 import '/custom_code/widgets/permissions.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 export 'hyperbook_display_model.dart';
+
 
 class HyperbookDisplayWidget extends StatefulWidget {
   const HyperbookDisplayWidget({super.key});
@@ -77,10 +79,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     super.dispose();
   }
 
+  Future<void> getPushPermission() async {
+    await FirebaseMessaging.instance.requestPermission();
+  }
+
   @override
   Widget build(BuildContext context) {
     print('(N702)${0}');
     context.watch<FFAppState>();
+   // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
     for (HyperbooksRecord hyperbook in hyperbookList) {
       if (isHyperbookVisible(currentUserReference, hyperbook)) {
@@ -370,6 +377,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     chapterSymbol: '',
                                     awaitingApproval: false,
                                     isStartChapter: true,
+                                    createdTime: DateTime.now(),
+                                    modifiedTime: DateTime.now(),
                                   ));
                                   createConnectedUsersRecord(
                                     role: kRoleAuthor,
@@ -378,6 +387,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     user: currentUserReference,
                                     displayName: currentUserDisplayName,
                                   );
+                                  /*
                                   _model.createdIntroductionChapter =
                                       ChaptersRecord.getDocumentFromData(
                                           createChaptersRecordData(
@@ -390,12 +400,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             //   awaitingApproval: false,
                                             //   isStartChapter: true,
                                           ),
-                                          chaptersRecordReference);
+                                          chaptersRecordReference); */
                                   await _model.createdHyperbook!.reference
                                       .update(createHyperbooksRecordData(
-                                    startChapter: _model
-                                        .createdIntroductionChapter!.reference,
+                                    startChapter: chaptersRecordReference,
                                   ));
+
+
                                   createReadReference(
                                     hyperbooksRecordReference,
                                     //   _model.createdIntroductionChapter!);
