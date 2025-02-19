@@ -124,6 +124,7 @@ class _DrawMapState extends State<DrawMap> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: FFButtonWidget(
+          tooltipMessage: 'Click to save the current layout of the map',
         onPressed: () async {
           final List<ReadReferencesRecord> readReferenceList =
               await queryReadReferencesRecordOnce(

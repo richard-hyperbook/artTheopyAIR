@@ -317,6 +317,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: <Widget>[
                                   FFButtonWidget(
+                              tooltipMessage: 'Click to colgin',
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 

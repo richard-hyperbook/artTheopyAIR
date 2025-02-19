@@ -42,7 +42,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
     context.watch<FFAppState>();
     print('(M11)');
     return Title(
-        title: 'Introduction',
+        title: 'Hyperbook App',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: Scaffold(
           key: scaffoldKey,
@@ -86,62 +86,70 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                             "Double-click the 'Introduction' circle or ",
                             style: FlutterFlowTheme.of(context).headlineSmall,
                           ),
-                          FFButtonWidget(
-                            onPressed: () async {
-                              context.push('/createAccount');
-                            },
-                            text: 'Create Account',
-                            options: FFButtonOptions(
-                              width: 130.0,
-                              height: 40.0,
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              color: FlutterFlowTheme.of(context).primary,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.white,
-                                  ),
-                              elevation: 2.0,
-                              borderSide: const BorderSide(
-                                color: Colors.transparent,
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: FFButtonWidget(
+                              tooltipMessage: 'Click to create new account',
+                              onPressed: () async {
+                                context.push('/createAccount');
+                              },
+                              text: 'Create Account',
+                              options: FFButtonOptions(
+                                width: 130.0,
+                                height: 40.0,
+                                padding: const EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      fontFamily: 'Rubik',
+                                      color: Colors.white,
+                                    ),
+                                elevation: 2.0,
+                                borderSide: const BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
-                              borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
                           Text(
                             ' or ',
                             style: FlutterFlowTheme.of(context).headlineSmall,
                           ),
-                          FFButtonWidget(
-                            onPressed: () async {
-                              print('(N1)');
-                              context.go('/login');
-                              //context.pushNamed('/login');
-                            },
-                            text: 'Login',
-                            options: FFButtonOptions(
-                              width: 130.0,
-                              height: 40.0,
-                              padding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              color: FlutterFlowTheme.of(context).primary,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.white,
-                                  ),
-                              elevation: 2.0,
-                              borderSide: const BorderSide(
-                                color: Colors.transparent,
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: FFButtonWidget(
+                                tooltipMessage: 'Click to login',
+                              onPressed: () async {
+                                print('(N1)');
+                                context.go('/login');
+                                //context.pushNamed('/login');
+                              },
+                              text: 'Login',
+                              options: FFButtonOptions(
+                                width: 130.0,
+                                height: 40.0,
+                                padding: const EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      fontFamily: 'Rubik',
+                                      color: Colors.white,
+                                    ),
+                                elevation: 2.0,
+                                borderSide: const BorderSide(
+                                  color: Colors.transparent,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
-                              borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
                         ],

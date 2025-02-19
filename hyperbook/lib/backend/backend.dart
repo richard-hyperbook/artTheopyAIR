@@ -328,6 +328,7 @@ Future<List<ConnectedUsersRecord>> queryConnectedUsersRecordOnce({
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
+  bool fromCache = false,
 }) =>
     queryCollectionOnce(
       ConnectedUsersRecord.collection(parent),
@@ -335,6 +336,7 @@ Future<List<ConnectedUsersRecord>> queryConnectedUsersRecordOnce({
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
+      fromCache: fromCache,
     );
 
 Future<FFFirestorePage<ConnectedUsersRecord>> queryConnectedUsersRecordPage({
@@ -406,13 +408,18 @@ Future<List<T>> queryCollectionOnce<T>(
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
+      bool fromCache = false,
 }) {
   final Query<Object?> Function(Query<Object?> p1) builder = queryBuilder ?? (Query<Object?> q) => q;
   Query<Object?> query = builder(collection);
   if (limit > 0 || singleRecord) {
     query = query.limit(singleRecord ? 1 : limit);
   }
-  return query.get().then((QuerySnapshot<Object?> s) => s.docs
+  GetOptions source = GetOptions(source: Source.serverAndCache);
+  if(fromCache){
+    source = GetOptions(source: Source.cache);
+  }
+  return query.get(source).then((QuerySnapshot<Object?> s) => s.docs
       .map(
         (QueryDocumentSnapshot<Object?> d) => safeGet(
           () => recordBuilder(d),

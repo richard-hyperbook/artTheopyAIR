@@ -23,6 +23,9 @@ class ConnectedUsersRecord extends FirestoreRecord {
   String? _status;
   String get status => _status ?? '';
   bool hasStatus() => _status != null;
+  void set status(String newStatus){
+    _status = newStatus;
+  }
 
   // "display_name" field.
   String? _displayName;
@@ -33,6 +36,9 @@ class ConnectedUsersRecord extends FirestoreRecord {
   String? _requesting;
   String get requesting => _requesting ?? '';
   bool hasRequesting() => _requesting != null;
+  void set requesting(String newRequesting){
+    _requesting = newRequesting;
+  }
 
   DocumentReference get parentReference => reference.parent.parent!;
 

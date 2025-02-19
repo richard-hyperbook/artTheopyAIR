@@ -173,6 +173,7 @@ class _PhoneSignInWidgetState extends State<PhoneSignInWidget> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
                       FFButtonWidget(
+                  tooltipMessage: 'Click to create account using phone number',
                         onPressed: () async {
                           final String phoneNumberVal =
                               _model.inputNormalController.text;

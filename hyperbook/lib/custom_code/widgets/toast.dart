@@ -6,6 +6,7 @@ enum ToastKind {success, warning, error}
 void toast(BuildContext context, String message, ToastKind toastKind){
   void _displaySuccessMotionToast() {
     MotionToast toast = MotionToast.success(
+      toastDuration: Duration(seconds : 10),
       description: Text(
         message,
         style: TextStyle(fontSize: 12),

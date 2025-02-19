@@ -323,6 +323,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   FFButtonWidget(
+                              tooltipMessage: 'Click to change password',
                                     onPressed: () async {
                                       context.pushNamed('changePassword');
                                     },
@@ -375,7 +376,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 <int>[])
                                             .toList(),
                                       );
-                                      await loadVisibleHyperbookLists(currentUserReference!);
+                                      await loadVisibleHyperbookLists(currentUserReference!, fromCache: false);
                                       await setCurrentReadReferences();
                                       print('(N230)${currentReadReferences}');
                                       context.goNamedAuth(
@@ -552,6 +553,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                       ),
                     ),
                   ),
+                  /*
                   const SizedBox(
                     width: 20.0,
                     height: 20.0,
@@ -559,7 +561,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                       width: 20.0,
                       height: 20.0,
                     ),
-                  ),
+                  ),*/
                 ],
               ),
             ),

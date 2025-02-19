@@ -55,6 +55,7 @@ class FFButtonWidget extends StatefulWidget {
     this.iconData,
     required this.options,
     this.showLoadingIndicator = true,
+    this.tooltipMessage,
   });
 
   final String text;
@@ -63,6 +64,7 @@ class FFButtonWidget extends StatefulWidget {
   final Function()? onPressed;
   final FFButtonOptions options;
   final bool showLoadingIndicator;
+  final String? tooltipMessage;
 
   @override
   State<FFButtonWidget> createState() => _FFButtonWidgetState();
@@ -156,7 +158,8 @@ class _FFButtonWidgetState extends State<FFButtonWidget> {
           return widget.options.color;
         },
       ),
-      overlayColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+      overlayColor:
+          WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
         if (states.contains(WidgetState.pressed)) {
           return widget.options.splashColor;
         }
@@ -197,15 +200,31 @@ class _FFButtonWidgetState extends State<FFButtonWidget> {
       );
     }
 
-    return SizedBox(
-      height: widget.options.height,
-      width: widget.options.width,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: style,
-        child: textWidget,
-      ),
-    );
+    if (widget.tooltipMessage == null){
+      return SizedBox(
+        height: widget.options.height,
+        width: widget.options.width,
+        child: ElevatedButton(
+          onPressed: onPressed,
+          style: style,
+          child: textWidget,
+        ),
+      );
+    } else {
+      return Tooltip(
+          message: widget.tooltipMessage,
+          child: SizedBox(
+            height: widget.options.height,
+            width: widget.options.width,
+            child: ElevatedButton(
+              onPressed: onPressed,
+              style: style,
+              child: textWidget,
+            ),
+          ));
+    }
+
+
   }
 }
 

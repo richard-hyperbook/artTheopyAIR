@@ -174,7 +174,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                         children: <Widget>[
                           Expanded(
                             child: Text(
-                              'We will send you an email with a link to reset your password, please enter the email associated with your account above.',
+                              'We will send you an email with a link to reset your password, please enter the email associated with your account.',
                               style: FlutterFlowTheme.of(context).bodyMedium,
                             ),
                           ),
@@ -187,6 +187,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                         padding:
                             const EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 0.0),
                         child: FFButtonWidget(
+                            tooltipMessage: 'Click to request email to reset your password',
                           onPressed: () async {
                             if (_model.emailAddressController.text.isEmpty) {
                               ScaffoldMessenger.of(context).showSnackBar(

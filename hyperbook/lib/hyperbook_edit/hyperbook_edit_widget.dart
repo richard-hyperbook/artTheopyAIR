@@ -53,7 +53,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
-      stepCount: 7,
+      stepCount: 8,
       maskClosable: true,
       widgetBuilder: StepWidgetBuilder.useDefaultTheme(
         texts: [
@@ -63,6 +63,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           'Click to cancel changes',
           'Click to save changes',
           'Click to backup hyperbook',
+          'Click to add user or change role for this hyperbook',
           'List of readers and writers, including approval requests',
         ],
         buttonTextBuilder: (currPage, totalPage) {
@@ -158,70 +159,80 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             ])));
   }
 
-  Future<void> handleInvitation({
-    String? role,
-  }) async {
+  Future<void> handleInvitation() async {
     bool confirmDialogResponse = await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
             return AlertDialog(
-              title: const Text('Invite user, email:'),
-              content: TextFormField(
-                // key: intro!.keys[0],
-                onChanged: (text) {
-                  print('(N2020)${text}');
-                  _enteredEmail = text;
-                },
-                controller: _model.emailController,
-                decoration: InputDecoration(
-                  labelText: 'Email address of user',
-                  labelStyle: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Rubik',
-                        color: const Color(0xFF95A1AC),
+              title: const Text('Invite user'),
+              content: Container(
+                height: 220,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      // key: intro!.keys[0],
+                      onChanged: (text) {
+                        print('(N2020)${text}');
+                        _enteredEmail = text;
+                      },
+                      controller: _model.emailController,
+                      decoration: InputDecoration(
+                        labelText: 'Email address of user',
+                        labelStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  fontFamily: 'Rubik',
+                                  color: const Color(0xFF95A1AC),
+                                ),
+                        hintText: 'Enter email address',
+                        hintStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  fontFamily: 'Rubik',
+                                  color: const Color(0xFF95A1AC),
+                                ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0xFFDBE2E7),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        filled: true,
+                        fillColor: FlutterFlowTheme.of(context).white,
+                        contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                            16.0, 24.0, 0.0, 24.0),
                       ),
-                  hintText: 'Enter email address',
-                  hintStyle: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Rubik',
-                        color: const Color(0xFF95A1AC),
-                      ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Color(0xFFDBE2E7),
-                      width: 2.0,
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Rubik',
+                            color: const Color(0xFF2B343A),
+                          ),
+                      validator:
+                          _model.titleControllerValidator.asValidator(context),
                     ),
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Color(0x00000000),
-                      width: 2.0,
-                    ),
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Color(0x00000000),
-                      width: 2.0,
-                    ),
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  focusedErrorBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                      color: Color(0x00000000),
-                      width: 2.0,
-                    ),
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  filled: true,
-                  fillColor: FlutterFlowTheme.of(context).white,
-                  contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                      16.0, 24.0, 0.0, 24.0),
+                    Text('Select new role for user:'),
+                    insertRoleGrantDialog(),
+                  ],
                 ),
-                style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Rubik',
-                      color: const Color(0xFF2B343A),
-                    ),
-                validator: _model.titleControllerValidator.asValidator(context),
               ),
               actions: <Widget>[
                 TextButton(
@@ -229,7 +240,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   child: const Text('Cancel'),
                 ),
                 TextButton(
-                  onPressed: () => Navigator.pop(alertDialogContext, true),
+                  onPressed: () {
+                    Navigator.pop(alertDialogContext, true);
+                  },
                   child: const Text('Confirm'),
                 ),
               ],
@@ -252,24 +265,61 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               context, 'Email address not in user database', ToastKind.warning);
         });
       } else {
-        print('(N2013)${_enteredEmail}%${userList[0].reference}');
+        print(
+            '(N2013)${_enteredEmail}%%%%${userList[0].reference}????${chosenRole}');
         DocumentReference invitedConnectedUser =
             await getOrCreateConnectedUsersRecord(
-          role: role,
+          role: chosenRole,
           hyperbook: widget.hyperbook,
           user: userList[0].reference,
           displayName: userList[0].displayName,
         );
-        await createReadReferences(widget.hyperbook!, role!);
-        toast(context, 'User added', ToastKind.success);
+        await invitedConnectedUser.update(createConnectedUsersRecordData(
+          requesting: '',
+          status: chosenRole,
+        ));
+        await createReadReferences(widget.hyperbook!, chosenRole);
+        toast(
+            context,
+            'User ${userList[0].displayName} given role ${chosenRole}',
+            ToastKind.success);
         print('(N2014)${invitedConnectedUser}');
       }
     }
     getOrCreateConnectedUsersRecord(
-      role: role,
+      role: chosenRole,
       hyperbook: currentHyperbook!.reference,
       user: currentUserReference,
       displayName: currentUserDisplayName,
+    );
+  }
+
+  String chosenRole = '';
+  Widget insertRoleGrantDialog() {
+    // chosenRole = currentRole;
+    print('(N4400)${chosenRole}');
+    return DropdownButton<String>(
+      key: ValueKey(widget),
+      value: chosenRole,
+      hint: const Text('Please select hyperbook role'),
+      items: kRoleList.map<DropdownMenuItem<String>>((String item) {
+        return DropdownMenuItem<String>(
+          value: item,
+          child: Text(
+            item,
+          ),
+        );
+      }).toList(),
+      elevation: 2,
+      onChanged: (String? value) {
+        setState(() {
+          chosenRole = value!;
+        });
+
+        print('(N4402)$chosenRole');
+      },
+      isExpanded: true,
+      focusColor: Colors.transparent,
     );
   }
 
@@ -461,188 +511,170 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: SizedBox(
-                    width: 450.0,
-                    height: 20.0,
-                    child: showHyperbookTypeDropdown(),
-                  ),
-                ),
-                Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(
                       20.0, 12.0, 20.0, 16.0),
                   child: Wrap(
                     // mainAxisSize: MainAxisSize.min,
                     // mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      FFButtonWidget(
-                        key: intro!.keys[3],
-                        onPressed: () async {
-                          context.pop();
-                        },
-                        text: 'Cancel',
-                        options: FFButtonOptions(
-                          width: 170.0,
-                          height: 50.0,
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              5.0, 5.0, 5.0, 5.0),
-                          iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).alternate,
-                          textStyle: FlutterFlowTheme.of(context)
-                              .titleSmall
-                              .override(
-                                fontFamily: 'Rubik',
-                                color: FlutterFlowTheme.of(context).secondary,
-                                fontSize: 18.0,
-                                fontWeight: FontWeight.bold,
-                              ),
-                          elevation: 2.0,
-                          borderSide: const BorderSide(
-                            color: Colors.transparent,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: FFButtonWidget(
+                          key: intro!.keys[3],
+                            tooltipMessage: 'Click to cancel',
+                          onPressed: () async {
+                            context.pop();
+                          },
+                          text: 'Cancel',
+                          options: FFButtonOptions(
+                            width: 170.0,
+                            height: 50.0,
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                5.0, 5.0, 5.0, 5.0),
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: FlutterFlowTheme.of(context).alternate,
+                            textStyle: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: FlutterFlowTheme.of(context).secondary,
+                                  fontSize: 18.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                            elevation: 2.0,
+                            borderSide: const BorderSide(
+                              color: Colors.transparent,
+                            ),
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
-                      Container(
-                        width: 20.0,
-                        height: 20.0,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                        ),
-                      ),
-                      FFButtonWidget(
-                        key: intro!.keys[4],
-                        onPressed: () async {
-                          await currentVisibleHyperbook!.hyperbook!.reference
-                              .update(createHyperbooksRecordData(
-                            title: _model.titleController.text,
-                            blurb: _model.blurbController.text,
-                            moderator: currentUserReference,
-                            type: _model.choiceHyperbookTypeNumber,
-                          ));
 
-                          await FFAppState()
-                              .currentHyperbook!
-                              .update(createHyperbooksRecordData(
-                                title: _model.titleController.text,
-                                blurb: _model.blurbController.text,
-                                moderator: currentUserReference,
-                                type: _model.choiceHyperbookTypeNumber,
-                              ));
-                          setVisibleHyperbookAndChapterList(
-                              currentVisibleHyperbook!.hyperbook!.reference);
-                          toast(
-                              context, 'Hyperbook updated', ToastKind.success);
-                          context.pop();
-                        },
-                        text: 'Save',
-                        options: FFButtonOptions(
-                          width: 170.0,
-                          height: 50.0,
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              5.0, 5.0, 5.0, 5.0),
-                          iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.white,
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                          elevation: 2.0,
-                          borderSide: const BorderSide(
-                            color: Colors.transparent,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: FFButtonWidget(
+                          key: intro!.keys[4],
+                          onPressed: () async {
+                            await currentVisibleHyperbook!.hyperbook!.reference
+                                .update(createHyperbooksRecordData(
+                              title: _model.titleController.text,
+                              blurb: _model.blurbController.text,
+                              moderator: currentUserReference,
+                              type: _model.choiceHyperbookTypeNumber,
+                            ));
+                            /*  await FFAppState()
+                                .currentHyperbook!
+                                .update(createHyperbooksRecordData(
+                                  title: _model.titleController.text,
+                                  blurb: _model.blurbController.text,
+                                  moderator: currentUserReference,
+                                  type: _model.choiceHyperbookTypeNumber,
+                                )); */
+                            setVisibleHyperbookAndChapterList(
+                                currentVisibleHyperbook!.hyperbook!.reference);
+                            toast(
+                                context, 'Hyperbook updated', ToastKind.success);
+                            context.pop();
+                          },
+                          text: 'Save',
+                          options: FFButtonOptions(
+                            width: 170.0,
+                            height: 50.0,
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                5.0, 5.0, 5.0, 5.0),
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: FlutterFlowTheme.of(context).primary,
+                            textStyle:
+                                FlutterFlowTheme.of(context).titleSmall.override(
+                                      fontFamily: 'Rubik',
+                                      color: Colors.white,
+                                      fontSize: 18.0,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                            elevation: 2.0,
+                            borderSide: const BorderSide(
+                              color: Colors.transparent,
+                            ),
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
-                      Container(
-                        width: 20.0,
-                        height: 20.0,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                        ),
-                      ),
-                      FFButtonWidget(
-                        key: intro!.keys[5],
-                        onPressed: () async {
-                          context.pushNamed(
-                            'backup_hyperbook',
-                            queryParameters: <String, String?>{
-                              'hyperbook': serializeParam(
-                                widget.hyperbook,
-                                ParamType.DocumentReference,
-                              ),
-                              'hyperbookTitle': serializeParam(
-                                widget.hyperbookTitle,
-                                ParamType.String,
-                              ),
-                            }.withoutNulls,
-                          );
-                        },
-                        text: 'Backup',
-                        options: FFButtonOptions(
-                          width: 170.0,
-                          height: 50.0,
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              5.0, 5.0, 5.0, 5.0),
-                          iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.white,
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                          elevation: 2.0,
-                          borderSide: const BorderSide(
-                            color: Colors.transparent,
+
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: FFButtonWidget(
+                          key: intro!.keys[5],
+                          onPressed: () async {
+                            context.pushNamed(
+                              'backup_hyperbook',
+                              queryParameters: <String, String?>{
+                                'hyperbook': serializeParam(
+                                  widget.hyperbook,
+                                  ParamType.DocumentReference,
+                                ),
+                                'hyperbookTitle': serializeParam(
+                                  widget.hyperbookTitle,
+                                  ParamType.String,
+                                ),
+                              }.withoutNulls,
+                            );
+                          },
+                          text: 'Backup',
+                          options: FFButtonOptions(
+                            width: 170.0,
+                            height: 50.0,
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                5.0, 5.0, 5.0, 5.0),
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: FlutterFlowTheme.of(context).primary,
+                            textStyle:
+                                FlutterFlowTheme.of(context).titleSmall.override(
+                                      fontFamily: 'Rubik',
+                                      color: Colors.white,
+                                      fontSize: 18.0,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                            elevation: 2.0,
+                            borderSide: const BorderSide(
+                              color: Colors.transparent,
+                            ),
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
-                      Container(
-                        width: 20.0,
-                        height: 20.0,
-                        decoration: BoxDecoration(
-                          color:
-                              FlutterFlowTheme.of(context).secondaryBackground,
-                        ),
-                      ),
-                      FFButtonWidget(
-                        //  key: intro!.keys[5],
-                        onPressed: () async {
-                          print('(N2000)');
-                          handleInvitation(role: kRoleReader);
-                        },
-                        text: 'Invite Reader',
-                        options: FFButtonOptions(
-                          width: 170.0,
-                          height: 50.0,
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              5.0, 5.0, 5.0, 5.0),
-                          iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.white,
-                                    fontSize: 18.0,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                          elevation: 2.0,
-                          borderSide: const BorderSide(
-                            color: Colors.transparent,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: FFButtonWidget(
+                          key: intro!.keys[6],
+                          onPressed: () async {
+                            print('(N2000)');
+                            handleInvitation();
+                          },
+                          text: 'Invite user',
+                          options: FFButtonOptions(
+                            width: 170.0,
+                            height: 50.0,
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                                5.0, 5.0, 5.0, 5.0),
+                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: FlutterFlowTheme.of(context).primary,
+                            textStyle:
+                                FlutterFlowTheme.of(context).titleSmall.override(
+                                      fontFamily: 'Rubik',
+                                      color: Colors.white,
+                                      fontSize: 18.0,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                            elevation: 2.0,
+                            borderSide: const BorderSide(
+                              color: Colors.transparent,
+                            ),
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
                     ],
@@ -656,13 +688,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Column(
-                          key: intro!.keys[6],
+                          key: intro!.keys[7],
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
                             Align(
                               alignment: const AlignmentDirectional(0.05, 0.0),
                               child: Text(
-                                'Readers and Writers',
+                                'Users of this hyperbook',
                                 style: FlutterFlowTheme.of(context).bodyMedium,
                               ),
                             ),
@@ -720,53 +752,84 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                     await showDialog<bool>(
                                                           context: context,
                                                           builder: (BuildContext
-                                                              alertDialogContext) {
-                                                            return AlertDialog(
-                                                              title: const Text(
-                                                                  'Approve request?'),
-                                                              actions: <Widget>[
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          false),
-                                                                  child: const Text(
-                                                                      'Cancel'),
-                                                                ),
-                                                                TextButton(
-                                                                  onPressed: () =>
-                                                                      Navigator.pop(
-                                                                          alertDialogContext,
-                                                                          true),
-                                                                  child: const Text(
-                                                                      'Confirm'),
-                                                                ),
-                                                              ],
-                                                            );
+                                                              context) {
+                                                            return StatefulBuilder(
+                                                                builder: (context,
+                                                                    setState) {
+                                                              return AlertDialog(
+                                                                title: Text(
+                                                                    'Approve request?'),
+                                                                actions: [
+                                                                  TextButton(
+                                                                    onPressed: () =>
+                                                                        Navigator.pop(
+                                                                            context,
+                                                                            false),
+                                                                    child: const Text(
+                                                                        'Cancel'),
+                                                                  ),
+                                                                  TextButton(
+                                                                    onPressed:
+                                                                        () async {
+                                                                      final Map<
+                                                                              String,
+                                                                              dynamic>
+                                                                          connectedUsersCreateData =
+                                                                          createConnectedUsersRecordData(
+                                                                        requesting:
+                                                                            '',
+                                                                        status:
+                                                                            requesting,
+                                                                      );
+                                                                      await listViewConnectedUsersRecord
+                                                                          .reference
+                                                                          .update(
+                                                                              connectedUsersCreateData);
+                                                                      await setVisibleHyperbookAndChapterList(
+                                                                          widget
+                                                                              .hyperbook!);
+                                                                      await updateReadReferencesFromRole(
+                                                                        user: listViewConnectedUsersRecord
+                                                                            .user!,
+                                                                        hyperbookReference:
+                                                                            widget.hyperbook!,
+                                                                        role:
+                                                                            requesting,
+                                                                      );
+
+                                                                      toast(
+                                                                          context,
+                                                                          'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',
+                                                                          ToastKind
+                                                                              .success);
+
+                                                                      print(
+                                                                          '(N3600)${requesting}####${widget.hyperbook}');
+                                                                      setState(
+                                                                          () {
+                                                                        currentVisibleConnectedUsers[listViewIndex].status =
+                                                                            requesting;
+                                                                        currentVisibleConnectedUsers[listViewIndex].requesting =
+                                                                            '';
+                                                                      });
+                                                                      context
+                                                                          .pop();
+
+                                                                      //    Navigator.pop(
+                                                                      //        alertDialogContext,
+                                                                      //        true);
+                                                                    },
+                                                                    child: const Text(
+                                                                        'Confirm'),
+                                                                  ),
+                                                                ],
+                                                              );
+                                                            });
                                                           },
                                                         ) ??
                                                         false;
                                                 if (confirmDialogResponse) {
-                                                  final Map<String, dynamic>
-                                                      connectedUsersCreateData =
-                                                      createConnectedUsersRecordData(
-                                                    requesting: '',
-                                                    status: requesting,
-                                                  );
-                                                  await listViewConnectedUsersRecord
-                                                      .reference
-                                                      .update(
-                                                          connectedUsersCreateData);
-                                                  await setVisibleHyperbookAndChapterList(
-                                                      widget.hyperbook!);
-                                                  await updateReadReferencesFromRole(
-                                                    user:
-                                                        listViewConnectedUsersRecord
-                                                            .reference,
-                                                    hyperbookReference:
-                                                        widget.hyperbook!,
-                                                    role: requesting,
-                                                  );
+                                                  print('(N3901)${0}');
                                                   /*
                                               if (listViewConnectedUsersRecord
                                                       .requesting !=

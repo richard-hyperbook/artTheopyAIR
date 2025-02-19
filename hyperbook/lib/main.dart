@@ -16,6 +16,9 @@ import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
 import 'package:hyperbook/custom_code/widgets/get_hyperbooks.dart';
+import '/custom_code/actions/index.dart' as actions;
+import 'package:scroll_to_hide/scroll_to_hide.dart';
+import 'package:flutter/rendering.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -59,6 +62,22 @@ class _MyAppState extends State<MyApp> {
       fcmTokenUserStream.listen((_) {});
 
 
+  setupTutorialUser() async {
+    BaseAuthUser? user =
+      await authManager.signInWithEmail(
+          context,'info@hyperbook.co.uk', '244891'
+      );
+
+
+    await actions.setupUserOnLogin(
+      context,
+      (currentUserDocument?.chapterColorsInts
+          .toList() ??
+          <int>[])
+          .toList(),
+    );
+  }
+
 
   @override
   void initState() {
@@ -84,7 +103,7 @@ class _MyAppState extends State<MyApp> {
         print('(M56)');
       },
     );
-
+    setupTutorialUser();
     print('(M57)');
   }
 
@@ -144,17 +163,44 @@ class _NavBarPageState extends State<NavBarPage> {
   String _currentPageName = 'hyperbook_display';
   late Widget? _currentPage;
 
+  bool isNavBarVisible = true;
+
+
   @override
   void initState() {
     print('(M4)');
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
+    hyperbookDisplayscrollController = ScrollController();
   }
 
   @override
   Widget build(BuildContext context) {
-    print('(M1)');
+    print('(M1A)');
+
+    hyperbookDisplayscrollController!.addListener(() {
+      if(hyperbookDisplayscrollController!.hasClients) {
+        if (hyperbookDisplayscrollController!.position.userScrollDirection ==
+            ScrollDirection.reverse) {
+          if (isNavBarVisible)
+            setState(() {
+              isNavBarVisible = false;
+              print('(N4001)$isNavBarVisible up');
+            });
+        }
+        if (hyperbookDisplayscrollController!.position.userScrollDirection ==
+            ScrollDirection.forward) {
+          if (!isNavBarVisible)
+            setState(() {
+              isNavBarVisible = true;
+              print('(N4002) $isNavBarVisible down');
+            });
+        }
+
+      }
+      print('(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+    });
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
@@ -162,6 +208,7 @@ class _NavBarPageState extends State<NavBarPage> {
       'hyperbook_display': const GetHyperbooks(), //HyperbookDisplayWidget(),
     };
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
+
 
     final MediaQueryData queryData = MediaQuery.of(context);
     print('(M2)');
@@ -172,7 +219,16 @@ class _NavBarPageState extends State<NavBarPage> {
               .removeViewPadding(removeBottom: true),
           child: _currentPage ?? tabs[_currentPageName]!),
       extendBody: true,
-      bottomNavigationBar: FloatingNavbar(
+      bottomNavigationBar:
+    ScrollToHide(
+      hideDirection: Axis.vertical,
+    scrollController: hyperbookDisplayscrollController!,
+    //height: 60, // The initial height of the widget.
+    duration: Duration(milliseconds: 300), // Duration of the hide/show animation.
+    child:
+
+      FloatingNavbar(
+        width: isNavBarVisible ? double.infinity : 60,
         currentIndex: currentIndex,
         onTap: (int i) => setState(() {
           _currentPage = null;
@@ -197,7 +253,7 @@ class _NavBarPageState extends State<NavBarPage> {
                   size: 22.0,
                 ),
                 Text(
-                  'Introduction',
+                  'Tutorial',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: currentIndex == 0
@@ -283,7 +339,7 @@ class _NavBarPageState extends State<NavBarPage> {
           )
         ],
       ),
-    );
+    ));
   }
 }
 /*

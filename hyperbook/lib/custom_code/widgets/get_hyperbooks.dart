@@ -94,18 +94,14 @@ class _GetHyperbooksState extends State<GetHyperbooks> {
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
                 print('(N600-1)${currentUserReference}');
-
-
-
                 return HyperbookDisplayWidget();
-
          } else {
             return const Center(
               child: SizedBox(
                 width: 50,
                 height: 50,
                 child: CircularProgressIndicator(
-                  color: Colors.black,
+                  color: Colors.amber,
                 ),
               ),
             );

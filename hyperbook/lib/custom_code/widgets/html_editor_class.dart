@@ -138,16 +138,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
           await FFAppState().currentChapter!.update(chaptersUpdateData);
           print('(D720B)${<DocumentReference<Object?>>[currentUserReference!]}');
-
-          triggerPushNotification(
-            notificationTitle: 'Write request for Hyperbook: ${widget.title}',
-            notificationText: 'from: $currentUserDisplayName',
-            notificationSound: 'default',
-            userRefs: [currentUserReference!],
-            initialPageName: 'chapter_edit',
-            parameterData: {},
-          );
-          toast(context, 'Chapter Saved', ToastKind.success);
+          toast(context, 'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved', ToastKind.success);
        /*   ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text(
@@ -313,13 +304,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               await FFAppState()
                                   .currentChapter!
                                   .update(chaptersUpdateData);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Chapter saved',
-                                  ),
-                                ),
-                              );
+                              toast(context, 'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved', ToastKind.success);
+                              setState((){});
                               print('(N33)${controller.getText()}');
                               context.pop();
                             },

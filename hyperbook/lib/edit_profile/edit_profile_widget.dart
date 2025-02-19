@@ -131,6 +131,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
                         FFButtonWidget(
+                    tooltipMessage: 'Click to choose photo',
                           onPressed: () async {
                             final List<SelectedFile>? selectedMedia =
                                 await selectMediaWithSourceBottomSheet(

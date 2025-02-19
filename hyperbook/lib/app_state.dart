@@ -9,7 +9,7 @@ import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import '../../flutter_flow/random_data_util.dart' as random_data;
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 
-final int versionNumber = 72;
+final int versionNumber = 73;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -346,6 +346,8 @@ HYPERBOOK VISIBILITY: Open, Only to Readers, Writers and Editors, Only to Modera
 
 */
 
+ScrollController? hyperbookDisplayscrollController;
+
 enum HyperbookVisibiliy {
   visibleToAll,
   visibleToReadersAndWriters,
@@ -427,7 +429,7 @@ final List<HyperbookType> kHyperbookTypes = [
       2, 'Collaborative Document', _f, _t, _t, _f, _t, _t, _t, _t, _f, _f, _f),
   HyperbookType(3, 'Open forum', _t, _t, _t, _t, _t, _f, _f, _t, _f, _t, _f),
   HyperbookType(
-      4, 'Open for Comments', _t, _t, _t, _t, _t, _f, _f, _f, _f, _f, _f),
+      4, 'Open for Comments',             _t, _t, _t, _t, _t, _f, _f, _f, _t, _t, _f),
   HyperbookType(
       5, 'Frozen Document', _t, _t, _t, _f, _f, _f, _f, _f, _f, _f, _f),
   HyperbookType(
@@ -519,7 +521,7 @@ bool canUserRequestHyperbook(DocumentReference? user,
   bool found = false;
   for (var readReference in visibleReadReferenceList) {
     if (hyperbook.reference == readReference.hyperbook) {
-      if (hyperbookType.requestButtonsVisibleToAll) {
+      if ((hyperbookType.readersCanRequest) || (hyperbookType.writersCanRequest)){
         found = true;
         break;
       }
@@ -662,13 +664,14 @@ Future<void>? updateReadReferencesFromRole({
   required DocumentReference hyperbookReference,
   required String role, // if false the isRequestingWriter
 }) async {
-  print('(N3301)${currentUserReference}?????${hyperbookReference}¤${role}');
+  print('(N3701)${currentUserReference}?????${hyperbookReference}¤${role}');
   List<ReadReferencesRecord> readReferences =
       await queryReadReferencesRecordOnce(
     parent: user,
     queryBuilder: (Query<Object?> ReadReferencesRecord) =>
         ReadReferencesRecord.where('hyperbook', isEqualTo: hyperbookReference),
   );
+  print('(N3702)${user}====${hyperbookReference}¤¤¤¤${readReferences.length}');
   bool canRead = false;
   bool canWrite = false;
   bool canComment = false;
@@ -713,7 +716,7 @@ Future<void>? updateReadReferencesFromRole({
   );
   for (ReadReferencesRecord r in readReferences) {
     r.reference.update(readReferenceCreateData);
-    print('(N3300)${r}.${readReferenceCreateData}');
+    print('(N3703)${r}.${readReferenceCreateData}');
   }
 }
 
@@ -786,8 +789,12 @@ Future<void> updateConnectedUsers(
 }
 
 Future<void> updateConnectedUsersWithRequestedRole(
+    BuildContext context,
   DocumentReference hyperbookReference,
   String requestedRole,
+    String hyperbookTitle,
+    DocumentReference hyperbookModerator,
+    String moderatorDisplayName,
 ) async {
   final Map<String, dynamic> connectedUsersCreateData =
       createConnectedUsersRecordData(
@@ -809,6 +816,19 @@ Future<void> updateConnectedUsersWithRequestedRole(
     DocumentReference firstConnectedUser = connectedUsers[0].reference;
     await firstConnectedUser.update(connectedUsersCreateData);
   }
+  String indefArticle = 'a';
+  if (requestedRole == kRoleEditor) {
+    indefArticle = 'an';
+  }
+  triggerPushNotification(
+    notificationTitle: 'Request for Hyperbook: ${hyperbookTitle}',
+    notificationText: 'user: ${currentUserDisplayName} requests to be ${indefArticle} ${requestedRole}',
+    notificationSound: 'default',
+    userRefs: [hyperbookModerator],
+    initialPageName: 'hyperbook_display',
+    parameterData: {},
+  );
+  toast(context, 'Request sent to ${moderatorDisplayName}', ToastKind.success);
 }
 
 //***********************************************************
@@ -911,6 +931,7 @@ Future<DocumentReference> createConnectedUsersRecord({
   DocumentReference? hyperbook,
   DocumentReference? user,
   String? displayName,
+  String? requesting,
 }) async {
   if (user == null) {
     user = currentUserReference;
@@ -918,7 +939,7 @@ Future<DocumentReference> createConnectedUsersRecord({
   final Map<String, dynamic> connectedUsersCreateData =
       createConnectedUsersRecordData(
     user: user,
-    requesting: '',
+    requesting: requesting,
     status: role,
     displayName: displayName,
   );
@@ -967,7 +988,8 @@ Future<DocumentReference> getOrCreateConnectedUsersRecord(
   print('(N2042)${connectedUsers}');
   if (connectedUsers.length == 0) {
     await createConnectedUsersRecord(
-        role: role, hyperbook: hyperbook, user: user, displayName: displayName);
+        role: role, hyperbook: hyperbook, user: user, displayName: displayName,
+        requesting: '');
     print('(N2043)${connectedUsers}');
     connectedUsers = await queryConnectedUsersRecordOnce(
         parent: hyperbook,
@@ -1149,7 +1171,7 @@ ChaptersRecord? currentVisibleChapter;
 ReadReferencesRecord? currentVisibleReadRecord;
 List<ConnectedUsersRecord> currentVisibleConnectedUsers = [];
 
-Future<void> loadVisibleHyperbookLists(DocumentReference user) async {
+Future<void> loadVisibleHyperbookLists(DocumentReference user, {bool fromCache = false}) async {
   hyperbookList.clear();
   visibleHyperbookList.clear();
   print('(N2060)$user%${FFAppState().introductionHyperbook}');
@@ -1159,6 +1181,7 @@ Future<void> loadVisibleHyperbookLists(DocumentReference user) async {
     List<ConnectedUsersRecord> connectedUsers =
         await queryConnectedUsersRecordOnce(
       parent: hyperbook.reference,
+      fromCache: fromCache,
       // queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
       //     ConnectedUsersRecord.where('user', isEqualTo: user),
     );
@@ -1213,5 +1236,16 @@ void setVisibleConnectedUsersList(DocumentReference hyperbook) {
       print('(N3210)${currentVisibleConnectedUsers.length}');
       break;
     }
+  }
+}
+
+void updateVisibleConnectedUserStatus(
+  DocumentReference connectedUser,
+  String newStatus
+){
+  for(int i = 0; i < currentVisibleConnectedUsers.length; i++){
+    if(connectedUser == currentVisibleConnectedUsers[i].reference){
+      currentVisibleConnectedUsers[i].status = newStatus;
+    };
   }
 }

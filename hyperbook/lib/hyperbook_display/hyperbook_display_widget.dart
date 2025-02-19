@@ -76,7 +76,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   @override
   void dispose() {
     _model.dispose();
-
+   // hyperbookDisplayscrollController!.dispose();
     super.dispose();
   }
 
@@ -98,10 +98,14 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 */
     String chosenRole = '';
     void showRoleRequestDialog(
-        HyperbooksRecord listViewHyperbooksRecord) async {
+        HyperbooksRecord listViewHyperbooksRecord,
+        String currentRole) async {
+      chosenRole = currentRole;
+      print('(N4100)${chosenRole}');
       await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
+            print('(N4101)${chosenRole}');
             return AlertDialog(
                 title: const Text('Request role for this hyperbook'),
                 content: DropdownButton<String>(
@@ -122,7 +126,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       chosenRole = value!;
                     });
 
-                    print('(N1300)$chosenRole');
+                    print('(N4102)$chosenRole');
                   },
                   isExpanded: true,
                   focusColor: Colors.transparent,
@@ -135,17 +139,23 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     child: const Text('Cancel'),
                   ),
                   TextButton(
-                    onPressed: () {
-                      updateConnectedUsersWithRequestedRole(
-                          listViewHyperbooksRecord.reference, chosenRole);
+                    onPressed: () async {
+                      UsersRecord moderator = await UsersRecord.getDocumentOnce(listViewHyperbooksRecord.moderator!);
+                      print('(N3900)${moderator}');
+                      updateConnectedUsersWithRequestedRole(context,
+                          listViewHyperbooksRecord.reference, chosenRole,
+                      listViewHyperbooksRecord.title,
+                      listViewHyperbooksRecord.moderator!,
+                      moderator.displayName.toString());
                       Navigator.pop(alertDialogContext, true);
+
                     },
                     child: const Text('Confirm'),
                   ),
                 ]);
           });
     }
-
+/*
     void showReadWriteDialogs(HyperbooksRecord listViewHyperbooksRecord) async {
       bool confirmDialogResponse = await showDialog<bool>(
             context: context,
@@ -182,6 +192,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       onPressed: () {
                         updateConnectedUsersWithRequestedRole(
                             listViewHyperbooksRecord.reference, chosenRole);
+                        toast(context, 'Request ${chosenRole} role for hyperbook ${listViewHyperbooksRecord.title} made to moderator', ToastKind.success);
                         Navigator.pop(alertDialogContext, true);
                       },
                       child: const Text('Confirm'),
@@ -226,8 +237,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
         }
       }
     }
-
+*/
     int infoCount = 0;
+
 
     return Title(
         title: 'hyperbook_display',
@@ -271,6 +283,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                   color: FlutterFlowTheme.of(context).secondaryBackground,
                 ),
                 child: SingleChildScrollView(
+                  controller: hyperbookDisplayscrollController,
                   physics: ScrollPhysics(),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,6 +315,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             Container(),
                             FFButtonWidget(
                               key: intro!.keys[0],
+                                tooltipMessage: 'Click to create o new hyperbook',
                               onPressed: () async {
                                 final bool confirmDialogResponse =
                                     await showDialog<bool>(
@@ -387,6 +401,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         _model.createdHyperbook!.reference,
                                     user: currentUserReference,
                                     displayName: currentUserDisplayName,
+                                    requesting: '',
                                   );
                                   /*
                                   _model.createdIntroductionChapter =
@@ -554,6 +569,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             //print(
                             //     '(N231)${currentUserDocument}%%%${currentReadReferences}£££${listViewReadReferencesRecord}');
                             bool iHaveConnectedUser = false;
+                           String? currentRole;
                             if(listViewHyperbooksRecord.moderator == currentUserReference){
                               iHaveConnectedUser = true;
                             } else {
@@ -561,6 +577,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                   .connectedUserList) {
                                 if (c.user == currentUserReference) {
                                   iHaveConnectedUser = true;
+                                  currentRole = c.status;
                                   break;
                                 }
                               }
@@ -1031,7 +1048,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             onPressed: () async {
                                               //  showReadWriteDialogs(listViewHyperbooksRecord);
                                               showRoleRequestDialog(
-                                                  listViewHyperbooksRecord);
+                                                  listViewHyperbooksRecord,
+                                                currentRole!
+                                                  );
                                             },
                                           )
                                               : Container(),
