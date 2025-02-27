@@ -22,7 +22,7 @@ class SetIntroductionHyperbook extends StatefulWidget {
 }
 
 Future<List<HyperbooksRecord>> populateIntroductionHyperbook() async {
-  print('(D831)');
+  //%print('(D831)');
   List<HyperbooksRecord> hypebookList = <HyperbooksRecord>[];
   hypebookList = await queryHyperbooksRecordOnce(
     queryBuilder: (Query<Object?> HyperbooksRecord) =>
@@ -39,13 +39,13 @@ Future<List<HyperbooksRecord>> populateIntroductionHyperbook() async {
 class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
   @override
   Widget build(BuildContext context) {
-    print('(D830)');
+    //%print('(D830)');
     chapterList.clear();
     return FutureBuilder<void>(
         future: populateIntroductionHyperbook(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            print('(D833)');
+            //%print('(D833)');
             return SizedBox(
                 width: 100,
                 height: 500,

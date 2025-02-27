@@ -56,7 +56,7 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
         );
       }
     } catch (e) {
-      print('Error: $e');
+      //%print('Error: $e');
     } finally {
       if (mounted) {
         setState(() => _loading = false);
@@ -185,7 +185,7 @@ Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {
     }
     return jsonDecode(parameterDataStr) as Map<String, dynamic>;
   } catch (e) {
-    print('Error parsing parameter data: $e');
+    //%print('Error parsing parameter data: $e');
     return {};
   }
 }

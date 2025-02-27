@@ -361,7 +361,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         _model.emailAddressController.text,
                                         _model.passwordController.text,
                                       );
-                                      print('(N50)${user.toString()}');
+                                      //%print('(N50)${user.toString()}');
                                       if (user == null) {
                                         user =
                                         await authManager.signInWithEmail(
@@ -376,9 +376,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 <int>[])
                                             .toList(),
                                       );
-                                      await loadVisibleHyperbookLists(currentUserReference!, fromCache: false);
+                                      hyperbookCacheValid = false;
+                                      coonectedUsersCacheValid = false;
+                                      await loadCachedHyperbookLists(currentUserReference!, fromCache: false);
                                       await setCurrentReadReferences();
-                                      print('(N230)${currentReadReferences}');
+                                      //%print('(N230)${currentReadReferences}');
                                       context.goNamedAuth(
                                           'hyperbook_display', /*true*/ context.mounted);
                                     },

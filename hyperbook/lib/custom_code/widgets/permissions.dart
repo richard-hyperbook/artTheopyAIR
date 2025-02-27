@@ -36,8 +36,8 @@ class _PermissionsState extends State<Permissions> {
       }
     }
     */
-    print(
-        '(D60-1)${FFAppState().chosenColors}*${widget.currentColorsIntsFromDatabase!}');
+    //%print(
+      //  '(D60-1)${FFAppState().chosenColors}*${widget.currentColorsIntsFromDatabase!}');
 
     FFAppState().chosenColors.clear();
     for (int i = 0; i < widget.currentColorsIntsFromDatabase!.length; i++) {
@@ -45,8 +45,8 @@ class _PermissionsState extends State<Permissions> {
           .chosenColors
           .add(Color(widget.currentColorsIntsFromDatabase![i]));
     }
-    print(
-        '(D60-2)${FFAppState().chosenColors}*${widget.currentColorsIntsFromDatabase!}');
+    //%print(
+     //   '(D60-2)${FFAppState().chosenColors}*${widget.currentColorsIntsFromDatabase!}');
 
     return Container();
   }

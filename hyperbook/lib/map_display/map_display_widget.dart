@@ -49,7 +49,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(N1100)${widget.hyperbookTitle}');
+    //%print('(N1100)${widget.hyperbookTitle}');
     return Title(
         title: 'map_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),

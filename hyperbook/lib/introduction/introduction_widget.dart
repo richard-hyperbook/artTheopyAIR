@@ -23,7 +23,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
 
   @override
   void initState() {
-    print('(M10)');
+    //%print('(M10)');
     super.initState();
     _model = createModel(context, () => IntroductionModel());
 
@@ -40,7 +40,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(M11)');
+    //%print('(M11)');
     return Title(
         title: 'Hyperbook App',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -125,7 +125,7 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                             child: FFButtonWidget(
                                 tooltipMessage: 'Click to login',
                               onPressed: () async {
-                                print('(N1)');
+                                //%print('(N1)');
                                 context.go('/login');
                                 //context.pushNamed('/login');
                               },

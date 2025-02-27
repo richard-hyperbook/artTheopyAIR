@@ -12,6 +12,8 @@ import 'button_change_chapter_state.dart';
 import 'permissions.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
+
 
 class DisplayChapterHtml extends StatefulWidget {
   const DisplayChapterHtml({
@@ -63,21 +65,23 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //  hyperbook: widget.hyperbook!,
         //  user: widget.user!),
         //   Expanded(child:
-        child: HtmlWidget(
+        child: HtmlContentViewer(htmlContent:  widget.body!),
+
+      /*  HtmlWidget(
       widget.body!,
       onTapUrl: (String value) async {
       //  chapterList = List.from(FFAppState().hyperbookChapterList);
         //readReferenceList = List.from(FFAppState().userReadReferenceList);
-        print(
+        //%print(
             '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
         var doc = _firestore.doc(correctedValue);
-        print(
+        //%print(
             '(D44-1)$correctedValue*************${doc}');
         int chapterIndex = -1;
         if ((chapterList != null) && (chapterList.isNotEmpty)) {
           for (int i = 0; i < chapterList.length; i++) {
-            // print('(D44-2)${i}^${chapterList![i].ffRef!.path}*');
+            // //%print('(D44-2)${i}^${chapterList![i].ffRef!.path}*');
             if (value == ('#${chapterList[i].reference.path}')) {
               chapterIndex = i;
               break;
@@ -101,6 +105,8 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
       },
       factoryBuilder: () => MyWidgetFactory(),
     )
+            */
+
         // )
         // ])
 

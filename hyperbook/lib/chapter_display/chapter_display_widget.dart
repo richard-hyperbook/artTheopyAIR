@@ -38,7 +38,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
   _ChapterDisplayWidgetState() {
-    print('(XI3)');
+    //%print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 6,
@@ -53,7 +53,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
           'Delete chapter',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          print('(XI1)${currPage}%${totalPage}');
+          //%print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -112,11 +112,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                   borderRadius: 30,
                   borderWidth: 1,
                   buttonSize: 60,
-                  icon: Icon(
-                    FFIcons.kshare,
-                    color: FlutterFlowTheme.of(context).cultured,
-                    size: 30.0,
-                  ),
+                  icon: kIconHyperbookMap,
+                  fillColor: kIconHyperbookMapWhite.color,
+                  hoverColor: kIconHyperbookMapWhite.color,
                   onPressed: () async {
                     context.pushNamed(
                       'map_display',
@@ -136,14 +134,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               ),
               InkWell(
                 onTap: () async {
-                  print('(XI5)${intro!.stepCount}');
+                  //%print('(XI5)${intro!.stepCount}');
                   intro!.start(context);
                 },
-                child: Icon(
-                  Icons.help_center_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: kIconInfoStartWhite,
               ),
             ],
             centerTitle: false,
@@ -277,7 +271,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             child: canUserWriteChapter(
                                               user: currentUserReference,
                                               visibleHyperbook:
-                                                  currentVisibleHyperbook,
+                                                  currentCachedHyperbook,
                                               chapter: listViewChaptersRecord
                                                   .reference,
                                               chapterAuthor:
@@ -298,11 +292,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     borderRadius: 30.0,
                                                     borderWidth: 1.0,
                                                     buttonSize: 40.0,
-                                                    icon: const Icon(
-                                                      FFIcons.kedit1,
-                                                      color: Color(0xD5000000),
-                                                      size: 30.0,
-                                                    ),
+                                                    icon: kIconEditChapter,
                                                     onPressed: () async {
                                                       FFAppState().update(() {
                                                         FFAppState()
@@ -316,8 +306,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                             listViewChaptersRecord
                                                                 .title;
                                                       });
-                                                      print(
-                                                          '(N1104)${widget.hyperbookTitle}');
+                                                      //%print(
+                                                        //  '(N1104)${widget.hyperbookTitle}');
                                                       context.pushNamed(
                                                         'chapterEdit',
                                                         queryParameters:
@@ -368,7 +358,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           canUserReadChapter(
                                             user: currentUserReference,
                                             visibleHyperbook:
-                                                currentVisibleHyperbook,
+                                                currentCachedHyperbook,
                                             chapter: listViewChaptersRecord
                                                 .reference,
                                             chapterAuthor:
@@ -406,7 +396,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           canUserDeleteChapter(
                                             user: currentUserReference,
                                             visibleHyperbook:
-                                                currentVisibleHyperbook,
+                                                currentCachedHyperbook,
                                             chapter: listViewChaptersRecord!
                                                 .reference!,
                                             chapterAuthor:
@@ -427,13 +417,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                   borderRadius: 30.0,
                                                   borderWidth: 1.0,
                                                   buttonSize: 40.0,
-                                                  icon: const Icon(
-                                                    Icons.delete,
-                                                    color: Color(0xD5000000),
-                                                    size: 30.0,
-                                                  ),
+                                                  icon: kIconDelete,
                                                   onPressed: () async {
-                                                    if (currentVisibleHyperbook!
+                                                    if (currentCachedHyperbook!
                                                             .hyperbook!
                                                             .startChapter ==
                                                         listViewChaptersRecord

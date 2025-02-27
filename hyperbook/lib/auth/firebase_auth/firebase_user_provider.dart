@@ -59,7 +59,7 @@ Stream<BaseAuthUser> hyperbookFirebaseUserStream() => FirebaseAuth.instance
         currentUser = HyperbookFirebaseUser(user);
 
 
-        print('(N220)${currentUser}');
+        //%print('(N220)${currentUser}');
         return currentUser!;
       },
     );

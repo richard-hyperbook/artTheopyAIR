@@ -42,14 +42,10 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
       borderRadius: 30,
       borderWidth: 1,
       buttonSize: 40,
-      icon: const Icon(
-        FFIcons.keye,
-        color: Color(0xD5000000),
-        size: 30,
-      ),
+      icon: kIconReadChapter,
       onPressed: () async {
-        print(
-            '(D101-1)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
+        //%print(
+         //   '(D101-1)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
 
         await changeChapterState(
           context,
@@ -74,15 +70,15 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
         bool ifReadNewChapter,
 */
 
-        print(
-            '(D101-4)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
+        //%print(
+         //   '(D101-4)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
       },
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    print('(D102)${widget.chapter}%${widget.chapterTitle}');
+    //%print('(D102)${widget.chapter}%${widget.chapterTitle}');
 
     return readIconButton();
   }

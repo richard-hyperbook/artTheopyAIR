@@ -26,7 +26,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
   _ProfilePageWidgetState() {
-    print('(XI3)');
+    //%print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 6,
@@ -41,7 +41,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
           'Click to logout',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //--////print('(XI1)${currPage}%${totalPage}');
+          //--//////%print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -112,13 +112,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                   InkWell(
                     onTap: () async {
                       intro!.start(context);
-                      //--////print('(XI5)');
+                      //--//////%print('(XI5)');
                     },
-                    child: Icon(
-                      Icons.help_center_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
+                    child: kIconInfoStartWhite,
                   ),
                 ],
                 centerTitle: false,
@@ -296,11 +292,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                         child: Align(
                                           alignment:
                                               AlignmentDirectional(0.9, 0.0),
-                                          child: Icon(
-                                            Icons.arrow_forward_ios,
-                                            color: Color(0xFF95A1AC),
-                                            size: 18.0,
-                                          ),
+                                          child: kIconArrowForward,
                                         ),
                                       ),
                                     ],
@@ -358,11 +350,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                         child: Align(
                                           alignment:
                                               AlignmentDirectional(0.9, 0.0),
-                                          child: Icon(
-                                            Icons.arrow_forward_ios,
-                                            color: Color(0xFF95A1AC),
-                                            size: 18.0,
-                                          ),
+                                          child: kIconArrowForward,
                                         ),
                                       ),
                                     ],
@@ -428,8 +416,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     provisional: false,
                                     sound: true,
                                   );
-                                  print(
-                                      '(N400)User granted permission: ${settings.authorizationStatus}');
+                                  //%print(
+                                 //     '(N400)User granted permission: ${settings.authorizationStatus}');
                                 },
                                 child: const Text('Request permission'),
                               ),

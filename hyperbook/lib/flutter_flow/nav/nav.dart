@@ -67,14 +67,14 @@ class AppStateNotifier extends ChangeNotifier {
   }
 
   void stopShowingSplashImage() {
-    print('(M100)');
+    //%print('(M100)');
     showSplashImage = false;
     notifyListeners();
   }
 }
 
 GoRouter createRouter(AppStateNotifier appStateNotifier) {
-  print('(N40)');
+  //%print('(N40)');
   return (GoRouter(
   initialLocation: '/',
   debugLogDiagnostics: true,
@@ -292,7 +292,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
           name: 'hyperbook_display',
           path: 'hyperbookDisplay',
           builder: (context, params) {
-            print('(N810)${params.isEmpty}');
+            //%print('(N810)${params.isEmpty}');
             return params.isEmpty
               ? NavBarPage(initialPage: 'hyperbook_display')
           //    : HyperbookDisplayWidget(),
@@ -321,11 +321,11 @@ extension NavigationExtensions on BuildContext {
     Object? extra,
     bool ignoreRedirect = false,
   }) {
-    print('(N770)${mounted}&${GoRouter.of(this).shouldRedirect(ignoreRedirect)}');
+    //%print('(N770)${mounted}&${GoRouter.of(this).shouldRedirect(ignoreRedirect)}');
     !mounted || GoRouter.of(this).shouldRedirect(ignoreRedirect)
         ? null
         : {
-     // print('(N775)${name}%${pathParameters}&${extra}'),
+     // //%print('(N775)${name}%${pathParameters}&${extra}'),
       goNamed(
       name,
       pathParameters: pathParameters,
@@ -483,8 +483,8 @@ class FFRoute {
                   builder: (BuildContext context, _) => builder(context, ffParams),
                 )
               : builder(context, ffParams);
-          print('(N60)${appStateNotifier.loggedIn}');
-          print('(N)');
+          //%print('(N60)${appStateNotifier.loggedIn}');
+          //%print('(N)');
           final Widget child = appStateNotifier.loading ?
           //NavBarPage(initialPage: 'login')
           appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget()

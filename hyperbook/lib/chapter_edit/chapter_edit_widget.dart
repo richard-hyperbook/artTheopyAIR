@@ -59,7 +59,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-print('(N1103)${widget.hyperbookTitle}');
+//%print('(N1103)${widget.hyperbookTitle}');
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,

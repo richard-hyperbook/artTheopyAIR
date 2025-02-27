@@ -55,7 +55,7 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   //UsersRecord currentUser= await UsersRecord.getDocumentOnce(user!);
 
   hyperbookList.clear();
-  visibleHyperbookList.clear();
+  cachedHyperbookList.clear();
 
   hyperbookList = await queryHyperbooksRecordOnce();
 
@@ -67,9 +67,9 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
     //      ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
     );
     if(connectedUsers.length > 0){
-      visibleHyperbookList.add(VisibleHyperbook(hyperbook, connectedUsers.first, connectedUsers));
+      cachedHyperbookList.add(VisibleHyperbook(hyperbook, connectedUsers.first, connectedUsers));
     } else {
-      visibleHyperbookList.add(VisibleHyperbook(hyperbook, null, []));
+      cachedHyperbookList.add(VisibleHyperbook(hyperbook, null, []));
     }
 
   }
@@ -77,23 +77,23 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   readReferenceList.clear();
   readReferenceList = await queryReadReferencesRecordOnce(parent: user);
 
-  print('(N87A-0)$hyperbookList');
-  print('(N87A-1)$readReferenceList');
+  //%print('(N87A-0)$hyperbookList');
+  //%print('(N87A-1)$readReferenceList');
   return hyperbookList;
 }
 
 class _GetHyperbooksState extends State<GetHyperbooks> {
   @override
   Widget build(BuildContext context) {
-   print('(N800)${currentUser}');
-//    print('(D200-2)%${widget.hyperbook}&$currentHyperbook+$kRWA1@');
-//    print('(D502-1)${widget.chapter}');
+   //%print('(N800)${currentUser}');
+//    //%print('(D200-2)%${widget.hyperbook}&$currentHyperbook+$kRWA1@');
+//    //%print('(D502-1)${widget.chapter}');
     return FutureBuilder<void>(
         future:
         populateHyperbooksAndReadReferences(currentUserReference),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-                print('(N600-1)${currentUserReference}');
+                //%print('(N600-1)${currentUserReference}');
                 return HyperbookDisplayWidget();
          } else {
             return const Center(

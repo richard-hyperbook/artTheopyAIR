@@ -56,7 +56,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   Intro? intro;
 
   _ChapterReadWidgetState() {
-    print('(XI3A)');
+    //%//%print('(XI3A)');
     if (MediaQueryData.fromWindow(WidgetsBinding.instance.window)
             .size
             .width
@@ -79,7 +79,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             "",
           ],
           buttonTextBuilder: (currPage, totalPage) {
-            print('(XI1A)${currPage}%${totalPage}');
+            //%print('(XI1A)${currPage}%${totalPage}');
             return currPage < totalPage - 1 ? 'Next' : 'Finish';
           },
         ),
@@ -102,7 +102,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             "\nClick to post comment on this chapter",
           ],
           buttonTextBuilder: (currPage, totalPage) {
-            print('(XI1B)${currPage}%${totalPage}');
+            //%print('(XI1B)${currPage}%${totalPage}');
             return currPage < totalPage - 1 ? 'Next' : 'Finish';
           },
         ),
@@ -112,8 +112,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       0,
       borderRadius: BorderRadius.circular(64),
     );
-    print(
-        '(N1200)${MediaQueryData.fromWindow(WidgetsBinding.instance.window).size.width.toInt()}');
+    //%print(
+    //   '(N1200)${MediaQueryData.fromWindow(WidgetsBinding.instance.window).size.width.toInt()}');
   }
 
   @override
@@ -144,10 +144,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 0,
             buttonLabel: 'Not visited',
-            buttonIcon: const Icon(
-              FFIcons.keyeClosed,
-              size: 30.0,
-            ),
+            buttonIcon: kIconNotVisited,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
             user: currentUserReference,
@@ -165,10 +162,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 1,
             buttonLabel: 'Visited',
-            buttonIcon: const Icon(
-              FFIcons.kprogressOne,
-              size: 30.0,
-            ),
+            buttonIcon: kIconVisited,
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
@@ -186,10 +180,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 2,
             buttonLabel: 'Partially read',
-            buttonIcon: const Icon(
-              FFIcons.kprogressTwo,
-              size: 30.0,
-            ),
+            buttonIcon: kIconPariallyRead,
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
@@ -207,10 +198,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 3,
             buttonLabel: 'Fully read',
-            buttonIcon: const Icon(
-              FFIcons.kprogressFull,
-              size: 30.0,
-            ),
+            buttonIcon: kIconFullyRead,
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
@@ -228,10 +216,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 4,
             buttonLabel: 'Highlighted',
-            buttonIcon: const Icon(
-              FFIcons.khighlighter,
-              size: 30.0,
-            ),
+            buttonIcon: kIconHighlighted,
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
@@ -249,11 +234,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             height: 40.0,
             newState: 5,
             buttonLabel: 'Depreciated',
-            buttonIcon: const Icon(
-              FFIcons.kthumbsDown,
-              size: 30.0,
-              color: Colors.white,
-            ),
+            buttonIcon: kIconDepreciated,
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
@@ -278,11 +259,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               borderRadius: 30,
               borderWidth: 1,
               buttonSize: 60,
-              icon: Icon(
-                FFIcons.kspread,
-                color: FlutterFlowTheme.of(context).cultured,
-                size: 30.0,
-              ),
+              icon: kIconChooseChapterStateWhite,
               onPressed: () async {
                 await showDialog<bool>(
                   context: context,
@@ -308,7 +285,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(N2050)${widget.chapterAuthor}');
+    //%print('(N2050)${widget.chapterAuthor}');
     if (widget.chapterState == 0 /*Not seen*/) {
       changeChapterState(
         context,
@@ -359,11 +336,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     borderRadius: 30,
                     borderWidth: 1,
                     buttonSize: 60,
-                    icon: Icon(
-                      FFIcons.kshare,
-                      color: FlutterFlowTheme.of(context).cultured,
-                      size: 30.0,
-                    ),
+                    icon: kIconHyperbookMapWhite,
                     onPressed: () async {
                       context.pushNamed(
                         'map_display',
@@ -391,13 +364,9 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     borderRadius: 30,
                     borderWidth: 1,
                     buttonSize: 60,
-                    icon: Icon(
-                      FFIcons.kedit1,
-                      color: FlutterFlowTheme.of(context).cultured,
-                      size: 30.0,
-                    ),
+                    icon: kIconEditChapterWhite,
                     onPressed: () async {
-                      print('(N1105)${widget.hyperbookTitle}');
+                      //%print('(N1105)${widget.hyperbookTitle}');
                       context.pushNamed(
                         'chapterEdit',
                         queryParameters: <String, String?>{
@@ -442,7 +411,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 SizedBox(width: 15),
                 canUserCommentChapter(
                         user: currentUserReference,
-                        visibleHyperbook: currentVisibleHyperbook,
+                        visibleHyperbook: currentCachedHyperbook,
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
@@ -459,23 +428,16 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           hyperbook: widget.hyperbook,
                           chapter: widget.chapterReference,
                           hyperbookTitle: widget.hyperbookTitle,
-                          icon: const Icon(
-                            FFIcons.kdocNew,
-                            color: Colors.white,
-                          ),
+                          icon: kIconPostCommentWhite,
                         ),
                       )
                     : Container(),
                 InkWell(
                   onTap: () async {
-                    //  print('(XI5)${intro!.stepCount}');
+                    //  //%print('(XI5)${intro!.stepCount}');
                     intro!.start(context);
                   },
-                  child: Icon(
-                    Icons.help_center_rounded,
-                    color: Colors.white,
-                    size: 24,
-                  ),
+                  child: kIconInfoStartWhite,
                 ),
               ],
               centerTitle: false,

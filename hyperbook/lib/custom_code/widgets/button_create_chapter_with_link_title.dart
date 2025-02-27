@@ -145,7 +145,7 @@ class _ButtonCreateChapterWithLinkTitleState
                     ),
                     TextButton(
                       onPressed: () async {
-                        print('(N85)${titleController!.text}');
+                        //%print('(N85)${titleController!.text}');
                         final Map<String, dynamic> chaptersCreateData =
                             createChaptersRecordData(
                           title: titleController!.text,
@@ -156,7 +156,7 @@ class _ButtonCreateChapterWithLinkTitleState
                           awaitingApproval: false,
                           author: currentUserReference,
                         );
-                        print('(N91)${chaptersCreateData}');
+                        //%print('(N91)${chaptersCreateData}');
                         DocumentReference doc = ChaptersRecord.createDoc(
                             FFAppState().currentHyperbook!);
                         await doc.set(chaptersCreateData);
@@ -166,13 +166,13 @@ class _ButtonCreateChapterWithLinkTitleState
 
                         // DocumentReference<Object?> chaptersRecordReference =
                         //    await ChaptersRecord.createDoc(widget.hyperbook!);
-                        print('(N92)${doc}');
+                        //%print('(N92)${doc}');
                         //  await chaptersRecordReference.set(chaptersCreateData);
                         //  await chaptersRecordReference.update(chaptersCreateData);
                         //  final ChaptersRecord chapterJustCreated =
                         //     ChaptersRecord.getDocumentFromData(
                         //         chaptersCreateData, chaptersRecordReference);
-                        print('(N93)$chapterJustCreated');
+                        //%print('(N93)$chapterJustCreated');
 
                         setState(() => FFAppState().currentChapter = doc);
                         await addLinkFromChapter(
@@ -182,9 +182,9 @@ class _ButtonCreateChapterWithLinkTitleState
                           widget.hyperbook,
                           titleController!.text,
                         );
-                        print(
-                            '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
-
+                        //%print(
+                        //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
+                        invalidateHyperbookCache();
                         await Navigator.push(
                           context,
                           PageTransition(

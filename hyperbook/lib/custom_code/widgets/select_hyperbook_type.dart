@@ -41,7 +41,7 @@ class _SelectHyperbookTypeOLDState extends State<SelectHyperbookTypeOLD> {
   }
 
   Widget showHyperbookTypeDropdown() {
-    print('(N351)&$chosenHyperbookType%$hyperbookTypeList');
+    //%print('(N351)&$chosenHyperbookType%$hyperbookTypeList');
 
     return SizedBox(
         width: 400,
@@ -80,7 +80,7 @@ class _SelectHyperbookTypeOLDState extends State<SelectHyperbookTypeOLD> {
                       FFAppState().chosenHyperbookType = chosenHyperbookType!;
                     });
 
-                    print('(N352)$chosenHyperbookType');
+                    //%print('(N352)$chosenHyperbookType');
                     // widget.onChanged(value);
                   },
                   //icon: widget.icon,
@@ -99,9 +99,9 @@ class _SelectHyperbookTypeOLDState extends State<SelectHyperbookTypeOLD> {
   Widget build(BuildContext context) {
     Future<List<HyperbookType>> populateHyperbookType() async {
     //  if ((hyperbookTypeList == null) || (hyperbookTypeList!.isEmpty)) {
-    //    print('(N310-1)');
+    //    //%print('(N310-1)');
     //    hyperbookTypeList = hyperbookTypes;
-    //    print('(N357)$hyperbookTypes');
+    //    //%print('(N357)$hyperbookTypes');
    //     chosenHyperbookType = hyperbookTypeList![chosenHyperbookType];
    //     FFAppState().chosenHyperbookType = chosenHyperbookType!;
   //   }
@@ -112,7 +112,7 @@ class _SelectHyperbookTypeOLDState extends State<SelectHyperbookTypeOLD> {
         future: populateHyperbookType(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            print('(N356)$hyperbookTypeList£$chosenHyperbookType');
+            //%print('(N356)$hyperbookTypeList£$chosenHyperbookType');
             return showHyperbookTypeDropdown();
           } else {
             return const Center(

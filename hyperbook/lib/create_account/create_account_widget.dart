@@ -128,11 +128,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                           color: const Color(0xFFDBE2E7),
                                         ),
                                       ),
-                                      child: const Icon(
-                                        Icons.call_rounded,
-                                        color: Color(0xFF090F13),
-                                        size: 24.0,
-                                      ),
+                                      child: kIconTelephone,
                                     ),
                                   ),
                                 ],
@@ -287,13 +283,10 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                           ),
                                           focusNode:
                                               FocusNode(skipTraversal: true),
-                                          child: Icon(
+                                          child:
                                             _model.passwordVisibility
-                                                ? Icons.visibility_outlined
-                                                : Icons.visibility_off_outlined,
-                                            color: const Color(0xFF95A1AC),
-                                            size: 22.0,
-                                          ),
+                                                ? kIconVisible
+                                                : kIconNotVisible,
                                         ),
                                       ),
                                       style: FlutterFlowTheme.of(context)

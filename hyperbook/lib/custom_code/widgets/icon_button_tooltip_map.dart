@@ -27,7 +27,7 @@ class IconButtonTooltipMap extends StatefulWidget {
 class _IconButtonTooltipMapState extends State<IconButtonTooltipMap> {
   @override
   Widget build(BuildContext context) {
-    print('(D28)');
+    //%print('(D28)');
     String? message = widget.tooltipMessage;
     message ??= 'XXX';
     return Tooltip(
@@ -45,7 +45,7 @@ class _IconButtonTooltipMapState extends State<IconButtonTooltipMap> {
           onPressed: () async {
             setState(
                 () => FFAppState().currentHyperbook = widget.currentHyperbook);
-            print('(N1102)${0}');
+            //%print('(N1102)${0}');
             await Navigator.push(
               context,
               MaterialPageRoute(

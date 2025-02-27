@@ -80,11 +80,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                   onTap: () async {
                     context.pop();
                   },
-                  child: const Icon(
-                    Icons.arrow_back_rounded,
-                    color: Colors.black,
-                    size: 24.0,
-                  ),
+                  child: kIconBackArrow,
                 ),
                 title: Text(
                   'Reset Password',

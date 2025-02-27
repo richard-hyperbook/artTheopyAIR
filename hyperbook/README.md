@@ -33,18 +33,28 @@ CONNECTEDUSER STATUS: Moderator, Reader, Writer (modify only own chapters, add c
 Editor (modify all chapters)
 
 
-1. Discussion Group: Moderator invites writers who can create, edit and delete own
-   chspters, add link to new chapter as comment. Hyperbook hidden.
-2. Collaborative Document: Moderator invites readers and writers who can create,
-   edit all chapters. Hyperbook hidden.
-3. Open Forum: Writers can request to be admitted; they can then create, edit and delete own
-   chspters, add link to new chapter as comment.  Open to all readers. Hyperbook on public list.
-4. Open Document: Open to all readers, only moderator creates content.  Hyperbook on public list.
-5. Commentable Document: Open to all writers who can create, edit and delete chapters, but only as comments to
-   existing chapters. Hyperbook on public list
-6. Available Document: Readers can request to gain access. Hyperbook on public list.
-7. Closed Document: Moderator invites readers. Hyperbook hidden.
+1. Discussion Group: 
+2. Collaborative Document: 
+3. Open Forum: 
+4. Open Document: 
+5. Commentable Document: 
+6. Available Document: 
+7. Closed Document: 
 
+   1, 'Discussion Group', Moderator invites writers who can create, edit and delete own
+   chapters, add link to new chapter as comment. Hyperbook hidden.
+   2, 'Collaborative Document', Moderator invites readers collorators and editors who can create 
+      chapters. Hyperbook hidden.
+   3, 'Open forum', Writers can request to be admitted; they can then create, edit and delete own
+   chapters, add link to new chapter as comment.  Open to all readers. Hyperbook on public list.
+   4, 'Open for Comments', Open to all readers, only moderator creates content.  Hyperbook on public list.
+   5, 'Frozen Document', Readers can request to gain access. Hyperbook on public list.
+   6, 'Closed Document', Moderator invites readers. Hyperbook hidden.
+
+Options for Documents:
+1. Role of all unconnected
+2. 
+3. 
 
 When account created:
 1. UsersRecord created
@@ -107,3 +117,6 @@ User can request access to Hyperbook (i.e. read access icon appears) AND:
 User can access hyperbook detail (ie. hyperbook edit icon appears)
 1. User is Moderator
     
+//TODO Add facility to add icons
+//TODO Remove rendflex from Nav Bar
+//TODO tidy up caching

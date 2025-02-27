@@ -95,7 +95,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               createUsersRecordData(
                 photoUrl: uploadedFileUrl,
               );
-              print('(D700)$uploadedFileUrl');
+              //%print('(D700)$uploadedFileUrl');
               controller.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
             },
             child: const Text(
@@ -113,7 +113,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget textInputField(
       String label, String hint, TextEditingController controller) {
-    print('(D20)$label');
+    //%print('(D20)$label');
     return TextFormField(
       controller: controller,
       decoration: InputDecoration(
@@ -168,12 +168,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   @override
   Widget build(BuildContext context) {
-    print('(D1)');
+    //%print('(D1)');
     titleController.text = widget.title!;
 
     return GestureDetector(
         onTap: () {
-          print('(D2)');
+          //%print('(D2)');
           if (!kIsWeb) {
             controller.clearFocus();
           }
@@ -204,13 +204,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               title: FFAppState().currentChapterTitle,
                               body: FFAppState().currentBody,
                             );
-                            print('(D501-1)${FFAppState().currentChapter}');
+                            //%print('(D501-1)${FFAppState().currentChapter}');
                             final Map<String, dynamic> chaptersUpdateData =
                             createChaptersRecordData(
                               title: FFAppState().currentChapterTitle,
                               body: FFAppState().currentBody,
                             );
-                            print('(D720)$chaptersUpdateData');
+                            //%print('(D720)$chaptersUpdateData');
                             await FFAppState()
                                 .currentChapter!
                                 .update(chaptersUpdateData);
@@ -247,26 +247,26 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       /*
                   onDropdownChanged: (DropdownType type, dynamic changed,
                       Function(dynamic)? updateSelectedItem) {
-                    print(
+                    //%print(
                         "dropdown '${describeEnum(type)}' changed to $changed");
                     return true;
                   },
                   mediaLinkInsertInterceptor:
                       (String url, InsertFileType type) {
-                    print('(D712)$url');
+                    //%print('(D712)$url');
                     return true;
                   },
 
                 */
                       mediaUploadInterceptor:
                           (PlatformFile file, InsertFileType type) async {
-                        print('(D710)');
+                        //%print('(D710)');
                         if (type == InsertFileType.image) {
                           final String base64Data = base64.encode(file.bytes!);
                           final String base64Image =
                           '''<img src="data:image/${file.extension};base64,$base64Data" data-filename="${file.name}" width="50"/>''';
                           controller.insertHtml(base64Image);
-                          print('(D711)');
+                          //%print('(D711)');
                         }
                         return false;
                       },
@@ -288,7 +288,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           },
                           mentionsWeb: <String>['test1', 'test2', 'test3'],
                           onSelect: (String value) {
-                            print(value);
+                            //%print(value);
                           }),
                     ],
                   ),
@@ -497,7 +497,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                     backgroundColor:
                                     FlutterFlowTheme.of(context).primaryColor),
                                 onPressed: () async {
-                                  //print(
+                                  ////%print(
                                   //  '(D29-3)${chapterToLinkTo.ffRef!.path}+${chapterToLinkTo.title}');
                                   String linkText = linkController.text;
                                   if (linkController.text == '') {

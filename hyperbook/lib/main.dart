@@ -19,6 +19,7 @@ import 'package:hyperbook/custom_code/widgets/get_hyperbooks.dart';
 import '/custom_code/actions/index.dart' as actions;
 import 'package:scroll_to_hide/scroll_to_hide.dart';
 import 'package:flutter/rendering.dart';
+import 'app_state.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -81,30 +82,30 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    print('(M5)');
+    //%print('(M5)');
     super.initState();
-    print('(M50)');
+    //%print('(M50)');
     _appStateNotifier = AppStateNotifier.instance;
-    print('(M51)');
+    //%print('(M51)');
     _router = createRouter(_appStateNotifier);
-    print('(M52)');
+    //%print('(M52)');
     userStream = hyperbookFirebaseUserStream()
       ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
-    print('(M53)');
+    //%print('(M53)');
     jwtTokenStream.listen((_) {});
-    print('(M54)');
+    //%print('(M54)');
     // SharedPreferences.setMockInitialValues({});
     Future.delayed(
       const Duration(seconds: 1),
       () {
-        print('(M55)');
+        //%print('(M55)');
         _appStateNotifier.stopShowingSplashImage();
 
-        print('(M56)');
+        //%print('(M56)');
       },
     );
     setupTutorialUser();
-    print('(M57)');
+    //%print('(M57)');
   }
 
   @override
@@ -125,7 +126,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    print('(M3)');
+    //%print('(M3)');
 
     return MaterialApp.router(
       title: 'hyperbook',
@@ -168,7 +169,7 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   void initState() {
-    print('(M4)');
+    //%print('(M4)');
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
@@ -177,7 +178,7 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   Widget build(BuildContext context) {
-    print('(M1A)');
+    //%print('(M1A)');
 
     hyperbookDisplayscrollController!.addListener(() {
       if(hyperbookDisplayscrollController!.hasClients) {
@@ -186,7 +187,7 @@ class _NavBarPageState extends State<NavBarPage> {
           if (isNavBarVisible)
             setState(() {
               isNavBarVisible = false;
-              print('(N4001)$isNavBarVisible up');
+              //%print('(N4001)$isNavBarVisible up');
             });
         }
         if (hyperbookDisplayscrollController!.position.userScrollDirection ==
@@ -194,24 +195,24 @@ class _NavBarPageState extends State<NavBarPage> {
           if (!isNavBarVisible)
             setState(() {
               isNavBarVisible = true;
-              print('(N4002) $isNavBarVisible down');
+              //%print('(N4002) $isNavBarVisible down');
             });
         }
 
       }
-      print('(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+      //%print('(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
     });
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),
-      'hyperbook_display': const GetHyperbooks(), //HyperbookDisplayWidget(),
+      'hyperbook_display': const /* GetHyperbooks(), */ HyperbookDisplayWidget(),
     };
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
 
     final MediaQueryData queryData = MediaQuery.of(context);
-    print('(M2)');
+    //%print('(M2)');
     return Scaffold(
       body: MediaQuery(
           data: queryData
@@ -244,14 +245,8 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(
-                  FFIcons.kbookReader,
-                  color: currentIndex == 0
-                      ? FlutterFlowTheme.of(context).tertiary
-                      : FlutterFlowTheme.of(context).iconGray,
-                  size: 22.0,
-                ),
+              children: <Widget>[ currentIndex == 0
+                  ? kIconTutorialReverse : kIconTutorialWhite,
                 Text(
                   'Tutorial',
                   overflow: TextOverflow.ellipsis,
@@ -268,14 +263,8 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(
-                  Icons.login,
-                  color: currentIndex == 1
-                      ? FlutterFlowTheme.of(context).tertiary
-                      : FlutterFlowTheme.of(context).iconGray,
-                  size: 22.0,
-                ),
+              children: <Widget>[currentIndex == 1
+                ? kIconLoginReverse : kIconLoginWhite,
                 Text(
                   'Login',
                   overflow: TextOverflow.ellipsis,
@@ -292,14 +281,8 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(
-                  currentIndex == 2 ? FFIcons.kbookReader : FFIcons.kbookReader,
-                  color: currentIndex == 2
-                      ? FlutterFlowTheme.of(context).tertiary
-                      : FlutterFlowTheme.of(context).iconGray,
-                  size: 22.0,
-                ),
+              children: <Widget>[currentIndex == 2
+                ? kIconProfileReverse : kIconProfileWhite,
                 Text(
                   'Profile',
                   overflow: TextOverflow.ellipsis,
@@ -316,14 +299,8 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Icon(
-                  FFIcons.kfolders1,
-                  color: currentIndex == 3
-                      ? FlutterFlowTheme.of(context).tertiary
-                      : FlutterFlowTheme.of(context).iconGray,
-                  size: 22.0,
-                ),
+              children: <Widget>[currentIndex == 3
+                ? kIconHyperbooksReverse : kIconHyperbooksWhite,
                 Text(
                   'Hyperbooks',
                   overflow: TextOverflow.ellipsis,

@@ -80,7 +80,7 @@ class FFAlgoliaManager {
         .getObjects()
         .then((AlgoliaQuerySnapshot value) => snapshot = value)
         .catchError((error, stackTrace) {
-      print('Algolia error: $error\nStack trace: $stackTrace');
+      //%print('Algolia error: $error\nStack trace: $stackTrace');
     });
     return _algoliaCache[params] = snapshot?.hits ?? <AlgoliaObjectSnapshot>[];
   }

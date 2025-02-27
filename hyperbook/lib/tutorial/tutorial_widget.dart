@@ -227,13 +227,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                 borderRadius: 30.0,
                                                 borderWidth: 1.0,
                                                 buttonSize: 60.0,
-                                                icon: Icon(
-                                                  FFIcons.kfolders1,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  size: 30.0,
-                                                ),
+                                                icon: kIconHyperbooks,
                                                 onPressed: () async {
                                                   context.pushNamed(
                                                       'hyperbook_display');
@@ -290,13 +284,7 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                 borderRadius: 30.0,
                                                 borderWidth: 1.0,
                                                 buttonSize: 60.0,
-                                                icon: Icon(
-                                                  FFIcons.kshare,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  size: 30.0,
-                                                ),
+                                                icon: kIconHyperbooks,
                                                 onPressed: () async {
                                                   context.pushNamed(
                                                       'hyperbook_display');

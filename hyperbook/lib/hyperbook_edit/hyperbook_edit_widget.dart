@@ -50,7 +50,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   Intro? intro;
   _HyperbookEditWidgetState() {
-    print('(XI3)');
+    //%print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 8,
@@ -67,7 +67,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           'List of readers and writers, including approval requests',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //--////print('(XI1)${currPage}%${totalPage}');
+          //--//////%print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -101,7 +101,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   }
 
   Widget showHyperbookTypeDropdown() {
-    print('(N351)&$_model');
+    //%print('(N351)&$_model');
 
     return SizedBox(
         key: intro!.keys[2],
@@ -143,7 +143,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         FFAppState().chosenHyperbookType = value!;
                       });
 
-                      print('(N352)${_model.choiceHyperbookTypeNumber}');
+                      //%print('(N352)${_model.choiceHyperbookTypeNumber}');
                       // widget.onChanged(value);
                     },
                     //icon: widget.icon,
@@ -172,7 +172,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     TextFormField(
                       // key: intro!.keys[0],
                       onChanged: (text) {
-                        print('(N2020)${text}');
+                        //%print('(N2020)${text}');
                         _enteredEmail = text;
                       },
                       controller: _model.emailController,
@@ -250,23 +250,23 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           },
         ) ??
         false;
-    print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
+    //%print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
     if (confirmDialogResponse) {
       List<UsersRecord> userList = <UsersRecord>[];
       userList = await queryUsersRecordOnce(
         queryBuilder: (Query<Object?> UsersRecord) =>
             UsersRecord.where('email', isEqualTo: _enteredEmail),
       );
-      print('(N2011)${userList}&${widget.hyperbook}');
+      //%print('(N2011)${userList}&${widget.hyperbook}');
       if (userList.isEmpty) {
         setState(() {
-          print('(N2012)${currentHyperbook!.reference}');
+          //%print('(N2012)${currentHyperbook!.reference}');
           toast(
               context, 'Email address not in user database', ToastKind.warning);
         });
       } else {
-        print(
-            '(N2013)${_enteredEmail}%%%%${userList[0].reference}????${chosenRole}');
+        //%print(
+        //    '(N2013)${_enteredEmail}%%%%${userList[0].reference}????${chosenRole}');
         DocumentReference invitedConnectedUser =
             await getOrCreateConnectedUsersRecord(
           role: chosenRole,
@@ -283,7 +283,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             context,
             'User ${userList[0].displayName} given role ${chosenRole}',
             ToastKind.success);
-        print('(N2014)${invitedConnectedUser}');
+        //%print('(N2014)${invitedConnectedUser}');
+        invalidateHyperbookCache();
       }
     }
     getOrCreateConnectedUsersRecord(
@@ -297,7 +298,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   String chosenRole = '';
   Widget insertRoleGrantDialog() {
     // chosenRole = currentRole;
-    print('(N4400)${chosenRole}');
+    //%print('(N4400)${chosenRole}');
     return DropdownButton<String>(
       key: ValueKey(widget),
       value: chosenRole,
@@ -316,7 +317,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           chosenRole = value!;
         });
 
-        print('(N4402)$chosenRole');
+        //%print('(N4402)$chosenRole');
       },
       isExpanded: true,
       focusColor: Colors.transparent,
@@ -326,10 +327,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(N200)${widget.hyperbookTypeNumber}');
+    //%print('(N200)${widget.hyperbookTypeNumber}');
     setVisibleHyperbookAndChapterList(widget.hyperbook!);
     setVisibleConnectedUsersList(widget.hyperbook!);
-    print('(N3200)${currentVisibleConnectedUsers.length}');
+    //%print('(N3200)${currentCachedConnectedUsers.length}');
 
     return Title(
       title: 'Hyperbook Edit',
@@ -353,7 +354,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               InkWell(
                 onTap: () async {
                   intro!.start(context);
-                  //--////print('(XI5)');
+                  //--//////%print('(XI5)');
                 },
                 child: Icon(
                   Icons.help_center_rounded,
@@ -556,7 +557,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           key: intro!.keys[4],
                           onPressed: () async {
-                            await currentVisibleHyperbook!.hyperbook!.reference
+                            await currentCachedHyperbook!.hyperbook!.reference
                                 .update(createHyperbooksRecordData(
                               title: _model.titleController.text,
                               blurb: _model.blurbController.text,
@@ -572,7 +573,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   type: _model.choiceHyperbookTypeNumber,
                                 )); */
                             setVisibleHyperbookAndChapterList(
-                                currentVisibleHyperbook!.hyperbook!.reference);
+                                currentCachedHyperbook!.hyperbook!.reference);
+                            invalidateHyperbookCache();
                             toast(
                                 context, 'Hyperbook updated', ToastKind.success);
                             context.pop();
@@ -650,7 +652,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           key: intro!.keys[6],
                           onPressed: () async {
-                            print('(N2000)');
+                            //%print('(N2000)');
                             handleInvitation();
                           },
                           text: 'Invite user',
@@ -704,12 +706,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 shrinkWrap: true,
                                 physics: BouncingScrollPhysics(),
                                 padding: EdgeInsets.zero,
-                                itemCount: currentVisibleConnectedUsers.length,
+                                itemCount: currentCachedConnectedUsers.length,
                                 itemBuilder:
                                     (BuildContext context, int listViewIndex) {
                                   final ConnectedUsersRecord
                                       listViewConnectedUsersRecord =
-                                      currentVisibleConnectedUsers[
+                                      currentCachedConnectedUsers[
                                           listViewIndex];
                                   String requesting =
                                       listViewConnectedUsersRecord.requesting;
@@ -803,13 +805,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           ToastKind
                                                                               .success);
 
-                                                                      print(
-                                                                          '(N3600)${requesting}####${widget.hyperbook}');
+                                                                      //%print(
+                                                                     //     '(N3600)${requesting}####${widget.hyperbook}');
                                                                       setState(
                                                                           () {
-                                                                        currentVisibleConnectedUsers[listViewIndex].status =
+                                                                        currentCachedConnectedUsers[listViewIndex].status =
                                                                             requesting;
-                                                                        currentVisibleConnectedUsers[listViewIndex].requesting =
+                                                                        currentCachedConnectedUsers[listViewIndex].requesting =
                                                                             '';
                                                                       });
                                                                       context
@@ -829,7 +831,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                         ) ??
                                                         false;
                                                 if (confirmDialogResponse) {
-                                                  print('(N3901)${0}');
+                                                  //%print('(N3901)${0}');
                                                   /*
                                               if (listViewConnectedUsersRecord
                                                       .requesting !=

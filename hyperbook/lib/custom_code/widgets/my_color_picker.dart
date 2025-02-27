@@ -7,6 +7,13 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 const List<Icon> iconStates = <Icon>[
+  kIconNotVisited,
+  kIconVisited,
+  kIconPariallyRead,
+  kIconFullyRead,
+  kIconHighlighted,
+  kIconDepreciated,
+  /*
   Icon(
     Icons.no_photography,
     color: Colors.black,
@@ -34,7 +41,7 @@ const List<Icon> iconStates = <Icon>[
   Icon(
     Icons.color_lens_rounded,
     color: Colors.black,
-  ),
+  ), */
 ];
 
 class MyColorPicker extends StatefulWidget {
@@ -66,8 +73,8 @@ class _MyColorPickerState extends State<MyColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    print(
-        '(D59)}${widget.index}*${widget.usersColorsInts}~${FFAppState().chosenColors}');
+    //%print(
+      //  '(D59)}${widget.index}*${widget.usersColorsInts}~${FFAppState().chosenColors}');
     if (FFAppState().chosenColors.isEmpty) {
       for (int i = 0; i < widget.usersColorsInts!.length; i++) {
         FFAppState().chosenColors.add(Color(widget.usersColorsInts![i]));
@@ -88,11 +95,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
               color: color,
             ),
       ),
-      trailing: Icon(
-        Icons.arrow_forward_ios,
-        color: color,
-        size: 20,
-      ),
+      trailing: kIconArrowForward,
       tileColor: const Color(0x00F5F5F5),
       dense: false,
     );
@@ -105,7 +108,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
           setState(() {
             this.color = color;
             FFAppState().chosenColors[widget.index!] = color;
-            print('(D45)${FFAppState().chosenColors.length}');
+            //%print('(D45)${FFAppState().chosenColors.length}');
           })
         },
         //   showLabel: false,

@@ -25,10 +25,10 @@ class PopulateChapterStates extends StatefulWidget {
 class _PopulateChapterStatesState extends State<PopulateChapterStates> {
   Future<List<ChaptersRecord>> populateChapters(
       DocumentReference? user, DocumentReference? hyperbook) async {
-    print('(D84-1)');
+    //%print('(D84-1)');
     final List<ChaptersRecord> chapterList =
         await queryChaptersRecordOnce(parent: hyperbook);
-    print('(D84-2)$chapterList');
+    //%print('(D84-2)$chapterList');
     final List<ReadReferencesRecord> readReferenceList =
         await queryReadReferencesRecordOnce(
       parent: user,
@@ -36,8 +36,8 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
       //     .where('hyperbook', isEqualTo: widget.hyperbook),
     );
 
-    //+print('(C87A-0)$chapterList');
-    //+print('(C87A-1)$readReferenceList');
+    //+//%print('(C87A-0)$chapterList');
+    //+//%print('(C87A-1)$readReferenceList');
     FFAppState().chaptersRead.clear();
     FFAppState().chaptersReadState.clear();
     FFAppState().chaptersReadStateColors.clear();
@@ -59,16 +59,16 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
       int state = 0;
       DocumentReference? currentreadReference;
       for (int j = 0; j < readReferenceList.length; j++) {
-        // print('(D69-10)${readReferenceList[j].chapter}*${chapter.ffRef}');
+        // //%print('(D69-10)${readReferenceList[j].chapter}*${chapter.ffRef}');
         if (readReferenceList[j].chapter == chapter.reference) {
           currentreadReference = readReferenceList[j].reference;
           state = readReferenceList[j].readStateIndex;
-          print('(D69-1)$state*$j');
+          //%print('(D69-1)$state*$j');
           color = FFAppState().chosenColors[state];
           break;
         }
       }
-    //  print(
+    //  //%print(
     //      '(C87-2)${FFAppState().chosenColors}$chapter%$title*$chapter>$body');
       //	FFAppState().chaptersRead.add(chapter.ffRef);
       FFAppState().chaptersReadState.add(state);
@@ -92,7 +92,7 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
 
     
     
-    print('(D87-1)${readReferencesRecordList}');
+    //%print('(D87-1)${readReferencesRecordList}');
     FFAppState().chaptersRead.clear();
     FFAppState().chaptersReadState.clear();
     for (int i = 0; i < readReferencesRecordList.length; i++) {
@@ -101,7 +101,7 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
           .chaptersReadState
           .add(readReferencesRecordList[i].readStateIndex!);
     }
-    print('(D87-2)${FFAppState().chaptersRead}&${FFAppState().chaptersReadState}');
+    //%print('(D87-2)${FFAppState().chaptersRead}&${FFAppState().chaptersReadState}');
     return readReferencesRecordList;
   }
 */

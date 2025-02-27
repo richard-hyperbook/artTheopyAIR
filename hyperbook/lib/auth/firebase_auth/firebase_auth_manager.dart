@@ -62,7 +62,7 @@ class FirebaseAuthManager extends AuthManager
   Future deleteUser(BuildContext context) async {
     try {
       if (!loggedIn) {
-        print('Error: delete user attempted with no logged in user!');
+        //%print('Error: delete user attempted with no logged in user!');
         return;
       }
       await currentUser?.delete();

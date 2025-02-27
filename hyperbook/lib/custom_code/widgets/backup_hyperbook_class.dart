@@ -55,7 +55,7 @@ class BackupHyperbookClass extends StatefulWidget {
 Future<String> populateHyperbook(DocumentReference? hyperbook) async {
   HyperbooksRecord hyperbookRec;
   hyperbookRec = await HyperbooksRecord.getDocumentOnce(hyperbook!);
-  print('(D847-1)$hyperbookRec');
+  //%print('(D847-1)$hyperbookRec');
   final String hypebookJson = jsonEncode(
     hyperbookRec.toJson(),
     toEncodable: (Object? value) => '',

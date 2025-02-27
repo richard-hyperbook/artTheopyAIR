@@ -372,7 +372,7 @@ Future<int> queryCollectionCount(
   }
 
   return query.count().get().catchError((err) {
-    print('Error querying $collection: $err');
+    //%print('Error querying $collection: $err');
   }).then((AggregateQuerySnapshot value) {return returnFutureValue(value.count!);});
 }
 
