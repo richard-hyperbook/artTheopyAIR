@@ -81,8 +81,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           'Click to insert a link here to another existing chapter',
           'Click to create a new chapter and insert a link here',
           'Click to insert an image here',
-
-
         ],
         buttonTextBuilder: (currPage, totalPage) {
           //%print('(XI1)${currPage}%${totalPage}');
@@ -100,7 +98,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterEditModel());
-
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -129,198 +126,88 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           final Map<String, dynamic> chaptersUpdateData =
               createChaptersRecordData(
             body: FFAppState().currentBody,
-                modifiedTime: DateTime.now(),
-                title: FFAppState().currentChapterTitle,
+            modifiedTime: DateTime.now(),
+            title: FFAppState().currentChapterTitle,
           );
           //%print('(D720A)${FFAppState().currentChapter}@${chaptersUpdateData}');
-
           await FFAppState().currentChapter!.update(chaptersUpdateData);
           //%print('(D720B)${<DocumentReference<Object?>>[currentUserReference!]}');
-          toast(context, 'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved', ToastKind.success);
-       /*   ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Chapter saved',
-              ),
-            ),
-          ); */
+          toast(
+              context,
+              'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
+              ToastKind.success);
           String? token = await FirebaseMessaging.instance.getToken();
           //%print('(N401)${token}');
           // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
         },
-        child: Text('Save', style: TextStyle(color: FlutterFlowTheme.of(context).primaryColor)),
+        child: Text('Save',
+            style: TextStyle(color: FlutterFlowTheme.of(context).primaryColor)),
       ),
     );
   }
 
   Widget insertNewChapter() {
     return Padding(
-      key: intro!.keys[6],
-      padding: const EdgeInsets.all(8.0),
-      child: TextButton(
-          style: TextButton.styleFrom(
-              backgroundColor: FlutterFlowTheme.of(context).primaryColor),
-          //   FFButtonWidget(
-          onPressed: () async {
-            showDialog<ChaptersRecord>(
-                context: context,
-                builder: (context) {
-                  bool chapterCreateRequested = false;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return PointerInterceptor(
-                          child: AlertDialog(
-                        content: SingleChildScrollView(
-                          child: Column(children: [
-                            SizedBox(
-                              width: 150,
-                              child: textInputField(context, 'Chapter title',
-                                  'Unknown', newTitleController),
-                            ),
-                            SizedBox(
-                              width: 150,
-                              child: textInputField(
-                                  context,
-                                  'Link caption',
-                                  'If blank, the chapter title will be used',
-                                  linkController),
-                            ),
-                          ]),
-                        ),
-                        title: const Text('Link to new chapter'),
-                        actions: <Widget>[
-                          TextButton(
-                            onPressed: () {
-                              context.pop();
-                            },
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () async {
-                              Map<String, dynamic> chaptersCreateData =
-                                  createChaptersRecordData(
-                                title: newTitleController.text,
-                                body: '',
-                                author: currentUserReference,
-                                xCoord: random_data.randomDouble(10.0, 500.0),
-                                yCoord: random_data.randomDouble(10.0, 1000.0),
-                                chapterSymbol: ' ',
-                                awaitingApproval: false,
-                                isStartChapter: false,
-                                    createdTime: DateTime.now(),
-                                    modifiedTime: DateTime.now(),
-
-                              );
-                              DocumentReference doc = ChaptersRecord.createDoc(
-                                  FFAppState().currentHyperbook!);
-                              await doc.set(chaptersCreateData);
-                              chapterToLinkTo =
-                                  ChaptersRecord.getDocumentFromData(
-                                      chaptersCreateData, doc);
-                              String linkText = linkController.text;
-                              if (linkController.text == '') {
-                                linkText = chapterToLinkTo!.title;
-                              }
-                              controller.insertHtml(before +
-                                  chapterToLinkTo!.reference.path +
-                                  middle +
-                                  linkText +
-                                  after);
-                              //%print('(N29)${controller.getText()}');
-                              invalidateHyperbookCache();
-                              context.pop();
-                            },
-                            child: const Text('Create Link'),
-                          ),
-                        ],
-                      ));
-                    },
+        key: intro!.keys[6],
+        padding: const EdgeInsets.all(8.0),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SizedBox(
+              width: 150,
+              child: textInputField(context, 'Link caption',
+                  'If blank, the chapter title will be used', linkController),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: SizedBox(
+              width: 150,
+              child: textInputField(
+                  context, 'Title of new chapter', 'Unknown', newTitleController),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextButton(
+                style: TextButton.styleFrom(
+                    backgroundColor: FlutterFlowTheme.of(context).primaryColor),
+                onPressed: () async {
+                  Map<String, dynamic> chaptersCreateData =
+                      createChaptersRecordData(
+                    title: newTitleController.text,
+                    body: '',
+                    author: currentUserReference,
+                    xCoord: random_data.randomDouble(10.0, 500.0),
+                    yCoord: random_data.randomDouble(10.0, 1000.0),
+                    chapterSymbol: ' ',
+                    awaitingApproval: false,
+                    isStartChapter: false,
+                    createdTime: DateTime.now(),
+                    modifiedTime: DateTime.now(),
                   );
-                });
-          },
-          child: Text('Insert link to new chapter',
-              style: TextStyle(color: Colors.white))),
-    );
-  }
-
-  //=================================================
-
-  Widget insertChangeTitleOLD() {
-    return Padding(
-      key: intro!.keys[4],
-      padding: const EdgeInsets.all(8.0),
-      child: TextButton(
-          style: TextButton.styleFrom(
-              backgroundColor: FlutterFlowTheme.of(context).primaryColor),
-          //   FFButtonWidget(
-          onPressed: () async {
-            showDialog<ChaptersRecord>(
-                context: context,
-                builder: (context) {
-                  bool chapterCreateRequested = false;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return PointerInterceptor(
-                          child: AlertDialog(
-                        content: SingleChildScrollView(
-                          child: Column(children: [
-                            SizedBox(
-                              width: 150,
-                              child: textInputField(
-                                  context,
-                                  FFAppState().currentChapterTitle,
-                                  FFAppState().currentChapterTitle,
-                                  newTitleController),
-                            ),
-                            /* SizedBox(
-                              width: 150,
-                              child: textInputField(
-                                  context,
-                                  'Blurb',
-                                  'If blank, the chapter title will be used',
-                                  newBlurbController),
-                            ),*/
-                          ]),
-                        ),
-                        title: const Text('Change chapter title'),
-                        actions: <Widget>[
-                          TextButton(
-                            onPressed: () {
-                              context.pop();
-                            },
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () async {
-                              //%print('(N80)${FFAppState().currentChapter}');
-                              FFAppState().currentChapterTitle =
-                                  newTitleController.text;
-                              final Map<String, dynamic> chaptersUpdateData =
-                                  createChaptersRecordData(
-                                title: newTitleController.text,
-                                // blurb: newBlurbController,
-                              );
-                              //%print(
-                                //  '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
-                              await FFAppState()
-                                  .currentChapter!
-                                  .update(chaptersUpdateData);
-                              toast(context, 'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved', ToastKind.success);
-                              setState((){});
-                              //%print('(N33)${controller.getText()}');
-                              context.pop();
-                            },
-                            child: const Text('Change chapter title'),
-                          ),
-                        ],
-                      ));
-                    },
-                  );
-                });
-          },
-          child: Text('Change chapter title',
-              style: TextStyle(color: Colors.white))),
-    );
+                  DocumentReference doc =
+                      ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
+                  await doc.set(chaptersCreateData);
+                  chapterToLinkTo =
+                      ChaptersRecord.getDocumentFromData(chaptersCreateData, doc);
+                  String linkText = linkController.text;
+                  if (linkController.text == '') {
+                    linkText = chapterToLinkTo!.title;
+                  }
+                  controller.insertHtml(before +
+                      chapterToLinkTo!.reference.path +
+                      middle +
+                      linkText +
+                      after);
+                  //%print('(N29)${controller.getText()}');
+                  invalidateHyperbookCache();
+                  context.pop();
+                },
+                child: Text('Insert link to new chapter',
+                    style: TextStyle(color: Colors.white))),
+          ),
+        ]));
   }
 
   Widget insertChangeTitle() {
@@ -333,38 +220,34 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: textInputField(
-                  context,
-                  'New chspter titile',
-                  FFAppState().currentChapterTitle,
-                  newTitleController),
+              child: textInputField(context, 'New chapter title',
+                  FFAppState().currentChapterTitle, newTitleController),
             ),
           ),
-
           TextButton(
               style: TextButton.styleFrom(
                   backgroundColor: FlutterFlowTheme.of(context).primaryColor),
               //   FFButtonWidget(
 
-                onPressed: () async {
-                  //%print('(N80)${FFAppState().currentChapter}');
-                  FFAppState().currentChapterTitle =
-                      newTitleController.text;
-                  final Map<String, dynamic> chaptersUpdateData =
-                  createChaptersRecordData(
-                    title: newTitleController.text,
-                    // blurb: newBlurbController,
-                  );
-                  //%print(
-                  //  '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
-                  await FFAppState()
-                      .currentChapter!
-                      .update(chaptersUpdateData);
-                  toast(context, 'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved', ToastKind.success);
-                  setState((){});
-                  //%print('(N33)${controller.getText()}');
-                  context.pop();
-                },
+              onPressed: () async {
+                //%print('(N80)${FFAppState().currentChapter}');
+                FFAppState().currentChapterTitle = newTitleController.text;
+                final Map<String, dynamic> chaptersUpdateData =
+                    createChaptersRecordData(
+                  title: newTitleController.text,
+                  // blurb: newBlurbController,
+                );
+                //%print(
+                //  '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
+                await FFAppState().currentChapter!.update(chaptersUpdateData);
+                toast(
+                    context,
+                    'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
+                    ToastKind.success);
+                setState(() {});
+                //%print('(N33)${controller.getText()}');
+                context.pop();
+              },
               child: Text('Change chapter title',
                   style: TextStyle(color: Colors.white))),
         ],
@@ -374,84 +257,41 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget insertChapterDropdown() {
     return Padding(
-      key: intro!.keys[5],
-      padding: const EdgeInsets.all(8.0),
-      child: TextButton(
-          style: TextButton.styleFrom(
-              backgroundColor: FlutterFlowTheme.of(context).primaryColor),
-          //   FFButtonWidget(
-          onPressed: () async {
-            showDialog<ChaptersRecord>(
-                context: context,
-                builder: (context) {
-                  bool chapterCreateRequested = false;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return PointerInterceptor(
-                          child: AlertDialog(
-                        content: SingleChildScrollView(
-                          child: Column(children: [
-                            SizedBox(
-                              width: 150,
-                              child: textInputField(
-                                  context,
-                                  'Link caption',
-                                  'If blank, the chapter title will be used',
-                                  linkController),
-                            ),
-                            dropdownWidget(),
-                          ]),
-                        ),
-                        title: const Text('Link to chapter'),
-                        actions: <Widget>[
-                          /*  () async {
-                      DocumentReference doc =
-                      ChaptersRecord.createDoc(
-                      FFAppState().currentHyperbook!);
-                        await doc.set(createChaptersRecordData(
-                          title: linkController.text,
-                          body: '',
-                          author: currentUserReference,
-                          xCoord: random_data.randomDouble(10.0, 500.0),
-                          yCoord:
-                          random_data.randomDouble(10.0, 1000.0),
-                          chapterSymbol: ' ',
-                          awaitingApproval: false,
-                          isStartChapter: false,
-                        )
-                        );*/
-
-                          TextButton(
-                            onPressed: () {
-                              context.pop();
-                            },
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              String linkText = linkController.text;
-                              if (linkController.text == '') {
-                                linkText = chapterToLinkTo!.title;
-                              }
-                              controller.insertHtml(before +
-                                  chapterToLinkTo!.reference.path +
-                                  middle +
-                                  linkText +
-                                  after);
-                              //%print('(D29-3)${controller.getText()}');
-                              context.pop();
-                            },
-                            child: const Text('Create Link'),
-                          ),
-                        ],
-                      ));
-                    },
-                  );
-                });
-          },
-          child: Text('Insert link to chapter',
-              style: TextStyle(color: Colors.white))),
-    );
+        key: intro!.keys[5],
+        padding: const EdgeInsets.all(8.0),
+        child: Column(children: [
+          SizedBox(
+            width: 150,
+            child: textInputField(context, 'Link caption',
+                'If blank, the chapter title will be used', linkController),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: dropdownWidget(),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextButton(
+              style: TextButton.styleFrom(
+                  backgroundColor: FlutterFlowTheme.of(context).primaryColor),
+              onPressed: () {
+                String linkText = linkController.text;
+                if (linkController.text == '') {
+                  linkText = chapterToLinkTo!.title;
+                }
+                controller.insertHtml(before +
+                    chapterToLinkTo!.reference.path +
+                    middle +
+                    linkText +
+                    after);
+                //%print('(D29-3)${controller.getText()}');
+                context.pop();
+              },
+              child: const Text('Create link to existing chapter',
+                  style: TextStyle(color: Colors.white)),
+            ),
+          ),
+        ]));
   }
 
   Widget insertImageButton() {
@@ -527,100 +367,115 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget textInputField(BuildContext context, String label, String hint,
       TextEditingController controller) {
     //%print('(D20)$label');
-    return TextFormField(
-      controller: controller,
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: FlutterFlowTheme.of(context).bodyText1.override(
-              fontFamily: 'Overpass',
+    return Container(
+      height: 40,
+      child: TextFormField(
+        controller: controller,
+        decoration: InputDecoration(
+          labelText: label,
+          labelStyle: FlutterFlowTheme.of(context).bodyText1.override(
+                fontFamily: 'Overpass',
+                color: FlutterFlowTheme.of(context).primaryColor,
+              ),
+          hintText: hint,
+          hintStyle: FlutterFlowTheme.of(context).bodyText1.override(
+                fontFamily: 'Overpass',
+                color: FlutterFlowTheme.of(context).primaryColor,
+              ),
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(
               color: FlutterFlowTheme.of(context).primaryColor,
+              width: 2,
             ),
-        hintText: hint,
-        hintStyle: FlutterFlowTheme.of(context).bodyText1.override(
-              fontFamily: 'Overpass',
+            borderRadius: BorderRadius.circular(8),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(
               color: FlutterFlowTheme.of(context).primaryColor,
+              width: 2,
             ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: FlutterFlowTheme.of(context).primaryColor,
-            width: 2,
+            borderRadius: BorderRadius.circular(8),
           ),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: FlutterFlowTheme.of(context).primaryColor,
-            width: 2,
+          errorBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              color: FlutterFlowTheme.of(context).warning,
+              width: 2,
+            ),
+            borderRadius: BorderRadius.circular(8),
           ),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: FlutterFlowTheme.of(context).warning,
-            width: 2,
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: BorderSide(
+              color: FlutterFlowTheme.of(context).primaryColor,
+              width: 2,
+            ),
+            borderRadius: BorderRadius.circular(8),
           ),
-          borderRadius: BorderRadius.circular(8),
+          filled: true,
+          fillColor: FlutterFlowTheme.of(context).white,
+          contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 24),
         ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: FlutterFlowTheme.of(context).primaryColor,
-            width: 2,
-          ),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        filled: true,
-        fillColor: FlutterFlowTheme.of(context).white,
-        contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 24),
+        style: FlutterFlowTheme.of(context).bodyText1.override(
+              fontFamily: 'Overpass',
+              color: const Color(0xFF2B343A),
+            ),
       ),
-      style: FlutterFlowTheme.of(context).bodyText1.override(
-            fontFamily: 'Overpass',
-            color: const Color(0xFF2B343A),
-          ),
     );
   }
 
-  Widget insertSettingsButton(){
+  Widget insertCancel(){
+    return
+      TextButton(
+          style: TextButton.styleFrom(
+              backgroundColor: FlutterFlowTheme.of(context).alternate),
+          onPressed: () async {
+            context.pop();
+          },
+          child: Text('Cancel',
+              style: TextStyle(color: FlutterFlowTheme.of(context).primaryColor)));
+  }
+
+  Widget insertSettingsButton() {
     return FlutterFlowIconButton(
-        tooltipMessage: 'Chapter settings',
-        borderColor: Colors.white,
-        borderRadius: 30,
-        borderWidth: 1,
-        buttonSize: 40,
-        icon: kIconSettingsWhite,
-        onPressed: () async {
-          //%print('(D10-1)');
-          showDialog<ChaptersRecord>(
+      tooltipMessage: 'Chapter settings',
+      borderColor: Colors.white,
+      borderRadius: 30,
+      borderWidth: 1,
+      buttonSize: 40,
+      icon: kIconSettingsWhite,
+      onPressed: () async {
+        //%print('(D10-1)');
+        showDialog<ChaptersRecord>(
             context: context,
             builder: (context) {
               bool chapterCreateRequested = false;
-            //  return StatefulBuilder(builder: (context, setState) {
-                return PointerInterceptor(
-                  child:AlertDialog(
-                    title: Text('Editor settings'),
-                    content: SingleChildScrollView(
-                      child: Column(
-                          mainAxisAlignment:
-                          MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
-                            Divider(),
-                            insertChangeTitle(),
-                            Divider(),
-                            insertChapterDropdown(),
-                            Divider(),
-                            insertNewChapter(),
-                            Divider(),
-                            insertImageButton(),
-                          ]),
-                    )));
-              });
-            },
-          );
+              //  return StatefulBuilder(builder: (context, setState) {
+              return PointerInterceptor(
+                  child: AlertDialog(
+                      title: Text('Editor settings'),
+                      content: SingleChildScrollView(
+                        child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: <Widget>[
+                              insertChangeTitle(),
+                              Divider(),
+                              insertChapterDropdown(),
+                              Divider(),
+                              insertNewChapter(),
+                              Divider(),
+                              insertCancel()
+                            //  insertImageButton(),
+                            ]),
+                      )));
+            });
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     //%print('(D1)');
     FFAppState().currentChapter = widget.chapter;
+    titleController.text = widget.title!;
     //currentVisibleChapter = widget.chapter;
     return Title(
         title: 'chapterEdit',
@@ -629,7 +484,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             onTap: () =>
                 FocusScope.of(context).requestFocus(_model.unfocusNode),
             child: Scaffold(
-              //  key: scaffoldKey,
+                //  key: scaffoldKey,
+                floatingActionButton: FloatingActionButton(
+                  onPressed: () {
+                    controller.toggleCodeView();
+                  },
+                  child: Text(r'<\>',
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                ),
                 backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
                 appBar: AppBar(
                   leading: BackButton(color: Colors.white),
@@ -643,6 +506,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         ),
                   ),
                   actions: <Widget>[
+                    IconButton(
+                        icon: Icon(Icons.refresh, color: Colors.amber),
+                        onPressed: () {
+                          if (kIsWeb) {
+                            controller.reloadWeb();
+                          } else {
+                            controller.editorController!.reload();
+                          }
+                        }),
                     FlutterFlowIconButton(
                       key: intro!.keys[0],
                       tooltipMessage: 'Click to see list of chapters',
@@ -701,89 +573,60 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       },
                       child: kIconInfoStartWhite,
                     ),
-
                   ],
                   centerTitle: false,
                   elevation: 2.0,
                 ),
-                body: SafeArea(
-                    child: SingleChildScrollView(
-                        child: Column(children: <Widget>[
-                  Container(
-                      width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: MediaQuery.sizeOf(context).height * 1.0,
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
-                      ),
-                      child: GestureDetector(
-                        onTap: () {
-                          if (!kIsWeb) {
-                            controller.clearFocus();
-                          }
-                        },
-                        child: SingleChildScrollView(
-                          child: Column(
-                            key: intro!.keys[2],
+                body:
+                    /*GestureDetector(
+                  onTap: () {
+                    if (!kIsWeb) {
+                      controller.clearFocus();
+                    }
+                  },
+                  child: */
+                    SingleChildScrollView(
+                        child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              HtmlEditor(
-                                controller: controller,
-                                htmlEditorOptions: HtmlEditorOptions(
-                                  //hint: 'Your text here...',
-                                  shouldEnsureVisible: true,
-                                  initialText: widget.body,
-                                  autoAdjustHeight: false,
-                                ),
-                                htmlToolbarOptions: HtmlToolbarOptions(
-                                  toolbarPosition: ToolbarPosition.aboveEditor,
-                                  //by default
-                                  toolbarType: ToolbarType.nativeScrollable,
-                                  //by default
-                                ),
-                                // otherOptions: OtherOptions(height: 550),
-                                callbacks: Callbacks(
-                                  onBeforeCommand: (String? currentHtml) {
-                                    //%print('html before change is $currentHtml');
-                                  },
-                                  onChangeContent: (String? changed) {
-                                    //%print('content changed to $changed');
-                                  },
-                                  onImageUploadError: (FileUpload? file,
-                                      String? base64Str, UploadError error) {
-                                    //%print(describeEnum(error));
-                                    //%print(base64Str ?? '');
-                                    if (file != null) {
-                                      //%print(file.name);
-                                      //%print(file.size);
-                                      //%print(file.type);
-                                    }
-                                  },
-                                  onNavigationRequestMobile: (String url) {
-                                    //%print(url);
-                                    return NavigationActionPolicy.ALLOW;
-                                  },
-                                ),
-                              ),
-                              SizedBox(height: 16),
-                              Padding(
-                                padding: const EdgeInsets.all(20.0),
-                                child: Wrap(
-                                  // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                                  children: [
-
-                                   Text('XXX')
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
+                      HtmlEditor(
+                        controller: controller,
+                        htmlEditorOptions: HtmlEditorOptions(
+                          //hint: 'Your text here...',
+                          shouldEnsureVisible: true,
+                          initialText: widget.body,
+                          autoAdjustHeight: true,
                         ),
-                      ))
-                ])
-                    )
-                )
-            )
-        )
-    );
+                        htmlToolbarOptions: HtmlToolbarOptions(
+                          toolbarPosition: ToolbarPosition.aboveEditor,
+                          //by default
+                          toolbarType: ToolbarType.nativeScrollable,
+                          //by default
+                        ),
+                        // otherOptions: OtherOptions(height: 550),
+                        callbacks: Callbacks(
+                          onBeforeCommand: (String? currentHtml) {
+                            //%print('html before change is $currentHtml');
+                          },
+                          onChangeContent: (String? changed) {
+                            //%print('content changed to $changed');
+                          },
+                          onImageUploadError: (FileUpload? file,
+                              String? base64Str, UploadError error) {
+                            //%print(describeEnum(error));
+                            //%print(base64Str ?? '');
+                            if (file != null) {
+                              //%print(file.name);
+                              //%print(file.size);
+                              //%print(file.type);
+                            }
+                          },
+                          onNavigationRequestMobile: (String url) {
+                            //%print(url);
+                            return NavigationActionPolicy.ALLOW;
+                          },
+                        ),
+                      ),
+                    ])))));
   }
 }

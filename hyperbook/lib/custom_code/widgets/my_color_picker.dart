@@ -73,8 +73,8 @@ class _MyColorPickerState extends State<MyColorPicker> {
 
   @override
   Widget build(BuildContext context) {
-    //%print(
-      //  '(D59)}${widget.index}*${widget.usersColorsInts}~${FFAppState().chosenColors}');
+    print(
+       '(D59)}${widget.index}*${widget.usersColorsInts}~${FFAppState().chosenColors}');
     if (FFAppState().chosenColors.isEmpty) {
       for (int i = 0; i < widget.usersColorsInts!.length; i++) {
         FFAppState().chosenColors.add(Color(widget.usersColorsInts![i]));
@@ -108,7 +108,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
           setState(() {
             this.color = color;
             FFAppState().chosenColors[widget.index!] = color;
-            //%print('(D45)${FFAppState().chosenColors.length}');
+            print('(D45)${FFAppState().chosenColors.length}');
           })
         },
         //   showLabel: false,

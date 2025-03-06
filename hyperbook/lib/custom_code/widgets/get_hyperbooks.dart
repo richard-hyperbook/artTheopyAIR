@@ -67,9 +67,9 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
     //      ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
     );
     if(connectedUsers.length > 0){
-      cachedHyperbookList.add(VisibleHyperbook(hyperbook, connectedUsers.first, connectedUsers));
+      cachedHyperbookList.add(CachedHyperbook(hyperbook, connectedUsers.first, connectedUsers));
     } else {
-      cachedHyperbookList.add(VisibleHyperbook(hyperbook, null, []));
+      cachedHyperbookList.add(CachedHyperbook(hyperbook, null, []));
     }
 
   }

@@ -122,7 +122,7 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
       //%print('(N71)${0}');
       icon = kIconChooseChapterState;
     }
-    //%print('(N70)${icon}¤${widget.buttonIcon}!${widget.customIconString}');
+    print('(N70)${icon}¤${widget.buttonIcon}!${widget.customIconString}');
     return Tooltip(
         message: widget.tooltipMessage,
         child: FlutterFlowIconButton(
@@ -134,8 +134,8 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
             //color: Colors.amber, //FFAppState().chosenColors[widget.newState!],
             icon: icon,
             onPressed: () async {
-              //%print(
-              //    '(D230-2)${widget.chapter}£${widget.hyperbook}^${widget.readReference}@${widget.user}?${widget.newState}');
+              print(
+                 '(D230-2)${widget.chapter}£${widget.hyperbook}^${widget.readReference}@${widget.user}?${widget.newState}');
               changeChapterState(
                 context,
                 widget.chapter,

@@ -353,14 +353,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
+                                      print('(N230-1)${currentReadReferences.length}');
                                       GoRouter.of(context).prepareAuthEvent();
-
+                                      print('(N230-2)${currentReadReferences.length}');
                                       BaseAuthUser? user =
                                           await authManager.signInWithEmail(
                                         context,
                                         _model.emailAddressController.text,
                                         _model.passwordController.text,
                                       );
+                                      print('(N230-3)${currentReadReferences.length}');
                                       //%print('(N50)${user.toString()}');
                                       if (user == null) {
                                         user =
@@ -368,7 +370,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           context,'a@a.com', 'aaaaaaa'
                                         );
                                       }
-
+                                      print('(N230-4)${currentReadReferences.length}');
                                       await actions.setupUserOnLogin(
                                         context,
                                         (currentUserDocument?.chapterColorsInts
@@ -376,13 +378,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                 <int>[])
                                             .toList(),
                                       );
+                                      print('(N230-5)${currentReadReferences.length}');
                                       hyperbookCacheValid = false;
                                       coonectedUsersCacheValid = false;
-                                      await loadCachedHyperbookLists(currentUserReference!, fromCache: false);
+                                      await loadCachedHyperbookLists(currentUserReference!/*, fromCache: false*/);
+                                      print('(N230-6)${currentReadReferences.length}');
                                       await setCurrentReadReferences();
-                                      //%print('(N230)${currentReadReferences}');
+                                      print('(N230-7)${currentReadReferences.length}');
                                       context.goNamedAuth(
                                           'hyperbook_display', /*true*/ context.mounted);
+                                      print('(N230-8)${currentReadReferences.length}');
                                     },
                                     text: 'Login',
                                     options: FFButtonOptions(

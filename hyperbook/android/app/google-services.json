@@ -79,6 +79,42 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:759857387012:android:edfb2b951ae3e0dcbcc751",
+        "android_client_info": {
+          "package_name": "uk.org.hyperbook.notification1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "759857387012-faprh768io18umopd3g7kl5h0g4mrish.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDO52RsQjEJeXSX8se2DU6oPNPKEXp0-yw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "759857387012-faprh768io18umopd3g7kl5h0g4mrish.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "uk.org.lifegroup.hyperbook"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:759857387012:android:fba77cca7e73d145bcc751",
         "android_client_info": {
           "package_name": "uk.org.lifegroup.hyperbook"

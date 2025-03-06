@@ -74,7 +74,7 @@ class AppStateNotifier extends ChangeNotifier {
 }
 
 GoRouter createRouter(AppStateNotifier appStateNotifier) {
-  //%print('(N40)');
+ // print('(N40)${}');
   return (GoRouter(
   initialLocation: '/',
   debugLogDiagnostics: true,
@@ -206,6 +206,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 ParamType.DocumentReference,
                 false,
                 ['users']) as DocumentReference<Object?>?,
+            nonMemberRole: params.getParam(
+                'nonMemberRole', ParamType.String) as String,
           ),
         ),
         FFRoute(

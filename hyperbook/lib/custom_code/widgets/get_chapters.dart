@@ -51,7 +51,7 @@ class GetChapters extends StatefulWidget {
 Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
     DocumentReference? hyperbook, DocumentReference? user) async {
   currentHyperbook = await HyperbooksRecord.getDocumentOnce(hyperbook!);
-  setVisibleHyperbookAndChapterList(hyperbook);
+  setCachedHyperbookAndChapterList(hyperbook);
 
   chapterList.clear();
   //%print('(D210-1)$hyperbook%${FFAppState().introductionHyperbook}');

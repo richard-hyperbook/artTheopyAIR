@@ -15,7 +15,7 @@ extension HyperbooksExtra on HyperbooksRecord {
       'requiresReaderApproval': requiresReaderApproval,
       'requiresCollaboratorApproval': requiresWriterApproval,
       'collabratorPriviledges': collabratorPriviledges,
-      'visibility': visibility,
+      'nonMemberRole': nonMemberRole,
     };
   }
 }

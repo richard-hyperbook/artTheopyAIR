@@ -29,6 +29,7 @@ class HyperbookEditWidget extends StatefulWidget {
     this.hyperbookTypeNumber,
     this.startChapter,
     this.moderator,
+    this.nonMemberRole,
   });
 
   final DocumentReference? hyperbook;
@@ -37,6 +38,7 @@ class HyperbookEditWidget extends StatefulWidget {
   final int? hyperbookTypeNumber;
   final DocumentReference? startChapter;
   final DocumentReference? moderator;
+  final String? nonMemberRole;
 
   @override
   _HyperbookEditWidgetState createState() => _HyperbookEditWidgetState();
@@ -87,6 +89,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         TextEditingController(text: widget.hyperbookTitle);
     _model.blurbController ??=
         TextEditingController(text: widget.hyperbookBlurb);
+    chosenRoleForNonMembers = widget.nonMemberRole!;
     _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
     FFAppState().chosenHyperbookType =
         getHyperbookType(widget.hyperbookTypeNumber!);
@@ -159,7 +162,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             ])));
   }
 
-  Future<void> handleInvitation() async {
+  Future<void> handleAddUserToThisHyperbook() async {
     bool confirmDialogResponse = await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
@@ -278,7 +281,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           requesting: '',
           status: chosenRole,
         ));
-        await createReadReferences(widget.hyperbook!, chosenRole);
+        await createReadReferences(widget.hyperbook!);
         toast(
             context,
             'User ${userList[0].displayName} given role ${chosenRole}',
@@ -295,7 +298,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-  String chosenRole = '';
+  String chosenRole = kRoleNone;
   Widget insertRoleGrantDialog() {
     // chosenRole = currentRole;
     //%print('(N4400)${chosenRole}');
@@ -324,12 +327,40 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
+  String chosenRoleForNonMembers = kRoleNone;
+  Widget insertRoleGrantDialogForNonMembers() {
+    // chosenRole = currentRole;
+    print('(N4400)${chosenRoleForNonMembers}&&&&${kRoleList}');
+    return DropdownButton<String>(
+      key: ValueKey(widget),
+      value: chosenRoleForNonMembers,
+      hint: const Text('Please select hyperbook role'),
+      items: kRoleList.map<DropdownMenuItem<String>>((String item) {
+        return DropdownMenuItem<String>(
+          value: item,
+          child: Text(
+            item,
+          ),
+        );
+      }).toList(),
+      elevation: 2,
+      onChanged: (String? value) {
+        setState(() {
+          chosenRoleForNonMembers = value!;
+        });
+      },
+      isExpanded: true,
+      focusColor: Colors.transparent,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    //%print('(N200)${widget.hyperbookTypeNumber}');
-    setVisibleHyperbookAndChapterList(widget.hyperbook!);
-    setVisibleConnectedUsersList(widget.hyperbook!);
+    chosenRoleForNonMembers = widget.nonMemberRole!;
+    print('(N200)${chosenRoleForNonMembers}');
+    setCachedHyperbookAndChapterList(widget.hyperbook!);
+    setCachedConnectedUsersList(widget.hyperbook!);
     //%print('(N3200)${currentCachedConnectedUsers.length}');
 
     return Title(
@@ -369,147 +400,173 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(children: <Widget>[
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                      20.0, 16.0, 20.0, 0.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Expanded(
-                        child: TextFormField(
-                          key: intro!.keys[0],
-                          controller: _model.titleController,
-                          decoration: InputDecoration(
-                            labelText: 'Title',
-                            labelStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
-                                ),
-                            hintText: 'Enter hyperbook title...',
-                            hintStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
-                                ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0xFFDBE2E7),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            filled: true,
-                            fillColor: FlutterFlowTheme.of(context).white,
-                            contentPadding:
-                                const EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 24.0, 0.0, 24.0),
-                          ),
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Rubik',
-                                    color: const Color(0xFF2B343A),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            20.0, 16.0, 20.0, 0.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Expanded(
+                              child: TextFormField(
+                                key: intro!.keys[0],
+                                controller: _model.titleController,
+                                decoration: InputDecoration(
+                                  labelText: 'Title',
+                                  labelStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        fontFamily: 'Rubik',
+                                        color: const Color(0xFF95A1AC),
+                                      ),
+                                  hintText: 'Enter hyperbook title...',
+                                  hintStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        fontFamily: 'Rubik',
+                                        color: const Color(0xFF95A1AC),
+                                      ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFFDBE2E7),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
                                   ),
-                          validator: _model.titleControllerValidator
-                              .asValidator(context),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  filled: true,
+                                  fillColor: FlutterFlowTheme.of(context).white,
+                                  contentPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 24.0, 0.0, 24.0),
+                                ),
+                                style:
+                                    FlutterFlowTheme.of(context).bodyMedium.override(
+                                          fontFamily: 'Rubik',
+                                          color: const Color(0xFF2B343A),
+                                        ),
+                                validator: _model.titleControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
+
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        20.0, 16.0, 20.0, 0.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Expanded(
+                          child: TextFormField(
+                            key: intro!.keys[1],
+                            controller: _model.blurbController,
+                            decoration: InputDecoration(
+                              labelText: 'Blurb',
+                              labelStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Rubik',
+                                    color: const Color(0xFF95A1AC),
+                                  ),
+                              hintText: 'Enter hyperbook blurb...',
+                              hintStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Rubik',
+                                    color: const Color(0xFF95A1AC),
+                                  ),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFDBE2E7),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              filled: true,
+                              fillColor: FlutterFlowTheme.of(context).white,
+                              contentPadding:
+                                  const EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 24.0, 0.0, 24.0),
+                            ),
+                            style:
+                                FlutterFlowTheme.of(context).bodyMedium.override(
+                                      fontFamily: 'Rubik',
+                                      color: const Color(0xFF2B343A),
+                                    ),
+                            validator: _model.blurbControllerValidator
+                                .asValidator(context),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                      20.0, 16.0, 20.0, 0.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Expanded(
-                        child: TextFormField(
-                          key: intro!.keys[1],
-                          controller: _model.blurbController,
-                          decoration: InputDecoration(
-                            labelText: 'Blurb',
-                            labelStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
-                                ),
-                            hintText: 'Enter hyperbook blurb...',
-                            hintStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
-                                ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0xFFDBE2E7),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            errorBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            focusedErrorBorder: OutlineInputBorder(
-                              borderSide: const BorderSide(
-                                color: Color(0x00000000),
-                                width: 2.0,
-                              ),
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            filled: true,
-                            fillColor: FlutterFlowTheme.of(context).white,
-                            contentPadding:
-                                const EdgeInsetsDirectional.fromSTEB(
-                                    16.0, 24.0, 0.0, 24.0),
-                          ),
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Rubik',
-                                    color: const Color(0xFF2B343A),
-                                  ),
-                          validator: _model.blurbControllerValidator
-                              .asValidator(context),
-                        ),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text('Role of all non-members:'),
                       ),
-                    ],
-                  ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: insertRoleGrantDialogForNonMembers(),
+                      ),
+                    ),
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(
@@ -563,6 +620,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                               blurb: _model.blurbController.text,
                               moderator: currentUserReference,
                               type: _model.choiceHyperbookTypeNumber,
+                              nonMemberRole: chosenRoleForNonMembers,
                             ));
                             /*  await FFAppState()
                                 .currentHyperbook!
@@ -572,7 +630,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   moderator: currentUserReference,
                                   type: _model.choiceHyperbookTypeNumber,
                                 )); */
-                            setVisibleHyperbookAndChapterList(
+                            setCachedHyperbookAndChapterList(
                                 currentCachedHyperbook!.hyperbook!.reference);
                             invalidateHyperbookCache();
                             toast(
@@ -653,9 +711,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           key: intro!.keys[6],
                           onPressed: () async {
                             //%print('(N2000)');
-                            handleInvitation();
+                            handleAddUserToThisHyperbook();
                           },
-                          text: 'Invite user',
+                          text: 'Add user to hyperbook',
                           options: FFButtonOptions(
                             width: 170.0,
                             height: 50.0,
@@ -787,9 +845,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           .reference
                                                                           .update(
                                                                               connectedUsersCreateData);
-                                                                      await setVisibleHyperbookAndChapterList(
+                                                                      await setCachedHyperbookAndChapterList(
                                                                           widget
                                                                               .hyperbook!);
+                                                                      /*
                                                                       await updateReadReferencesFromRole(
                                                                         user: listViewConnectedUsersRecord
                                                                             .user!,
@@ -798,7 +857,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                         role:
                                                                             requesting,
                                                                       );
-
+*/
                                                                       toast(
                                                                           context,
                                                                           'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',

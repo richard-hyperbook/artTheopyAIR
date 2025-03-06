@@ -69,6 +69,7 @@ class AuthUserStreamWidget extends StatelessWidget {
 List<ReadReferencesRecord> currentReadReferences =[];
 
 Future<void> setCurrentReadReferences() async {
+  currentReadReferences.clear();
   currentReadReferences = await queryReadReferencesRecordOnce(
     parent: currentUserDocument!.reference,
     queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord

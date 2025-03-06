@@ -41,13 +41,13 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCR5_zkGNYVi_G5PR0g-KaCaBdBkg2Ck7c',
-    appId: '1:759857387012:web:f06eb36c780eac18bcc751',
+    apiKey: 'AIzaSyBHSsPNYbKq5wyERTBZsBxee7eoe060KPI',
+    appId: '1:759857387012:web:c79d158115dc2eb1bcc751',
     messagingSenderId: '759857387012',
     projectId: 'hyperbook-52ff7',
     authDomain: 'hyperbook-52ff7.firebaseapp.com',
     storageBucket: 'hyperbook-52ff7.appspot.com',
-    measurementId: 'G-T67R96MPW6',
+    measurementId: 'G-YPS4F61FPY',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
@@ -89,4 +89,5 @@ class DefaultFirebaseOptions {
     storageBucket: 'hyperbook-52ff7.appspot.com',
     measurementId: 'G-YPS4F61FPY',
   );
+
 }

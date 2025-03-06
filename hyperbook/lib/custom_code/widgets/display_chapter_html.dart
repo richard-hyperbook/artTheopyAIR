@@ -65,19 +65,19 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //  hyperbook: widget.hyperbook!,
         //  user: widget.user!),
         //   Expanded(child:
-        child: HtmlContentViewer(htmlContent:  widget.body!),
+        child:// HtmlContentViewer(htmlContent:  widget.body!),
 
-      /*  HtmlWidget(
+        HtmlWidget(
       widget.body!,
       onTapUrl: (String value) async {
       //  chapterList = List.from(FFAppState().hyperbookChapterList);
         //readReferenceList = List.from(FFAppState().userReadReferenceList);
         //%print(
-            '(D44-0)$value');
+        //    '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
         var doc = _firestore.doc(correctedValue);
         //%print(
-            '(D44-1)$correctedValue*************${doc}');
+         //   '(D44-1)$correctedValue*************${doc}');
         int chapterIndex = -1;
         if ((chapterList != null) && (chapterList.isNotEmpty)) {
           for (int i = 0; i < chapterList.length; i++) {
@@ -105,7 +105,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
       },
       factoryBuilder: () => MyWidgetFactory(),
     )
-            */
+
 
         // )
         // ])

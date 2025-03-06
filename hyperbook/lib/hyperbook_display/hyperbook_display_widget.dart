@@ -85,7 +85,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-    //%print('(N702)${0}');
+    print('(N702)${cachedHyperbookList}');
     context.watch<FFAppState>();
     // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
@@ -391,6 +391,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     createdTime: DateTime.now(),
                                     modifiedTime: DateTime.now(),
                                   ));
+
                                   createConnectedUsersRecord(
                                     role: kRoleAuthor,
                                     hyperbook:
@@ -399,7 +400,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     displayName: currentUserDisplayName,
                                     requesting: '',
                                   );
-                                  /*
+
                                   _model.createdIntroductionChapter =
                                       ChaptersRecord.getDocumentFromData(
                                           createChaptersRecordData(
@@ -412,12 +413,14 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             //   awaitingApproval: false,
                                             //   isStartChapter: true,
                                           ),
-                                          chaptersRecordReference); */
+                                          chaptersRecordReference);
                                   await _model.createdHyperbook!.reference
                                       .update(createHyperbooksRecordData(
                                     startChapter: chaptersRecordReference,
                                   ));
 
+                                  print(
+                                      '(N4001)${_model.createdIntroductionChapter}&&&${_model.createdHyperbook}');
                                   createReadReference(
                                     hyperbooksRecordReference,
                                     //   _model.createdIntroductionChapter!);
@@ -432,6 +435,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 }
 
                                 setState(() {});
+                                if ((_model.createdHyperbook!.nonMemberRole ==
+                                        null) ||
+                                    (_model.createdHyperbook!.nonMemberRole ==
+                                        '')) {
+                                  _model.createdHyperbook!.nonMemberRole =
+                                      kRoleNone;
+                                }
+                                print(
+                                    '(N5000)${_model.createdHyperbook!.nonMemberRole}');
                                 context.pushNamed(
                                   'hyperbook_edit',
                                   queryParameters: <String, String?>{
@@ -456,8 +468,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                           .requiresReaderApproval,
                                       ParamType.String,
                                     ),
-                                    'visibility': serializeParam(
-                                      _model.createdHyperbook!.visibility,
+                                    'nonMemberRole': serializeParam(
+                                      _model.createdHyperbook!.nonMemberRole,
                                       ParamType.String,
                                     ),
                                     'startChapter': serializeParam(
@@ -586,20 +598,20 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     currentUserReference);
                             List<ConnectedUsersRecord> connectedUserList = [];
                             bool iHaveRequests = false;
-                            //%print(
-                               // '(N3100)${cachedHyperbookList.length}%%%%%%${cachedHyperbookList}?????${listViewHyperbooksRecord.reference}');
+                            print(
+                                '(N3100)${iAmModerator}====${cachedHyperbookList.length}%%%%%%${cachedHyperbookList}?????${listViewHyperbooksRecord.reference}');
                             if (iAmModerator) {
-                              for (VisibleHyperbook v in cachedHyperbookList) {
+                              for (CachedHyperbook v in cachedHyperbookList) {
                                 if (v.hyperbook!.reference ==
                                     listViewHyperbooksRecord.reference) {
-                                  //%print('(N3110)${v.hyperbook!.title}');
-                                  //   connectedUserList = v.connectedUserList!;
-                                  //%print(
-                                 //     '(N3120)${v.connectedUserList!.length}////${v.connectedUserList}');
+                                  print('(N3110)${v.hyperbook!.title}');
+                                  connectedUserList = v.connectedUserList!;
+                                  print(
+                                      '(N3120)${v.connectedUserList!.length}////${v.connectedUserList}');
                                   for (ConnectedUsersRecord c
                                       in v.connectedUserList!) {
                                     //%print(
-                                     //   '(N3130)${c.status}%%%${c.requesting}¤¤¤¤${c}');
+                                    //   '(N3130)${c.status}%%%${c.requesting}¤¤¤¤${c}');
                                     if (c.requesting != '') {
                                       iHaveRequests = true;
                                       break;
@@ -765,10 +777,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 ParamType
                                                                     .String,
                                                               ),
-                                                              'visibility':
+                                                              'nonMemberRole':
                                                                   serializeParam(
                                                                 listViewHyperbooksRecord
-                                                                    .visibility,
+                                                                    .nonMemberRole,
                                                                 ParamType
                                                                     .String,
                                                               ),
@@ -1010,6 +1022,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                   moderator:
                                                                       listViewHyperbooksRecord
                                                                           .moderator,
+                                                                  nonMemberRole:
+                                                                      listViewHyperbooksRecord
+                                                                          .nonMemberRole,
                                                                 ),
                                                               ));
                                                         },
@@ -1017,7 +1032,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     : Container(),
                                                 canUserRequestHyperbook(
                                                         currentUserReference,
-                                                        currentReadReferences,
                                                         listViewHyperbooksRecord)
                                                     ? FlutterFlowIconButton(
                                                         key: infoCount == 1

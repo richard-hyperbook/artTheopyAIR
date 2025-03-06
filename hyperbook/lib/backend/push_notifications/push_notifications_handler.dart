@@ -138,7 +138,7 @@ final Map<String, Future<ParameterData> Function(Map<String, dynamic> p1)> param
               getParameter<String>(data as Map<String, String>, 'requresReaderApproval'),
           'requiresWriterApproval':
               getParameter<String>(data as Map<String, String>, 'requiresWriterApproval'),
-          'visibility': getParameter<String>(data as Map<String, String>, 'visibility'),
+          'nonMemberRole': getParameter<String>(data as Map<String, String>, 'nonMemberRole'),
           'startChapter': getParameter<DocumentReference>(data, 'startChapter'),
           'collaboratorPriviledges':
               getParameter<String>(data as Map<String, String>, 'collaboratorPriviledges'),

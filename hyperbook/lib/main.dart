@@ -21,10 +21,30 @@ import 'package:scroll_to_hide/scroll_to_hide.dart';
 import 'package:flutter/rendering.dart';
 import 'app_state.dart';
 
+import 'package:firebase_storage/firebase_storage.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
   await initFirebase();
+
+  if (true) { // Only for debug mode.
+    try {
+      final emulatorHost = false // defaultTargetPlatform == TargetPlatform.android
+          ? "10.0.2.2"
+          : "localhost";
+      FirebaseStorage.instance.useStorageEmulator(emulatorHost, 9199);
+      FirebaseFirestore.instance.useFirestoreEmulator(emulatorHost, 8080);
+      FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
+      FirebaseFunctions.instance.useFunctionsEmulator(emulatorHost, 9099);
+    } catch (e) {
+      // ignore: avoid_print
+      print('(N4000)$e');
+    }
+  }
+
 
   await FlutterFlowTheme.initialize();
 

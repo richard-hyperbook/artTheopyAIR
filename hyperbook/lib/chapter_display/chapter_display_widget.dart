@@ -83,7 +83,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    setVisibleHyperbookAndChapterList(widget.hyperbook!);
+    setCachedHyperbookAndChapterList(widget.hyperbook!);
     return Title(
         title: 'chapter_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -270,7 +270,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     0.0, -0.05),
                                             child: canUserWriteChapter(
                                               user: currentUserReference,
-                                              visibleHyperbook:
+                                              cachedHyperbook:
                                                   currentCachedHyperbook,
                                               chapter: listViewChaptersRecord
                                                   .reference,
@@ -357,7 +357,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           ),
                                           canUserReadChapter(
                                             user: currentUserReference,
-                                            visibleHyperbook:
+                                            cachedHyperbook:
                                                 currentCachedHyperbook,
                                             chapter: listViewChaptersRecord
                                                 .reference,

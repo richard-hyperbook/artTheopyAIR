@@ -54,10 +54,13 @@ class HyperbooksRecord extends FirestoreRecord {
   String get collabratorPriviledges => _collabratorPriviledges ?? '';
   bool hasCollabratorPriviledges() => _collabratorPriviledges != null;
 
-  // "visibility" field.
-  String? _visibility;
-  String get visibility => _visibility ?? '';
-  bool hasVisibility() => _visibility != null;
+  // "nonMemberRole" field.
+  String? _nonMemberRole;
+  String get nonMemberRole => _nonMemberRole ?? '';
+  bool hasNonMemberRole() => _nonMemberRole != null;
+  void set nonMemberRole(String newNonMemberRole){
+    _nonMemberRole = newNonMemberRole;
+  }
 
   // "requiresWriterApproval" field.
   String? _requiresWriterApproval;
@@ -73,7 +76,7 @@ class HyperbooksRecord extends FirestoreRecord {
     _requiresReaderApproval = snapshotData['requiresReaderApproval'] as String?;
     _startChapter = snapshotData['startChapter'] as DocumentReference?;
     _collabratorPriviledges = snapshotData['collabratorPriviledges'] as String?;
-    _visibility = snapshotData['visibility'] as String?;
+    _nonMemberRole = snapshotData['nonMemberRole'] as String?;
     _requiresWriterApproval = snapshotData['requiresWriterApproval'] as String?;
   }
 
@@ -119,7 +122,7 @@ Map<String, dynamic> createHyperbooksRecordData({
   String? requiresReaderApproval,
   DocumentReference? startChapter,
   String? collabratorPriviledges,
-  String? visibility,
+  String? nonMemberRole,
   String? requiresWriterApproval,
 }) {
   final Map<String, dynamic> firestoreData = mapToFirestore(
@@ -131,7 +134,7 @@ Map<String, dynamic> createHyperbooksRecordData({
       'requiresReaderApproval': requiresReaderApproval,
       'startChapter': startChapter,
       'collabratorPriviledges': collabratorPriviledges,
-      'visibility': visibility,
+      'nonMemberRole': nonMemberRole,
       'requiresWriterApproval': requiresWriterApproval,
     }.withoutNulls,
   );
@@ -153,7 +156,7 @@ class HyperbooksRecordDocumentEquality implements Equality<HyperbooksRecord> {
         e1?.requiresReaderApproval == e2?.requiresReaderApproval &&
         e1?.startChapter == e2?.startChapter &&
         e1?.collabratorPriviledges == e2?.collabratorPriviledges &&
-        e1?.visibility == e2?.visibility &&
+        e1?.nonMemberRole == e2?.nonMemberRole &&
         e1?.requiresWriterApproval == e2?.requiresWriterApproval;
   }
 
@@ -167,7 +170,7 @@ class HyperbooksRecordDocumentEquality implements Equality<HyperbooksRecord> {
         e?.requiresReaderApproval,
         e?.startChapter,
         e?.collabratorPriviledges,
-        e?.visibility,
+        e?.nonMemberRole,
         e?.requiresWriterApproval
       ]);
 
