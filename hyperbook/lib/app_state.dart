@@ -9,8 +9,9 @@ import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import '../../flutter_flow/random_data_util.dart' as random_data;
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'flutter_flow/flutter_flow_theme.dart';
+import 'dart:math';
 
-final int versionNumber = 75;
+final int versionNumber = 76;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -347,34 +348,10 @@ HYPERBOOK VISIBILITY: Open, Only to Readers, Writers and Editors, Only to Modera
 
 */
 
-bool isHyperbookVisible(DocumentReference? user, HyperbooksRecord? hyperbook) {
-  //+//%print('(N401)${user}');
-  if (user == null) return false;
-  if (hyperbook == null) return false;
-  HyperbookType hyperbookType = getHyperbookType(hyperbook.type);
-  //%print('(N700)${hyperbook.type}%${hyperbookType.name}');
-  if (hyperbookType.hyperbookVisibleToAll) return true;
-  if (hyperbook.moderator == user) return true;
-  bool found = false;
-  for (var readReference in readReferenceList) {
-    if (hyperbook.reference == readReference.hyperbook) {
-      if (hyperbookType.hyperbookVisibleToReaders) {
-        if (user == readReference.canRead) {
-          found = true;
-          break;
-        }
-        if (hyperbookType.hyperbookVisibleToWriters) {
-          if ((user == readReference.canWrite) ||
-              ((user == readReference.canComment))) {
-            found = true;
-            break;
-          }
-        }
-      }
-    }
-  }
-  return found;
-}
+const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
+Random _rnd = Random();
+String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
+    length, (_) => _chars.codeUnitAt(_rnd.nextInt(_chars.length))));
 
 bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
   //+//%print('(N403)${user}');
@@ -383,30 +360,83 @@ bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
 
 bool canUserReadHyperbook(
     DocumentReference? user, HyperbooksRecord? hyperbook) {
-  //%print('(N404A)${hyperbook}');
-  HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  print('(N4800)${user}&&&${hyperbook!.title}');
+  if(!canUserSeeHyperbook(user, hyperbook)){
+    return false;
+  }
+  bool foundConnectedUser = false;
+  String? role = hyperbook!.nonMemberRole;
+  print('(N4801A)${role}');
+  for (CachedHyperbook v in cachedHyperbookList) {
+    print('(N4801B)${v.hyperbook!.title}~~~~${cachedHyperbookList.length}');
+    if (v.hyperbook!.reference == hyperbook!.reference) {
+      print('(N4801C)${v.connectedUserList.length}');
+      for(ConnectedUsersRecord c in v.connectedUserList) {
+        print('(N4801D)${v.hyperbook!.reference}&&&${c}????${c.displayName}ÄÄÄÄ${c.user}');
+        if (c.user == user) {
+          print('(N4801E)${c.status}');
+          foundConnectedUser = true;
+          role = c.status;
+          break;
+        }
+      }
+    }
+  }
+  print('(N4802)${role}');
+  if ((role == null) || (role == '') || (role == kRoleNone)) {
+    print('(N4803)${role}');
+    return false;
+  } else {
+    if (
+        (role == kRoleReader) ||
+        (role == kRoleContributor) ||
+        (role == kRoleReviewer) ||
+        (role == kRoleEditor)) {
+      print('(N804)${role}');
+      return true;
+    } else {
+      print('(N4805)${role}');
+      return false;
+    }
+  }
+}
+
+bool canUserSeeHyperbook(
+    DocumentReference? user, HyperbooksRecord? hyperbook) {
+  print('(N404A)${hyperbook!.title}####${user}&&&&${hyperbook!.nonMemberRole}');
+ // HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
   if (user == null) return false;
-  if (hyperbookType.hyperbookVisibleToAllPlusLoggedOut) return true;
+ // if (hyperbookType.hyperbookVisibleToAllPlusLoggedOut) return true;
   if (hyperbook == null) return false;
   if (hyperbook.moderator == user) return true;
   bool foundConnectedUser = false;
   String? role = hyperbook.nonMemberRole;
+  print('(N404P)${role}');
+
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference == hyperbook.reference) {
+      if(v.connectedUser!.user == user){
       foundConnectedUser = true;
       role = v.connectedUser!.status;
       break;
+      }
     }
   }
-  if ((role == null) || (role == '')) {
+  print('(N404Q)${role}');
+
+  if ((role == null) || (role == '') || (role == kRoleNone)) {
+    print('(N404R)${role}');
     return false;
   } else {
-    if ((role == kRoleReader) ||
+    if ((role == kRoleObserver) ||
+        (role == kRoleReader) ||
         (role == kRoleContributor) ||
         (role == kRoleReviewer) ||
         (role == kRoleEditor)) {
+      print('(N404S)${role}');
       return true;
     } else {
+      print('(N404T)${role}');
       return false;
     }
   }
@@ -416,7 +446,7 @@ bool canUserRequestHyperbook(
     DocumentReference? user,
 //    List<ReadReferencesRecord>?readreferences,
     HyperbooksRecord? hyperbook) {
-  //%print('(N406)${user}');
+  print('(N406A)${user}');
   if (user == null) return false;
   // if (readreferences == null) return true;
   if (hyperbook == null) return false;
@@ -435,13 +465,17 @@ bool canUserRequestHyperbook(
   */
   bool foundConnectedUser = false;
   String? role = hyperbook.nonMemberRole;
+  print('(N406B)${role}');
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference == hyperbook.reference) {
-      foundConnectedUser = true;
-      role = v.connectedUser!.status;
-      break;
+      if(v.connectedUser!.user == user) {
+        foundConnectedUser = true;
+        role = v.connectedUser!.status;
+        break;
+      }
     }
   }
+  print('(N406C)${role}');
   if ((role == null) || (role == '')) {
     return false;
   } else {

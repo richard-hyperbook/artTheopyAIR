@@ -1,5 +1,5 @@
 name: hyperbook
-description: A new Flutter project.
+description: Network-based e-book app
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.75+75
+version: 1.0.76+76
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -170,6 +170,9 @@ flutter:
     - family: Icomoon
       fonts:
         - asset: assets/fonts/icomoon.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto.ttf
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

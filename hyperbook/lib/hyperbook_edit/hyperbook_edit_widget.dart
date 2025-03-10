@@ -19,6 +19,8 @@ import 'package:hyperbook/custom_code/widgets/toast.dart';
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
+String _chosenRoleForNonMembers = kRoleNone;
+
 
 class HyperbookEditWidget extends StatefulWidget {
   const HyperbookEditWidget({
@@ -49,6 +51,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   String emailAddress = '';
+  TextEditingController roleController = TextEditingController();
 
   Intro? intro;
   _HyperbookEditWidgetState() {
@@ -89,11 +92,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         TextEditingController(text: widget.hyperbookTitle);
     _model.blurbController ??=
         TextEditingController(text: widget.hyperbookBlurb);
-    chosenRoleForNonMembers = widget.nonMemberRole!;
+    _chosenRoleForNonMembers = widget.nonMemberRole!;
+    roleController.text = _chosenRoleForNonMembers;
+    print('(N6020)${_chosenRoleForNonMembers}');
     _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
     FFAppState().chosenHyperbookType =
         getHyperbookType(widget.hyperbookTypeNumber!);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+
   }
 
   @override
@@ -327,13 +333,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-  String chosenRoleForNonMembers = kRoleNone;
-  Widget insertRoleGrantDialogForNonMembers() {
+
+  Widget insertRoleGrantDialogForNonMembersOLD() {
     // chosenRole = currentRole;
-    print('(N4400)${chosenRoleForNonMembers}&&&&${kRoleList}');
+    print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
     return DropdownButton<String>(
       key: ValueKey(widget),
-      value: chosenRoleForNonMembers,
+      value: _chosenRoleForNonMembers,
       hint: const Text('Please select hyperbook role'),
       items: kRoleList.map<DropdownMenuItem<String>>((String item) {
         return DropdownMenuItem<String>(
@@ -346,7 +352,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       elevation: 2,
       onChanged: (String? value) {
         setState(() {
-          chosenRoleForNonMembers = value!;
+          _chosenRoleForNonMembers = value!;
+          print('(N6000)${_chosenRoleForNonMembers}');
         });
       },
       isExpanded: true,
@@ -354,11 +361,46 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
+
+
+  Widget insertRoleGrantDialogForNonMembers() {
+    // chosenRole = currentRole;
+    print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
+    List<DropdownMenuEntry<String>> listOfEntries = [];
+    for (String role in kRoleList) {
+      listOfEntries.add(DropdownMenuEntry(
+        value: role,
+        label: role,
+      ));
+    }
+    return  DropdownMenu<String>(
+          controller: roleController,
+          inputDecorationTheme: InputDecorationTheme(
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              )),
+          //key: GlobalKey(),
+          dropdownMenuEntries: listOfEntries,
+          onSelected: (value) {
+            setState(() {
+              _chosenRoleForNonMembers = value!;
+              print('(N6030)${_chosenRoleForNonMembers}');
+            });
+          },
+        );
+  }
+
+
+
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    chosenRoleForNonMembers = widget.nonMemberRole!;
-    print('(N200)${chosenRoleForNonMembers}');
+    //_chosenRoleForNonMembers = widget.nonMemberRole!;
+    print('(N200)${_chosenRoleForNonMembers}');
     setCachedHyperbookAndChapterList(widget.hyperbook!);
     setCachedConnectedUsersList(widget.hyperbook!);
     //%print('(N3200)${currentCachedConnectedUsers.length}');
@@ -614,13 +656,32 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           key: intro!.keys[4],
                           onPressed: () async {
+
+                            bool foundExisitingHyperbookTitle = false;
+                            for(CachedHyperbook c in cachedHyperbookList){
+                              if(c.hyperbook!.title == _model.titleController.text){
+                                foundExisitingHyperbookTitle = true;
+                                break;
+                              }
+                            }
+                            if(foundExisitingHyperbookTitle){
+                              toast(
+                                  context,
+                                  'Hyperbook exists, please choose alternative title',
+                                  ToastKind
+                                      .warning);
+                              return;
+                            }
+
+
+                            print('(N6010)${_chosenRoleForNonMembers}');
                             await currentCachedHyperbook!.hyperbook!.reference
                                 .update(createHyperbooksRecordData(
                               title: _model.titleController.text,
                               blurb: _model.blurbController.text,
                               moderator: currentUserReference,
                               type: _model.choiceHyperbookTypeNumber,
-                              nonMemberRole: chosenRoleForNonMembers,
+                              nonMemberRole: _chosenRoleForNonMembers,
                             ));
                             /*  await FFAppState()
                                 .currentHyperbook!
@@ -710,7 +771,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           key: intro!.keys[6],
                           onPressed: () async {
-                            //%print('(N2000)');
+                            print('(N6040)${_chosenRoleForNonMembers}');
                             handleAddUserToThisHyperbook();
                           },
                           text: 'Add user to hyperbook',

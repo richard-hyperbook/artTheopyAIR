@@ -20,6 +20,10 @@ import '/custom_code/widgets/permissions.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
 export 'hyperbook_display_model.dart';
+import 'dart:math';
+
+bool _iHaveRequests = false;
+List<DocumentReference?> _hyperbookListRequesting = [];
 
 class HyperbookDisplayWidget extends StatefulWidget {
   const HyperbookDisplayWidget({super.key});
@@ -31,6 +35,7 @@ class HyperbookDisplayWidget extends StatefulWidget {
 class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   late HyperbookDisplayModel _model;
 
+  TextEditingController? enteredHyperbookTitleController;
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
   _HyperbookDisplayWidgetState() {
@@ -68,7 +73,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     //%print('(N703)${0}');
     super.initState();
     _model = createModel(context, () => HyperbookDisplayModel());
-
+    enteredHyperbookTitleController = TextEditingController();
+    enteredHyperbookTitleController.text = '';
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -99,11 +105,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     void showRoleRequestDialog(
         HyperbooksRecord listViewHyperbooksRecord, String currentRole) async {
       chosenRole = currentRole;
-      //%print('(N4100)${chosenRole}');
+      print('(N4100)${chosenRole}');
       await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
-            //%print('(N4101)${chosenRole}');
+            print('(N4101)${chosenRole}');
             return AlertDialog(
                 title: const Text('Request role for this hyperbook'),
                 content: DropdownButton<String>(
@@ -240,7 +246,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     }
 */
     int infoCount = 0;
-
+    _hyperbookListRequesting.clear();
+    _iHaveRequests = false;
     return Title(
         title: 'hyperbook_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -260,6 +267,18 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     ),
               ),
               actions: [
+                _iHaveRequests
+                    ? Container(
+                        width: 300,
+                        child: Row(
+                          children: [
+                            kIconRequestsOutstandingRed,
+                            Text('Requests outstanding',
+                                style: TextStyle(color: Colors.white))
+                          ],
+                        ),
+                      )
+                    : Container(),
                 InkWell(
                   onTap: () async {
                     intro!.start(context);
@@ -320,8 +339,98 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                               alertDialogContext) {
                                             return AlertDialog(
                                               title: const Text(
-                                                  'Create new hyperbook?'),
-                                              content: const Text(' '),
+                                                  'Create new hyperbook'),
+                                              content: TextFormField(
+                                                // key: intro!.keys[0],
+                                                onChanged: (text) {
+                                                  print('(N2020)${text}');
+                                                },
+                                                controller:
+                                                    enteredHyperbookTitleController,
+                                                decoration: InputDecoration(
+                                                  labelText: 'Hyperbook title',
+                                                  labelStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily: 'Rubik',
+                                                            color: const Color(
+                                                                0xFF95A1AC),
+                                                          ),
+                                                  hintText: 'Title',
+                                                  hintStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily: 'Rubik',
+                                                            color: const Color(
+                                                                0xFF95A1AC),
+                                                          ),
+                                                  enabledBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide:
+                                                        const BorderSide(
+                                                      color: Color(0xFFDBE2E7),
+                                                      width: 2.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide:
+                                                        const BorderSide(
+                                                      color: Color(0x00000000),
+                                                      width: 2.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  errorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide:
+                                                        const BorderSide(
+                                                      color: Color(0x00000000),
+                                                      width: 2.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedErrorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide:
+                                                        const BorderSide(
+                                                      color: Color(0x00000000),
+                                                      width: 2.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .white,
+                                                  contentPadding:
+                                                      const EdgeInsetsDirectional
+                                                          .fromSTEB(16.0, 24.0,
+                                                          0.0, 24.0),
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          fontFamily: 'Rubik',
+                                                          color: const Color(
+                                                              0xFF2B343A),
+                                                        ),
+                                              ),
                                               actions: <Widget>[
                                                 TextButton(
                                                   onPressed: () =>
@@ -346,12 +455,33 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                   final DocumentReference<Object?>
                                       hyperbooksRecordReference =
                                       HyperbooksRecord.collection.doc();
+                                  bool foundExisitingHyperbookTitle = false;
+                                  for (CachedHyperbook c
+                                      in cachedHyperbookList) {
+                                    if (c.hyperbook!.title ==
+                                        enteredHyperbookTitleController.text) {
+                                      foundExisitingHyperbookTitle = true;
+                                      break;
+                                    }
+                                  }
+                                  if (foundExisitingHyperbookTitle) {
+                                    toast(
+                                        context,
+                                        'Hyperbook exists, please choose alternative title',
+                                        ToastKind.warning);
+                                    return;
+                                  }
+                                  String newTitle =
+                                      enteredHyperbookTitleController.text;
+                                  if (newTitle == '') {
+                                    newTitle = getRandomString(20);
+                                  }
                                   await hyperbooksRecordReference
                                       .set(createHyperbooksRecordData(
                                     moderator: currentUserReference,
-                                    title: 'Unknown',
+                                    title: newTitle,
                                     blurb: ' ',
-                                    type: 1,
+                                    nonMemberRole: kRoleNone,
                                     // requiresReaderApproval: 'No',
                                     // visibility: 'Yes',
                                     // requiresWriterApproval: 'Yes',
@@ -578,7 +708,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             ////%print(
                             //     '(N231)${currentUserDocument}%%%${currentReadReferences}£££${listViewReadReferencesRecord}');
                             bool iHaveConnectedUser = false;
-                            String? currentRole;
+                            String? currentRole =
+                                listViewHyperbooksRecord.nonMemberRole;
                             if (listViewHyperbooksRecord.moderator ==
                                 currentUserReference) {
                               iHaveConnectedUser = true;
@@ -597,7 +728,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 (listViewHyperbooksRecord.moderator ==
                                     currentUserReference);
                             List<ConnectedUsersRecord> connectedUserList = [];
-                            bool iHaveRequests = false;
+
                             print(
                                 '(N3100)${iAmModerator}====${cachedHyperbookList.length}%%%%%%${cachedHyperbookList}?????${listViewHyperbooksRecord.reference}');
                             if (iAmModerator) {
@@ -613,7 +744,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     //%print(
                                     //   '(N3130)${c.status}%%%${c.requesting}¤¤¤¤${c}');
                                     if (c.requesting != '') {
-                                      iHaveRequests = true;
+                                      _iHaveRequests = true;
+                                      _hyperbookListRequesting
+                                          .add(v.hyperbook!.reference);
                                       break;
                                     }
                                   }
@@ -622,8 +755,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             }
 
                             infoCount++;
-                            if (iHaveConnectedUser) {
-                              return canUserReadHyperbook(currentUserReference,
+                            if (true /*iHaveConnectedUser*/) {
+                              return canUserSeeHyperbook(currentUserReference,
                                       listViewHyperbooksRecord)
                                   ? Material(
                                       color: Colors.transparent,
@@ -983,7 +1116,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         },
                                                       )
                                                     : Container(),
-                                                iHaveRequests
+                                                (_iHaveRequests &&
+                                                        (_hyperbookListRequesting
+                                                            .contains(
+                                                                listViewHyperbooksRecord
+                                                                    .reference)))
                                                     ? FlutterFlowIconButton(
                                                         //  key: infoCount == 1
                                                         //      ? intro!.keys[7]
@@ -1045,6 +1182,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         icon: kIconRequest,
                                                         onPressed: () async {
                                                           //  showReadWriteDialogs(listViewHyperbooksRecord);
+                                                          print(
+                                                              '(N41XX)${currentRole}');
                                                           showRoleRequestDialog(
                                                               listViewHyperbooksRecord,
                                                               currentRole!);
