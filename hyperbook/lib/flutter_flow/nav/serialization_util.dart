@@ -2,10 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 
 import '../../flutter_flow/place.dart';
 import '../../flutter_flow/uploaded_file.dart';
+import 'package:hyperbook/appwrite_interface.dart';
+import '../../flutter_flow/lat_lng.dart';
+
 
 /// SERIALIZATION HELPERS
 
@@ -29,7 +32,11 @@ String uploadedFileToString(FFUploadedFile uploadedFile) =>
     uploadedFile.serialize();
 
 const String _kDocIdDelimeter = '|';
+
 String _serializeDocumentReference(DocumentReference ref) {
+  return ref.path!;
+}
+  /*£String _serializeDocumentReference(DocumentReference ref) {
   final List<String> docIds = <String>[];
   DocumentReference? currentRef = ref;
   while (currentRef != null) {
@@ -39,7 +46,7 @@ String _serializeDocumentReference(DocumentReference ref) {
   }
   // Reverse the list to get the correct ordering.
   return docIds.reversed.join(_kDocIdDelimeter);
-}
+}*/
 
 String? serializeParam(
   dynamic param,
@@ -73,8 +80,8 @@ String? serializeParam(
         return dateTimeRangeToString(param as DateTimeRange);
       case ParamType.LatLng:
         return (param as LatLng).serialize();
-      case ParamType.Color:
-        return (param as Color).toCssString();
+/*      case ParamType.Color:
+        return (param as Color).toCssString();*/
       case ParamType.FFPlace:
         return placeToString(param as FFPlace);
       case ParamType.FFUploadedFile:
@@ -83,9 +90,9 @@ String? serializeParam(
         return json.encode(param);
       case ParamType.DocumentReference:
         return _serializeDocumentReference(param as DocumentReference);
-      case ParamType.Document:
-        final DocumentReference<Object?> reference = (param as FirestoreRecord).reference;
-        return _serializeDocumentReference(reference);
+     /* case ParamType.Document:
+        final DocumentReference reference = (param as FirestoreRecord).reference;
+        return _serializeDocumentReference(reference);*/
 
       default:
         return null;
@@ -153,12 +160,13 @@ DocumentReference _deserializeDocumentReference(
   String refStr,
   List<String> collectionNamePath,
 ) {
-  String path = '';
+/*  String path = '';
   final List<String> docIds = refStr.split(_kDocIdDelimeter);
   for (int i = 0; i < docIds.length && i < collectionNamePath.length; i++) {
     path += '/${collectionNamePath[i]}/${docIds[i]}';
   }
-  return FirebaseFirestore.instance.doc(path);
+  return FirebaseFirestore.instance.doc(path);*/
+  return DocumentReference(path: refStr);
 }
 
 enum ParamType {
@@ -219,8 +227,8 @@ dynamic deserializeParam<T>(
         return dateTimeRangeFromString(param);
       case ParamType.LatLng:
         return latLngFromString(param);
-      case ParamType.Color:
-        return fromCssColor(param);
+/*      case ParamType.Color:
+        return fromCssColor(param);*/
       case ParamType.FFPlace:
         return placeFromString(param);
       case ParamType.FFUploadedFile:
@@ -238,6 +246,7 @@ dynamic deserializeParam<T>(
     return null;
   }
 }
+/*
 
 Future<dynamic> Function(String) getDoc(
   List<String> collectionNamePath,
@@ -267,3 +276,4 @@ Future<List<T>> Function(String) getDocList<T>(
     ).then((List<T> docs) => docs.where((d) => d != null).map((d) => d!).toList());
   };
 }
+*/

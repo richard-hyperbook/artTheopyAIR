@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -15,6 +15,7 @@ import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/app_state.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'chapter_display_model.dart';
 
@@ -83,7 +84,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    setCachedHyperbookAndChapterList(widget.hyperbook!);
+    //£ setCachedHyperbookAndChapterList(widget.hyperbook!);
     return Title(
         title: 'chapter_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -160,7 +161,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       color: FlutterFlowTheme.of(context).secondaryBackground,
                     ),
                   ),
-                  StreamBuilder<List<ChaptersRecord>>(
+                 /*£ StreamBuilder<List<ChaptersRecord>>(
                     stream: queryChaptersRecord(
                       parent: FFAppState().currentHyperbook,
                     ),
@@ -178,7 +179,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                           ),
                         );
                       }
-                      /*final List<ChaptersRecord>*/ listViewChaptersRecordList =
+                      *//*final List<ChaptersRecord>*//* listViewChaptersRecordList =
                           snapshot.data!;
                       return
                         Expanded(
@@ -481,7 +482,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 ),
                         );
                     },
-                  ),
+                  ),*/
                 ],
               ),
             ),

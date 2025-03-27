@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../custom_code/widgets/permissions.dart';
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -13,7 +13,8 @@ import 'chapter_read_model.dart';
 
 export 'chapter_read_model.dart';
 import 'package:flutter_intro/flutter_intro.dart';
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -147,7 +148,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             buttonIcon: kIconNotVisited,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             hyperbook: widget.hyperbook,
             customIconString: ' ',
             tooltipMessage: 'Not visited',
@@ -166,7 +167,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Visited',
           ),
@@ -184,7 +185,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Partially read',
           ),
@@ -202,7 +203,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Fully read',
           ),
@@ -220,7 +221,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Highlighted',
           ),
@@ -238,7 +239,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             hyperbook: widget.hyperbook,
             readReference: widget.readReference,
             chapter: widget.chapterReference,
-            user: currentUserReference,
+            user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Depreciated',
           ),
@@ -292,7 +293,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         widget.chapterReference,
         widget.hyperbook,
         widget.readReference,
-        currentUserDocument?.reference,
+        currentUser?.reference,
         1,
         /*Visited*/
         false,
@@ -391,7 +392,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                             ParamType.DocumentReference,
                           ),
                           'user': serializeParam(
-                            currentUserReference,
+                            currentUser!.reference,
                             ParamType.DocumentReference,
                           ),
                         }.withoutNulls,
@@ -409,14 +410,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 ),*/
                 stateChangeButtons(),
                 SizedBox(width: 15),
-                canUserCommentChapter(
-                        user: currentUserReference,
+                /*£canUserCommentChapter(
+                        user: currentUser!.reference,
                         visibleHyperbook: currentCachedHyperbook,
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
                         chapterYCoord: widget.chapterYCoord)
-                    ? SizedBox(
+                    ?*/ SizedBox(
                         key: intro!.keys[8],
                         width: 40.0,
                         height: 40.0,
@@ -431,7 +432,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           icon: kIconPostCommentWhite,
                         ),
                       )
-                    : Container(),
+                   /*£ : Container()*/,
                 InkWell(
                   onTap: () async {
                     //  //%print('(XI5)${intro!.stepCount}');
@@ -485,7 +486,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                             height: MediaQuery.sizeOf(context).height * 0.9,
                             body: widget.body,
                             hyperbook: widget.hyperbook,
-                            user: currentUserReference,
+                            user: currentUser!.reference,
                           ),
                         ),
                       ),

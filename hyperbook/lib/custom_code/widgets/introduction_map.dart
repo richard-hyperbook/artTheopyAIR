@@ -3,8 +3,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -77,13 +78,13 @@ class _DrawMapState extends State<DrawMap> {
           onPressed: () async {
             //%print('(D10-1)');
             for (int i = 0; i < items!.length; i++) {
-              final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
+              /*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
                 xCoord: items![i].offset!.dx,
                 yCoord: items![i].offset!.dy,
-              );
+              );*/
               //%print(
                //   '(D10-2)$i@${items![i].text}%${items![i].chapterReference}?$chaptersUpdateData');
-              await items![i].chapterReference!.update(chaptersUpdateData);
+              //£await items![i].chapterReference!.update(chaptersUpdateData);
             }
           },
         ),
@@ -113,8 +114,8 @@ class _DrawMapState extends State<DrawMap> {
       ) {
     // List<ChaptersRecord> chapterList =
     //     await queryChaptersRecordOnce(parent: parent);
-    // List<ReadReferencesRecord> readReferenceList =
-    //     await queryReadReferencesRecordOnce(parent: widget.user);
+    List<ReadReferencesRecord> readReferenceList = [];
+    //£     await queryReadReferencesRecordOnce(parent: widget.user);
 
     ////+//%print('(C87-0)$chapterList');
     ////+//%print('(C87-1)$readReferenceList');
@@ -131,22 +132,22 @@ class _DrawMapState extends State<DrawMap> {
         Colors.grey,
       ];
 
-      final double x = chapterList[i].xCoord;
-      final double y = chapterList[i].yCoord;
-      final String title = chapterList[i].title;
-      final DocumentReference<Object?> chapterRef = chapterList[i].reference;
-      final String body = chapterList[i].body;
+      final double x = chapterList[i].xCoord!;
+      final double y = chapterList[i].yCoord!;
+      final String title = chapterList[i].title!;
+      final DocumentReference chapterRef = chapterList[i].reference!;
+      final String body = chapterList[i].body!;
       Color color = Colors.grey;
-      final bool isStartChapter = chapterList[i].isStartChapter;
-      String chapterSymbol = ' ';
-      chapterSymbol = chapterList[i].chapterSymbol;
+      // final bool isStartChapter = chapterList[i].isStartChapter;
+      // String chapterSymbol = ' ';
+      // chapterSymbol = chapterList[i].chapterSymbol;
           int state = 0;
       DocumentReference? readReference;
       for (int j = 0; j < readReferenceList.length; j++) {
         // //%print('(D69-0)${readReferenceList[j].chapter}*${chapter.ffRef}');
         if (readReferenceList[j].chapter == chapter.reference) {
           readReference = readReferenceList[j].reference;
-          state = readReferenceList[j].readStateIndex;
+          state = readReferenceList[j].readStateIndex!;
           color = FFAppState().chosenColors[state];
           //%print('(D69-1)$state*$j£$color');
           break;
@@ -162,8 +163,8 @@ class _DrawMapState extends State<DrawMap> {
         color: color,
         chapterState: state,
         readReference: readReference,
-        borderRadius: isStartChapter ? 20 : 0,
-        chapterSymbol: chapterSymbol,
+        borderRadius: /*£isStartChapter ? 20 :*/ 0,
+
       ));
     }
     //+//%print('(D43-1)${links.length}');
@@ -171,7 +172,7 @@ class _DrawMapState extends State<DrawMap> {
     for (int i = 0; i < chapterList.length; i++) {
       ////+//%print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
       int stringPos = 0;
-      final String body = chapterList[i].body;
+      final String body = chapterList[i].body!;
       int subStartPos = 0;
       int subEndPos = 0;
       while (stringPos != -1) {
@@ -184,7 +185,7 @@ class _DrawMapState extends State<DrawMap> {
             for (int j = 0; j < chapterList.length; j++) {
               //      //%print(
               //        '(D43-1)${i}%${j}£${chapterList[j].ffRef!.path}&&&${targetRef}');
-              if (chapterList[j].reference.path == targetRef) {
+              if (chapterList[j].reference!.path == targetRef) {
                 links.add(Link(start: i, end: j));
                 //+//%print('(D43-2)${links.length}');
                 break;
@@ -269,7 +270,7 @@ class _Item extends StatelessWidget {
   final Offset? offset;
   final Function? onDragStart;
   final String? text;
-  final DocumentReference<Object?>? chapterReference;
+  final DocumentReference? chapterReference;
   final String? body;
   final Color? color;
   final DocumentReference? hyperbook;
@@ -404,7 +405,7 @@ class ItemModel {
 
   final Offset? offset;
   final String? text;
-  final DocumentReference<Object?>? chapterReference;
+  final DocumentReference? chapterReference;
   final String? body;
   final Color? color;
   final int? chapterState;

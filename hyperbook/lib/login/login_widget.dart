@@ -4,7 +4,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import 'login_model.dart';
+import '/appwrite_interface.dart';
 
 export 'login_model.dart';
 
@@ -353,41 +354,41 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   ),
                                   FFButtonWidget(
                                     onPressed: () async {
-                                      print('(N230-1)${currentReadReferences.length}');
+                                      // print('(N230-1)${currentReadReferences.length}');
                                       GoRouter.of(context).prepareAuthEvent();
-                                      print('(N230-2)${currentReadReferences.length}');
-                                      BaseAuthUser? user =
-                                          await authManager.signInWithEmail(
-                                        context,
-                                        _model.emailAddressController.text,
-                                        _model.passwordController.text,
-                                      );
-                                      print('(N230-3)${currentReadReferences.length}');
+                                      // print('(N230-2)${currentReadReferences.length}');
+                                      // BaseAuthUser? user =
+                                      //     await authManager.signInWithEmail(
+                                      //   context,
+                                      //   _model.emailAddressController.text,
+                                      //   _model.passwordController.text,
+                                      // );
+                                      await appwriteLogin(_model.emailAddressController.text,
+                                        _model.passwordController.text,);
+                                      print('(N230-3)${loggedInUser}');
                                       //%print('(N50)${user.toString()}');
-                                      if (user == null) {
-                                        user =
-                                        await authManager.signInWithEmail(
-                                          context,'a@a.com', 'aaaaaaa'
+                                      if (loggedInUser == null) {
+                                         await appwriteLogin(
+                                         'a@a.com', 'aaaaaaa'
                                         );
                                       }
-                                      print('(N230-4)${currentReadReferences.length}');
-                                      await actions.setupUserOnLogin(
+
+                             /*         await actions.setupUserOnLogin(
                                         context,
                                         (currentUserDocument?.chapterColorsInts
                                                     .toList() ??
                                                 <int>[])
                                             .toList(),
-                                      );
-                                      print('(N230-5)${currentReadReferences.length}');
+                                      );*/
+loggedIn = true;
                                       hyperbookCacheValid = false;
                                       coonectedUsersCacheValid = false;
-                                      await loadCachedHyperbookLists(currentUserReference!/*, fromCache: false*/);
-                                      print('(N230-6)${currentReadReferences.length}');
-                                      await setCurrentReadReferences();
-                                      print('(N230-7)${currentReadReferences.length}');
+                                      await loadCachedHyperbookLists(DocumentReference (path:loggedInUser!.$id)/*, fromCache: false*/);
+                                      // await setCurrentReadReferences();
+                                      // print('(N230-7)${currentReadReferences.length}');
                                       context.goNamedAuth(
                                           'hyperbook_display', /*true*/ context.mounted);
-                                      print('(N230-8)${currentReadReferences.length}');
+                                      // print('(N230-8)${currentReadReferences.length}');
                                     },
                                     text: 'Login',
                                     options: FFButtonOptions(
@@ -506,9 +507,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                               child: FFButtonWidget(
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
-                                  final BaseAuthUser? user = await authManager
+                            /*      final BaseAuthUser? user = await authManager
                                       .signInAnonymously(context);
-                                  if (user == null) {
+                            */      if (loggedInUser == null) {
                                     return;
                                   }
 

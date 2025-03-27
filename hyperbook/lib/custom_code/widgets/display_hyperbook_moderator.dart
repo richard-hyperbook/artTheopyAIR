@@ -1,8 +1,9 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 class DisplayHyperbookModerator extends StatefulWidget {
   const DisplayHyperbookModerator({
@@ -24,10 +25,15 @@ class DisplayHyperbookModerator extends StatefulWidget {
 class _DisplayHyperbookModeratorState extends State<DisplayHyperbookModerator> {
   UsersRecord? moderatorRec;
 
-  Future<UsersRecord> populateModerator() async {
-    ////%print('(D211-2)${widget.moderator!.path}');
-    return moderatorRec = await UsersRecord.getDocumentOnce(widget.moderator!);
-    //%print('(D211-3)$moderatorRec');
+  Future<void> populateModerator() async {
+    print('(D211-2)${widget.moderator!.path}');
+    moderatorRec = await getUser(document: widget.moderator!);
+    print('(D211-3)$moderatorRec');
+  }
+
+  @override
+  void initSate() async {
+    await populateModerator();
   }
 
   @override
@@ -38,7 +44,7 @@ class _DisplayHyperbookModeratorState extends State<DisplayHyperbookModerator> {
           if (snapshot.hasData) {
            // //%print('(D211-4)$snapshot@${widget.moderator}%$moderatorRec>');
             return Text(
-              moderatorRec!.displayName,
+              moderatorRec!.displayName!,
               style: FlutterFlowTheme.of(context).bodyText1,
             );
           } else {

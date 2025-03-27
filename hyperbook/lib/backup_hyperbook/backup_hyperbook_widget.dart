@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'backup_hyperbook_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'backup_hyperbook_model.dart';
 
@@ -96,7 +97,7 @@ class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
                         chapterTitle: ' ',
                         isIntroductionMap: false,
                         hyperbook: widget.hyperbook,
-                        user: currentUserReference,
+                        user: currentUser!.reference,
                       ),
                     ),
                   ),

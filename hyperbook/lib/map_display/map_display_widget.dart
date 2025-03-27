@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'map_display_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'map_display_model.dart';
 
@@ -84,8 +85,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     if (widget.hyperbook != functions.returnNull())
-                      AuthUserStreamWidget(
-                        builder: (BuildContext context) => SizedBox(
+                       SizedBox(
                           width: MediaQuery.sizeOf(context).width * 1.0,
                           height: MediaQuery.sizeOf(context).height * 0.95,
                           child: custom_widgets.GetChapters(
@@ -93,7 +93,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                             height: MediaQuery.sizeOf(context).height * 0.95,
                             drawMapWhenComplete: true,
                             hyperbook: widget.hyperbook,
-                            user: currentUserReference,
+                            user: DocumentReference(path: loggedInUser!.$id), //currentUserReference,
                             hyperbookTitle: widget.hyperbookTitle,
                             editHtmlWhenComplete: false,
                             body: ' ',
@@ -103,7 +103,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                             moderator: widget.moderator,
                           ),
                         ),
-                      ),
+
                     Container(
                       width: 100.0,
                       height: 100.0,

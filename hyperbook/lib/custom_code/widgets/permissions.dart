@@ -1,9 +1,9 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-
+import 'package:hyperbook/appwrite_interface.dart';
 class Permissions extends StatefulWidget {
   const Permissions({
     super.key,
@@ -152,10 +152,10 @@ const String kRWA0 = 'No writers';
 const String kRWA1 = 'Yes';
 const String kRWA2 = 'No';
 
-List<HyperbooksRecord> hyperbookList = <HyperbooksRecord>[];
+//List<HyperbooksRecord> hyperbookList = <HyperbooksRecord>[];
 HyperbooksRecord? currentHyperbook;
 List<ChaptersRecord> chapterList = <ChaptersRecord>[];
-List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
+//£ List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
 //List<ReadReferencesRecord> readReferenceListCurrentHyperbook = <ReadReferencesRecord>[];
 
 bool filterByModerator = false;
@@ -163,7 +163,7 @@ const String before = ' <a href="#';
 const String middle =
     '" target="_blank"style="background-color:black;color:white;padding:2px;border:2px solid grey;border-radius:5px">';
 const String after = '</a> ';
-Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference<Object?>, int>{};
+Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference, int>{};
 List<ConnectedUsersRecord> connectedUsersList = <ConnectedUsersRecord>[];
 ConnectedUsersRecord? currentConnectedUsersRecord;
 DocumentReference? hyperbookTutorialReference;

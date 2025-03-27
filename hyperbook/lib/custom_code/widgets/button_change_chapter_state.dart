@@ -1,7 +1,7 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -10,6 +10,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '../../chapter_read/chapter_read_widget.dart';
 import '../../flutter_flow/flutter_flow_icon_button.dart';
 import 'permissions.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 class CustomIcons {
   CustomIcons._();
@@ -179,7 +180,7 @@ Future<void> changeChapterState(
   bool ifReadNewChapter,
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
-  int finalState = newState!;
+  /*£int finalState = newState!;
   //%print('(D231)$newState?$chapter£$ifExistNoChange+$ifReadNewChapter');
   bool isNewState = false;
   if (readReference != null) {
@@ -275,5 +276,5 @@ Future<void> changeChapterState(
         ),
       ),
     );
-  }
+  }*/
 }

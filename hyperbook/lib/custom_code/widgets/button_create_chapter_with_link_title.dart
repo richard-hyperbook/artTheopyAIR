@@ -1,8 +1,8 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '../../auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '../../auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '../../chapter_edit/chapter_edit_widget.dart';
@@ -10,6 +10,8 @@ import '../../chapter_edit/chapter_edit_widget.dart';
 import '../../flutter_flow/flutter_flow_icon_button.dart';
 import '../../flutter_flow/random_data_util.dart' as random_data;
 import 'permissions.dart';
+import 'package:hyperbook/appwrite_interface.dart';
+
 
 class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
   const ButtonCreateChapterWithLinkTitle({
@@ -58,15 +60,15 @@ class _ButtonCreateChapterWithLinkTitleState
     //const String before = '<br><a href="#';
     //const String after = '" target="_blank">LINK</a>';
     //<br><a href="#hyperbooks/CT3ZqDTUNj0xgTWmTqWL/chapters/K5bXnfKhWPa9s1FddmFE" target="_blank">TITLE</a>
-    final String h = targetChapter!.path;
+    final String h = targetChapter!.path!;
     final String currentUserDisplay = (currentUser == null) ? '' :
      (currentUser!.displayName == null) ? '' : currentUser!.displayName!;
     final String hyperlink = before + h + middle + 'Comment by ' + currentUserDisplay + ': ' + title! + after;
     final String newBody = sourceChapterBody! + hyperlink;
-    final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
+    /*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
       body: newBody,
     );
-    await sourceChapter!.update(chaptersUpdateData);
+    await sourceChapter!.update(chaptersUpdateData);*/
   }
 
   Widget titleEntry() {
@@ -146,7 +148,7 @@ class _ButtonCreateChapterWithLinkTitleState
                     TextButton(
                       onPressed: () async {
                         //%print('(N85)${titleController!.text}');
-                        final Map<String, dynamic> chaptersCreateData =
+                       /*£ final Map<String, dynamic> chaptersCreateData =
                             createChaptersRecordData(
                           title: titleController!.text,
                           body: '',
@@ -155,14 +157,14 @@ class _ButtonCreateChapterWithLinkTitleState
                           chapterSymbol: ' ',
                           awaitingApproval: false,
                           author: currentUserReference,
-                        );
+                        );*/
                         //%print('(N91)${chaptersCreateData}');
-                        DocumentReference doc = ChaptersRecord.createDoc(
-                            FFAppState().currentHyperbook!);
-                        await doc.set(chaptersCreateData);
+                 /*£       DocumentReference doc = ChaptersRecord.createDoc(
+                            FFAppState().currentHyperbook!);*/
+                        /*£await doc.set(chaptersCreateData);
                         ChaptersRecord chapterJustCreated =
                             ChaptersRecord.getDocumentFromData(
-                                chaptersCreateData, doc);
+                                chaptersCreateData, doc);*/
 
                         // DocumentReference<Object?> chaptersRecordReference =
                         //    await ChaptersRecord.createDoc(widget.hyperbook!);
@@ -174,14 +176,14 @@ class _ButtonCreateChapterWithLinkTitleState
                         //         chaptersCreateData, chaptersRecordReference);
                         //%print('(N93)$chapterJustCreated');
 
-                        setState(() => FFAppState().currentChapter = doc);
+                   /*£     setState(() => FFAppState().currentChapter = doc);
                         await addLinkFromChapter(
                           widget.chapter,
                           widget.body,
                           chapterJustCreated.reference,
                           widget.hyperbook,
                           titleController!.text,
-                        );
+                        );*/
                         //%print(
                         //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
                         invalidateHyperbookCache();
@@ -192,7 +194,7 @@ class _ButtonCreateChapterWithLinkTitleState
                             duration: const Duration(milliseconds: 300),
                             reverseDuration: const Duration(milliseconds: 300),
                             child: ChapterEditWidget(
-                              chapter: chapterJustCreated.reference,
+                             /*£ chapter: chapterJustCreated.reference,*/
                               title: titleController!.text,
                               body: ' ',
                               hyperbook: widget.hyperbook,

@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../custom_code/widgets/permissions.dart';
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'create_account_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'create_account_model.dart';
 
@@ -314,18 +315,18 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
 
-                                      final BaseAuthUser? user =
+                                     /*£ final BaseAuthUser? user =
                                           await authManager
                                               .createAccountWithEmail(
                                         context,
                                         _model.emailAddressController.text,
                                         _model.passwordController.text,
-                                      );
-                                      if (user == null) {
+                                      );*/
+                                      /*£if (user == null) {
                                         return;
-                                      }
+                                      }*/
 
-                                      UsersRecord.collection
+                                      /*£UsersRecord.collection
                                           .doc(user.uid)
                                           .update(<Object, Object?>{
                                         ...createUsersRecordData(
@@ -344,8 +345,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             HyperbooksRecord.where('type',
                                                 isEqualTo:
                                                     kHyperbookTutorialTypeNumber),
-                                      );
-                                      if (hypebookList.isNotEmpty) {
+                                      );*/
+                                    /*£  if (hypebookList.isNotEmpty) {
                                         FFAppState().introductionHyperbook =
                                             hypebookList[0].reference;
                                         hyperbookTutorialReference =
@@ -354,12 +355,12 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             await ChaptersRecord
                                                 .getDocumentOnce(hypebookList[0]
                                                     .startChapter!);
-                                      /*  await createReadReference(
+                                      *//*  await createReadReference(
                                             hyperbookTutorialReference!,
                                           chapter: chapterRec.reference,
                                           chapterAuthor: listViewChaptersRecord.author,
                                           chapterXCoord:  listViewChaptersRecord.xCoord,
-                                          chapterYCoord:  listViewChaptersRecord.yCoord,); */
+                                          chapterYCoord:  listViewChaptersRecord.yCoord,); *//*
 
                                         await createReadReference(
                                           hyperbookTutorialReference!,
@@ -371,7 +372,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       } else {
                                         FFAppState().introductionHyperbook =
                                             null;
-                                      }
+                                      }*/
                                       context.pushNamedAuth(
                                           'profilePage', context.mounted);
                                     },

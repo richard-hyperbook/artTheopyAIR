@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
+// import '/backend/firebase_storage/storage.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -13,6 +13,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import 'edit_profile_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'edit_profile_model.dart';
 
@@ -89,8 +90,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(
-                children: <Widget>[
-                  Row(
+                children: <Widget>[Text('PHOTO')
+                 /* Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Container(
@@ -123,7 +124,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         ),
                       ),
                     ],
-                  ),
+                  )*/,
                   Padding(
                     padding:
                         const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
@@ -161,7 +162,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                         ))
                                     .toList();
 
-                                downloadUrls = (await Future.wait(
+                      /*£          downloadUrls = (await Future.wait(
                                   selectedMedia.map(
                                     (SelectedFile m) async => uploadData(
                                         m.storagePath, m.bytes),
@@ -169,7 +170,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 ))
                                     .where((String? u) => u != null)
                                     .map((String? u) => u!)
-                                    .toList();
+                                    .toList();*/
                               } finally {
                                 ScaffoldMessenger.of(context)
                                     .hideCurrentSnackBar();
@@ -192,10 +193,10 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               }
                             }
 
-                            await currentUserReference!
+              /*£              await currentUserReference!
                                 .update(createUsersRecordData(
                               photoUrl: _model.uploadedFileUrl,
-                            ));
+                            ));*/
                           },
                           text: 'Change Photo',
                           options: FFButtonOptions(
@@ -230,8 +231,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                   Padding(
                     padding:
                         const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 16.0),
-                    child: AuthUserStreamWidget(
-                      builder: (BuildContext context) => TextFormField(
+                    child: /*AuthUserStreamWidget(
+                      builder: (BuildContext context) =>*/ TextFormField(
                         controller: _model.textController,
                         decoration: InputDecoration(
                           labelText: 'Full Name',
@@ -293,7 +294,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             _model.textControllerValidator.asValidator(context),
                       ),
                     ),
-                  ),
+                /*  ),*/
                   if (functions.returnFalse())
                     Text(
                       'Role: ',
@@ -343,8 +344,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             style: FlutterFlowTheme.of(context).headlineSmall,
                           ),
                         ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                        /*AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -352,8 +353,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Not seen',
                               index: 0,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 0,
@@ -362,9 +363,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                       /* ),*/
+                        /*AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -372,8 +373,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Visited',
                               index: 1,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 1,
@@ -382,9 +383,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                       /* ),*/
+                       /* AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -392,8 +393,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Partially read',
                               index: 2,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 2,
@@ -402,9 +403,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                       /* ),*/
+                       /* AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -412,8 +413,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Fully read',
                               index: 3,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 3,
@@ -422,9 +423,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                       /* ),*/
+                        /*AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -432,8 +433,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Highlighted',
                               index: 4,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 4,
@@ -442,9 +443,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
-                        AuthUserStreamWidget(
-                          builder: (BuildContext context) => SizedBox(
+                       /* ),*/
+                        /*AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/ SizedBox(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
                             child: custom_widgets.MyColorPicker(
@@ -452,8 +453,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               height: 50.0,
                               label: 'Depreciated',
                               index: 5,
-                              usersColorsInts: currentUserDocument
-                                      ?.chapterColorsInts
+                              usersColorsInts: currentUser
+                                      ?.chapterColorInts!
                                       .toList() ??
                                   <int>[],
                               stateIndex: 5,
@@ -462,7 +463,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               ),
                             ),
                           ),
-                        ),
+                      /*  ),*/
                         Align(
                           alignment: const AlignmentDirectional(0.0, 0.05),
                           child: Padding(
@@ -470,14 +471,14 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 0.0, 24.0, 0.0, 0.0),
                             child: FFButtonWidget(
                               onPressed: () async {
-                                await currentUserReference!.update(<Object, Object?>{
+                               /*£ await currentUserReference!.update(<Object, Object?>{
                                   ...createUsersRecordData(
                                     displayName: _model.textController.text,
                                   ),
                                   'chapter_colors_ints': functions
                                       .setCChosenColorsDatabaseFieldFromLocalState(
                                           FFAppState().chosenColors.toList()),
-                                });
+                                });*/
                                 context.pop();
                               },
                               text: 'Save Changes',

@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
+import '../appwrite_interface.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'profile_page_model.dart';
 
 export 'profile_page_model.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 
 class ProfilePageWidget extends StatefulWidget {
@@ -70,25 +71,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
-    return StreamBuilder<UsersRecord>(
-      stream: UsersRecord.getDocument(currentUserReference!),
-      builder: (BuildContext context, AsyncSnapshot<UsersRecord> snapshot) {
-        // Customize what your widget looks like when it's loading.
-        if (!snapshot.hasData) {
-          return Scaffold(
-            backgroundColor: const Color(0xFFF1F4F8),
-            body: Center(
-              child: SizedBox(
-                width: 50.0,
-                height: 50.0,
-                child: SpinKitFadingCircle(
-                  color: FlutterFlowTheme.of(context).primary,
-                ),
-              ),
-            ),
-          );
-        }
-        final UsersRecord profilePageUsersRecord = snapshot.data!;
+
+       // final UsersRecord profilePageUsersRecord = snapshot.data!;
         return Title(
             title: 'profilePage',
             color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -155,17 +139,16 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                       decoration: const BoxDecoration(
                                         shape: BoxShape.circle,
                                       ),
-                                      child: Image.network(
-                                        valueOrDefault<String>(
-                                          profilePageUsersRecord.photoUrl,
-                                          'https://images.unsplash.com/photo-1596831440741-238efd4619cc?ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTQ1fHxiYXNrZXRiYWxsJTIwcGxheWVyfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
-                                        ),
-                                        fit: BoxFit.fitHeight,
+                                      // child: Image.network(
+                                      //   valueOrDefault<String>(
+                                      //     profilePageUsersRecord.photoUrl,
+                                      //'https://images.unsplash.com/photo-1596831440741-238efd4619cc?ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTQ1fHxiYXNrZXRiYWxsJTIwcGxheWVyfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
+                                        child:Text('PHOTO HERE'),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
+
                             ],
                           ),
                           Row(
@@ -176,7 +159,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 child: Text(
                                   key: intro!.keys[1],
                                   valueOrDefault<String>(
-                                    profilePageUsersRecord.displayName,
+                                    'Value',
                                     'Balla #1',
                                   ),
                                   style: FlutterFlowTheme.of(context)
@@ -199,7 +182,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     0.0, 8.0, 0.0, 0.0),
                                 child: Text(
                                   key: intro!.keys[2],
-                                  profilePageUsersRecord.email,
+                                  loggedInUser!.email,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -370,7 +353,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 key: intro!.keys[5],
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
-                                  await authManager.signOut();
+                                  //await authManager.signOut();
+                                  await appwriteLogout();
+                                  loggedIn = false;
                                   GoRouter.of(context).clearRedirectLocation();
 
                                   context.goNamedAuth(
@@ -402,7 +387,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),
                               ),
-                              TextButton(
+/*                              TextButton(
                                 onPressed: () async {
                                   FirebaseMessaging messaging =
                                       FirebaseMessaging.instance;
@@ -420,7 +405,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                  //     '(N400)User granted permission: ${settings.authorizationStatus}');
                                 },
                                 child: const Text('Request permission'),
-                              ),
+                              ),*/
                             ],
                           ),
                         ),
@@ -430,7 +415,5 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                 ],
               ),
             ));
-      },
-    );
   }
 }

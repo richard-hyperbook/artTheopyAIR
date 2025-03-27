@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+import '../appwrite_interface.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -185,15 +186,15 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                             );
                             return;
                           }
-                          final phoneVerifiedUser =
-                              await authManager.verifySmsCode(
-                            context: context,
-                            smsCode: smsCodeVal,
-                          );
-                          if (phoneVerifiedUser == null) {
-                            return;
-                          }
-
+                          // final phoneVerifiedUser =
+                          //     await authManager.verifySmsCode(
+                          //   context: context,
+                          //   smsCode: smsCodeVal,
+                          // );
+                          // if (phoneVerifiedUser == null) {
+                          //   return;
+                          // }
+                          await appwritePhoneLogin();
                           context.goNamedAuth(
                               'hyperbook_display', context.mounted);
                         },

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../index.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -125,9 +126,15 @@ class _IntroductionWidgetState extends State<IntroductionWidget> {
                             child: FFButtonWidget(
                                 tooltipMessage: 'Click to login',
                               onPressed: () async {
-                                //%print('(N1)');
+                                print('(N1)');
+                                // context.goNamedAuth(
+                                //     'hyperbook_display', /*true*/ context.mounted);
                                 context.go('/login');
                                 //context.pushNamed('/login');
+                               // context.pushNamed(
+                               // 'hyperbook_display');
+
+
                               },
                               text: 'Login',
                               options: FFButtonOptions(

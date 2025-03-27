@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'register_page_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'register_page_model.dart';
 
@@ -55,7 +56,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
             child: Column(
               children: <Widget>[
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                   child: Row(
                     children: <Widget>[
                       Text(
@@ -66,7 +68,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 0.0, 0.0),
                   child: Row(
                     children: <Widget>[
                       Expanded(
@@ -83,7 +86,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
+                  padding:
+                      const EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
                   child: Row(
                     children: <Widget>[
                       Expanded(
@@ -313,8 +317,8 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                   ],
                 ),
                 Padding(
-                  padding:
-                      const EdgeInsetsDirectional.fromSTEB(20.0, 24.0, 20.0, 0.0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                      20.0, 24.0, 20.0, 0.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
@@ -333,7 +337,7 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             return;
                           }
 
-                          final BaseAuthUser? user = await authManager.createAccountWithEmail(
+                          /*       final BaseAuthUser? user = await authManager.createAccountWithEmail(
                             context,
                             _model.inputNormalController.text,
                             _model.passwordTextController.text,
@@ -350,7 +354,10 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                             'chapter_colors_ints':
                                 functions.returnDefaultChapterColorsInts(),
                           });
-
+*/
+                          await appwriteCreateAccount(
+                              _model.inputNormalController.text,
+                              _model.passwordTextController.text);
                           context.goNamedAuth(
                               'hyperbook_display', context.mounted);
                         },

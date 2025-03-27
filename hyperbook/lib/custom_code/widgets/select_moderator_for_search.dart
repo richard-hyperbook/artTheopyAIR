@@ -1,9 +1,11 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'package:hyperbook/appwrite_interface.dart';
+
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
@@ -78,7 +80,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
                     return DropdownMenuItem<UsersRecord>(
                       value: item,
                       child: Text(
-                        item.displayName,
+                        item.displayName!,
                         // style: FlutterFlowTheme.bodyText1,
                       ),
                     );
@@ -110,7 +112,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
     Future<List<UsersRecord>> populateModerators() async {
       if ((moderatorList == null) || (moderatorList!.isEmpty)) {
         //%print('(D310-1)');
-        moderatorList = await queryUsersRecordOnce();
+        //£moderatorList = await queryUsersRecordOnce();
         //%print('(D357)$moderatorList');
         chosenModerator = moderatorList![0];
         FFAppState().chosenModerator = chosenModerator!.reference;

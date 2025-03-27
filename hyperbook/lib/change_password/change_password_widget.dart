@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'change_password_model.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 export 'change_password_model.dart';
 
@@ -43,8 +44,8 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-
-    return StreamBuilder<UsersRecord>(
+return(Text('CHANGE PASSWORD'));
+  /*£  return StreamBuilder<UsersRecord>(
       stream: UsersRecord.getDocument(currentUserReference!),
       builder: (BuildContext context, AsyncSnapshot<UsersRecord> snapshot) {
         // Customize what your widget looks like when it's loading.
@@ -231,6 +232,6 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
               ),
             ));
       },
-    );
+    );*/
   }
 }

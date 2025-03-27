@@ -1,8 +1,9 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 class PopulateChapterStates extends StatefulWidget {
   const PopulateChapterStates({
@@ -26,15 +27,15 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
   Future<List<ChaptersRecord>> populateChapters(
       DocumentReference? user, DocumentReference? hyperbook) async {
     //%print('(D84-1)');
-    final List<ChaptersRecord> chapterList =
-        await queryChaptersRecordOnce(parent: hyperbook);
+    final List<ChaptersRecord> chapterList = [];
+        //£ await queryChaptersRecordOnce(parent: hyperbook);
     //%print('(D84-2)$chapterList');
-    final List<ReadReferencesRecord> readReferenceList =
-        await queryReadReferencesRecordOnce(
+    final List<ReadReferencesRecord> readReferenceList = [];
+        /*£await queryReadReferencesRecordOnce(
       parent: user,
       // queryBuilder: (ReadReferencesRecord) => ReadReferencesRecord
       //     .where('hyperbook', isEqualTo: widget.hyperbook),
-    );
+    );*/
 
     //+//%print('(C87A-0)$chapterList');
     //+//%print('(C87A-1)$readReferenceList');
@@ -52,9 +53,9 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
         Colors.amber,
         Colors.grey,
       ];
-      final String title = chapterList[i].title;
-      final DocumentReference<Object?> chapterRef = chapterList[i].reference;
-      final String body = chapterList[i].body;
+      final String title = chapterList[i].title!;
+      final DocumentReference chapterRef = chapterList[i].reference!;
+      final String body = chapterList[i].body!;
       Color color = Colors.grey;
       int state = 0;
       DocumentReference? currentreadReference;
@@ -62,7 +63,7 @@ class _PopulateChapterStatesState extends State<PopulateChapterStates> {
         // //%print('(D69-10)${readReferenceList[j].chapter}*${chapter.ffRef}');
         if (readReferenceList[j].chapter == chapter.reference) {
           currentreadReference = readReferenceList[j].reference;
-          state = readReferenceList[j].readStateIndex;
+          state = readReferenceList[j].readStateIndex!;
           //%print('(D69-1)$state*$j');
           color = FFAppState().chosenColors[state];
           break;

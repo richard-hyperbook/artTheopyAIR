@@ -4,17 +4,39 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '/backend/backend.dart';
-import '../../auth/base_auth_user_provider.dart';
-import '../../backend/push_notifications/push_notifications_handler.dart'
-    show PushNotificationsHandler;
+// import '/backend/backend.dart';
+// import '../../auth/base_auth_user_provider.dart';
+// import '../../backend/push_notifications/push_notifications_handler.dart'
+//     show PushNotificationsHandler;
 import '../../index.dart';
 import '../../main.dart';
 import 'serialization_util.dart';
 import 'package:hyperbook/custom_code/widgets/get_hyperbooks.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 export 'package:go_router/go_router.dart';
 
+
 export 'serialization_util.dart';
+
+
+class PushNotificationsHandler extends StatefulWidget {
+  const PushNotificationsHandler({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  _PushNotificationsHandlerState createState() =>
+      _PushNotificationsHandlerState();
+}
+
+class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
+  bool _loading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.child;
+  }
+}
 
 
 const String kTransitionInfoKey = '__transition_info__';
@@ -25,8 +47,8 @@ class AppStateNotifier extends ChangeNotifier {
   static AppStateNotifier? _instance;
   static AppStateNotifier get instance => _instance ??= AppStateNotifier._();
 
-  BaseAuthUser? initialUser;
-  BaseAuthUser? user;
+  // BaseAuthUser? initialUser;
+  // BaseAuthUser? user;
   bool showSplashImage = false/*true*/;
   String? _redirectLocation;
 
@@ -37,9 +59,9 @@ class AppStateNotifier extends ChangeNotifier {
   /// Otherwise, this will trigger a refresh and interrupt the action(s).
   bool notifyOnAuthChange = true;
 
-  bool get loading => user == null || showSplashImage;
-  bool get loggedIn => user?.loggedIn ?? false;
-  bool get initiallyLoggedIn => initialUser?.loggedIn ?? false;
+  bool get loading => currentUser == null || showSplashImage;
+  bool get loggedIn => (currentUser != null)/*user?.loggedIn ?? false*/;
+  bool get initiallyLoggedIn => loggedIn ?? false;
   bool get shouldRedirect => loggedIn && _redirectLocation != null;
 
   String getRedirectLocation() => _redirectLocation!;
@@ -51,7 +73,7 @@ class AppStateNotifier extends ChangeNotifier {
   /// to perform subsequent actions (such as navigation) afterwards.
   void updateNotifyOnAuthChange(bool notify) => notifyOnAuthChange = notify;
 
-  void update(BaseAuthUser newUser) {
+ /* void update(BaseAuthUser newUser) {
     final bool shouldUpdate =
         user?.uid == null || newUser.uid == null || user?.uid != newUser.uid;
     initialUser ??= newUser;
@@ -65,29 +87,29 @@ class AppStateNotifier extends ChangeNotifier {
     // (in order to catch sign in / out events).
     updateNotifyOnAuthChange(true);
   }
-
+*/
   void stopShowingSplashImage() {
-    //%print('(M100)');
+    print('(M100)');
     showSplashImage = false;
     notifyListeners();
   }
 }
 
 GoRouter createRouter(AppStateNotifier appStateNotifier) {
- // print('(N40)${}');
+ print('(N40)${0}');
   return (GoRouter(
   initialLocation: '/',
   debugLogDiagnostics: true,
   refreshListenable: appStateNotifier,
   errorBuilder: (context, state) =>
-  appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
+  /*appStateNotifier.*/loggedIn ? NavBarPage() : IntroductionWidget(),
   overridePlatformDefaultLocation: true,
   routes: [
     FFRoute(
       name: '_initialize',
       path: '/',
       builder: (context, _) =>
-      appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget(),
+      /*appStateNotifier.*/loggedIn ? NavBarPage() : IntroductionWidget(),
       routes: [
         FFRoute(
           name: 'createAccount',
@@ -141,7 +163,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'chapter',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                ['hyperbooks', 'chapters']) as DocumentReference?,
             title: params.getParam('title', ParamType.String) as String?,
             body: params.getParam('body', ParamType.String) as String?,
             hyperbookTitle: params.getParam('hyperbookTitle', ParamType.String) as String?,
@@ -149,10 +171,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbook',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks']) as DocumentReference<Object?>?,
+                ['hyperbooks']) as DocumentReference?,
             user: params.getParam(
                 'user', ParamType.DocumentReference, false, ['users'])
-            as DocumentReference<Object?>?,
+            as DocumentReference?,
           ),
         ),
         FFRoute(
@@ -170,14 +192,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                   'hyperbook',
                   ParamType.DocumentReference,
                   false,
-                  ['hyperbooks']) as DocumentReference<Object?>?,
+                  ['hyperbooks']) as DocumentReference?,
               hyperbookTitle: params.getParam(
                   'hyperbookTitle', ParamType.String) as String?,
               moderator: params.getParam(
                   'moderator',
                   ParamType.DocumentReference,
                   false,
-                  ['users']) as DocumentReference<Object?>?,
+                  ['users']) as DocumentReference?,
             ),
           ),
         ),
@@ -189,7 +211,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbook',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks']) as DocumentReference<Object?>?,
+                ['hyperbooks']) as DocumentReference?,
             hyperbookTitle: params.getParam(
                 'hyperbookTitle', ParamType.String) as String,
             hyperbookBlurb: params.getParam(
@@ -200,12 +222,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'startChapter',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                ['hyperbooks', 'chapters']) as DocumentReference?,
             moderator: params.getParam(
                 'moderator',
                 ParamType.DocumentReference,
                 false,
-                ['users']) as DocumentReference<Object?>?,
+                ['users']) as DocumentReference?,
             nonMemberRole: params.getParam(
                 'nonMemberRole', ParamType.String) as String,
           ),
@@ -226,7 +248,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'chapterReference',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks', 'chapters']) as DocumentReference<Object?>?,
+                ['hyperbooks', 'chapters']) as DocumentReference?,
             title: params.getParam('title', ParamType.String) as String,
             body: params.getParam('body', ParamType.String) as String,
             hyperbookTitle: params.getParam(
@@ -235,7 +257,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbook',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks']) as DocumentReference<Object?>?,
+                ['hyperbooks']) as DocumentReference?,
             chapterState:
             params.getParam('chapterState', ParamType.int) as int,
             chosenColors: params.getParam<Color>(
@@ -246,7 +268,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'readReference',
                 ParamType.DocumentReference,
                 false,
-                ['users', 'readReferences']) as DocumentReference<Object?>?,
+                ['users', 'readReferences']) as DocumentReference?,
           //  chapter: params.getParam(
           //      'chapter',
           //      ParamType.ChaptersRecord,
@@ -262,7 +284,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbook',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks']) as DocumentReference<Object?>?,
+                ['hyperbooks']) as DocumentReference?,
             hyperbookTitle: params.getParam(
                 'hyperbookTitle', ParamType.String) as String,
           ),
@@ -285,7 +307,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbook',
                 ParamType.DocumentReference,
                 false,
-                ['hyperbooks']) as DocumentReference<Object?>?,
+                ['hyperbooks']) as DocumentReference?,
             hyperbookTitle: params.getParam(
                 'hyperbookTitle', ParamType.String) as String,
           ),
@@ -294,7 +316,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
           name: 'hyperbook_display',
           path: 'hyperbookDisplay',
           builder: (context, params) {
-            //%print('(N810)${params.isEmpty}');
+            print('(N810)${params.isEmpty}');
             return params.isEmpty
               ? NavBarPage(initialPage: 'hyperbook_display')
           //    : HyperbookDisplayWidget(),
@@ -323,11 +345,11 @@ extension NavigationExtensions on BuildContext {
     Object? extra,
     bool ignoreRedirect = false,
   }) {
-    //%print('(N770)${mounted}&${GoRouter.of(this).shouldRedirect(ignoreRedirect)}');
+    print('(N770)${mounted}&${GoRouter.of(this).shouldRedirect(ignoreRedirect)}');
     !mounted || GoRouter.of(this).shouldRedirect(ignoreRedirect)
         ? null
         : {
-     // //%print('(N775)${name}%${pathParameters}&${extra}'),
+     print('(N775)${name}%${pathParameters}&${extra}'),
       goNamed(
       name,
       pathParameters: pathParameters,
@@ -477,7 +499,7 @@ class FFRoute {
           }
           return null;
         },
-        pageBuilder: (BuildContext context, GoRouterState state) {
+       /* pageBuilder: (BuildContext context, GoRouterState state) {
           final FFParameters ffParams = FFParameters(state, asyncParams);
           final Widget page = ffParams.hasFutures
               ? FutureBuilder(
@@ -485,23 +507,25 @@ class FFRoute {
                   builder: (BuildContext context, _) => builder(context, ffParams),
                 )
               : builder(context, ffParams);
-          //%print('(N60)${appStateNotifier.loggedIn}');
-          //%print('(N)');
+          print('(N60A)${appStateNotifier.loggedIn}');
           final Widget child = appStateNotifier.loading ?
-          //NavBarPage(initialPage: 'login')
+          NavBarPage(initialPage: 'login')
+
           appStateNotifier.loggedIn ? NavBarPage() : IntroductionWidget()
-          /*Container(
+          *//*Container(
                   color: Colors.transparent,
                   child: Image.asset(
                    // 'assets/images/hyperbook1.png',
                     'assets/images/LifeLogo1.png',
                     fit: BoxFit.fitWidth,
                   ),
-                ) */
+                ) *//*
               : PushNotificationsHandler(child: page);
-
+          print('(N60B)${appStateNotifier.loggedIn}');
           final TransitionInfo transitionInfo = state.transitionInfo;
-          return transitionInfo.hasTransition
+          print('(N60C)${transitionInfo.hasTransition}&&&&${child}****${child.toString()}');
+
+          return *//*transitionInfo.hasTransition*//* false
               ? CustomTransitionPage(
                   key: state.pageKey,
                   child: child,
@@ -516,7 +540,48 @@ class FFRoute {
                 )
               : MaterialPage(key: state.pageKey, child: child);
         },
-        routes: routes,
+        routes: routes,*/
+    pageBuilder: (BuildContext context, GoRouterState state) {
+      final FFParameters ffParams = FFParameters(state, asyncParams);
+      final Widget page = ffParams.hasFutures
+          ? FutureBuilder(
+        future: ffParams.completeFutures(),
+        builder: (BuildContext context, _) => builder(context, ffParams),
+      )
+          : builder(context, ffParams);
+      print('(N60)${appStateNotifier.loggedIn}');
+      //%print('(N)');
+      final Widget child = appStateNotifier.loading ?
+      //NavBarPage(initialPage: 'login')
+      appStateNotifier.loggedIn ? NavBarPage()
+          : LoginWidget() //IntroductionWidget()
+      /*Container(
+                  color: Colors.transparent,
+                  child: Image.asset(
+                   // 'assets/images/hyperbook1.png',
+                    'assets/images/LifeLogo1.png',
+                    fit: BoxFit.fitWidth,
+                  ),
+                ) */
+          : PushNotificationsHandler(child: page);
+
+      final TransitionInfo transitionInfo = state.transitionInfo;
+      return transitionInfo.hasTransition
+          ? CustomTransitionPage(
+        key: state.pageKey,
+        child: child,
+        transitionDuration: transitionInfo.duration,
+        transitionsBuilder: PageTransition(
+          type: transitionInfo.transitionType,
+          duration: transitionInfo.duration,
+          reverseDuration: transitionInfo.duration,
+          alignment: transitionInfo.alignment,
+          child: child,
+        ).transitionsBuilder,
+      )
+          : MaterialPage(key: state.pageKey, child: child);
+    },
+    routes: routes,
       );
 }
 

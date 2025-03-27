@@ -1,8 +1,10 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
+import 'package:hyperbook/appwrite_interface.dart';
+
 
 class DisplayChapterAuthor extends StatefulWidget {
   const DisplayChapterAuthor({
@@ -23,11 +25,13 @@ class DisplayChapterAuthor extends StatefulWidget {
 class _DisplayChapterAuthorState extends State<DisplayChapterAuthor> {
   UsersRecord? authorRec;
 
+
   Future<UsersRecord> populateAuthor() async {
     //%print('(D111-2)${widget.author!.path}');
-    return authorRec = await UsersRecord.getDocumentOnce(widget.author!);
+    return UsersRecord()/*£authorRec = await UsersRecord.getDocumentOnce(widget.author!)*/;
     //%print('(D111-3)$authorRec');
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +41,7 @@ class _DisplayChapterAuthorState extends State<DisplayChapterAuthor> {
           if (snapshot.hasData) {
             //%print('(D111-4)$snapshot@${widget.author}%$authorRec>');
             return Text(
-              authorRec!.displayName,
+              authorRec!.displayName!,
               style: FlutterFlowTheme.of(context).bodyText1,
             );
           } else {

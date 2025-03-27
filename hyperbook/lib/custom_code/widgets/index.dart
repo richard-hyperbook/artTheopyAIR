@@ -18,4 +18,4 @@ export 'select_moderator_for_search.dart' show SelectModeratorForSearch;
 export 'set_introduction_hyperbook.dart' show SetIntroductionHyperbook;
 export 'set_permissions.dart' show SetPermissions;
 export 'update_chapter_state.dart' show UpdateChapterState;
-export 'select_hyperbook_type.dart' show SelectHyperbookTypeOLD;
+

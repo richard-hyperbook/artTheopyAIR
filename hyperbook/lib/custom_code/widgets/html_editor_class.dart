@@ -7,23 +7,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:html_editor_enhanced/html_editor.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/chapter_edit/chapter_edit_model.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/upload_data.dart';
-import '../../backend/firebase_storage/storage.dart';
+// import '../../backend/firebase_storage/storage.dart';
 import 'permissions.dart';
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/random_data_util.dart' as random_data;
 
 export '/chapter_edit/chapter_edit_model.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
-import 'package:hyperbook/backend/push_notifications/push_notifications_util.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+// import 'package:hyperbook/backend/push_notifications/push_notifications_util.dart';
+// import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 final HtmlEditorController controller = HtmlEditorController();
 
@@ -117,26 +118,26 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           FFAppState().currentChapter = widget.chapter;
           FFAppState().currentBody = await controller.getText();
           FFAppState().currentChapterTitle = titleController.text;
-          final Map<String, dynamic> chaptersCreateData =
+          /*£final Map<String, dynamic> chaptersCreateData =
               createChaptersRecordData(
             title: FFAppState().currentChapterTitle,
             body: FFAppState().currentBody,
-          );
+          );*/
           //%print('(D501-1)${FFAppState().currentChapter}');
-          final Map<String, dynamic> chaptersUpdateData =
+          /*£final Map<String, dynamic> chaptersUpdateData =
               createChaptersRecordData(
             body: FFAppState().currentBody,
             modifiedTime: DateTime.now(),
             title: FFAppState().currentChapterTitle,
-          );
+          );*/
           //%print('(D720A)${FFAppState().currentChapter}@${chaptersUpdateData}');
-          await FFAppState().currentChapter!.update(chaptersUpdateData);
+          //£await FFAppState().currentChapter!.update(chaptersUpdateData);
           //%print('(D720B)${<DocumentReference<Object?>>[currentUserReference!]}');
           toast(
               context,
               'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
               ToastKind.success);
-          String? token = await FirebaseMessaging.instance.getToken();
+          //£ String? token = await FirebaseMessaging.instance.getToken();
           //%print('(N401)${token}');
           // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
         },
@@ -173,7 +174,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 style: TextButton.styleFrom(
                     backgroundColor: FlutterFlowTheme.of(context).primaryColor),
                 onPressed: () async {
-                  Map<String, dynamic> chaptersCreateData =
+                  /*£Map<String, dynamic> chaptersCreateData =
                       createChaptersRecordData(
                     title: newTitleController.text,
                     body: '',
@@ -185,11 +186,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     isStartChapter: false,
                     createdTime: DateTime.now(),
                     modifiedTime: DateTime.now(),
-                  );
-                  DocumentReference doc =
+                  );*/
+                /*£  DocumentReference doc =
                       ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
-                  await doc.set(chaptersCreateData);
-                  chapterToLinkTo =
+                  await doc.set(chaptersCreateData);*/
+                  /*£chapterToLinkTo =
                       ChaptersRecord.getDocumentFromData(chaptersCreateData, doc);
                   String linkText = linkController.text;
                   if (linkController.text == '') {
@@ -199,7 +200,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       chapterToLinkTo!.reference.path +
                       middle +
                       linkText +
-                      after);
+                      after);*/
                   //%print('(N29)${controller.getText()}');
                   invalidateHyperbookCache();
                   context.pop();
@@ -232,14 +233,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               onPressed: () async {
                 //%print('(N80)${FFAppState().currentChapter}');
                 FFAppState().currentChapterTitle = newTitleController.text;
-                final Map<String, dynamic> chaptersUpdateData =
+               /*£ final Map<String, dynamic> chaptersUpdateData =
                     createChaptersRecordData(
                   title: newTitleController.text,
                   // blurb: newBlurbController,
-                );
+                );*/
                 //%print(
                 //  '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
-                await FFAppState().currentChapter!.update(chaptersUpdateData);
+               //£await FFAppState().currentChapter!.update(chaptersUpdateData);
                 toast(
                     context,
                     'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
@@ -277,10 +278,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               onPressed: () {
                 String linkText = linkController.text;
                 if (linkController.text == '') {
-                  linkText = chapterToLinkTo!.title;
+                  linkText = chapterToLinkTo!.title!;
                 }
                 controller.insertHtml(before +
-                    chapterToLinkTo!.reference.path +
+                    chapterToLinkTo!.reference!.path! +
                     middle +
                     linkText +
                     after);
@@ -318,9 +319,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             }
           }
 
-          final Map<String, dynamic> usersUpdateData = createUsersRecordData(
+          /*£final Map<String, dynamic> usersUpdateData = createUsersRecordData(
             photoUrl: uploadedFileUrl,
-          );
+          );*/
           //%print('(D700)$uploadedFileUrl');
           controller.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
         },
@@ -342,7 +343,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     for (var chapter in chapterList) {
       listOfEntries.add(DropdownMenuEntry(
         value: chapter,
-        label: chapter.title,
+        label: chapter.title!,
       ));
     }
     return PointerInterceptor(

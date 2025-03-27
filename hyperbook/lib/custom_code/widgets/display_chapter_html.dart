@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:fwfh_webview/fwfh_webview.dart';
 
-import '/backend/backend.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 import 'button_change_chapter_state.dart';
 import 'permissions.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-
+// import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
 
 
@@ -37,7 +37,7 @@ class DisplayChapterHtml extends StatefulWidget {
   _DisplayChapterHtmlState createState() => _DisplayChapterHtmlState();
 }
 
-final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+// final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
 class MyWidgetFactory extends WidgetFactory with WebViewFactory {
   // optional: override getter to configure how WebViews are built
@@ -75,14 +75,14 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //%print(
         //    '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
-        var doc = _firestore.doc(correctedValue);
+        var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
         //%print(
          //   '(D44-1)$correctedValue*************${doc}');
         int chapterIndex = -1;
         if ((chapterList != null) && (chapterList.isNotEmpty)) {
           for (int i = 0; i < chapterList.length; i++) {
             // //%print('(D44-2)${i}^${chapterList![i].ffRef!.path}*');
-            if (value == ('#${chapterList[i].reference.path}')) {
+            if (value == ('#${chapterList[i].reference!.path}')) {
               chapterIndex = i;
               break;
             }

@@ -6,11 +6,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'auth/firebase_auth/auth_util.dart';
-import 'auth/firebase_auth/firebase_user_provider.dart';
-import 'backend/firebase/firebase_config.dart';
-import 'backend/push_notifications/push_notifications_util.dart';
-import 'backend/schema/users_record.dart';
+// import 'auth/firebase_auth/auth_util.dart';
+// import 'auth/firebase_auth/firebase_user_provider.dart';
+// import 'backend/firebase/firebase_config.dart';
+// import 'backend/push_notifications/push_notifications_util.dart';
+// import 'backend/schema/users_record.dart';
 import 'flutter_flow/flutter_flow_theme.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
@@ -21,24 +21,39 @@ import 'package:scroll_to_hide/scroll_to_hide.dart';
 import 'package:flutter/rendering.dart';
 import 'app_state.dart';
 
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_functions/cloud_functions.dart';
+// import 'package:firebase_storage/firebase_storage.dart';
+// import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:cloud_functions/cloud_functions.dart';
+import 'package:appwrite/appwrite.dart' as appwrite;
+import 'package:appwrite/models.dart' as models;
+import 'appwrite_interface.dart';
+
+appwrite.Client? client;
+appwrite.Databases? databases;
+String result = 'XXX';
+appwrite.RealtimeSubscription? subscription;
+List<Map<String, dynamic>> items = [];
+
+ScrollController? hyperbookDisplayscrollController;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  client = appwrite.Client()
+      .setEndpoint("http://localhost/v1")
+      .setProject("67cd5b6e000fe41c331e");
+  appwrite.Account account = appwrite.Account(client!);
   usePathUrlStrategy();
-  await initFirebase();
-
+  // await initFirebase();
+  initAppwrite();
   if (true) { // Only for debug mode.
     try {
       final emulatorHost = false // defaultTargetPlatform == TargetPlatform.android
           ? "10.0.2.2"
           : "localhost";
-      FirebaseStorage.instance.useStorageEmulator(emulatorHost, 9199);
-      FirebaseFirestore.instance.useFirestoreEmulator(emulatorHost, 8080);
-      FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
-      FirebaseFunctions.instance.useFunctionsEmulator(emulatorHost, 9099);
+      // FirebaseStorage.instance.useStorageEmulator(emulatorHost, 9199);
+      // FirebaseFirestore.instance.useFirestoreEmulator(emulatorHost, 8080);
+      // FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
+      // FirebaseFunctions.instance.useFunctionsEmulator(emulatorHost, 9099);
     } catch (e) {
       // ignore: avoid_print
       print('(N4000)$e');
@@ -49,16 +64,24 @@ void main() async {
   await FlutterFlowTheme.initialize();
 
   final FFAppState appState = FFAppState(); // Initialize FFAppState
-  await appState.initializePersistedState();
+  // await appState.initializePersistedState();
 
   runApp(ChangeNotifierProvider(
     create: (BuildContext context) => appState,
-    child: const MyApp(),
+    child: MyApp(),
   ));
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+  appwrite.Account? account;
+  models.User? loggedInUser;
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+
+
+
 
   // This widget is the root of your application.
   @override
@@ -72,31 +95,59 @@ class _MyAppState extends State<MyApp> {
   Locale? _locale;
   ThemeMode _themeMode = FlutterFlowTheme.themeMode;
 
-  late Stream<BaseAuthUser> userStream;
+  // late Stream<BaseAuthUser> userStream;
 
   late AppStateNotifier _appStateNotifier;
   late GoRouter _router;
 
-  final StreamSubscription<UsersRecord?> authUserSub =
-      authenticatedUserStream.listen((_) {});
-  final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub =
-      fcmTokenUserStream.listen((_) {});
+  // final StreamSubscription<UsersRecord?> authUserSub =
+  //     authenticatedUserStream.listen((_) {});
+  // final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub =
+  //     fcmTokenUserStream.listen((_) {});
 
+  Future<void> login(String email, String password) async {
+    await widget.account!.createEmailPasswordSession(email: email, password: password);
+    final user = await widget.account!.get();
+    setState(() async {
+      loggedInUser = user;
+      print('(M2)${user}');
+      currentUser =
+          await getUser(document: DocumentReference(path: user.registration));
+      currentUserDisplayName = currentUser!.displayName!;
+      currentUserEmail = currentUser!.email!;
+    });
+  }
+/*
+  Future<void> register(String email, String password, String name) async {
+    await widget.account!.create(
+        userId: ID.unique(), email: email, password: password, name: name);
+    await login(email, password);
+  }
+
+
+ */
+  Future<void> logout() async {
+    await widget.account!.deleteSession(sessionId: 'current');
+    setState(() {
+      loggedInUser = null;
+      currentUser = null;
+    });
+  }
 
   setupTutorialUser() async {
-    BaseAuthUser? user =
-      await authManager.signInWithEmail(
-          context,'info@hyperbook.co.uk', '244891'
-      );
+    // BaseAuthUser? user =
+    //   await authManager.signInWithEmail(
+    //       context,'info@hyperbook.co.uk', '244891'
+    //   );
 
 
-    await actions.setupUserOnLogin(
-      context,
-      (currentUserDocument?.chapterColorsInts
-          .toList() ??
-          <int>[])
-          .toList(),
-    );
+    // await actions.setupUserOnLogin(
+    //   context,
+    //   (currentUserDocument?.chapterColorsInts
+    //       .toList() ??
+    //       <int>[])
+    //       .toList(),
+    // );
   }
 
 
@@ -109,10 +160,10 @@ class _MyAppState extends State<MyApp> {
     //%print('(M51)');
     _router = createRouter(_appStateNotifier);
     //%print('(M52)');
-    userStream = hyperbookFirebaseUserStream()
-      ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
+    // userStream = hyperbookFirebaseUserStream()
+    //   ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
     //%print('(M53)');
-    jwtTokenStream.listen((_) {});
+    // jwtTokenStream.listen((_) {});
     //%print('(M54)');
     // SharedPreferences.setMockInitialValues({});
     Future.delayed(
@@ -130,8 +181,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void dispose() {
-    authUserSub.cancel();
-    fcmTokenSub.cancel();
+    // authUserSub.cancel();
+    // fcmTokenSub.cancel();
     super.dispose();
   }
 
@@ -185,6 +236,7 @@ class _NavBarPageState extends State<NavBarPage> {
   late Widget? _currentPage;
 
   bool isNavBarVisible = true;
+
 
 
   @override
@@ -265,8 +317,9 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[ currentIndex == 0
-                  ? kIconTutorialReverse : kIconTutorialWhite,
+              children: <Widget>[
+                // currentIndex == 0
+                //   ? kIconTutorialReverse : kIconTutorialWhite,
                 Text(
                   'Tutorial',
                   overflow: TextOverflow.ellipsis,
@@ -283,8 +336,9 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[currentIndex == 1
-                ? kIconLoginReverse : kIconLoginWhite,
+              children: <Widget>[
+                // currentIndex == 1
+                // ? kIconLoginReverse : kIconLoginWhite,
                 Text(
                   'Login',
                   overflow: TextOverflow.ellipsis,
@@ -301,8 +355,9 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[currentIndex == 2
-                ? kIconProfileReverse : kIconProfileWhite,
+              children: <Widget>[
+                // currentIndex == 2
+                // ? kIconProfileReverse : kIconProfileWhite,
                 Text(
                   'Profile',
                   overflow: TextOverflow.ellipsis,
@@ -319,8 +374,9 @@ class _NavBarPageState extends State<NavBarPage> {
           FloatingNavbarItem(
             customWidget: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[currentIndex == 3
-                ? kIconHyperbooksReverse : kIconHyperbooksWhite,
+              children: <Widget>[
+                // currentIndex == 3
+                // ? kIconHyperbooksReverse : kIconHyperbooksWhite,
                 Text(
                   'Hyperbooks',
                   overflow: TextOverflow.ellipsis,

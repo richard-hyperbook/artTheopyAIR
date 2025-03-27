@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '/auth/firebase_auth/auth_util.dart';
+// import '/auth/firebase_auth/auth_util.dart';
+import '../appwrite_interface.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -27,7 +28,7 @@ class _PhoneSignInWidgetState extends State<PhoneSignInWidget> {
     _model = createModel(context, () => PhoneSignInModel());
 
     _model.inputNormalController ??= TextEditingController();
-    authManager.handlePhoneAuthStateChanges(context);
+    // authManager.handlePhoneAuthStateChanges(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -187,7 +188,8 @@ class _PhoneSignInWidgetState extends State<PhoneSignInWidget> {
                             );
                             return;
                           }
-                          await authManager.beginPhoneAuth(
+                          await appwritePhoneLogin();
+                          /*await authManager.beginPhoneAuth(
                             context: context,
                             phoneNumber: phoneNumberVal,
                             onCodeSent: (BuildContext context) async {
@@ -197,7 +199,7 @@ class _PhoneSignInWidgetState extends State<PhoneSignInWidget> {
                                 ignoreRedirect: true,
                               );
                             },
-                          );
+                          );*/
                         },
                         text: 'Send Code',
                         options: FFButtonOptions(

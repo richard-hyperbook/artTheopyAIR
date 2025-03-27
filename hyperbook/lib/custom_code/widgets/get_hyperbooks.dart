@@ -1,16 +1,17 @@
 // Automatic FlutterFlow imports
 import 'package:flutter/material.dart';
 
-import '../../auth/base_auth_user_provider.dart';
-import '../../auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+// import '../../auth/base_auth_user_provider.dart';
+// import '../../auth/firebase_auth/auth_util.dart';
+// import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom widgets
 import 'permissions.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 
 // List<ChaptersRecord> chapterList1 = [];
-// List<ReadReferencesRecord> readReferenceList1 = [];
+//List<ReadReferencesRecord> readReferenceList1 = [];
 
 class GetHyperbooks extends StatefulWidget {
   const GetHyperbooks({
@@ -49,6 +50,9 @@ class GetHyperbooks extends StatefulWidget {
   @override
   _GetHyperbooksState createState() => _GetHyperbooksState();
 }
+/*£*/
+List<ReadReferencesRecord> readReferenceList = [];
+/*£*/
 
 Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
     DocumentReference? user) async {
@@ -57,25 +61,25 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   hyperbookList.clear();
   cachedHyperbookList.clear();
 
-  hyperbookList = await queryHyperbooksRecordOnce();
+  //£hyperbookList = await queryHyperbooksRecordOnce();
 
   for (HyperbooksRecord hyperbook in hyperbookList){
-    List<ConnectedUsersRecord> connectedUsers =
-    await queryConnectedUsersRecordOnce(
+     List<ConnectedUsersRecord> connectedUsers = [];
+    /*£await queryConnectedUsersRecordOnce(
       parent: hyperbook.reference,
     //  queryBuilder: (Query<Object?> ConnectedUsersRecord) =>
     //      ConnectedUsersRecord.where('user', isEqualTo: currentUserReference),
-    );
-    if(connectedUsers.length > 0){
+    );*/
+   /*£ if(connectedUsers.length > 0){
       cachedHyperbookList.add(CachedHyperbook(hyperbook, connectedUsers.first, connectedUsers));
     } else {
       cachedHyperbookList.add(CachedHyperbook(hyperbook, null, []));
-    }
+    }*/
 
   }
   //updateReadReferences(hyperbook, chapterList, true);
   readReferenceList.clear();
-  readReferenceList = await queryReadReferencesRecordOnce(parent: user);
+  //£readReferenceList = await queryReadReferencesRecordOnce(parent: user);
 
   //%print('(N87A-0)$hyperbookList');
   //%print('(N87A-1)$readReferenceList');
@@ -90,7 +94,7 @@ class _GetHyperbooksState extends State<GetHyperbooks> {
 //    //%print('(D502-1)${widget.chapter}');
     return FutureBuilder<void>(
         future:
-        populateHyperbooksAndReadReferences(currentUserReference),
+        populateHyperbooksAndReadReferences(currentUser!.reference),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
                 //%print('(N600-1)${currentUserReference}');
