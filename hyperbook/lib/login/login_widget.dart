@@ -13,6 +13,8 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import 'login_model.dart';
 import '/appwrite_interface.dart';
+import 'package:appwrite/appwrite.dart';
+import 'package:appwrite/models.dart' as models;
 
 export 'login_model.dart';
 
@@ -73,17 +75,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                   const Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
-                    child: Row(
-                      
-                    ),
+                    child: Row(),
                   ),
                   Text(
                     'Hyperbook',
                     style: FlutterFlowTheme.of(context).headlineMedium,
                   ),
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(0.0, 36.0, 0.0, 0.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        0.0, 36.0, 0.0, 0.0),
                     child: Container(
                       width: MediaQuery.sizeOf(context).width * 0.9,
                       decoration: BoxDecoration(
@@ -91,8 +91,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                         borderRadius: BorderRadius.circular(16.0),
                       ),
                       child: Padding(
-                        padding:
-                            const EdgeInsetsDirectional.fromSTEB(0.0, 3.0, 0.0, 0.0),
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            0.0, 3.0, 0.0, 0.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
@@ -206,7 +206,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            const EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional
+                                                .fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                       ),
                                       style: FlutterFlowTheme.of(context)
@@ -284,7 +285,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         fillColor:
                                             FlutterFlowTheme.of(context).white,
                                         contentPadding:
-                                            const EdgeInsetsDirectional.fromSTEB(
+                                            const EdgeInsetsDirectional
+                                                .fromSTEB(
                                                 16.0, 24.0, 0.0, 24.0),
                                         suffixIcon: InkWell(
                                           onTap: () => setState(
@@ -324,7 +326,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     MainAxisAlignment.spaceBetween,
                                 children: <Widget>[
                                   FFButtonWidget(
-                              tooltipMessage: 'Click to change password',
+                                    tooltipMessage: 'Click to change password',
                                     onPressed: () async {
                                       context.pushNamed('changePassword');
                                     },
@@ -332,8 +334,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     options: FFButtonOptions(
                                       width: 120.0,
                                       height: 40.0,
-                                      padding: const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
                                           const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
@@ -363,39 +366,60 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       //   _model.emailAddressController.text,
                                       //   _model.passwordController.text,
                                       // );
-                                      await appwriteLogin(_model.emailAddressController.text,
-                                        _model.passwordController.text,);
-                                      print('(N230-3)${loggedInUser}');
-                                      //%print('(N50)${user.toString()}');
-                                      if (loggedInUser == null) {
-                                         await appwriteLogin(
-                                         'a@a.com', 'aaaaaaa'
-                                        );
+                                      String e =
+                                          _model.emailAddressController.text;
+                                      if (e.length < 2) {
+                                        if (e.length < 1) {
+                                          _model.emailAddressController.text =
+                                              'a@a.com';
+                                        } else {
+                                          _model.emailAddressController.text =
+                                              '${e}@${e}.com';
+                                        }
+                                        _model.passwordController.text =
+                                            'aaaaaaaa';
                                       }
+                                      UsersRecord? user;
+                                      models.User? appwriteUser;
+                                      try {
+                                        user = await appwriteLogin(
+                                          _model.emailAddressController.text,
+                                          _model.passwordController.text,
+                                        );
+                                      } on AppwriteException catch (e) {
+                                        print('(N91X)${e.type}****${e.message}');
 
-                             /*         await actions.setupUserOnLogin(
+                                      }
+                                      print('(N230-3)${loggedInUser}');
+                                      print('(N50)${user.toString()}');
+
+                                      /*         await actions.setupUserOnLogin(
                                         context,
                                         (currentUserDocument?.chapterColorsInts
                                                     .toList() ??
                                                 <int>[])
                                             .toList(),
                                       );*/
-loggedIn = true;
+                                      loggedIn = true;
                                       hyperbookCacheValid = false;
                                       coonectedUsersCacheValid = false;
-                                      await loadCachedHyperbookLists(DocumentReference (path:loggedInUser!.$id)/*, fromCache: false*/);
+                                      await loadCachedHyperbookLists(
+                                          DocumentReference(
+                                              path: loggedInUser!
+                                                  .$id) /*, fromCache: false*/);
                                       // await setCurrentReadReferences();
                                       // print('(N230-7)${currentReadReferences.length}');
-                                      context.goNamedAuth(
-                                          'hyperbook_display', /*true*/ context.mounted);
+                                      context.goNamedAuth('hyperbook_display',
+                                          /*true*/ context.mounted);
                                       // print('(N230-8)${currentReadReferences.length}');
                                     },
                                     text: 'Login',
                                     options: FFButtonOptions(
                                       width: 130.0,
                                       height: 50.0,
-                                      padding: const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
                                           const EdgeInsetsDirectional.fromSTEB(
                                               0.0, 0.0, 0.0, 0.0),
@@ -451,7 +475,6 @@ loggedIn = true;
                                   ),
 
 */
-
                                 ],
                               ),
                             ),
@@ -483,8 +506,9 @@ loggedIn = true;
                                   height: 40.0,
                                   padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
@@ -507,9 +531,10 @@ loggedIn = true;
                               child: FFButtonWidget(
                                 onPressed: () async {
                                   GoRouter.of(context).prepareAuthEvent();
-                            /*      final BaseAuthUser? user = await authManager
+                                  /*      final BaseAuthUser? user = await authManager
                                       .signInAnonymously(context);
-                            */      if (loggedInUser == null) {
+                            */
+                                  if (loggedInUser == null) {
                                     return;
                                   }
 
@@ -526,8 +551,9 @@ loggedIn = true;
                                   height: 40.0,
                                   padding: const EdgeInsetsDirectional.fromSTEB(
                                       0.0, 0.0, 0.0, 0.0),
-                                  iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 0.0),
+                                  iconPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
                                   color: FlutterFlowTheme.of(context).white,
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall

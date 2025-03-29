@@ -11,6 +11,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'create_account_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:appwrite/appwrite.dart';
+import 'package:appwrite/models.dart' as models;
 
 export 'create_account_model.dart';
 
@@ -284,10 +286,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                           ),
                                           focusNode:
                                               FocusNode(skipTraversal: true),
-                                          child:
-                                            _model.passwordVisibility
-                                                ? kIconVisible
-                                                : kIconNotVisible,
+                                          child: _model.passwordVisibility
+                                              ? kIconVisible
+                                              : kIconNotVisible,
                                         ),
                                       ),
                                       style: FlutterFlowTheme.of(context)
@@ -311,11 +312,20 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: <Widget>[
                                   FFButtonWidget(
-                              tooltipMessage: 'Click to colgin',
+                                    tooltipMessage:
+                                        'Click to create an account',
                                     onPressed: () async {
                                       GoRouter.of(context).prepareAuthEvent();
+                                      print('(N91A)${_model.emailAddressController.text}');
+                                      try {
+                                        appwriteCreateAccount(
+                                            _model.emailAddressController.text,
+                                            _model.passwordController.text);
+                                      } on AppwriteException catch (e) {
+                                        print('(N91C)${e.message}');
+                                      }
 
-                                     /*£ final BaseAuthUser? user =
+                                      /*£ final BaseAuthUser? user =
                                           await authManager
                                               .createAccountWithEmail(
                                         context,
@@ -346,7 +356,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                                 isEqualTo:
                                                     kHyperbookTutorialTypeNumber),
                                       );*/
-                                    /*£  if (hypebookList.isNotEmpty) {
+                                      /*£  if (hypebookList.isNotEmpty) {
                                         FFAppState().introductionHyperbook =
                                             hypebookList[0].reference;
                                         hyperbookTutorialReference =
@@ -355,12 +365,12 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             await ChaptersRecord
                                                 .getDocumentOnce(hypebookList[0]
                                                     .startChapter!);
-                                      *//*  await createReadReference(
+                                      */ /*  await createReadReference(
                                             hyperbookTutorialReference!,
                                           chapter: chapterRec.reference,
                                           chapterAuthor: listViewChaptersRecord.author,
                                           chapterXCoord:  listViewChaptersRecord.xCoord,
-                                          chapterYCoord:  listViewChaptersRecord.yCoord,); *//*
+                                          chapterYCoord:  listViewChaptersRecord.yCoord,); */ /*
 
                                         await createReadReference(
                                           hyperbookTutorialReference!,

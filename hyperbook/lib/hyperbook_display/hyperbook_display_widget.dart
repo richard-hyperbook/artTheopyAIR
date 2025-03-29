@@ -22,6 +22,8 @@ import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
 export 'hyperbook_display_model.dart';
 import 'dart:math';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:appwrite/appwrite.dart' as appwrite;
+import 'package:appwrite/models.dart' as models;
 
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];
@@ -77,7 +79,49 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    subscribe();
   }
+
+
+  void subscribe() {
+    final realtime = appwrite.Realtime(client!);
+
+    subscription = realtime.subscribe([
+      'databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents'
+      // subscribe to all documents in every database and collection
+    ]);
+    print('(N16Z)${hyperbooksRef.path}++++${subscription!.channels}^^^^${subscription!.toString()}');
+    // listen to changes
+    subscription!.stream.listen((data) async {
+          print('(N16A)${data.events.length}****${data.payload.length}');
+          for(String x in data.events){
+            print('(N16B)${x}');
+          }
+          // int noOfPayloads =  data.payload.keys.length;
+          // for(int i = 0; i < noOfPayloads; i++){
+          //   String k =  data.payload.keys[i];
+          // }
+          for(String x in data.payload.keys){
+            print('(N16C)${x}:${data.payload[x]}');
+          }
+          // for(var x in data.payload.values){
+          //   print('(N16D)${x}');
+          // }
+          print('(N16D)${cachedHyperbookList.length}????${data.payload['title']}');
+          for(var c in cachedHyperbookList){
+            print('(N16E)${c.hyperbook!.reference!.path}');
+            if(c.hyperbook!.reference!.path == data.payload['\$id']) {
+              print('(N16F)${data.payload['title']}');
+              c.hyperbook = fromDatabaseHyperbookMap(docMap: data.payload);
+            }
+          }
+          print('(N16G)${cachedHyperbookList[0].hyperbook!.title}££££${cachedHyperbookList[1].hyperbook!.title}');
+          setState(() {});
+    });
+  }
+
+
+
 
   @override
   void dispose() {

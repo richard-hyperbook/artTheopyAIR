@@ -263,18 +263,22 @@ class CachedHyperbook {
   }
 }
 
-const String aaMilneUserDisplay_name = 'AA Milne';
+
 
 Future<models.Document> createDocument({
-  DocumentReference? collection,
-  Map? data,
+  required DocumentReference? collection,
+  required Map? data,
+  String id = ''
 }) async {
+  if (id == ''){
+    id = ID.unique();
+  }
   appwriteDatabases = Databases(client!);
-  print('(N100A)${ID.unique()}////${data}');
+  print('(N100A)${id}////${data}');
   models.Document doc = await appwriteDatabases!.createDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
-    documentId: ID.unique(),
+    documentId: id,
     data: data!,
   );
   print('(N100B)${doc}');
@@ -406,6 +410,22 @@ Future<HyperbooksRecord> createHyperbook({
   return h;
 }
 
+HyperbooksRecord fromDatabaseHyperbookMap({
+  Map<String, dynamic>? docMap,
+}){
+  HyperbooksRecord h = HyperbooksRecord(
+    reference: DocumentReference(path: docMap!['\$id'] as String),
+    moderator: DocumentReference(path: docMap['moderator'] as String),
+    title: docMap['title'] as String,
+    blurb: docMap['blurb'] as String,
+    startChapter: DocumentReference(path: docMap['startChapter'] as String),
+    nonMemberRole: docMap['nonMemberRole'] as String,
+    createdTime:  DateTime.parse(docMap['createdTime'] as String),
+    modifiedTime:  DateTime.parse(docMap['modifiedTime'] as String),
+  );
+  return h;
+}
+
 Future<ChaptersRecord> createChapter({
   String? title,
   String? body,
@@ -502,17 +522,20 @@ Future<UsersRecord> createUser({
   String? phoneNumber,
   List<int>? chapterColorInts,
   DocumentReference? userReference,
+  String id = '',
 }) async {
+  print('(M10`)${createdTime!.hour}');
   models.Document doc = await createDocument(
     collection: usersRef,
     data: {
       'email': email,
       'displayName': displayName,
-      'createdTime': createdTime,
+      'createdTime': createdTime!.toIso8601String(),
       'phoneNumber': phoneNumber,
       'chapterColorInts': chapterColorInts,
       'userReference': userReference!.path,
     },
+    id: id,
   );
   UsersRecord u = UsersRecord(
     reference: DocumentReference(path: doc.$id),
@@ -777,12 +800,19 @@ Future<void> setUserPrefs({
   }
 }
 
-Future<void> appwriteLogin(String email, String password) async {
+Future<UsersRecord?> appwriteLogin(String email, String password) async {
+  try{
   await account!.createEmailPasswordSession(
     email: email,
     password: password,
   );
-  final user = await account!.get();
+  } on AppwriteException catch (e) {
+    print('(N91P)${e.type}****${e.message}');
+    if (e.message!.startsWith('Creation of a session is prohibited')) {
+
+    }
+  }
+  final models.User user = await account!.get();
   print('(N57)${user}****${email}');
 
   //setState(() {
@@ -791,6 +821,7 @@ Future<void> appwriteLogin(String email, String password) async {
       await getUser(document: DocumentReference(path: user.$id));
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
+  return currentUser;
   // });
 }
 
@@ -814,6 +845,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     password: password,
     name: 'Unknown',
   );
+  print('(N5000)${user}&&&&${user.email}');
   UsersRecord userRecord = await createUser(
     reference: DocumentReference(path: id),
     email: email,
@@ -822,16 +854,18 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     phoneNumber: '',
     chapterColorInts: [],
     userReference: DocumentReference(path: id),
+    id: id,
   );
 
-  print('(N2057)${user}****${email}');
+  print('(N5001)${userRecord}****${userRecord.email}');
   //setState(() {
   loggedInUser = user;
   currentUser =
-  await getUser(document: DocumentReference(path: user.registration));
+  await getUser(document: DocumentReference(path: user.$id));
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   // });
+  print('(N5002)${userRecord}****${currentUser}');
   return userRecord;
 }
 

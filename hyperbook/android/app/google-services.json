@@ -34,7 +34,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.org.lifegroup.hyperbook"
+                "bundle_id": "uk.co.lifegroup.hyperbook"
               }
             }
           ]
@@ -45,7 +45,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:759857387012:android:d30e939d3992844ebcc751",
         "android_client_info": {
-          "package_name": "uk.org.hyperbook.hyperbook"
+          "package_name": "uk.co.hyperbook.hyperbook"
         }
       },
       "oauth_client": [
@@ -70,7 +70,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.org.lifegroup.hyperbook"
+                "bundle_id": "uk.co.lifegroup.hyperbook"
               }
             }
           ]
@@ -81,7 +81,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:759857387012:android:edfb2b951ae3e0dcbcc751",
         "android_client_info": {
-          "package_name": "uk.org.hyperbook.notification1"
+          "package_name": "uk.co.hyperbook.notification1"
         }
       },
       "oauth_client": [
@@ -106,7 +106,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.org.lifegroup.hyperbook"
+                "bundle_id": "uk.co.lifegroup.hyperbook"
               }
             }
           ]
@@ -117,7 +117,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:759857387012:android:fba77cca7e73d145bcc751",
         "android_client_info": {
-          "package_name": "uk.org.lifegroup.hyperbook"
+          "package_name": "uk.co.lifegroup.hyperbook"
         }
       },
       "oauth_client": [
@@ -125,7 +125,7 @@
           "client_id": "759857387012-k2spof8321mrkeal2h3sb1kcfqn6pqbr.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "uk.org.lifegroup.hyperbook",
+            "package_name": "uk.co.lifegroup.hyperbook",
             "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
           }
         },
@@ -150,7 +150,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.org.lifegroup.hyperbook"
+                "bundle_id": "uk.co.lifegroup.hyperbook"
               }
             }
           ]
