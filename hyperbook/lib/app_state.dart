@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 78;
+final int versionNumber = 79;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -357,188 +357,16 @@ String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
     length, (_) => _chars.codeUnitAt(_rnd.nextInt(_chars.length))));
 
 bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
-  //+//%print('(N403)${user}');
-  return (hyperbook.moderator == user);
+  print('(N403)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
+  return (hyperbook.moderator!.path == currentUser!.reference!.path);
 }
 
-bool canUserReadHyperbook(
-    DocumentReference? user, HyperbooksRecord? hyperbook) {
-  print('(N4800)${user}&&&${hyperbook!.title}');
-  if(!canUserSeeHyperbook(user, hyperbook)){
-    return false;
-  }
-  bool foundConnectedUser = false;
-  String? role = hyperbook!.nonMemberRole;
-  print('(N4801A)${role}');
-  for (CachedHyperbook v in cachedHyperbookList) {
-    print('(N4801B)${v.hyperbook!.title}~~~~${cachedHyperbookList.length}');
-    if (v.hyperbook!.reference == hyperbook!.reference) {
-      print('(N4801C)${v.connectedUserList.length}');
-      for(ConnectedUsersRecord c in v.connectedUserList) {
-        print('(N4801D)${v.hyperbook!.reference}&&&${c}????${c.display_name}ÄÄÄÄ${c.user}');
-        if (c.user == user) {
-          print('(N4801E)${c.status}');
-          foundConnectedUser = true;
-          role = c.status;
-          break;
-        }
-      }
-    }
-  }
-  print('(N4802)${role}');
-  if ((role == null) || (role == '') || (role == kRoleNone)) {
-    print('(N4803)${role}');
-    return false;
-  } else {
-    if (
-    (role == kRoleReader) ||
-        (role == kRoleContributor) ||
-        (role == kRoleReviewer) ||
-        (role == kRoleEditor)) {
-      print('(N804)${role}');
-      return true;
-    } else {
-      print('(N4805)${role}');
-      return false;
-    }
-  }
-}
 
-bool canUserSeeHyperbook(
-    DocumentReference? user, HyperbooksRecord? hyperbook) {
-  print('(N404A)${hyperbook!.title}####${user}&&&&${hyperbook!.nonMemberRole}');
-  // HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
-  if (user == null) return false;
-  // if (hyperbookType.hyperbookVisibleToAllPlusLoggedOut) return true;
-  if (hyperbook == null) return false;
-  if (hyperbook.moderator == user) return true;
-  bool foundConnectedUser = false;
-  String? role = hyperbook.nonMemberRole;
-  print('(N404P)${role}');
 
-  for (CachedHyperbook v in cachedHyperbookList) {
-    if (v.hyperbook!.reference == hyperbook.reference) {
-      if(v.connectedUser!.user == user){
-        foundConnectedUser = true;
-        role = v.connectedUser!.status;
-        break;
-      }
-    }
-  }
-  print('(N404Q)${role}');
 
-  if ((role == null) || (role == '') || (role == kRoleNone)) {
-    print('(N404R)${role}');
-    return false;
-  } else {
-    if ((role == kRoleObserver) ||
-        (role == kRoleReader) ||
-        (role == kRoleContributor) ||
-        (role == kRoleReviewer) ||
-        (role == kRoleEditor)) {
-      print('(N404S)${role}');
-      return true;
-    } else {
-      print('(N404T)${role}');
-      return false;
-    }
-  }
-}
 
-bool canUserRequestHyperbook(
-    DocumentReference? user,
-//    List<ReadReferencesRecord>?readreferences,
-    HyperbooksRecord? hyperbook) {
-  print('(N406A)${user}');
-  if (user == null) return false;
-  // if (readreferences == null) return true;
-  if (hyperbook == null) return false;
-  // HyperbookType hyperbookType = getHyperbookType(hyperbook.type);
-  if (hyperbook.moderator == user) return false;
-  /*
-  bool found = false;
-  for (var readReference in cachedReadReferenceList) {
-    if (hyperbook.reference == readReference.hyperbook) {
-      if ((hyperbookType.readersCanRequest) || (hyperbookType.writersCanRequest)){
-        found = true;
-        break;
-      }
-    }
-  }
-  */
-  bool foundConnectedUser = false;
-  String? role = hyperbook.nonMemberRole;
-  print('(N406B)${role}');
-  for (CachedHyperbook v in cachedHyperbookList) {
-    if (v.hyperbook!.reference == hyperbook.reference) {
-      if(v.connectedUser!.user == user) {
-        foundConnectedUser = true;
-        role = v.connectedUser!.status;
-        break;
-      }
-    }
-  }
-  print('(N406C)${role}');
-  if ((role == null) || (role == '')) {
-    return false;
-  } else {
-    if ((role == kRoleObserver) ||
-        (role == kRoleReader) ||
-        (role == kRoleContributor) ||
-        (role == kRoleReviewer) ||
-        (role == kRoleEditor)) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-}
 
-bool canUserWriteChapter({
-  DocumentReference? user,
-  CachedHyperbook? cachedHyperbook,
-  DocumentReference? chapter,
-  DocumentReference? chapterAuthor,
-  double? chapterXCoord,
-  double? chapterYCoord,
-}) {
-  if (user == null) return false;
-  if (!canUserReadHyperbook(user, cachedHyperbook!.hyperbook)) return false;
-  if (cachedHyperbook.hyperbook!.moderator == user) return true;
-  if (chapterAuthor == user) return true;
-  bool foundConnectedUser = false;
-  String? role = cachedHyperbook!.hyperbook!.nonMemberRole;
-  for (CachedHyperbook v in cachedHyperbookList) {
-    if (v.hyperbook!.reference == cachedHyperbook.hyperbook!.reference) {
-      foundConnectedUser = true;
-      role = v.connectedUser!.status;
-      break;
-    }
-  }
-  if ((role == null) || (role == '')) {
-    return false;
-  } else {
-    if ((role == kRoleContributor) || (role == kRoleEditor)) {
-      return true;
-    } else {
-      return false;
-    }
-  }
-}
 
-bool canUserDeleteChapter(
-    {required DocumentReference? user,
-      required CachedHyperbook? visibleHyperbook,
-      required DocumentReference? chapter,
-      required DocumentReference? chapterAuthor,
-      required double? chapterXCoord,
-      required double? chapterYCoord}) {
-  //+//%print('(N408)${user}');
-  if (user == null) return false;
-  if (visibleHyperbook!.hyperbook!.moderator == user) return true;
-  if (chapterAuthor == user) return true;
-  return false;
-}
 
 /*
 bool canUserInsertLinkChapter(
@@ -1064,16 +892,7 @@ Future<void> setCachedChapterList(DocumentReference hyperbook) async {
   currentCachedChapterList = await queryChaptersRecordOnce(parent: hyperbook);
 }
 
-Future<void> setCachedHyperbookAndChapterList(
-    DocumentReference hyperbook) async {
-  for (CachedHyperbook v in cachedHyperbookList) {
-    if (v.hyperbook!.reference == hyperbook) {
-      currentCachedHyperbook = v;
-      await setCachedChapterList(hyperbook);
-      break;
-    }
-  }
-}
+
 
 void setCachedHyperbook(DocumentReference hyperbook) {
   for (CachedHyperbook v in cachedHyperbookList) {
@@ -1084,15 +903,7 @@ void setCachedHyperbook(DocumentReference hyperbook) {
   }
 }
 
-void setCachedConnectedUsersList(DocumentReference hyperbook) {
-  for (CachedHyperbook v in cachedHyperbookList) {
-    if (v.hyperbook!.reference == hyperbook) {
-      currentCachedConnectedUsers = v.connectedUserList;
-      //%print('(N3210)${currentCachedConnectedUsers.length}');
-      break;
-    }
-  }
-}
+
 
 void updateCachedConnectedUserStatus(
     DocumentReference connectedUser, String newStatus) {

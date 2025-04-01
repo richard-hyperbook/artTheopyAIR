@@ -5,6 +5,7 @@ import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 import 'dart:math';
 import 'package:date_format/date_format.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 
 import 'app_state.dart';
 
@@ -43,22 +44,22 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 
 const endpoint = 'http://intelvid.co.uk:82/v1';
 const project = '67cd5b6e000fe41c331e';
-const DocumentReference databaseRef = DocumentReference(
+final DocumentReference databaseRef = DocumentReference(
   path: '67cd5e2c0011a37a550c',
 );
-const DocumentReference hyperbooksRef = DocumentReference(
+final DocumentReference hyperbooksRef = DocumentReference(
   path: '67d25aaf003d6b9507b6',
 );
-const DocumentReference connectedUsersRef = DocumentReference(
+final DocumentReference connectedUsersRef = DocumentReference(
   path: '67d26456000deb78fa6a',
 );
-const DocumentReference chaptersRef = DocumentReference(
+final DocumentReference chaptersRef = DocumentReference(
   path: '67d260ec0037564b2569',
 );
-const DocumentReference usersRef = DocumentReference(
+final DocumentReference usersRef = DocumentReference(
   path: '67e2c962000f5a8055d0',
 );
-const DocumentReference aaMilneUserRef = DocumentReference(
+final DocumentReference aaMilneUserRef = DocumentReference(
   path: '67cdf1e76e9881bd3a5c',
 );
 
@@ -90,9 +91,8 @@ const bucketId = 'testBucket';
 const collectionId = 'usernames';
 
 const double kPhonewWidthThreashold = 650;
-const double kIntroductionChapterXCoord = 50;
-const double kIntroductionChapterYCoord = 50;
-
+const double kIntroductionChapterXCoord = 50.1;
+const double kIntroductionChapterYCoord = 50.2;
 
 Random random = Random();
 Client? client;
@@ -103,6 +103,7 @@ List<Map<String, dynamic>> items = [];
 Account? account;
 models.User? loggedInUser;
 bool loggedIn = false;
+bool appIsSubscribed = false;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -134,7 +135,8 @@ client
 
 class DocumentReference {
   final String? path;
-  const DocumentReference({this.path = '0'});
+
+  DocumentReference({this.path = '0'});
 }
 
 class HyperbooksRecord {
@@ -146,6 +148,7 @@ class HyperbooksRecord {
   String? nonMemberRole;
   DateTime? createdTime;
   DateTime? modifiedTime;
+  String? moderatorDisplayName;
   HyperbooksRecord({
     this.reference,
     this.moderator,
@@ -155,6 +158,7 @@ class HyperbooksRecord {
     this.nonMemberRole,
     this.modifiedTime,
     this.createdTime,
+    this.moderatorDisplayName,
   });
 }
 
@@ -162,14 +166,14 @@ class ConnectedUsersRecord {
   DocumentReference? reference;
   DocumentReference? user;
   String? status;
-  String? display_name;
+  String? displayName;
   String? requesting;
   DocumentReference? parent;
   ConnectedUsersRecord({
     this.reference,
     this.user,
     this.status,
-    this.display_name,
+    this.displayName,
     this.requesting,
     this.parent,
   });
@@ -233,14 +237,14 @@ class ReadReferencesRecord {
     this.readStateIndex,
     this.xCoord,
     this.yCoord,
-});
+  });
 }
 
 List<HyperbooksRecord> hyperbookList = [];
 
 class CachedHyperbook {
   HyperbooksRecord? hyperbook;
-  ConnectedUsersRecord? connectedUser;
+  // ConnectedUsersRecord? connectedUser;
   List<ConnectedUsersRecord> connectedUserList = [];
   List<ChaptersRecord> chapterList = [];
   CachedHyperbook(
@@ -250,7 +254,7 @@ class CachedHyperbook {
     List<ChaptersRecord> chapterList1,
   ) {
     this.hyperbook = hyperbook1;
-    this.connectedUser = connectedUser1;
+    // this.connectedUser = connectedUser1;
     this.connectedUserList.clear;
     for (ConnectedUsersRecord c in connectedUserList1) {
       this.connectedUserList.add(c);
@@ -263,14 +267,11 @@ class CachedHyperbook {
   }
 }
 
-
-
-Future<models.Document> createDocument({
-  required DocumentReference? collection,
-  required Map? data,
-  String id = ''
-}) async {
-  if (id == ''){
+Future<models.Document> createDocument(
+    {required DocumentReference? collection,
+    required Map? data,
+    String id = ''}) async {
+  if (id == '') {
     id = ID.unique();
   }
   appwriteDatabases = Databases(client!);
@@ -303,7 +304,8 @@ Future<models.Document> getDocument({
   DocumentReference? document,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N2011A)${appwriteDatabases!.client}////${collection!.path}++++${document!.path}');
+  print(
+      '(N2011A)${appwriteDatabases!.client}////${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.getDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
@@ -319,7 +321,7 @@ Future<void> updateDocument({
   Map<String, dynamic>? data,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N2011C)${appwriteDatabases!.client}////${collection!.path}++++${document!.path}');
+  print('(N2011C)${data}////${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.updateDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
@@ -327,6 +329,22 @@ Future<void> updateDocument({
     data: data,
   );
   print('(N2021D)${doc}');
+  return;
+}
+
+
+Future<void> deleteDocument({
+  required DocumentReference? collection,
+  required DocumentReference? document,
+}) async {
+  appwriteDatabases = Databases(client!);
+  print('(ND4)${collection!.path}++++${document!.path}');
+  await appwriteDatabases!.deleteDocument(
+    databaseId: databaseRef.path!,
+    collectionId: collection!.path!,
+    documentId: document!.path!,
+  );
+  print('(ND5)');
   return;
 }
 
@@ -381,11 +399,12 @@ Future<models.DocumentList> listDocumentsWithOneQueryString({
 }
 
 Future<HyperbooksRecord> createHyperbook({
-  DocumentReference? moderator,
-  String? title,
-  String? blurb,
-  DocumentReference? startChapter,
-  String? nonMemberRole,
+  required DocumentReference? moderator,
+  required String? title,
+  required String? blurb,
+  required DocumentReference? startChapter,
+  required String? nonMemberRole,
+  required String? moderatorDisplayName,
 }) async {
   models.Document doc = await createDocument(
     collection: hyperbooksRef,
@@ -395,6 +414,7 @@ Future<HyperbooksRecord> createHyperbook({
       'blurb': blurb,
       'startChapter': startChapter!.path,
       'nonMemberRole': nonMemberRole,
+      'moderatorDisplayName': moderatorDisplayName,
     },
   );
   HyperbooksRecord h = HyperbooksRecord(
@@ -406,13 +426,14 @@ Future<HyperbooksRecord> createHyperbook({
     nonMemberRole: nonMemberRole,
     modifiedTime: DateTime.now(),
     createdTime: DateTime.now(),
+    moderatorDisplayName: moderatorDisplayName,
   );
   return h;
 }
 
 HyperbooksRecord fromDatabaseHyperbookMap({
   Map<String, dynamic>? docMap,
-}){
+}) {
   HyperbooksRecord h = HyperbooksRecord(
     reference: DocumentReference(path: docMap!['\$id'] as String),
     moderator: DocumentReference(path: docMap['moderator'] as String),
@@ -420,8 +441,9 @@ HyperbooksRecord fromDatabaseHyperbookMap({
     blurb: docMap['blurb'] as String,
     startChapter: DocumentReference(path: docMap['startChapter'] as String),
     nonMemberRole: docMap['nonMemberRole'] as String,
-    createdTime:  DateTime.parse(docMap['createdTime'] as String),
-    modifiedTime:  DateTime.parse(docMap['modifiedTime'] as String),
+    createdTime: DateTime.parse(docMap['createdTime'] as String),
+    modifiedTime: DateTime.parse(docMap['modifiedTime'] as String),
+    moderatorDisplayName: docMap['moderatorDisplayName'] as String,
   );
   return h;
 }
@@ -467,7 +489,7 @@ Future<ChaptersRecord> createChapter({
 Future<ConnectedUsersRecord> createConnectedUser({
   DocumentReference? user,
   String? status,
-  String? display_name,
+  String? displayName,
   String? requesting,
   DocumentReference? parent,
 }) async {
@@ -476,7 +498,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
     data: {
       'user': user!.path,
       'status': status,
-      'display_name': display_name,
+      'displayName': displayName,
       'requesting': requesting,
       'parent': parent!.path,
     },
@@ -485,7 +507,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
     reference: DocumentReference(path: doc.$id),
     user: user,
     status: status,
-    display_name: display_name,
+    displayName: displayName,
     requesting: requesting,
     parent: parent,
   );
@@ -495,7 +517,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
 Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   DocumentReference? user,
   String? status,
-  String? display_name,
+  String? displayName,
   String? requesting,
   DocumentReference? parent,
 }) async {
@@ -504,7 +526,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
     ConnectedUsersRecord c = await createConnectedUser(
       user: user,
       status: status,
-      display_name: display_name,
+      displayName: displayName,
       requesting: requesting,
       parent: parent,
     );
@@ -550,16 +572,23 @@ Future<UsersRecord> createUser({
 }
 
 Future<UsersRecord> getUser({DocumentReference? document}) async {
-  print('(M1)${document!.path}');
+
   models.Document doc =
       await getDocument(collection: usersRef, document: document);
+  print('(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  List<int> colorInts = [];
+  List<dynamic> dyn = doc.data['chapterColorInts'] as List<dynamic>;
+  for(var x in dyn){
+    colorInts.add(x as int);
+  }
+  print('(M1A)${colorInts}');
   UsersRecord u = UsersRecord(
     reference: document,
     email: (doc.data['email']) as String,
     displayName: (doc.data['displayName']) as String,
-    createdTime:  DateTime.parse(doc.data['createdTime'] as String),
+    createdTime: DateTime.parse(doc.data['createdTime'] as String),
     phoneNumber: (doc.data['phoneNumber']) as String,
-    chapterColorInts: [],
+    chapterColorInts: colorInts,
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),
   );
@@ -574,18 +603,19 @@ Future<List<HyperbooksRecord>> listHyperbookList() async {
   for (models.Document d in docs.documents) {
     print('(N1)${d.$id}&&&&${d.data}');
     HyperbooksRecord h = HyperbooksRecord(
-      reference: DocumentReference(path: d.$id),
-      moderator: DocumentReference(path: (d.data['moderator'] as String?)),
-      title: (d.data['title'] as String?),
-      blurb: (d.data['blurb'] as String?),
-      startChapter:
-          DocumentReference(path: (d.data['startChapter'] as String?)),
-      nonMemberRole: (d.data['nonMemberRole'] as String?),
-      createdTime:  DateTime.parse(d.data['createdTime'] as String),
-      modifiedTime:  DateTime.parse(d.data['modifiedTime'] as String),
-    );
+        reference: DocumentReference(path: d.$id),
+        moderator: DocumentReference(path: (d.data['moderator'] as String?)),
+        title: (d.data['title'] as String?),
+        blurb: (d.data['blurb'] as String?),
+        startChapter:
+            DocumentReference(path: (d.data['startChapter'] as String?)),
+        nonMemberRole: (d.data['nonMemberRole'] as String?),
+        createdTime: DateTime.parse(d.data['createdTime'] as String),
+        modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+        moderatorDisplayName: (d.data['moderatorDisplayName'] as String?));
     hh.add(h);
   }
+  print('(N1AA)${hh.length}');
   return hh;
 }
 
@@ -604,7 +634,7 @@ Future<List<ConnectedUsersRecord>> listConnectedUsersList({
       reference: DocumentReference(path: d.$id),
       user: DocumentReference(path: (d.data['user'] as String?)),
       status: (d.data['status'] as String?),
-      display_name: (d.data['displayName'] as String?),
+      displayName: (d.data['displayName'] as String?),
       requesting: (d.data['requesting'] as String?),
       parent: DocumentReference(path: (d.data['parent'] as String?)),
     );
@@ -614,41 +644,42 @@ Future<List<ConnectedUsersRecord>> listConnectedUsersList({
 }
 
 Future<ConnectedUsersRecord> getRelevantConnectedUsersRecord({
-DocumentReference? hyperbook,
-DocumentReference? user,
-String? displayName,
+  DocumentReference? hyperbook,
+  DocumentReference? user,
+  String? displayName,
 }) async {
   /*List<ConnectedUsersRecord> uu = await listConnectedUsersList(
     parent: hyperbook,
   );*/
   CachedHyperbook? currentCachedHyperbookRecord;
-  for(CachedHyperbook ch in cachedHyperbookList){
-    if(ch.hyperbook!.reference == hyperbook){
+  for (CachedHyperbook ch in cachedHyperbookList) {
+    if (ch.hyperbook!.reference == hyperbook) {
       currentCachedHyperbookRecord = ch;
       break;
     }
   }
   ConnectedUsersRecord? currentConnectedUser;
-  if(currentCachedHyperbookRecord != null){
-    for(ConnectedUsersRecord c in currentCachedHyperbookRecord.connectedUserList){
-      if(c.user == user){
+  if (currentCachedHyperbookRecord != null) {
+    for (ConnectedUsersRecord c
+        in currentCachedHyperbookRecord.connectedUserList) {
+      if (c.user == user) {
         currentConnectedUser = c;
         break;
       }
     }
   }
-  if(currentConnectedUser != null){
+  if (currentConnectedUser != null) {
     return currentConnectedUser;
   } else {
     currentConnectedUser = await createConnectedUser(
       user: user,
       status: kRoleNone,
-      display_name: displayName,
+      displayName: displayName,
       requesting: '',
       parent: hyperbook,
     );
   }
- return currentConnectedUser;
+  return currentConnectedUser;
 }
 /*
 
@@ -669,6 +700,8 @@ Future<List<ChaptersRecord>> listChaptersList({
   );
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
+    print(
+        '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
     ChaptersRecord c = ChaptersRecord(
       reference: DocumentReference(path: d.$id),
       title: (d.data['title'] as String?),
@@ -724,7 +757,7 @@ Future<void> loadCachedHyperbookLists(
   hyperbookList = await listHyperbookList();
   print('(N2)${hyperbookList.length}');
   for (HyperbooksRecord hyperbook in hyperbookList) {
-    print('(N3)${hyperbook.reference}');
+    print('(N3)${hyperbook!.title}^^^^${hyperbookList.length}');
     List<ConnectedUsersRecord> connectedUsers = await listConnectedUsersList(
       parent: hyperbook.reference,
     );
@@ -755,7 +788,7 @@ Future<void> loadCachedHyperbookLists(
 
 void invalidateHyperbookCache() async {
   hyperbookCacheValid = false;
-  await loadCachedHyperbookLists(currentUser!.reference! /*, fromCache: false*/);
+  //await loadCachedHyperbookLists(currentUser!.reference! /*, fromCache: false*/);
 }
 
 UsersRecord? currentUser;
@@ -801,24 +834,22 @@ Future<void> setUserPrefs({
 }
 
 Future<UsersRecord?> appwriteLogin(String email, String password) async {
-  try{
-  await account!.createEmailPasswordSession(
-    email: email,
-    password: password,
-  );
+  try {
+    await account!.createEmailPasswordSession(
+      email: email,
+      password: password,
+    );
   } on AppwriteException catch (e) {
     print('(N91P)${e.type}****${e.message}');
-    if (e.message!.startsWith('Creation of a session is prohibited')) {
-
-    }
+    if (e.message!.startsWith('Creation of a session is prohibited')) {}
   }
   final models.User user = await account!.get();
-  print('(N57)${user}****${email}');
+
 
   //setState(() {
   loggedInUser = user;
-  currentUser =
-      await getUser(document: DocumentReference(path: user.$id));
+  currentUser = await getUser(document: DocumentReference(path: user.$id));
+  print('(N57)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   return currentUser;
@@ -844,6 +875,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     email: email,
     password: password,
     name: 'Unknown',
+
   );
   print('(N5000)${user}&&&&${user.email}');
   UsersRecord userRecord = await createUser(
@@ -852,7 +884,8 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     displayName: 'Unknown',
     createdTime: DateTime.now(),
     phoneNumber: '',
-    chapterColorInts: [],
+    chapterColorInts: functions
+        .returnDefaultChapterColorsInts(),
     userReference: DocumentReference(path: id),
     id: id,
   );
@@ -860,8 +893,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
   print('(N5001)${userRecord}****${userRecord.email}');
   //setState(() {
   loggedInUser = user;
-  currentUser =
-  await getUser(document: DocumentReference(path: user.$id));
+  currentUser = await getUser(document: DocumentReference(path: user.$id));
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   // });
@@ -876,7 +908,193 @@ class AuthUserStreamWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => StreamBuilder(
-    stream: /*authenticatedUserStream*/ null,
-    builder: (BuildContext context, _) => builder(context),
-  );
+        stream: /*authenticatedUserStream*/ null,
+        builder: (BuildContext context, _) => builder(context),
+      );
+}
+
+bool canUserSeeHyperbook(DocumentReference? user, HyperbooksRecord? hyperbook) {
+  print('(N404A)${hyperbook!.title}####${user}&&&&${hyperbook!.nonMemberRole}');
+  // HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
+  if (currentUser!.reference == null) return false;
+  // if (hyperbookType.hyperbookVisibleToAllPlusLoggedOut) return true;
+  if (hyperbook == null) return false;
+  print(
+      '(N404G)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
+  if (hyperbook.moderator!.path == currentUser!.reference!.path) return true;
+  String? role = hyperbook.nonMemberRole;
+  print('(N404P)${role}');
+  for (CachedHyperbook v in cachedHyperbookList) {
+    if (v.hyperbook!.reference!.path == hyperbook.reference!.path) {
+      for (ConnectedUsersRecord c in v.connectedUserList) {
+        if (c.user!.path == user!.path) {
+          role = c.status;
+          break;
+        }
+      }
+    }
+  }
+  print('(N404Q)${role}');
+  if ((role == null) || (role == '') || (role == kRoleNone)) {
+    print('(N404R)${role}');
+    return false;
+  } else {
+    if ((role == kRoleObserver) ||
+        (role == kRoleReader) ||
+        (role == kRoleContributor) ||
+        (role == kRoleReviewer) ||
+        (role == kRoleEditor)) {
+      print('(N404S)${role}');
+      return true;
+    } else {
+      print('(N404T)${role}');
+      return false;
+    }
+  }
+}
+
+bool canUserRequestHyperbook(
+    DocumentReference? user,
+//    List<ReadReferencesRecord>?readreferences,
+    HyperbooksRecord? hyperbook) {
+  if (canUserSeeHyperbook(user, hyperbook)) {
+    if (user!.path == hyperbook!.moderator!.path) {
+      return false;
+    } else {
+      return true;
+    }
+  } else {
+    return false;
+  }
+}
+
+bool canUserReadHyperbook(
+    DocumentReference? user, HyperbooksRecord? hyperbook) {
+  print('(N4800)${user}&&&${hyperbook!.title}');
+  if (!canUserSeeHyperbook(user, hyperbook)) {
+    return false;
+  }
+  String? role = hyperbook!.nonMemberRole;
+  print('(N4801A)${role}');
+  for (CachedHyperbook v in cachedHyperbookList) {
+    print('(N4801B)${v.hyperbook!.title}~~~~${cachedHyperbookList.length}');
+    if (v.hyperbook!.reference!.path == hyperbook!.reference!.path) {
+      print('(N4801C)${v.connectedUserList.length}');
+      for (ConnectedUsersRecord c in v.connectedUserList) {
+        print(
+            '(N4801D)${v.hyperbook!.reference}&&&${c}????${c.displayName}ÄÄÄÄ${c.user}');
+        if (c.user!.path == user!.path) {
+          print('(N4801E)${c.status}');
+          role = c.status;
+          break;
+        }
+      }
+    }
+  }
+  print('(N4802)${role}');
+  if ((role == null) || (role == '') || (role == kRoleNone)) {
+    print('(N4803)${role}');
+    return false;
+  } else {
+    if ((role == kRoleReader) ||
+        (role == kRoleContributor) ||
+        (role == kRoleReviewer) ||
+        (role == kRoleEditor)) {
+      print('(N804)${role}');
+      return true;
+    } else {
+      print('(N4805)${role}');
+      return false;
+    }
+  }
+}
+
+bool canUserWriteChapter({
+  DocumentReference? user,
+  CachedHyperbook? cachedHyperbook,
+  DocumentReference? chapter,
+  DocumentReference? chapterAuthor,
+  double? chapterXCoord,
+  double? chapterYCoord,
+}) {
+  if (user == null) return false;
+  if (!canUserReadHyperbook(user, cachedHyperbook!.hyperbook)) return false;
+  if (cachedHyperbook.hyperbook!.moderator == user) return true;
+  if (chapterAuthor!.path == user.path) return true;
+  bool foundConnectedUser = false;
+  String? role = cachedHyperbook.hyperbook!.nonMemberRole;
+  for (CachedHyperbook v in cachedHyperbookList) {
+    if (v.hyperbook!.reference!.path ==
+        cachedHyperbook.hyperbook!.reference!.path) {
+      for (ConnectedUsersRecord c in v.connectedUserList) {
+        if (c.user!.path == user.path) {
+          role = c.status;
+          break;
+        }
+      }
+    }
+  }
+  if ((role == null) || (role == '')) {
+    return false;
+  } else {
+    if ((role == kRoleContributor) || (role == kRoleEditor)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+}
+
+bool canUserDeleteChapter(
+    {required DocumentReference? user,
+    required CachedHyperbook? visibleHyperbook,
+    required DocumentReference? chapter,
+    required DocumentReference? chapterAuthor,
+    required double? chapterXCoord,
+    required double? chapterYCoord}) {
+  //+//%print('(N408)${user}');
+  if (user == null) return false;
+  if (visibleHyperbook!.hyperbook!.moderator!.path == user.path) return true;
+  if (chapterAuthor!.path == user.path) return true;
+  return false;
+}
+
+(List<DocumentReference> chapterList, List<DocumentReference> connectedUserList)
+    getCachedChapterListConnectedUserListFromHyperbook(
+        {required DocumentReference hyperbook}) {
+  for (CachedHyperbook c in cachedHyperbookList) {
+    if (c.hyperbook!.reference!.path == hyperbook.path) {
+      List<DocumentReference> cL = [];
+      List<DocumentReference> cCU = [];
+      for (ChaptersRecord cR in c.chapterList) {
+        cL.add(cR.reference!);
+      }
+      for (ConnectedUsersRecord cUR in c.connectedUserList) {
+        cCU.add(cUR.reference!);
+      }
+      return (cL, cCU);
+    }
+  }
+  return ([], []);
+}
+
+void setCachedConnectedUsersList(DocumentReference hyperbook) {
+  for (CachedHyperbook v in cachedHyperbookList) {
+    if (v.hyperbook!.reference!.path == hyperbook.path) {
+      currentCachedConnectedUsers = v.connectedUserList;
+      print('(N3210)${currentCachedConnectedUsers.length}');
+      break;
+    }
+  }
+}
+
+Future<void> setCachedHyperbookAndChapterList(
+    DocumentReference hyperbook) async {
+  for (CachedHyperbook v in cachedHyperbookList) {
+    if (v.hyperbook!.reference!.path == hyperbook.path) {
+      currentCachedHyperbook = v;
+     //£ await setCachedChapterList(hyperbook);
+      break;
+    }
+  }
 }

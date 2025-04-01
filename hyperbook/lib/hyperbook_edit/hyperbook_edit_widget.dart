@@ -24,14 +24,12 @@ export 'hyperbook_edit_model.dart';
 String _enteredEmail = '';
 String _chosenRoleForNonMembers = kRoleNone;
 
-
 class HyperbookEditWidget extends StatefulWidget {
   const HyperbookEditWidget({
     super.key,
     this.hyperbook,
     this.hyperbookTitle,
     this.hyperbookBlurb,
-    this.hyperbookTypeNumber,
     this.startChapter,
     this.moderator,
     this.nonMemberRole,
@@ -40,7 +38,7 @@ class HyperbookEditWidget extends StatefulWidget {
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
   final String? hyperbookBlurb;
-  final int? hyperbookTypeNumber;
+
   final DocumentReference? startChapter;
   final DocumentReference? moderator;
   final String? nonMemberRole;
@@ -98,11 +96,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     _chosenRoleForNonMembers = widget.nonMemberRole!;
     roleController.text = _chosenRoleForNonMembers;
     print('(N6020)${_chosenRoleForNonMembers}');
-    _model.choiceHyperbookTypeNumber ??= widget.hyperbookTypeNumber;
+
     // FFAppState().chosenHyperbookType =
     //     getHyperbookType(widget.hyperbookTypeNumber!);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
-
   }
 
   @override
@@ -130,8 +127,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     ),
               ),
               Expanded(
-                flex: 5,
-                child: Container()/*Container(
+                  flex: 5,
+                  child:
+                      Container() /*Container(
                   decoration: BoxDecoration(border: Border.all()),
                   child: DropdownButton<HyperbookType>(
                     key: ValueKey(widget),
@@ -164,7 +162,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     focusColor: Colors.transparent,
                   ),
                 ),*/
-              ),
+                  ),
               const SizedBox(
                 width: 16,
               ),
@@ -276,7 +274,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       } else {
         //%print(
         //    '(N2013)${_enteredEmail}%%%%${userList[0].reference}????${chosenRole}');
-       /* DocumentReference invitedConnectedUser =
+        /* DocumentReference invitedConnectedUser =
             await getOrCreateConnectedUsersRecord(
           role: chosenRole,
           hyperbook: widget.hyperbook,
@@ -289,15 +287,15 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         ));
         */
         ConnectedUsersRecord invitedConnectedUserRecord =
-        await getOrCreateConnectedUser(
+            await getOrCreateConnectedUser(
           user: userList[0].reference,
           status: chosenRole,
           requesting: '',
           parent: widget.hyperbook,
-
         );
-        DocumentReference invitedConnectedUser = invitedConnectedUserRecord.reference!;
-       //£ await createReadReferences(widget.hyperbook!);
+        DocumentReference invitedConnectedUser =
+            invitedConnectedUserRecord.reference!;
+        //£ await createReadReferences(widget.hyperbook!);
         toast(
             context,
             'User ${userList[0].displayName} given role ${chosenRole}',
@@ -343,7 +341,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-
   Widget insertRoleGrantDialogForNonMembersOLD() {
     // chosenRole = currentRole;
     print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
@@ -371,8 +368,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-
-
   Widget insertRoleGrantDialogForNonMembers() {
     // chosenRole = currentRole;
     print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
@@ -383,37 +378,34 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         label: role,
       ));
     }
-    return  DropdownMenu<String>(
-          controller: roleController,
-          inputDecorationTheme: InputDecorationTheme(
-              isDense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              )),
-          //key: GlobalKey(),
-          dropdownMenuEntries: listOfEntries,
-          onSelected: (value) {
-            setState(() {
-              _chosenRoleForNonMembers = value!;
-              print('(N6030)${_chosenRoleForNonMembers}');
-            });
-          },
-        );
+    return DropdownMenu<String>(
+      controller: roleController,
+      inputDecorationTheme: InputDecorationTheme(
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+          )),
+      //key: GlobalKey(),
+      dropdownMenuEntries: listOfEntries,
+      onSelected: (value) {
+        setState(() {
+          _chosenRoleForNonMembers = value!;
+          print('(N6030)${_chosenRoleForNonMembers}');
+        });
+      },
+    );
   }
-
-
-
 
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     //_chosenRoleForNonMembers = widget.nonMemberRole!;
     print('(N200)${_chosenRoleForNonMembers}');
-   /*£ setCachedHyperbookAndChapterList(widget.hyperbook!);
-    setCachedConnectedUsersList(widget.hyperbook!);*/
-    //%print('(N3200)${currentCachedConnectedUsers.length}');
+    setCachedHyperbookAndChapterList(widget.hyperbook!);
+    setCachedConnectedUsersList(widget.hyperbook!);
+    print('(N3200)${currentCachedConnectedUsers.length}');
 
     return Title(
       title: 'Hyperbook Edit',
@@ -514,11 +506,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                       const EdgeInsetsDirectional.fromSTEB(
                                           16.0, 24.0, 0.0, 24.0),
                                 ),
-                                style:
-                                    FlutterFlowTheme.of(context).bodyMedium.override(
-                                          fontFamily: 'Rubik',
-                                          color: const Color(0xFF2B343A),
-                                        ),
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      fontFamily: 'Rubik',
+                                      color: const Color(0xFF2B343A),
+                                    ),
                                 validator: _model.titleControllerValidator
                                     .asValidator(context),
                               ),
@@ -527,80 +520,80 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                       ),
                     ),
-
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                        20.0, 16.0, 20.0, 0.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Expanded(
-                          child: TextFormField(
-                            key: intro!.keys[1],
-                            controller: _model.blurbController,
-                            decoration: InputDecoration(
-                              labelText: 'Blurb',
-                              labelStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    fontFamily: 'Rubik',
-                                    color: const Color(0xFF95A1AC),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            20.0, 16.0, 20.0, 0.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Expanded(
+                              child: TextFormField(
+                                key: intro!.keys[1],
+                                controller: _model.blurbController,
+                                decoration: InputDecoration(
+                                  labelText: 'Blurb',
+                                  labelStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        fontFamily: 'Rubik',
+                                        color: const Color(0xFF95A1AC),
+                                      ),
+                                  hintText: 'Enter hyperbook blurb...',
+                                  hintStyle: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        fontFamily: 'Rubik',
+                                        color: const Color(0xFF95A1AC),
+                                      ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFFDBE2E7),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
                                   ),
-                              hintText: 'Enter hyperbook blurb...',
-                              hintStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    fontFamily: 'Rubik',
-                                    color: const Color(0xFF95A1AC),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
                                   ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFDBE2E7),
-                                  width: 2.0,
+                                  errorBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  focusedErrorBorder: OutlineInputBorder(
+                                    borderSide: const BorderSide(
+                                      color: Color(0x00000000),
+                                      width: 2.0,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  filled: true,
+                                  fillColor: FlutterFlowTheme.of(context).white,
+                                  contentPadding:
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 24.0, 0.0, 24.0),
                                 ),
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 2.0,
-                                ),
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              errorBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 2.0,
-                                ),
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              focusedErrorBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Color(0x00000000),
-                                  width: 2.0,
-                                ),
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              filled: true,
-                              fillColor: FlutterFlowTheme.of(context).white,
-                              contentPadding:
-                                  const EdgeInsetsDirectional.fromSTEB(
-                                      16.0, 24.0, 0.0, 24.0),
-                            ),
-                            style:
-                                FlutterFlowTheme.of(context).bodyMedium.override(
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
                                       fontFamily: 'Rubik',
                                       color: const Color(0xFF2B343A),
                                     ),
-                            validator: _model.blurbControllerValidator
-                                .asValidator(context),
-                          ),
+                                validator: _model.blurbControllerValidator
+                                    .asValidator(context),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                ),
                   ],
                 ),
                 Row(
@@ -631,7 +624,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
                           key: intro!.keys[3],
-                            tooltipMessage: 'Click to cancel',
+                          tooltipMessage: 'Click to cancel',
                           onPressed: () async {
                             context.pop();
                           },
@@ -660,32 +653,29 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           ),
                         ),
                       ),
-
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
                           key: intro!.keys[4],
                           onPressed: () async {
-
                             bool foundExisitingHyperbookTitle = false;
-                            for(CachedHyperbook c in cachedHyperbookList){
-                              if(c.hyperbook!.title == _model.titleController.text){
+                            for (CachedHyperbook c in cachedHyperbookList) {
+                              if (c.hyperbook!.title ==
+                                  _model.titleController.text) {
                                 foundExisitingHyperbookTitle = true;
                                 break;
                               }
                             }
-                            if(foundExisitingHyperbookTitle){
+                            if (foundExisitingHyperbookTitle) {
                               toast(
                                   context,
                                   'Hyperbook exists, please choose alternative title',
-                                  ToastKind
-                                      .warning);
+                                  ToastKind.warning);
                               return;
                             }
 
-
                             print('(N6010)${_chosenRoleForNonMembers}');
-          /*£                  await currentCachedHyperbook!.hyperbook!.reference
+                            /*£                  await currentCachedHyperbook!.hyperbook!.reference
                                 .update(createHyperbooksRecordData(
                               title: _model.titleController.text,
                               blurb: _model.blurbController.text,
@@ -701,11 +691,11 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   moderator: currentUserReference,
                                   type: _model.choiceHyperbookTypeNumber,
                                 )); */
-          /*£                  setCachedHyperbookAndChapterList(
+                            /*£                  setCachedHyperbookAndChapterList(
                                 currentCachedHyperbook!.hyperbook!.reference);*/
                             invalidateHyperbookCache();
-                            toast(
-                                context, 'Hyperbook updated', ToastKind.success);
+                            toast(context, 'Hyperbook updated',
+                                ToastKind.success);
                             context.pop();
                           },
                           text: 'Save',
@@ -717,13 +707,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
-                            textStyle:
-                                FlutterFlowTheme.of(context).titleSmall.override(
-                                      fontFamily: 'Rubik',
-                                      color: Colors.white,
-                                      fontSize: 18.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                            textStyle: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: Colors.white,
+                                  fontSize: 18.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
                             elevation: 2.0,
                             borderSide: const BorderSide(
                               color: Colors.transparent,
@@ -732,7 +723,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           ),
                         ),
                       ),
-
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
@@ -761,13 +751,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
-                            textStyle:
-                                FlutterFlowTheme.of(context).titleSmall.override(
-                                      fontFamily: 'Rubik',
-                                      color: Colors.white,
-                                      fontSize: 18.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                            textStyle: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: Colors.white,
+                                  fontSize: 18.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
                             elevation: 2.0,
                             borderSide: const BorderSide(
                               color: Colors.transparent,
@@ -793,13 +784,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             iconPadding: const EdgeInsetsDirectional.fromSTEB(
                                 0.0, 0.0, 0.0, 0.0),
                             color: FlutterFlowTheme.of(context).primary,
-                            textStyle:
-                                FlutterFlowTheme.of(context).titleSmall.override(
-                                      fontFamily: 'Rubik',
-                                      color: Colors.white,
-                                      fontSize: 18.0,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                            textStyle: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: Colors.white,
+                                  fontSize: 18.0,
+                                  fontWeight: FontWeight.bold,
+                                ),
                             elevation: 2.0,
                             borderSide: const BorderSide(
                               color: Colors.transparent,
@@ -811,7 +803,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     ],
                   ),
                 ),
-                if (widget.moderator == currentUser!.reference)
+                if (widget.moderator!.path == currentUser!.reference!.path)
                   Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: 500.0,
@@ -845,6 +837,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   String requesting =
                                       listViewConnectedUsersRecord.requesting!;
                                   bool isRequesting = (requesting != '');
+                                  print(
+                                      '(HE1)${listViewConnectedUsersRecord.reference!.path}****${listViewConnectedUsersRecord.displayName}');
                                   return Material(
                                     color: Colors.transparent,
                                     elevation: 5.0,
@@ -899,43 +893,39 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     child: const Text(
                                                                         'Cancel'),
                                                                   ),
-                                                                 /*£ TextButton(
+                                                                  TextButton(
                                                                     onPressed:
                                                                         () async {
-                                                                      final Map<
-                                                                              String,
-                                                                              dynamic>
-                                                                          connectedUsersCreateData =
-                                                                          createConnectedUsersRecordData(
-                                                                        requesting:
-                                                                            '',
-                                                                        status:
-                                                                            requesting,
-                                                                      );
-                                                                      await listViewConnectedUsersRecord
-                                                                          .reference
-                                                                          .update(
-                                                                              connectedUsersCreateData);
+                                                                      await updateDocument(
+                                                                          collection:
+                                                                              connectedUsersRef,
+                                                                          document:
+                                                                              listViewConnectedUsersRecord.reference,
+                                                                          data: {
+                                                                            'requesting':
+                                                                                '',
+                                                                            'status':
+                                                                                requesting,
+                                                                          });
                                                                       await setCachedHyperbookAndChapterList(
                                                                           widget
                                                                               .hyperbook!);
-
-                                                                      await updateReadReferencesFromRole(
+                                                                      /*£ await updateReadReferencesFromRole(
                                                                         user: listViewConnectedUsersRecord
                                                                             .user!,
                                                                         hyperbookReference:
                                                                             widget.hyperbook!,
                                                                         role:
                                                                             requesting,
-                                                                      );
+                                                                      );*/
                                                                       toast(
                                                                           context,
-                                                                          'Role of ${listViewConnectedUsersRecord.display_name} updated to ${requesting} for ${_model.titleController.text}',
+                                                                          'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',
                                                                           ToastKind
                                                                               .success);
 
                                                                       //%print(
-                                                                     //     '(N3600)${requesting}####${widget.hyperbook}');
+                                                                      //     '(N3600)${requesting}####${widget.hyperbook}');
                                                                       setState(
                                                                           () {
                                                                         currentCachedConnectedUsers[listViewIndex].status =
@@ -945,10 +935,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                       });
                                                                       context
                                                                           .pop();
-                                                                      },
+                                                                    },
                                                                     child: const Text(
                                                                         'Confirm'),
-                                                                  ),*/
+                                                                  ),
                                                                 ],
                                                               );
                                                             });
@@ -982,14 +972,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                 }
                                               },
                                               child: Text(
-                                                '${listViewConnectedUsersRecord.display_name} : ${listViewConnectedUsersRecord.status}, requesting; ${requesting}',
+                                                '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}, requesting; ${requesting}',
                                                 style:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium,
                                               ),
                                             )
                                           : Text(
-                                              '${listViewConnectedUsersRecord.display_name} : ${listViewConnectedUsersRecord.status}',
+                                              '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}',
                                               style:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium,

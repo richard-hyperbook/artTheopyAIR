@@ -49,7 +49,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-
+    print('(NP1)${currentUser!.chapterColorInts}&&&&${currentUser!.reference!.path}');
     return Title(
         title: 'editProfile',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -90,7 +90,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(
-                children: <Widget>[Text('PHOTO')
+                children:[/* <Widget>[Text('PHOTO')*/
                  /* Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
@@ -124,8 +124,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         ),
                       ),
                     ],
-                  )*/,
-                  Padding(
+                  )*/
+                 /* Padding(
                     padding:
                         const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
                     child: Row(
@@ -162,7 +162,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                         ))
                                     .toList();
 
-                      /*£          downloadUrls = (await Future.wait(
+                      *//*£          downloadUrls = (await Future.wait(
                                   selectedMedia.map(
                                     (SelectedFile m) async => uploadData(
                                         m.storagePath, m.bytes),
@@ -170,7 +170,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 ))
                                     .where((String? u) => u != null)
                                     .map((String? u) => u!)
-                                    .toList();*/
+                                    .toList();*//*
+
                               } finally {
                                 ScaffoldMessenger.of(context)
                                     .hideCurrentSnackBar();
@@ -193,10 +194,10 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               }
                             }
 
-              /*£              await currentUserReference!
+              *//*£              await currentUserReference!
                                 .update(createUsersRecordData(
                               photoUrl: _model.uploadedFileUrl,
-                            ));*/
+                            ));*//*
                           },
                           text: 'Change Photo',
                           options: FFButtonOptions(
@@ -224,13 +225,13 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         ),
                       ],
                     ),
-                  ),
+                  ),*/
                   const Row(
                     
                   ),
                   Padding(
                     padding:
-                        const EdgeInsetsDirectional.fromSTEB(20.0, 0.0, 20.0, 16.0),
+                        const EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 16.0),
                     child: /*AuthUserStreamWidget(
                       builder: (BuildContext context) =>*/ TextFormField(
                         controller: _model.textController,
@@ -471,7 +472,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 0.0, 24.0, 0.0, 0.0),
                             child: FFButtonWidget(
                               onPressed: () async {
-                               /*£ await currentUserReference!.update(<Object, Object?>{
+                               /* await currentUserReference!.update(<Object, Object?>{
                                   ...createUsersRecordData(
                                     displayName: _model.textController.text,
                                   ),
@@ -479,6 +480,21 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                       .setCChosenColorsDatabaseFieldFromLocalState(
                                           FFAppState().chosenColors.toList()),
                                 });*/
+                                await updateDocument(
+                                  collection: usersRef,
+                                  document: currentUser!.reference,
+                                  data: {'displayName': _model.textController.text,
+                                    'chapterColorInts': functions
+                                      .setCChosenColorsDatabaseFieldFromLocalState(
+                                      FFAppState().chosenColors.toList()),}
+                                );
+                                await updateDocument(collection: usersRef,
+                                document: currentUser!.reference,
+                                data: { 'chapterColorInts': functions
+                                    .setCChosenColorsDatabaseFieldFromLocalState(
+                                    FFAppState().chosenColors.toList()),
+                                'displayName': _model.textController.text},
+                                );
                                 context.pop();
                               },
                               text: 'Save Changes',

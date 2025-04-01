@@ -408,7 +408,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               path: loggedInUser!
                                                   .$id) /*, fromCache: false*/);
                                       // await setCurrentReadReferences();
-                                      // print('(N230-7)${currentReadReferences.length}');
+                                      print('(N230-7)${cachedHyperbookList.length}');
                                       context.goNamedAuth('hyperbook_display',
                                           /*true*/ context.mounted);
                                       // print('(N230-8)${currentReadReferences.length}');

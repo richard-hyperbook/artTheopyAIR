@@ -216,8 +216,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 'hyperbookTitle', ParamType.String) as String,
             hyperbookBlurb: params.getParam(
                 'hyperbookBlurb', ParamType.String) as String,
-            hyperbookTypeNumber:
-            params.getParam('hyperbookType', ParamType.int) as int,
+
             startChapter: params.getParam(
                 'startChapter',
                 ParamType.DocumentReference,
