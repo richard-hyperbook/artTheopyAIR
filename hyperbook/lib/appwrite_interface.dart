@@ -8,6 +8,8 @@ import 'package:date_format/date_format.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
 
 import 'app_state.dart';
+import 'custom_code/widgets/get_hyperbooks.dart';
+import 'custom_code/widgets/permissions.dart';
 
 const String _numericChars = '1234567890';
 Random _numericRnd = Random();
@@ -61,6 +63,9 @@ final DocumentReference usersRef = DocumentReference(
 );
 final DocumentReference aaMilneUserRef = DocumentReference(
   path: '67cdf1e76e9881bd3a5c',
+);
+final DocumentReference readReferencesRef = DocumentReference(
+  path: '67ee381100135ad7a75c',
 );
 
 /*
@@ -230,6 +235,7 @@ class ReadReferencesRecord {
   int? readStateIndex;
   double? xCoord;
   double? yCoord;
+  DocumentReference? parent;
   ReadReferencesRecord({
     this.reference,
     this.chapter,
@@ -237,6 +243,7 @@ class ReadReferencesRecord {
     this.readStateIndex,
     this.xCoord,
     this.yCoord,
+    this.parent,
   });
 }
 
@@ -275,7 +282,7 @@ Future<models.Document> createDocument(
     id = ID.unique();
   }
   appwriteDatabases = Databases(client!);
-  print('(N100A)${id}////${data}');
+  print('(N100A)${id}////${data}::::${collection!.path}');
   models.Document doc = await appwriteDatabases!.createDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
@@ -332,7 +339,6 @@ Future<void> updateDocument({
   return;
 }
 
-
 Future<void> deleteDocument({
   required DocumentReference? collection,
   required DocumentReference? document,
@@ -354,7 +360,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
   DocumentReference? value,
 }) async {
   appwriteDatabases = Databases(client!);
-  models.DocumentList? docs;
+  models.DocumentList docs = models.DocumentList(total: 0, documents: []);
   print(
     '(N7A)${attribute}&&&&${value!.path}////${databaseRef.path}ÅÅÅÅ${collection!.path}',
   );
@@ -370,7 +376,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
     print('(N8B)${e}');
   }
   print('(N9)${appwriteDatabases}>>>>${collection}<<<<${value}');
-  return docs!;
+  return docs;
 }
 
 Future<models.DocumentList> listDocumentsWithOneQueryString({
@@ -486,6 +492,38 @@ Future<ChaptersRecord> createChapter({
   return c;
 }
 
+Future<ReadReferencesRecord> createReadReference({
+  DocumentReference? chapter,
+  DocumentReference? hyperbook,
+  int? readStateIndex,
+  double? xCoord,
+  double? yCoord,
+  DocumentReference? parent,
+}) async {
+  print('(N101)');
+  models.Document doc = await createDocument(
+    collection: readReferencesRef,
+    data: {
+      'chapter': chapter!.path,
+      'hyperbook': hyperbook!.path,
+      'readStateIndex': readStateIndex,
+      'xCoord': xCoord,
+      'yCoord': yCoord,
+      'parent': parent!.path,
+    },
+  );
+  ReadReferencesRecord r = ReadReferencesRecord(
+    reference: DocumentReference(path: doc.$id),
+    chapter: chapter,
+    hyperbook: hyperbook,
+    readStateIndex: readStateIndex,
+    xCoord: xCoord,
+    yCoord: yCoord,
+    parent: parent,
+  );
+  return r;
+}
+
 Future<ConnectedUsersRecord> createConnectedUser({
   DocumentReference? user,
   String? status,
@@ -536,6 +574,46 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   }
 }
 
+Future<ReadReferencesRecord> getOrCreateReadReference({
+  DocumentReference? user,
+  DocumentReference? hyperbook,
+  ChaptersRecord? chapter,
+}) async {
+  List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
+  print('(NQ2)${rr.length}');
+  if (rr.length < 1) {
+    print('(NQ3)${rr.length}');
+
+    return await createReadReference(
+      chapter: chapter!.reference,
+      hyperbook: hyperbook,
+      readStateIndex: kNotVisitedIndex,
+      xCoord: chapter.xCoord,
+      yCoord: chapter.yCoord,
+      parent: user,
+    );
+  } else {
+      for(var r in rr){
+        if(r.chapter!.path == chapter!.reference!.path){
+          return r;
+        }
+      }
+      print('(NQ3)${rr.length}');
+
+      return await createReadReference(
+
+          chapter: chapter!.reference,
+          hyperbook: hyperbook,
+          readStateIndex: kNotVisitedIndex,
+          xCoord: chapter.xCoord,
+          yCoord: chapter.yCoord,
+          parent: user,
+        );
+
+  }
+}
+
+
 Future<UsersRecord> createUser({
   DocumentReference? reference,
   String? email,
@@ -572,13 +650,13 @@ Future<UsersRecord> createUser({
 }
 
 Future<UsersRecord> getUser({DocumentReference? document}) async {
-
   models.Document doc =
       await getDocument(collection: usersRef, document: document);
-  print('(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  print(
+      '(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
   List<int> colorInts = [];
   List<dynamic> dyn = doc.data['chapterColorInts'] as List<dynamic>;
-  for(var x in dyn){
+  for (var x in dyn) {
     colorInts.add(x as int);
   }
   print('(M1A)${colorInts}');
@@ -594,6 +672,43 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
   );
   print('(N2005)${u}');
   return u;
+}
+
+Future<ChaptersRecord> getChapter({DocumentReference? document}) async {
+  models.Document d =
+      await getDocument(collection: chaptersRef, document: document);
+  //print('(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  ChaptersRecord c = ChaptersRecord(
+    reference: DocumentReference(path: d.$id),
+    title: (d.data['title'] as String?),
+    body: (d.data['body'] as String?),
+    author: DocumentReference(path: (d.data['author'] as String?)),
+    xCoord: (d.data['xCoord'] as double),
+    yCoord: (d.data['yCoord'] as double),
+    createdTime: DateTime.parse(d.data['createdTime'] as String),
+    modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+    parent: DocumentReference(path: (d.data['parent'] as String?)),
+  );
+  print('(N4005)${c}');
+  return c;
+}
+
+Future<ReadReferencesRecord> getReadReference(
+    {DocumentReference? document}) async {
+  models.Document d =
+      await getDocument(collection: readReferencesRef, document: document);
+  //print('(M101)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  ReadReferencesRecord r = ReadReferencesRecord(
+    reference: DocumentReference(path: d.$id),
+    chapter: DocumentReference(path: (d.data['chapter'] as String?)),
+    hyperbook: DocumentReference(path: (d.data['hyperbook'] as String?)),
+    readStateIndex: (d.data['readStateIndex'] as int),
+    xCoord: (d.data['xCoord'] as double),
+    yCoord: (d.data['yCoord'] as double),
+    parent: DocumentReference(path: (d.data['parent'] as String?)),
+  );
+  print('(N6005)${r}');
+  return r;
 }
 
 Future<List<HyperbooksRecord>> listHyperbookList() async {
@@ -617,6 +732,25 @@ Future<List<HyperbooksRecord>> listHyperbookList() async {
   }
   print('(N1AA)${hh.length}');
   return hh;
+}
+
+Future<HyperbooksRecord> getHyperbook({DocumentReference? document}) async {
+  models.Document d =
+      await getDocument(collection: hyperbooksRef, document: document);
+  //print('(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  HyperbooksRecord h = HyperbooksRecord(
+      reference: DocumentReference(path: d.$id),
+      moderator: DocumentReference(path: (d.data['moderator'] as String?)),
+      title: (d.data['title'] as String?),
+      blurb: (d.data['blurb'] as String?),
+      startChapter:
+          DocumentReference(path: (d.data['startChapter'] as String?)),
+      nonMemberRole: (d.data['nonMemberRole'] as String?),
+      createdTime: DateTime.parse(d.data['createdTime'] as String),
+      modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+      moderatorDisplayName: (d.data['moderatorDisplayName'] as String?));
+  print('(N5005)${h}');
+  return h;
 }
 
 Future<List<ConnectedUsersRecord>> listConnectedUsersList({
@@ -717,6 +851,37 @@ Future<List<ChaptersRecord>> listChaptersList({
   }
   return cc;
 }
+Future<List<ReadReferencesRecord>> listReadReferencsList({
+  DocumentReference? parent,
+}) async {
+  print('(N706)${parent!.path}');
+  models.DocumentList? docs = await listDocumentsWithOneQueryDocumentReference(
+    collection: readReferencesRef,
+    attribute: 'parent',
+    value: parent,
+  );
+  if(docs == null) {
+    print('(NQ6A)');
+    return [];
+  }
+  print('(NQ6B)${docs.documents.length}');
+  List<ReadReferencesRecord> rr = [];
+  for (models.Document d in docs.documents) {
+ //  print(
+  //      '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
+    ReadReferencesRecord r = ReadReferencesRecord(
+      reference: DocumentReference(path: d.$id),
+      chapter: DocumentReference(path: (d.data['chapter'] as String?)),
+      hyperbook: DocumentReference(path: (d.data['hyperbook'] as String?)),
+      readStateIndex: (d.data['readStateIndex'] as int),
+      xCoord: (d.data['xCoord'] as double),
+      yCoord: (d.data['yCoord'] as double),
+      parent: DocumentReference(path: (d.data['parent'] as String?)),
+    );
+    rr.add(r);
+  }
+  return rr;
+}
 
 Future<List<UsersRecord>> listUserssListWithEmail({
   String? email,
@@ -786,6 +951,23 @@ Future<void> loadCachedHyperbookLists(
   // print('(N10)${cachedHyperbookList.first.hyperbook!.title}%%%%${cachedHyperbookList.first.connectedUserList.first.status}');
 }
 
+Future<void> loadCachedChaptersAndReadReferences(
+{required DocumentReference? hyperbook,
+ required UsersRecord? user,
+}) async {
+  currentCachedChapterList = await listChaptersList(parent: hyperbook!);
+  print('(NQ1)${currentCachedChapterList.length}');
+  currentCachedReadReferenceList.clear();
+  for(ChaptersRecord c in currentCachedChapterList) {
+    print('(NQ5)${c.title}');
+    currentCachedReadReferenceList.add(await getOrCreateReadReference(
+      user: currentUser!.reference,
+      hyperbook: hyperbook,
+      chapter: c,
+    ));
+  }
+}
+
 void invalidateHyperbookCache() async {
   hyperbookCacheValid = false;
   //await loadCachedHyperbookLists(currentUser!.reference! /*, fromCache: false*/);
@@ -798,7 +980,7 @@ String currentUserEmail = '';
 bool hyperbookCacheValid = false;
 bool coonectedUsersCacheValid = false;
 List<CachedHyperbook> cachedHyperbookList = [];
-//List<ReadReferencesRecord> cachedReadReferenceList = [];
+List<ReadReferencesRecord> currentCachedReadReferenceList = [];
 CachedHyperbook? currentCachedHyperbook;
 List<ChaptersRecord> currentCachedChapterList = [];
 //ChaptersRecord? currentCachedChapter;
@@ -845,11 +1027,11 @@ Future<UsersRecord?> appwriteLogin(String email, String password) async {
   }
   final models.User user = await account!.get();
 
-
   //setState(() {
   loggedInUser = user;
   currentUser = await getUser(document: DocumentReference(path: user.$id));
-  print('(N57)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
+  print(
+      '(N57)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   return currentUser;
@@ -875,7 +1057,6 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     email: email,
     password: password,
     name: 'Unknown',
-
   );
   print('(N5000)${user}&&&&${user.email}');
   UsersRecord userRecord = await createUser(
@@ -884,8 +1065,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     displayName: 'Unknown',
     createdTime: DateTime.now(),
     phoneNumber: '',
-    chapterColorInts: functions
-        .returnDefaultChapterColorsInts(),
+    chapterColorInts: functions.returnDefaultChapterColorsInts(),
     userReference: DocumentReference(path: id),
     id: id,
   );
@@ -1009,6 +1189,24 @@ bool canUserReadHyperbook(
   }
 }
 
+bool canUserReadChapter(
+    {DocumentReference? user,
+    CachedHyperbook? cachedHyperbook,
+    DocumentReference? chapter,
+    DocumentReference? chapterAuthor,
+    double? chapterXCoord,
+    double? chapterYCoord}) {
+  //%print('(N408A)${user}#####${visibleHyperbook!.hyperbook}???????${chapter}');
+  //HyperbookType hyperbookType =
+  //    getHyperbookType(cachedHyperbook!.hyperbook!.type);
+//  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
+  if (cachedHyperbook!.hyperbook == null) return false;
+  if (!canUserReadHyperbook(user, cachedHyperbook!.hyperbook)) return false;
+  if (cachedHyperbook!.hyperbook!.moderator == user) return true;
+  if (chapterAuthor == user) return true;
+  return true;
+}
+
 bool canUserWriteChapter({
   DocumentReference? user,
   CachedHyperbook? cachedHyperbook,
@@ -1093,8 +1291,85 @@ Future<void> setCachedHyperbookAndChapterList(
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference!.path == hyperbook.path) {
       currentCachedHyperbook = v;
-     //£ await setCachedChapterList(hyperbook);
+      await setCachedChapterList(hyperbook);
       break;
     }
   }
 }
+
+Future<void> setCachedChapterList(DocumentReference hyperbook) async {
+  currentCachedChapterList = await listChaptersList(parent: hyperbook);
+}
+
+bool canUserCommentChapter(
+    {DocumentReference? user,
+    CachedHyperbook? cachedHyperbook,
+    DocumentReference? chapter,
+    DocumentReference? chapterAuthor,
+    double? chapterXCoord,
+    double? chapterYCoord}) {
+  //%print('(N408A)${user}}######${cachedHyperbook!.hyperbook}???????${chapter}');
+  bool foundConnectedUser = false;
+  int? connectedUserIndex;
+  for (int i = 0; i < cachedHyperbook!.connectedUserList.length; i++) {
+    if (cachedHyperbook.connectedUserList[i].user!.path == user!.path) {
+      connectedUserIndex = i;
+      break;
+    }
+  }
+  if (connectedUserIndex == null) return false;
+  bool canRead = canUserReadChapter(
+    user: user,
+    cachedHyperbook: cachedHyperbook,
+    chapter: chapter,
+    chapterAuthor: chapterAuthor,
+    chapterXCoord: chapterXCoord,
+    chapterYCoord: chapterYCoord,
+  );
+  if (!canRead) {
+    return false;
+  }
+  ConnectedUsersRecord c =
+      cachedHyperbook.connectedUserList[connectedUserIndex];
+  if ((c.status == kRoleReviewer) ||
+      (c.status == kRoleContributor) ||
+      (c.status == kRoleAuthor)) {
+    return true;
+  }
+  return false;
+}
+
+/*Future<void>? updateReadReferences(
+    DocumentReference hyperbookReference,
+    List<ChaptersRecord> chapters,
+   //bool isRequestingReader, // if false the isRequestingWriter
+    ) async {
+  //+//%print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
+  for (var chapter in chapters) {
+    //+//%print('(N261)${hyperbookReference}¤${chapter.reference}');
+    List<ReadReferencesRecord> readReferences =
+    await queryReadReferencesRecordOnce(
+      parent: currentUserReference,
+      queryBuilder: (Query<Object?> ReadReferencesRecord) =>
+          ReadReferencesRecord.where('chapter', isEqualTo: chapter.reference),
+    );
+    final Map<String, dynamic> readReferenceCreateData =
+    createReadReferencesRecordData(
+      chapter: chapter.reference,
+      hyperbook: hyperbookReference,
+      readStateIndex: 1,
+      xCoord: chapter.xCoord,
+      yCoord: chapter.yCoord,
+    );
+    //+//%print('(N262)${readReferences}¤${readReferenceCreateData}');
+    if (readReferences.length == 0) {
+      await ReadReferencesRecord.createDoc(currentUserReference!)
+          .set(readReferenceCreateData);
+      //%print('(N213)${readReferenceCreateData}');
+    } else {
+      DocumentReference firstReadReference = readReferences[0].reference;
+      //  await firstReadReference.update(readReferenceCreateData);
+      ////%print('(N214)${readReferenceCreateData}');
+    }
+  }
+}*/

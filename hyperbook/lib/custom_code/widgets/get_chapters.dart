@@ -11,8 +11,8 @@ import 'package:hyperbook/appwrite_interface.dart';
 // List<ChaptersRecord> chapterList1 = [];
 // List<ReadReferencesRecord> readReferenceList1 = [];
 
-class GetChapters extends StatefulWidget {
-  const GetChapters({
+class GetChaptersOLD extends StatefulWidget {
+  const GetChaptersOLD({
     super.key,
     this.width,
     this.height,
@@ -46,35 +46,36 @@ class GetChapters extends StatefulWidget {
   final DocumentReference? moderator;
 
   @override
-  _GetChaptersState createState() => _GetChaptersState();
+  _GetChaptersStateOLD createState() => _GetChaptersStateOLD();
 }
 
 Future<List<ChaptersRecord>> populateChaptersAndReadReferences(
-    DocumentReference? hyperbook, DocumentReference? user) async {/*£
-  currentHyperbook = await HyperbooksRecord.getDocumentOnce(hyperbook!);
-  setCachedHyperbookAndChapterList(hyperbook);
+    DocumentReference? hyperbook, DocumentReference? user) async {
 
+  HyperbooksRecord currentHyperbook = await getHyperbook(document: hyperbook!);
+//  setCachedHyperbookAndChapterList(hyperbook);
   chapterList.clear();
   //%print('(D210-1)$hyperbook%${FFAppState().introductionHyperbook}');
-  chapterList = await queryChaptersRecordOnce(parent: hyperbook);
-  updateReadReferences(hyperbook, chapterList, true);
-  readReferenceList.clear();
-  readReferenceList = await queryReadReferencesRecordOnce(parent: user);
+  chapterList = await listChaptersList(parent: hyperbook);
+
+  // updateReadReferences(hyperbook, chapterList, true);
+  // readReferenceList.clear();
+  // readReferenceList = await queryReadReferencesRecordOnce(parent: user);
   // connectedUsersList.clear();
   // readReferenceList = await queryReadReferencesRecordOnce(parent: user);
   connectedUsersList.clear();
-  connectedUsersList = await queryConnectedUsersRecordOnce(parent: hyperbook);
+  // connectedUsersList = await queryConnectedUsersRecordOnce(parent: hyperbook);
   currentConnectedUsersRecord = null;
   for(ConnectedUsersRecord connectedUser in connectedUsersList){
-    if(connectedUser.user == currentUserReference){
-      currentConnectedUsersRecord = connectedUser;
-      break;
-    }
+    // if(connectedUser.user == currentUserReference){
+    //   currentConnectedUsersRecord = connectedUser;
+    //   break;
+    // }
   }
 
   //+//%print('(C87A-0)$chapterList');
   //+//%print('(C87A-1)$readReferenceList');
-  return chapterList;*/
+  return chapterList;
   return [];
 }
 /*
@@ -89,7 +90,7 @@ const kCRA2 = 'Yes';
 const kCRA3 = 'No';
 */
 
-class _GetChaptersState extends State<GetChapters> {
+class _GetChaptersStateOLD extends State<GetChaptersOLD> {
   @override
   Widget build(BuildContext context) {
     //%print(
@@ -154,7 +155,7 @@ class _GetChaptersState extends State<GetChapters> {
             areChaptersLoaded = true;
             if (widget.drawMapWhenComplete!) {
               if (okToRead) {
-                //%print('(D200-1)${widget.hyperbook}');
+                print('(D200-1)${widget.hyperbook}');
                 return DrawMap(
                   width: MediaQuery.of(context).size.width,
                   height: widget.height,

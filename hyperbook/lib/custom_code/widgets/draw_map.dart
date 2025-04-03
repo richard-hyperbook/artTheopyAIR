@@ -79,6 +79,7 @@ class _DrawMapState extends State<DrawMap> {
       //   ItemModel(offset: Offset(200, 230), text: 'text3'),
     ];
     _previousDaysToHighlight = 0;
+    print('(NW1)${items!.length}');
 
     populateChapters();
     areChaptersLoaded = false;
@@ -302,14 +303,14 @@ class _DrawMapState extends State<DrawMap> {
       ) {
     // List<ChaptersRecord> chapterList =
     //     await queryChaptersRecordOnce(parent: parent);
-    List<ReadReferencesRecord> readReferenceList = [];
-    //£     await queryReadReferencesRecordOnce(parent: widget.user);
+   // List<ReadReferencesRecord> readReferenceList = [];
+    //     await queryReadReferencesRecordOnce(parent: widget.user);
 
     //+//%print('(C87-0)$chapterList');
     //+//%print('(C87-1)$readReferenceList');
     areChaptersLoaded = true;
-    for (int i = 0; i < chapterList.length; i++) {
-      final ChaptersRecord chapter = chapterList[i];
+    for (int i = 0; i < currentCachedChapterList.length; i++) {
+      final ChaptersRecord chapter = currentCachedChapterList[i];
 
       final List<Color> defaultColors = <Color>[
         Colors.grey,
@@ -320,28 +321,28 @@ class _DrawMapState extends State<DrawMap> {
         Colors.blueGrey,
       ];
 
-      double x = chapterList[i].xCoord!;
-      double y = chapterList[i].yCoord!;
-      DateTime createdTime = chapterList[i].createdTime ?? DateTime.now();
-      DateTime modifiedTime = chapterList[i].modifiedTime ?? DateTime.now();
-      final String title = chapterList[i].title!;
-      final DocumentReference chapterRef = chapterList[i].reference!;
-      final String body = chapterList[i].body!;
+      double x = currentCachedChapterList[i].xCoord!;
+      double y = currentCachedChapterList[i].yCoord!;
+      DateTime createdTime = currentCachedChapterList[i].createdTime ?? DateTime.now();
+      DateTime modifiedTime = currentCachedChapterList[i].modifiedTime ?? DateTime.now();
+      final String title = currentCachedChapterList[i].title!;
+      final DocumentReference chapterRef = currentCachedChapterList[i].reference!;
+      final String body = currentCachedChapterList[i].body!;
       Color color = Colors.grey;
-     // final bool isStartChapter = chapterList[i].isStartChapter!;
+     // final bool isStartChapter = currentCachedChapterList[i].isStartChapter!;
       String chapterSymbol = ' ';
-     // chapterSymbol = chapterList[i].chapterSymbol!;
+     // chapterSymbol = currentCachedChapterList[i].chapterSymbol!;
       int state = 0;
       DocumentReference? readReference;
-      //%print('(D69-40)');
+      print('(D69-40)${currentCachedReadReferenceList.length}');
 
-      for (int j = 0; j < readReferenceList.length; j++) {
-        //  //%print('(D69-30)${readReferenceList[j].chapter}*${chapter.ffRef}');
-        if (readReferenceList[j].chapter == chapter.reference) {
-          readReference = readReferenceList[j].reference;
-          state = readReferenceList[j].readStateIndex!;
-          x = readReferenceList[j].xCoord!;
-          y = readReferenceList[j].yCoord!;
+      for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
+        print('(D69-30)${currentCachedReadReferenceList[j].chapter}*${chapter.reference}');
+        if (currentCachedReadReferenceList[j].chapter == chapter.reference) {
+          readReference = currentCachedReadReferenceList[j].reference;
+          state = currentCachedReadReferenceList[j].readStateIndex!;
+          x = currentCachedReadReferenceList[j].xCoord!;
+          y = currentCachedReadReferenceList[j].yCoord!;
           if ((FFAppState().chosenColors == null) ||
               (FFAppState().chosenColors.isEmpty)) {
             FFAppState().chosenColors = List.from(defaultColors);
@@ -369,10 +370,10 @@ class _DrawMapState extends State<DrawMap> {
     }
     //%print('(D43-1)${links.length}');
     links.clear();
-    for (int i = 0; i < chapterList.length; i++) {
-      ////%print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
+    for (int i = 0; i < currentCachedChapterList.length; i++) {
+      ////%print('(D43-0)${i}£${currentCachedChapterList[i].ffRef!.path}');
       int stringPos = 0;
-      final String body = chapterList[i].body!;
+      final String body = currentCachedChapterList[i].body!;
       int subStartPos = 0;
       int subEndPos = 0;
       while (stringPos != -1) {
@@ -382,10 +383,10 @@ class _DrawMapState extends State<DrawMap> {
           subEndPos = body.indexOf('"', subStartPos);
           if (subEndPos != -1) {
             targetRef = body.substring(subStartPos, subEndPos);
-            for (int j = 0; j < chapterList.length; j++) {
+            for (int j = 0; j < currentCachedChapterList.length; j++) {
               //      //%print(
-              //        '(D43-1)${i}%${j}£${chapterList[j].ffRef!.path}&&&${targetRef}');
-              if (chapterList[j].reference!.path == targetRef) {
+              //        '(D43-1)${i}%${j}£${currentCachedChapterList[j].ffRef!.path}&&&${targetRef}');
+              if (currentCachedChapterList[j].reference!.path == targetRef) {
                 links.add(Link(start: i, end: j));
                 //%print('(D43-2)${links.length}');
                 break;
@@ -427,9 +428,9 @@ class _DrawMapState extends State<DrawMap> {
 
   List<Widget> _buildItems() {
     final List<Widget> res = <Widget>[];
-    //%print('(D21)${items!.length}');
+    print('(D21)${items!.length}');
     items!.asMap().forEach((int ind, ItemModel item) {
-      //%print('(D26)${item.text}#${item.offset}@');
+      print('(D26)${item.text}#${item.offset}@');
       res.add(_Item(
         onDragStart: onDragStart(ind),
         offset: item.offset,
@@ -501,7 +502,7 @@ class _Item extends StatelessWidget {
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
-    //%print('(D23-0)$details£${details.globalPosition}');
+    print('(D23-0)$details£${details.globalPosition}');
     final x = details.globalPosition.dx;
     final y = details.globalPosition.dy - 100;
     onDragStart!(x, y);
@@ -509,13 +510,13 @@ class _Item extends StatelessWidget {
 
   bool highlightChapter(DateTime modifiedTime) {
     int days = DateTime.now().difference(modifiedTime).inDays;
-    //%print('(N2110)${days}#${DateTime.now()}&${modifiedTime}');
+    print('(N2110)${days}#${DateTime.now()}&${modifiedTime}');
     return (days < _previousDaysToHighlight);
   }
 
   @override
   Widget build(BuildContext context) {
-    //%print('(D27)$textÄ${offset!.dx}^${offset!.dy}');
+    print('(D27)$textÄ${offset!.dx}^${offset!.dy}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     return Positioned(
       left: offset!.dx - size! / 2,
@@ -608,13 +609,13 @@ class CurvedPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    ////%print('(XH14A)$links%');
+    print('(XH14A)$links%');
     if (links.isNotEmpty) {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
         final Offset o2 = items![links[index].start!].offset!;
         final Offset o1 = items![links[index].end!].offset!;
-        ////%print('(D42)$o1*$o2&$index?$link');
+        print('(D42)$o1*$o2&$index?$link');
         canvas.drawLine(
           o1,
           o2,

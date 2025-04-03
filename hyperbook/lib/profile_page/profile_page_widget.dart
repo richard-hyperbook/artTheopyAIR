@@ -159,7 +159,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 child: Text(
                                   key: intro!.keys[1],
                                   valueOrDefault<String>(
-                                    'Value',
+                                    currentUser!.displayName,
                                     'Balla #1',
                                   ),
                                   style: FlutterFlowTheme.of(context)

@@ -45,8 +45,8 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
       buttonSize: 40,
       icon: kIconReadChapter,
       onPressed: () async {
-        //%print(
-         //   '(D101-1)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
+        print(
+            '(D101-1)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
 
         await changeChapterState(
           context,

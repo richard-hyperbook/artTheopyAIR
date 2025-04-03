@@ -879,6 +879,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           });
                                                           //%print(
                                                           //    '(N62)$listViewHyperbooksRecord');
+                                                          await loadCachedChaptersAndReadReferences(
+                                                              hyperbook: listViewHyperbooksRecord!.reference,
+                                                              user: currentUser
+                                                          );
                                                           context.pushNamed(
                                                             'hyperbook_edit',
                                                             queryParameters:
@@ -958,6 +962,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord,
                                                               false,
                                                               false);*/
+                                                          await loadCachedChaptersAndReadReferences(
+                                                              hyperbook: listViewHyperbooksRecord!.reference,
+                                                              user: currentUser
+                                                          );
                                                           context.pushNamed(
                                                             'map_display',
                                                             queryParameters:
@@ -1009,6 +1017,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord,
                                                               false,
                                                               false);*/
+                                                          await loadCachedChaptersAndReadReferences(
+                                                              hyperbook: listViewHyperbooksRecord!.reference,
+                                                              user: currentUser
+                                                          );
                                                           context.pushNamed(
                                                             'chapter_display',
                                                             queryParameters:

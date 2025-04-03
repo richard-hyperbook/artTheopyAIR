@@ -51,7 +51,9 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
                 width: 100,
                 height: 500,
                 // color: Colors.red,
-                child: GetChapters(
+                child: Text('INTRO'),
+
+                /*GetChapters(
                   width: MediaQuery.of(context).size.width,
                   height: 20,
                   drawMapWhenComplete: true,
@@ -62,7 +64,7 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
                   hyperbook: FFAppState().introductionHyperbook,
                   chapter: FFAppState().currentChapter,
                   isIntroductionMap: true,
-                ));
+                )*/);
           } else {
             return const Center(
               child: SizedBox(

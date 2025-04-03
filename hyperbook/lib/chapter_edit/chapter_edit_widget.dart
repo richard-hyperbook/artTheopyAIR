@@ -64,7 +64,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
-      child: custom_widgets.GetChapters(
+      child: Text('EDIT')
+      /*custom_widgets.GetChapters(
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,
         drawMapWhenComplete: functions.returnFalse(),
@@ -75,7 +76,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
         user: currentUser!.reference,
         chapter: widget.chapter,
         chapterTitle: widget.title,
-      ),
+      )*/,
 
       /*
                     FFButtonWidget(

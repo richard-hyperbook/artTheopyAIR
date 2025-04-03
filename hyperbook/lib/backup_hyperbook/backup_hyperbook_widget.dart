@@ -87,7 +87,8 @@ class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
                     child: SizedBox(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: MediaQuery.sizeOf(context).height * 1.0,
-                      child: custom_widgets.GetChapters(
+                      child: Text('BACKUP')
+                        /*custom_widgets.GetChapters(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         height: MediaQuery.sizeOf(context).height * 1.0,
                         drawMapWhenComplete: false,
@@ -98,7 +99,7 @@ class _BackupHyperbookWidgetState extends State<BackupHyperbookWidget> {
                         isIntroductionMap: false,
                         hyperbook: widget.hyperbook,
                         user: currentUser!.reference,
-                      ),
+                      )*/,
                     ),
                   ),
                 ],

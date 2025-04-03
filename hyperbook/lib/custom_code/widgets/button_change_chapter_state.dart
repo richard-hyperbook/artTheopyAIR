@@ -123,12 +123,12 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
       //%print('(N71)${0}');
       icon = kIconChooseChapterState;
     }
-    print('(N70)${icon}¤${widget.buttonIcon}!${widget.customIconString}');
+    print('(N70)${icon}¤${widget.buttonIcon}!${widget.newState}^^^^${FFAppState().chosenColors.length}');
     return Tooltip(
         message: widget.tooltipMessage,
         child: FlutterFlowIconButton(
                 tooltipMessage: widget.tooltipMessage,
-                fillColor: FFAppState().chosenColors[widget.newState!],
+                fillColor: /*FFAppState().chosenColors*/Color(currentUser!.chapterColorInts![widget.newState!]),
                 borderRadius: 20,
                 borderWidth: 1,
                 buttonSize: 40,
@@ -152,7 +152,7 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
                 builder: (BuildContext alertDialogContext) {
                   return AlertDialog(
                     backgroundColor:
-                        FFAppState().chosenColors[widget.newState!],
+                        /*FFAppState().chosenColors[widget.newState!]*/Color(currentUser!.chapterColorInts![widget.newState!]),
                     title: Text(
                         'Chapter state now = ${kChapterStateList[widget.newState!]}'),
                     actions: <Widget>[
@@ -180,10 +180,10 @@ Future<void> changeChapterState(
   bool ifReadNewChapter,
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
-  /*£int finalState = newState!;
+  int finalState = newState!;
   //%print('(D231)$newState?$chapter£$ifExistNoChange+$ifReadNewChapter');
   bool isNewState = false;
-  if (readReference != null) {
+ /* if (readReference != null) {
     final Map<String, dynamic> readReferencesUpdateData =
         createReadReferencesRecordData(
       readStateIndex: newState,
@@ -237,23 +237,25 @@ Future<void> changeChapterState(
       //%print('(D240)');
     }
   }
-
+*/
   if (ifReadNewChapter) {
     ChaptersRecord chapterRec;
-    chapterRec = await ChaptersRecord.getDocumentOnce(chapter!);
-    //%print('(D241)');
-
+    //chapterRec = await ChaptersRecord.getDocumentOnce(chapter!);
+    chapterRec = await getChapter(
+      document: chapter!,
+    );
+    print('(D241)');
     HyperbooksRecord hyperbookRec;
-    hyperbookRec = await HyperbooksRecord.getDocumentOnce(hyperbook!);
+    hyperbookRec = await getHyperbook(document: hyperbook!);
     //%print('(D242)');
 
-    if ((readReference != null) && ifExistNoChange) {
+  /*  if ((readReference != null) && ifExistNoChange) {
       ReadReferencesRecord readReferenceRec;
       readReferenceRec =
           await ReadReferencesRecord.getDocumentOnce(readReference);
       finalState = readReferenceRec.readStateIndex;
       //%print('(D243)$finalState');
-    }
+    }*/
 
     await Navigator.push(
       context,
@@ -276,5 +278,5 @@ Future<void> changeChapterState(
         ),
       ),
     );
-  }*/
+  }
 }

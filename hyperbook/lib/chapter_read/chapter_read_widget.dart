@@ -410,14 +410,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 ),*/
                 stateChangeButtons(),
                 SizedBox(width: 15),
-                /*£canUserCommentChapter(
+                canUserCommentChapter(
                         user: currentUser!.reference,
-                        visibleHyperbook: currentCachedHyperbook,
+                        cachedHyperbook: currentCachedHyperbook,
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
                         chapterYCoord: widget.chapterYCoord)
-                    ?*/ SizedBox(
+                    ? SizedBox(
                         key: intro!.keys[8],
                         width: 40.0,
                         height: 40.0,
@@ -432,7 +432,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           icon: kIconPostCommentWhite,
                         ),
                       )
-                   /*£ : Container()*/,
+                    : Container(),
                 InkWell(
                   onTap: () async {
                     //  //%print('(XI5)${intro!.stepCount}');

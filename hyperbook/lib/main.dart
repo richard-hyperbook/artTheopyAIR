@@ -139,15 +139,20 @@ class _MyAppState extends State<MyApp> {
     //   await authManager.signInWithEmail(
     //       context,'info@hyperbook.co.uk', '244891'
     //   );
+    FFAppState().chosenColors[0] = Colors.grey;
+    FFAppState().chosenColors[1] = Colors.green;
+    FFAppState().chosenColors[2] = Colors.blueGrey;
+    FFAppState().chosenColors[3] = Colors.blue;
+    FFAppState().chosenColors[4] = Colors.yellow;
+    FFAppState().chosenColors[5] = Colors.brown;
 
-
-    // await actions.setupUserOnLogin(
-    //   context,
-    //   (currentUserDocument?.chapterColorsInts
-    //       .toList() ??
-    //       <int>[])
-    //       .toList(),
-    // );
+   /* await actions.setupUserOnLogin(
+      context,
+      currentUser!.chapterColorInts!
+          .toList() ??
+          <int>[]);
+          // .toList(),
+     // );*/
   }
 
 
@@ -175,8 +180,9 @@ class _MyAppState extends State<MyApp> {
         //%print('(M56)');
       },
     );
+    print('(M57)');
     setupTutorialUser();
-    //%print('(M57)');
+
   }
 
   @override

@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 79;
+final int versionNumber = 80;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -402,40 +402,6 @@ bool canUserInsertLinkChapter(
 
 /*
 
-Future<void>? updateReadReferences(
-    DocumentReference hyperbookReference,
-    List<ChaptersRecord> chapters,
-    bool isRequestingReader, // if false the isRequestingWriter
-    ) async {
-  //+//%print('(N260)${currentUserReference}?????${hyperbookReference}¤${chapters}');
-  for (var chapter in chapters) {
-    //+//%print('(N261)${hyperbookReference}¤${chapter.reference}');
-    List<ReadReferencesRecord> readReferences =
-    await queryReadReferencesRecordOnce(
-      parent: currentUserReference,
-      queryBuilder: (Query<Object?> ReadReferencesRecord) =>
-          ReadReferencesRecord.where('chapter', isEqualTo: chapter.reference),
-    );
-    final Map<String, dynamic> readReferenceCreateData =
-    createReadReferencesRecordData(
-      chapter: chapter.reference,
-      hyperbook: hyperbookReference,
-      readStateIndex: 1,
-      xCoord: chapter.xCoord,
-      yCoord: chapter.yCoord,
-    );
-    //+//%print('(N262)${readReferences}¤${readReferenceCreateData}');
-    if (readReferences.length == 0) {
-      await ReadReferencesRecord.createDoc(currentUserReference!)
-          .set(readReferenceCreateData);
-      //%print('(N213)${readReferenceCreateData}');
-    } else {
-      DocumentReference firstReadReference = readReferences[0].reference;
-      //  await firstReadReference.update(readReferenceCreateData);
-      ////%print('(N214)${readReferenceCreateData}');
-    }
-  }
-}
 
 /*
 Future<void>? updateReadReferencesFromRole({
@@ -747,83 +713,8 @@ Future<void> createReadReferences(DocumentReference hyperbook) async {
   }
 }
 
-bool canUserReadChapter(
-    {DocumentReference? user,
-      CachedHyperbook? cachedHyperbook,
-      DocumentReference? chapter,
-      DocumentReference? chapterAuthor,
-      double? chapterXCoord,
-      double? chapterYCoord}) {
-  //%print('(N408A)${user}#####${visibleHyperbook!.hyperbook}???????${chapter}');
-  //HyperbookType hyperbookType =
-  //    getHyperbookType(cachedHyperbook!.hyperbook!.type);
-//  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
-  if (cachedHyperbook!.hyperbook == null) return false;
-  if (!canUserReadHyperbook(user, cachedHyperbook!.hyperbook)) return false;
-  if (cachedHyperbook!.hyperbook!.moderator == user) return true;
-  if (chapterAuthor == user) return true;
-  /*
-  bool found = false;
-  bool canRead = false;
-  for (var readReference in cachedReadReferenceList) {
-    if ((cachedHyperbook!.hyperbook!.reference == readReference.hyperbook) &&
-        (chapter == readReference.chapter)) {
-      if (hyperbookType.hyperbookVisibleToReaders) {
-        found = true;
-        if (readReference.canRead) {
-          canRead = true;
-        }
-        break;
-      }
-    }
-  }
-  if (!found) {
-    createReadReference(
-      cachedHyperbook!.hyperbook!.reference,
-      chapter!,
-      chapterAuthor,
-      chapterXCoord,
-      chapterYCoord,
-    ); // deliberately not waiting for readReference to be created
 
 
-  }
-
-   */
-  //+//%print('(N409A)${found}');
-  String role = cachedHyperbook.connectedUser!.status;
-  if ((role == null) || (role == kRoleNone) || (role == kRoleObserver))
-    return false;
-  return true;
-}
-
-bool canUserCommentChapter(
-    {DocumentReference? user,
-      CachedHyperbook? visibleHyperbook,
-      DocumentReference? chapter,
-      DocumentReference? chapterAuthor,
-      double? chapterXCoord,
-      double? chapterYCoord}) {
-  //%print('(N408A)${user}}######${visibleHyperbook!.hyperbook}???????${chapter}');
-  if (visibleHyperbook!.connectedUser == null) return false;
-  bool canRead = canUserReadChapter(
-    user: user,
-    cachedHyperbook: visibleHyperbook,
-    chapter: chapter,
-    chapterAuthor: chapterAuthor,
-    chapterXCoord: chapterXCoord,
-    chapterYCoord: chapterYCoord,
-  );
-  if (!canRead) {
-    return false;
-  }
-  if ((visibleHyperbook.connectedUser!.status == kRoleReviewer) ||
-      (visibleHyperbook.connectedUser!.status == kRoleContributor) ||
-      (visibleHyperbook.connectedUser!.status == kRoleAuthor)) {
-    return true;
-  }
-  return false;
-}
 
 const double kPhonewWidthThreashold = 650;
 const double kIntroductionChapterXCoord = 50;
@@ -888,9 +779,6 @@ Future<void> loadCachedHyperbookLists(DocumentReference user,
   hyperbookCacheValid = true;
 }
 
-Future<void> setCachedChapterList(DocumentReference hyperbook) async {
-  currentCachedChapterList = await queryChaptersRecordOnce(parent: hyperbook);
-}
 
 
 
