@@ -175,6 +175,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
             user: params.getParam(
                 'user', ParamType.DocumentReference, false, ['users'])
             as DocumentReference?,
+            authorDisplayName: params.getParam('authorDisplayName', ParamType.String) as String?,
           ),
         ),
         FFRoute(

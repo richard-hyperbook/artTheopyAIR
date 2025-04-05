@@ -580,10 +580,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     createdTime: DateTime.now(),
                                     modifiedTime: DateTime.now(),
                                     parent: _model.createdHyperbook!.reference,
+                                          authorDisplayName: currentUser!.displayName,
                                   );
                                   await createConnectedUser(
                                     user: currentUser!.reference,
-                                    status: kRoleAuthor,
+                                    status: kRoleModerator,
                                     displayName: currentUser!.displayName,
                                     requesting: '',
                                     parent: _model.createdHyperbook!.reference,
@@ -985,6 +986,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 ParamType
                                                                     .String,
                                                               ),
+
+                                                                  'startChapter':
+                                                                  serializeParam(
+                                                                    listViewHyperbooksRecord
+                                                                        .startChapter,
+                                                                    ParamType
+                                                                        .DocumentReference,
+                                                                  ),
+
                                                             }.withoutNulls,
                                                           );
                                                         },
@@ -1039,6 +1049,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                     .title,
                                                                 ParamType
                                                                     .String,
+                                                                  ),
+                                                                    'authorDisplayName':
+                                                                    serializeParam(
+                                                                    listViewHyperbooksRecord.moderatorDisplayName,
+                                                                    ParamType
+                                                                        .String,
                                                               ),
                                                             }.withoutNulls,
                                                           );

@@ -666,7 +666,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 break;
                               }
                             }
-                            if (foundExisitingHyperbookTitle) {
+                            if ((foundExisitingHyperbookTitle) && (_model.titleController.text != widget.hyperbookTitle)) {
                               toast(
                                   context,
                                   'Hyperbook exists, please choose alternative title',

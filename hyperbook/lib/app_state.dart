@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 80;
+final int versionNumber = 81;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -868,6 +868,7 @@ const kRoleReviewer = 'Reviewer';
 const kRoleContributor = 'Contributor';
 const kRoleEditor = 'Editor';
 const kRoleAuthor = 'Author';
+const kRoleModerator = 'Moderator';
 
 const List<String> kRoleList = [
   kRoleNone,

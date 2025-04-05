@@ -43,6 +43,8 @@ class DrawMap extends StatefulWidget {
     this.hyperbook,
     this.isIntroductionMap,
     this.hyperbookTitle,
+
+
   });
 
   final double? width;
@@ -51,6 +53,8 @@ class DrawMap extends StatefulWidget {
   final DocumentReference? hyperbook;
   final bool? isIntroductionMap;
   final String? hyperbookTitle;
+
+
 
   @override
   _DrawMapState createState() => _DrawMapState();
@@ -67,11 +71,12 @@ class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
 
   TextEditingController numberInputTextController = TextEditingController();
-
+  HyperbooksRecord? thisHyperbook;
   @override
   void initState() {
     super.initState();
     // setuptUserList(context);
+    thisHyperbook = getHyperbookRecordFromCache(hyperbook: widget.hyperbook);
     _enableTranslation = true;
     items = <ItemModel>[
       // ItemModel(offset: Offset(70, 100), text: 'text1A'),
@@ -83,7 +88,7 @@ class _DrawMapState extends State<DrawMap> {
 
     populateChapters();
     areChaptersLoaded = false;
-    //%print('(D1000)${items!.length}');
+    print('(D1000)${items!.length}');
   }
 
   void updateNumber(int value) {
@@ -135,32 +140,52 @@ class _DrawMapState extends State<DrawMap> {
                 'hyperbook',
                 isEqualTo: widget.hyperbook),
           );
+          */
           for (int i = 0; i < items!.length; i++) {
-            for (ReadReferencesRecord rr in readReferenceList) {
-              //%print('(N299)${rr.reference}%%%%%%${items![i].chapter!}');
-              if (rr.chapter == items![i].chapter!) {
-                final Map<String, dynamic> readReferencesUpdateData =
+            for (ReadReferencesRecord rr in currentCachedReadReferenceList) {
+              print('(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
+              if (rr.chapter!.path == items![i].chapter!.path) {
+                /* final Map<String, dynamic> readReferencesUpdateData =
                     createReadReferencesRecordData(
                   xCoord: items![i].offset!.dx,
                   yCoord: items![i].offset!.dy,
+                );*/
+                //await rr.reference.update(readReferencesUpdateData);
+                print('(N299B)${rr.reference!.path}%%%%%%${items![i].offset!.dx}');
+                updateDocument(
+                    collection: readReferencesRef,
+                    document: rr.reference,
+                    data: {
+                      'xCoord': items![i].offset!.dx,
+                      'yCoord': items![i].offset!.dy,
+                    }
                 );
-                await rr.reference.update(readReferencesUpdateData);
-                //%print('(N300)${rr}??????${readReferencesUpdateData}');
+                print('(N300)${rr}');
               }
-            }
-            if (widget.user == currentHyperbook!.moderator) {
-              final Map<String, dynamic> chaptersUpdateData =
+              DocumentReference? moderator = thisHyperbook!.moderator;
+              print('(N30X)${widget.user}++++${moderator}');
+            if (widget.user!.path == moderator!.path) {
+              /*final Map<String, dynamic> chaptersUpdateData =
                   createChaptersRecordData(
                 xCoord: items![i].offset!.dx,
                 yCoord: items![i].offset!.dy,
               );
               //%print(
               //    '(N301)$i@${items![i].text}%${items![i].chapter}?$chaptersUpdateData');
-              await items![i].chapter!.update(chaptersUpdateData);
+              await items![i].chapter!.update(chaptersUpdateData);*/
+              updateDocument(
+                  collection: chaptersRef,
+                  document: items![i].chapter!,
+                  data: {
+                    'xCoord': items![i].offset!.dx,
+                    'yCoord': items![i].offset!.dy,
+                  }
+              );
             }
           }
+          }
           setState(() {});
-          context.pop();*/
+          context.pop();
         },
         text: 'Save',
         options: FFButtonOptions(
@@ -227,7 +252,7 @@ class _DrawMapState extends State<DrawMap> {
         //   },
 
         body: InteractiveViewer(
-      scaleEnabled: true,
+      scaleEnabled: false,
       panEnabled: true,
       //constrained: false,
       transformationController: _transformationController,
@@ -285,7 +310,7 @@ class _DrawMapState extends State<DrawMap> {
                 CustomPaint(
                   size: const Size(double.infinity, double.infinity),
                   painter: CurvedPainter(
-                      //       links: links,//links.map((item) => item.offset!).toList(),
+                           //  links: links,//links.map((item) => item.offset!).toList(),
                       ),
                 ),
                 ..._buildItems()
@@ -334,11 +359,11 @@ class _DrawMapState extends State<DrawMap> {
      // chapterSymbol = currentCachedChapterList[i].chapterSymbol!;
       int state = 0;
       DocumentReference? readReference;
-      print('(D69-40)${currentCachedReadReferenceList.length}');
+      print('(D69-40)${currentCachedReadReferenceList.length}****${currentCachedChapterList!.length}');
 
       for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
-        print('(D69-30)${currentCachedReadReferenceList[j].chapter}*${chapter.reference}');
-        if (currentCachedReadReferenceList[j].chapter == chapter.reference) {
+        print('(D69-30)${currentCachedReadReferenceList[j].chapter!.path}*${chapter.reference!.path}<<<<${currentCachedReadReferenceList[j].readStateIndex}%%%%${currentUser!.reference!.path}');
+        if (currentCachedReadReferenceList[j].chapter!.path == chapter.reference!.path) {
           readReference = currentCachedReadReferenceList[j].reference;
           state = currentCachedReadReferenceList[j].readStateIndex!;
           x = currentCachedReadReferenceList[j].xCoord!;
@@ -348,12 +373,13 @@ class _DrawMapState extends State<DrawMap> {
             FFAppState().chosenColors = List.from(defaultColors);
           }
           color = FFAppState().chosenColors[state];
-          //%print('(D69-1)$state*$j£$color');
+          print('(D69-1)$state*$j£$color');
           break;
         }
       }
       //%print(
       //  '(C87-2)${FFAppState().chosenColors}\${x}|$y;$chapter%$title*$chapter>$body');
+      bool isStartChapter = (thisHyperbook!.startChapter!.path == chapterRef.path);
       items!.add(ItemModel(
         offset: Offset(x, y),
         text: title,
@@ -362,7 +388,7 @@ class _DrawMapState extends State<DrawMap> {
         color: color,
         chapterState: state,
         readReference: readReference,
-        borderRadius: /*£isStartChapter ? 20 :*/ 0,
+        borderRadius: isStartChapter ? 20 : 0,
         chapterSymbol: chapterSymbol,
         createdTime: createdTime,
         modifiedTime: modifiedTime,
@@ -371,45 +397,45 @@ class _DrawMapState extends State<DrawMap> {
     //%print('(D43-1)${links.length}');
     links.clear();
     for (int i = 0; i < currentCachedChapterList.length; i++) {
-      ////%print('(D43-0)${i}£${currentCachedChapterList[i].ffRef!.path}');
+      print('(D43-0)${i}£${currentCachedChapterList[i].reference!.path}');
       int stringPos = 0;
       final String body = currentCachedChapterList[i].body!;
       int subStartPos = 0;
       int subEndPos = 0;
       while (stringPos != -1) {
         String targetRef = '';
-        subStartPos = body.indexOf('hyperbooks/', stringPos);
+        subStartPos = body.indexOf('#', stringPos);
         if (subStartPos != -1) {
           subEndPos = body.indexOf('"', subStartPos);
           if (subEndPos != -1) {
-            targetRef = body.substring(subStartPos, subEndPos);
+            targetRef = body.substring(subStartPos + 1, subEndPos);
             for (int j = 0; j < currentCachedChapterList.length; j++) {
-              //      //%print(
-              //        '(D43-1)${i}%${j}£${currentCachedChapterList[j].ffRef!.path}&&&${targetRef}');
+              print('(D43-1A)${i}%${j}£${currentCachedChapterList[j].reference!.path!.length}&&&&${targetRef.length}|${currentCachedChapterList[j].reference!.path.runtimeType}====${targetRef.characters}<<<<');
+              print('(D43-1B)${currentCachedChapterList[j].reference!.path==targetRef}%%%%${(currentCachedChapterList[j].reference!.path).toString().compareTo(targetRef)}++++${currentCachedChapterList[j].reference!.path.toString()==targetRef}');
               if (currentCachedChapterList[j].reference!.path == targetRef) {
                 links.add(Link(start: i, end: j));
-                //%print('(D43-2)${links.length}');
+                print('(D43-2)${links.length}');
                 break;
               }
             }
-            //%print('(D43-3)$subEndPos');
+            print('(D43-3)$subEndPos');
             subStartPos = subEndPos;
           }
-          //%print('(D43-)$subEndPos');
+          print('(D43-4)$subEndPos');
           if (subEndPos > 0) {
             stringPos = subEndPos;
           } else {
             stringPos = -1;
           }
-          //%print('(D43-5)$subEndPos');
+          print('(D43-5)$subEndPos');
         } else {
           stringPos = -1;
         }
-        //%print('(D43-6)$subEndPos');
+        print('(D43-6)$subEndPos');
       }
-      //%print('(D43-7)$subEndPos');
+      print('(D43-7)$subEndPos');
     }
-    //%print('(D43-8)${links.length}');
+    print('(D43-8)${links.length}');
 
     return;
   }

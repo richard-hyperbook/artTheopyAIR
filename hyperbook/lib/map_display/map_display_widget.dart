@@ -18,11 +18,15 @@ class MapDisplayWidget extends StatefulWidget {
     this.hyperbook,
     this.hyperbookTitle,
     this.moderator,
+    this.startChapter,
+
   });
 
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
   final DocumentReference? moderator;
+  final DocumentReference? startChapter;
+
 
   @override
   _MapDisplayWidgetState createState() => _MapDisplayWidgetState();
@@ -96,6 +100,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                             hyperbook: widget.hyperbook!,
                             isIntroductionMap: false,
                             hyperbookTitle: widget.hyperbookTitle,
+
                           )/*custom_widgets.GetChapters(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: MediaQuery.sizeOf(context).height * 0.95,

@@ -11,6 +11,7 @@ import '../../chapter_read/chapter_read_widget.dart';
 import '../../flutter_flow/flutter_flow_icon_button.dart';
 import 'permissions.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import '../../flutter_flow/random_data_util.dart' as random_data;
 
 class CustomIcons {
   CustomIcons._();
@@ -113,9 +114,9 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
 
   @override
   Widget build(BuildContext context) {
-    //%print('(D230-1)${widget.chapter}£${widget.hyperbook}');
-    //%print(
-    //  '(D230-11)${FFAppState().currentChapterStateIndex}£${FFAppState().chosenColors}');
+    print('(D230-1)${widget.chapter}£${widget.hyperbook}');
+    print(
+      '(D230-11)${FFAppState().currentChapterStateIndex}£${FFAppState().chosenColors}');
     Widget icon = widget.buttonIcon!;
     if ((widget.customIconString != null) &&
         (widget.customIconString! != '') &&
@@ -135,8 +136,8 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
             //color: Colors.amber, //FFAppState().chosenColors[widget.newState!],
             icon: icon,
             onPressed: () async {
-              print(
-                 '(D230-2)${widget.chapter}£${widget.hyperbook}^${widget.readReference}@${widget.user}?${widget.newState}');
+               print(
+                  '(D230-2)${widget.chapter!.path}£${widget.hyperbook!.path}^${widget.readReference}@${widget.user!.path}?${widget.newState}');
               changeChapterState(
                 context,
                 widget.chapter,
@@ -181,25 +182,39 @@ Future<void> changeChapterState(
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
-  //%print('(D231)$newState?$chapter£$ifExistNoChange+$ifReadNewChapter');
+  // print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter++++${readReference!.path}');
   bool isNewState = false;
- /* if (readReference != null) {
-    final Map<String, dynamic> readReferencesUpdateData =
+  if (readReference != null) {
+    /*final Map<String, dynamic> readReferencesUpdateData =
         createReadReferencesRecordData(
       readStateIndex: newState,
-    );
+    );*/
     //%print('(D232-1)');
     //%print(readReferencesUpdateData);
-
-    if (!ifExistNoChange) {
+    updateDocument(
+      collection: readReferencesRef,
+      document: readReference,
+      data: {
+        'readStateIndex': finalState,
+      }
+    );
+    /*if (!ifExistNoChange) {
       await readReference.update(readReferencesUpdateData);
       //%print('(D232-2)');
       //%print(readReferencesUpdateData);
       isNewState = true;
-    }
+    }*/
     //%print('(D233)');
   } else {
-    readReferenceList = await queryReadReferencesRecordOnce(
+    createReadReference(
+      chapter: chapter,
+      hyperbook: hyperbook,
+      readStateIndex: finalState,
+      xCoord:  random_data.randomDouble(10.0, 500.0),
+      yCoord: random_data.randomDouble(10.0, 1000.0),
+      parent: currentUser!.reference,
+    );
+    /*readReferenceList = await queryReadReferencesRecordOnce(
       parent: user,
       queryBuilder: (Query<Object?> ReadReferencesRecord) =>
           ReadReferencesRecord.where('chapter', isEqualTo: chapter),
@@ -235,9 +250,9 @@ Future<void> changeChapterState(
         }
       }
       //%print('(D240)');
-    }
+    }*/
   }
-*/
+
   if (ifReadNewChapter) {
     ChaptersRecord chapterRec;
     //chapterRec = await ChaptersRecord.getDocumentOnce(chapter!);

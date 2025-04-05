@@ -184,8 +184,21 @@ class _ButtonCreateChapterWithLinkTitleState
                           widget.hyperbook,
                           titleController!.text,
                         );*/
+                        ChaptersRecord chapterJustCreated = await createChapter(
+                          title: titleController!.text,
+                          body: '',
+                          xCoord: random_data.randomDouble(20, 500),
+                          yCoord: random_data.randomDouble(20, 1000),
+                          author: currentUser!.reference,
+                          createdTime: DateTime.now(),
+                          modifiedTime: DateTime.now(),
+                          parent: widget.hyperbook,
+                          authorDisplayName: currentUser!.displayName,
+
+                        );
                         //%print(
                         //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
+
                         invalidateHyperbookCache();
                         await Navigator.push(
                           context,
@@ -194,11 +207,13 @@ class _ButtonCreateChapterWithLinkTitleState
                             duration: const Duration(milliseconds: 300),
                             reverseDuration: const Duration(milliseconds: 300),
                             child: ChapterEditWidget(
-                             /*£ chapter: chapterJustCreated.reference,*/
+                             chapter: chapterJustCreated.reference,
                               title: titleController!.text,
                               body: ' ',
                               hyperbook: widget.hyperbook,
                               hyperbookTitle: widget.hyperbookTitle,
+                              user: currentUser!.reference,
+                                authorDisplayName: currentUser!.displayName,
                             ),
                           ),
                         );

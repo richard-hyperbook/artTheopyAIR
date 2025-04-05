@@ -12,6 +12,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 import 'chapter_edit_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:hyperbook/custom_code/widgets/html_editor_class.dart';
 
 export 'chapter_edit_model.dart';
 
@@ -23,7 +24,8 @@ class ChapterEditWidget extends StatefulWidget {
     this.body,
     this.hyperbook,
     this.user,
-    this.hyperbookTitle
+    this.hyperbookTitle,
+    this.authorDisplayName,
   });
 
   final DocumentReference? chapter;
@@ -32,6 +34,7 @@ class ChapterEditWidget extends StatefulWidget {
   final DocumentReference? hyperbook;
   final DocumentReference? user;
   final String? hyperbookTitle;
+  final String? authorDisplayName;
 
   @override
   _ChapterEditWidgetState createState() => _ChapterEditWidgetState();
@@ -64,7 +67,17 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
-      child: Text('EDIT')
+      child: HtmlEditorClass(
+        width: MediaQuery.sizeOf(context).width * 1.0,
+        height: MediaQuery.sizeOf(context).height * 0.95,
+        chapter: widget.chapter,
+        hyperbook: widget.hyperbook,
+        hyperbookTitle: widget.hyperbookTitle,
+        title: widget.title,
+        body: widget.body,
+        authorDisplayName: widget.authorDisplayName,
+      )
+
       /*custom_widgets.GetChapters(
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,

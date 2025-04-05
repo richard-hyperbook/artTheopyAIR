@@ -302,7 +302,10 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     }
 
     int infoCount = 0;
-
+    if (currentCachedHyperbook == null){
+      setCachedHyperbookAndChapterList(widget.hyperbook!);
+    }
+    print('(NR1)${currentCachedHyperbook}');
     return Title(
         title: 'chapterRead',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),

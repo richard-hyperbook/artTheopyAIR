@@ -194,6 +194,7 @@ class ChaptersRecord {
   DateTime? createdTime;
   DateTime? modifiedTime;
   DocumentReference? parent;
+  String? authorDisplayName;
 
   ChaptersRecord({
     this.reference,
@@ -205,6 +206,7 @@ class ChaptersRecord {
     this.createdTime,
     this.modifiedTime,
     this.parent,
+    this.authorDisplayName,
   });
 }
 
@@ -463,8 +465,9 @@ Future<ChaptersRecord> createChapter({
   DateTime? createdTime,
   DateTime? modifiedTime,
   DocumentReference? parent,
+  String? authorDisplayName,
 }) async {
-  print('(N101)');
+  print('(N101)${authorDisplayName}');
   models.Document doc = await createDocument(
     collection: chaptersRef,
     data: {
@@ -476,6 +479,7 @@ Future<ChaptersRecord> createChapter({
       'createdTime': createdTime!.toIso8601String(),
       'modifiedTime': modifiedTime!.toIso8601String(),
       'parent': parent!.path,
+      'authorDisplayName': authorDisplayName,
     },
   );
   ChaptersRecord c = ChaptersRecord(
@@ -488,6 +492,7 @@ Future<ChaptersRecord> createChapter({
     createdTime: createdTime,
     modifiedTime: modifiedTime,
     parent: parent,
+      authorDisplayName: authorDisplayName,
   );
   return c;
 }
@@ -593,7 +598,9 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       parent: user,
     );
   } else {
+    print('(NQ20)${rr.length}');
       for(var r in rr){
+        print('(NQ20)${r.chapter!.path}||||${ chapter!.reference!.path}');
         if(r.chapter!.path == chapter!.reference!.path){
           return r;
         }
@@ -688,6 +695,8 @@ Future<ChaptersRecord> getChapter({DocumentReference? document}) async {
     createdTime: DateTime.parse(d.data['createdTime'] as String),
     modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
     parent: DocumentReference(path: (d.data['parent'] as String?)),
+      authorDisplayName: (d.data['authorDisplayName'] as String?),
+
   );
   print('(N4005)${c}');
   return c;
@@ -835,7 +844,7 @@ Future<List<ChaptersRecord>> listChaptersList({
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
     print(
-        '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
+        '(NA1)${d.data['authorDisplayName']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
     ChaptersRecord c = ChaptersRecord(
       reference: DocumentReference(path: d.$id),
       title: (d.data['title'] as String?),
@@ -846,6 +855,8 @@ Future<List<ChaptersRecord>> listChaptersList({
       createdTime: DateTime.parse(d.data['createdTime'] as String),
       modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
       parent: DocumentReference(path: (d.data['parent'] as String?)),
+      authorDisplayName: (d.data['authorDisplayName'] as String?),
+
     );
     cc.add(c);
   }
@@ -1123,7 +1134,8 @@ bool canUserSeeHyperbook(DocumentReference? user, HyperbooksRecord? hyperbook) {
         (role == kRoleReader) ||
         (role == kRoleContributor) ||
         (role == kRoleReviewer) ||
-        (role == kRoleEditor)) {
+        (role == kRoleEditor) ||
+        (role == kRoleModerator)) {
       print('(N404S)${role}');
       return true;
     } else {
@@ -1179,7 +1191,9 @@ bool canUserReadHyperbook(
     if ((role == kRoleReader) ||
         (role == kRoleContributor) ||
         (role == kRoleReviewer) ||
-        (role == kRoleEditor)) {
+        (role == kRoleEditor) ||
+        (role == kRoleAuthor) ||
+        (role == kRoleModerator)) {
       print('(N804)${role}');
       return true;
     } else {
@@ -1308,7 +1322,7 @@ bool canUserCommentChapter(
     DocumentReference? chapterAuthor,
     double? chapterXCoord,
     double? chapterYCoord}) {
-  //%print('(N408A)${user}}######${cachedHyperbook!.hyperbook}???????${chapter}');
+  print('(N408A)${user}}######${cachedHyperbook!.hyperbook}???????${chapter}');
   bool foundConnectedUser = false;
   int? connectedUserIndex;
   for (int i = 0; i < cachedHyperbook!.connectedUserList.length; i++) {
@@ -1337,6 +1351,15 @@ bool canUserCommentChapter(
     return true;
   }
   return false;
+}
+
+HyperbooksRecord? getHyperbookRecordFromCache({required DocumentReference? hyperbook}){
+  for(CachedHyperbook h in cachedHyperbookList){
+    if(h.hyperbook!.reference!.path == hyperbook!.path){
+      return h.hyperbook;
+    }
+  }
+  return null;
 }
 
 /*Future<void>? updateReadReferences(

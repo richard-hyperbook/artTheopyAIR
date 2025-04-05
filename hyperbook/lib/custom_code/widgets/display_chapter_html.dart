@@ -70,29 +70,29 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         HtmlWidget(
       widget.body!,
       onTapUrl: (String value) async {
-      //  chapterList = List.from(FFAppState().hyperbookChapterList);
+      //  currentCachedChapterList = List.from(FFAppState().hyperbookcurrentCachedChapterList);
         //readReferenceList = List.from(FFAppState().userReadReferenceList);
         //%print(
         //    '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
-        var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
-        //%print(
-         //   '(D44-1)$correctedValue*************${doc}');
+        //var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
+        print(
+           '(D44-1)$correctedValue');
         int chapterIndex = -1;
-        if ((chapterList != null) && (chapterList.isNotEmpty)) {
-          for (int i = 0; i < chapterList.length; i++) {
-            // //%print('(D44-2)${i}^${chapterList![i].ffRef!.path}*');
-            if (value == ('#${chapterList[i].reference!.path}')) {
+        if ((currentCachedChapterList != null) && (currentCachedChapterList.isNotEmpty)) {
+          for (int i = 0; i < currentCachedChapterList.length; i++) {
+            print('(D44-2)${i}^${currentCachedChapterList![i].reference!.path}*');
+            if (value == ('#${currentCachedChapterList[i].reference!.path}')) {
               chapterIndex = i;
               break;
             }
           }
         }
-        chapterIndex = 1;
+       // chapterIndex = 1;
         if (chapterIndex != -1) {
           changeChapterState(
             context,
-            doc,//chapterList[chapterIndex].reference,
+            currentCachedChapterList[chapterIndex].reference,
             widget.hyperbook,
             null,
             widget.user,

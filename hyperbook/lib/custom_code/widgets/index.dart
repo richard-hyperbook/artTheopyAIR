@@ -2,7 +2,7 @@ export 'backup_hyperbook_class.dart' show BackupHyperbookClass;
 export 'button_change_chapter_state.dart' show ButtonChangeChapterState;
 export 'button_create_chapter_with_link_title.dart'
     show ButtonCreateChapterWithLinkTitle;
-export 'display_chapter_author.dart' show DisplayChapterAuthor;
+//export 'display_chapter_author.dart' show DisplayChapterAuthor;
 export 'display_chapter_html.dart' show DisplayChapterHtml;
 export 'display_hyperbook_moderator.dart' show DisplayHyperbookModerator;
 export 'draw_map.dart' show DrawMap;
