@@ -139,14 +139,14 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
                print(
                   '(D230-2)${widget.chapter!.path}£${widget.hyperbook!.path}^${widget.readReference}@${widget.user!.path}?${widget.newState}');
               changeChapterState(
-                context,
-                widget.chapter,
-                widget.hyperbook,
-                widget.readReference,
-                widget.user,
-                widget.newState,
-                false,
-                false,
+                context: context,
+                chapter: widget.chapter,
+                hyperbook: widget.hyperbook,
+                readReference: widget.readReference,
+                user: widget.user,
+                newState: widget.newState,
+                ifExistNoChange: false,
+                ifReadNewChapter: false,
               );
               await showDialog(
                 context: context,
@@ -170,19 +170,19 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
   }
 }
 
-Future<void> changeChapterState(
-  BuildContext context,
-  DocumentReference? chapter,
-  DocumentReference? hyperbook,
-  DocumentReference? readReference,
-  DocumentReference? user,
-  int? newState,
-  bool ifExistNoChange,
-  bool ifReadNewChapter,
+Future<void> changeChapterState({
+  required BuildContext? context,
+  required DocumentReference? chapter,
+  required DocumentReference? hyperbook,
+  required DocumentReference? readReference,
+  required DocumentReference? user,
+  required int? newState,
+  bool ifExistNoChange = true,
+  bool ifReadNewChapter = true,}
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
-  // print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter++++${readReference!.path}');
+  print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter');
   bool isNewState = false;
   if (readReference != null) {
     /*final Map<String, dynamic> readReferencesUpdateData =
@@ -210,8 +210,8 @@ Future<void> changeChapterState(
       chapter: chapter,
       hyperbook: hyperbook,
       readStateIndex: finalState,
-      xCoord:  random_data.randomDouble(10.0, 500.0),
-      yCoord: random_data.randomDouble(10.0, 1000.0),
+      xCoord:  random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
+      yCoord: random_data.randomDouble(kMinRandomYCoord, kMaxRandomXCoord),
       parent: currentUser!.reference,
     );
     /*readReferenceList = await queryReadReferencesRecordOnce(
@@ -273,7 +273,7 @@ Future<void> changeChapterState(
     }*/
 
     await Navigator.push(
-      context,
+      context!,
       PageTransition(
         type: PageTransitionType.fade,
         duration: const Duration(milliseconds: 300),

@@ -79,9 +79,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
-    if (!appIsSubscribed) {
+    if (!hyperbookAppIsSubscribed) {
       subscribe();
-      appIsSubscribed = true;
+      hyperbookAppIsSubscribed = true;
     }
   }
 
@@ -93,10 +93,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     //   subscriptionStringList.add('databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents.' + c.hyperbook!.reference!.path!);
     // }
     print('(NS1)${subscriptionStringList}');
-    subscription = realtime.subscribe(subscriptionStringList);
+    hyperbookSubscription = realtime.subscribe(subscriptionStringList);
     print(
-        '(NS2)${hyperbooksRef.path}++++${subscription!.channels}^^^^${subscription!.toString()}');
-    subscription!.stream.listen((data) async {
+        '(NS2)${hyperbooksRef.path}++++${hyperbookSubscription!.channels}^^^^${hyperbookSubscription!.toString()}');
+    hyperbookSubscription!.stream.listen((data) async {
       print('(NS3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
       // for (String x in data.events) {
       //   print('(NS4)${x}');
@@ -145,10 +145,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   void dispose() {
     _model.dispose();
     // hyperbookDisplayscrollController!.dispose();
-    print('(N6000)${subscription!.channels}');
-    if (appIsSubscribed) {
-      subscription!.close();
-      appIsSubscribed = false;
+    print('(N6000)${hyperbookSubscription!.channels}');
+    if (hyperbookAppIsSubscribed) {
+      hyperbookSubscription!.close();
+      hyperbookAppIsSubscribed = false;
     }
     super.dispose();
   }
@@ -169,20 +169,20 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       }
     }
 */
-    String chosenRole = '';
+    String requestedRole = '';
     void showRoleRequestDialog(
         HyperbooksRecord listViewHyperbooksRecord, String currentRole) async {
-      chosenRole = currentRole;
-      print('(N4100)${chosenRole}');
+      requestedRole = currentRole;
+      print('(N4100)${requestedRole}');
       await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
-            print('(N4101)${chosenRole}');
+            print('(N4101)${requestedRole}');
             return AlertDialog(
                 title: const Text('Request role for this hyperbook'),
                 content: DropdownButton<String>(
                   key: ValueKey(widget),
-                  value: chosenRole,
+                  value: requestedRole,
                   hint: const Text('Please select hyperbook role'),
                   items: kRoleList.map<DropdownMenuItem<String>>((String item) {
                     return DropdownMenuItem<String>(
@@ -195,7 +195,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                   elevation: 2,
                   onChanged: (String? value) {
                     setState(() {
-                      chosenRole = value!;
+                      requestedRole = value!;
                     });
 
                     //%print('(N4102)$chosenRole');
@@ -217,7 +217,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       print('(N3900)${listViewHyperbooksRecord.moderator}');
                       UsersRecord moderator = await getUser(
                           document: listViewHyperbooksRecord.moderator!);
-
                       /*updateConnectedUsersWithRequestedRole(
                           context,
                           listViewHyperbooksRecord.reference,
@@ -227,15 +226,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                           moderator.displayName.toString());*/
                       ConnectedUsersRecord currentConnectedUser =
                           await getRelevantConnectedUsersRecord(
-                        hyperbook: listViewHyperbooksRecord.reference,
-                        user: moderator.reference,
-                        displayName: moderator.displayName,
+                        hyperbook: listViewHyperbooksRecord,
+                        user: currentUser!.reference,
+                        displayName: currentUser!.displayName,
                       );
-                      print('(N99)${{'status': chosenRole, 'requesting': ''}}');
+                      print('(N99)${{'status': requestedRole, 'requesting': ''}}');
                       await updateDocument(
                         collection: connectedUsersRef,
                         document: currentConnectedUser.reference,
-                        data: {'status': chosenRole, 'requesting': ''},
+                        data: {'requesting': requestedRole},
                       );
                       Navigator.pop(alertDialogContext, true);
                     },
@@ -714,9 +713,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               (BuildContext context, int listViewIndex) {
                             final HyperbooksRecord listViewHyperbooksRecord =
                                 cachedHyperbookList[listViewIndex].hyperbook!;
-
+                            bool ifUserCanSeeHyperbook = canUserSeeHyperbook(currentUser!.reference,
+                                listViewHyperbooksRecord);
                             print(
-                                '(N231)${cachedHyperbookList[listViewIndex].hyperbook!.title}%%%${cachedHyperbookList.length}£££${listViewIndex}');
+                                '(N231)${ifUserCanSeeHyperbook}@@@@${cachedHyperbookList[listViewIndex].hyperbook!.title}%%%${cachedHyperbookList.length}£££${listViewIndex}');
                             bool iHaveConnectedUser = false;
                             String? currentRole =
                                 listViewHyperbooksRecord.nonMemberRole;
@@ -765,8 +765,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
                             infoCount++;
                             if (true /*iHaveConnectedUser*/) {
-                              return canUserSeeHyperbook(currentUser!.reference,
-                                      listViewHyperbooksRecord)
+                              return ifUserCanSeeHyperbook
                                   ? Material(
                                       color: Colors.transparent,
                                       elevation: 5.0,
@@ -880,7 +879,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           });
                                                           //%print(
                                                           //    '(N62)$listViewHyperbooksRecord');
-                                                          await loadCachedChaptersAndReadReferences(
+                                                          await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                               hyperbook: listViewHyperbooksRecord!.reference,
                                                               user: currentUser
                                                           );
@@ -963,7 +962,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord,
                                                               false,
                                                               false);*/
-                                                          await loadCachedChaptersAndReadReferences(
+                                                          await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                               hyperbook: listViewHyperbooksRecord!.reference,
                                                               user: currentUser
                                                           );
@@ -1027,7 +1026,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord,
                                                               false,
                                                               false);*/
-                                                          await loadCachedChaptersAndReadReferences(
+                                                          await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                               hyperbook: listViewHyperbooksRecord!.reference,
                                                               user: currentUser
                                                           );

@@ -63,7 +63,10 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-//%print('(N1103)${widget.hyperbookTitle}');
+    setCurrentCachedChapterIndex(chapter: widget.chapter!);
+    print('(N1103A)${currentCachedChapterIndex}++++${currentCachedChapterList.length}');
+    print('(N1103B)${widget.chapter!.path}');
+    print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
@@ -73,8 +76,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
         chapter: widget.chapter,
         hyperbook: widget.hyperbook,
         hyperbookTitle: widget.hyperbookTitle,
-        title: widget.title,
-        body: widget.body,
+        title: currentCachedChapterList[currentCachedChapterIndex!].title,
+        body: currentCachedChapterList[currentCachedChapterIndex!].body,
         authorDisplayName: widget.authorDisplayName,
       )
 

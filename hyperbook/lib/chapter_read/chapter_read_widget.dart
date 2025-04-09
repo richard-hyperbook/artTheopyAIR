@@ -15,6 +15,11 @@ export 'chapter_read_model.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 // import '/backend/backend.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:appwrite/appwrite.dart' as appwrite;
+import '/custom_code/widgets/chapter_read_reference_subscribe.dart';
+
+
+
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -55,6 +60,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
+
+  void externalSetState(){
+    print('(R10X)${context}');
+    setState(() {});
+  }
 
   _ChapterReadWidgetState() {
     //%//%print('(XI3A)');
@@ -121,14 +131,26 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterReadModel());
-
+    if (!chapterAppIsSubscribed) {
+      chapterSubscribe(externalSetState);
+      readReferenceSubscribe(externalSetState);
+      print('(R10I)${chapterAppIsSubscribed}');
+      chapterAppIsSubscribed = true;
+      readReferenceAppIsSubscribed = true;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
   @override
   void dispose() {
     _model.dispose();
-
+print('(R10D)${chapterAppIsSubscribed}');
+if(chapterAppIsSubscribed){
+  chapterSubscription!.close();
+  readReferenceSubscription!.close();
+  chapterAppIsSubscribed = false;
+  readReferenceAppIsSubscribed = false;
+}
     super.dispose();
   }
 
@@ -286,26 +308,27 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    //%print('(N2050)${widget.chapterAuthor}');
+    setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
+    print('(N2050)${chapterAppIsSubscribed}');
     if (widget.chapterState == 0 /*Not seen*/) {
       changeChapterState(
-        context,
-        widget.chapterReference,
-        widget.hyperbook,
-        widget.readReference,
-        currentUser?.reference,
-        1,
+        context: context,
+        chapter: widget.chapterReference,
+        hyperbook: widget.hyperbook,
+        readReference: widget.readReference,
+        user: currentUser?.reference,
+        newState: 1,
         /*Visited*/
-        false,
-        false,
+        ifExistNoChange: false,
+        ifReadNewChapter: false,
       );
     }
 
     int infoCount = 0;
-    if (currentCachedHyperbook == null){
-      setCachedHyperbookAndChapterList(widget.hyperbook!);
-    }
-    print('(NR1)${currentCachedHyperbook}');
+    // if (currentCachedHyperbook == null){
+    //   setCachedHyperbookAndChapterList(widget.hyperbook!);
+    // }
+    print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
     return Title(
         title: 'chapterRead',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -370,7 +393,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     buttonSize: 60,
                     icon: kIconEditChapterWhite,
                     onPressed: () async {
-                      //%print('(N1105)${widget.hyperbookTitle}');
+                      print('(N1105)${widget.chapterReference!.path}');
                       context.pushNamed(
                         'chapterEdit',
                         queryParameters: <String, String?>{
@@ -415,7 +438,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 SizedBox(width: 15),
                 canUserCommentChapter(
                         user: currentUser!.reference,
-                        cachedHyperbook: currentCachedHyperbook,
+                        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
@@ -490,6 +513,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                             body: widget.body,
                             hyperbook: widget.hyperbook,
                             user: currentUser!.reference,
+                            chapter: widget.chapterReference,
                           ),
                         ),
                       ),

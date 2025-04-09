@@ -65,11 +65,37 @@ class _ButtonCreateChapterWithLinkTitleState
      (currentUser!.displayName == null) ? '' : currentUser!.displayName!;
     final String hyperlink = before + h + middle + 'Comment by ' + currentUserDisplay + ': ' + title! + after;
     final String newBody = sourceChapterBody! + hyperlink;
-    /*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
+    /*final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
       body: newBody,
     );
     await sourceChapter!.update(chaptersUpdateData);*/
+    print('(R0)${sourceChapter!.path}++++${newBody}');
+    updateDocument(
+      collection: chaptersRef,
+      document: sourceChapter,
+      data: { 'body': newBody},
+    );
   }
+
+/*
+
+  hTMLController.insertHtml(before +
+  chapterToLinkTo!.reference!.path! +
+  middle +
+  linkText +
+  after);
+  print('(N29B)${await hTMLController.getText()}');
+  await updateDocument(
+  collection: chaptersRef,
+  document: widget.chapter,
+  data: {
+  'body': await hTMLController.getText(),
+  'modifiedTime': DateTime.now().toIso8601String(),
+  'title': FFAppState().currentChapterTitle,
+  });
+
+*/
+
 
   Widget titleEntry() {
     return TextFormField(
@@ -126,6 +152,7 @@ class _ButtonCreateChapterWithLinkTitleState
 
   @override
   Widget build(BuildContext context) {
+    print('(R2)${widget.chapter!.path}++++${widget.body}');
     return FlutterFlowIconButton(
       tooltipMessage: widget.tooltipMessage,
       borderColor: Colors.white, //FlutterFlowTheme.of(context).cultured,
@@ -147,8 +174,8 @@ class _ButtonCreateChapterWithLinkTitleState
                     ),
                     TextButton(
                       onPressed: () async {
-                        //%print('(N85)${titleController!.text}');
-                       /*£ final Map<String, dynamic> chaptersCreateData =
+                        print('(N85)${titleController!.text}');
+                       /* final Map<String, dynamic> chaptersCreateData =
                             createChaptersRecordData(
                           title: titleController!.text,
                           body: '',
@@ -159,7 +186,7 @@ class _ButtonCreateChapterWithLinkTitleState
                           author: currentUserReference,
                         );*/
                         //%print('(N91)${chaptersCreateData}');
-                 /*£       DocumentReference doc = ChaptersRecord.createDoc(
+                 /*       DocumentReference doc = ChaptersRecord.createDoc(
                             FFAppState().currentHyperbook!);*/
                         /*£await doc.set(chaptersCreateData);
                         ChaptersRecord chapterJustCreated =
@@ -176,19 +203,12 @@ class _ButtonCreateChapterWithLinkTitleState
                         //         chaptersCreateData, chaptersRecordReference);
                         //%print('(N93)$chapterJustCreated');
 
-                   /*£     setState(() => FFAppState().currentChapter = doc);
-                        await addLinkFromChapter(
-                          widget.chapter,
-                          widget.body,
-                          chapterJustCreated.reference,
-                          widget.hyperbook,
-                          titleController!.text,
-                        );*/
+
                         ChaptersRecord chapterJustCreated = await createChapter(
                           title: titleController!.text,
                           body: '',
-                          xCoord: random_data.randomDouble(20, 500),
-                          yCoord: random_data.randomDouble(20, 1000),
+                          xCoord:  random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
+                          yCoord: random_data.randomDouble(kMinRandomYCoord, kMaxRandomXCoord),
                           author: currentUser!.reference,
                           createdTime: DateTime.now(),
                           modifiedTime: DateTime.now(),
@@ -196,6 +216,15 @@ class _ButtonCreateChapterWithLinkTitleState
                           authorDisplayName: currentUser!.displayName,
 
                         );
+                        setState(() => FFAppState().currentChapter = chapterJustCreated.reference);
+                        await addLinkFromChapter(
+                          widget.chapter,
+                          widget.body,
+                          chapterJustCreated.reference,
+                          widget.hyperbook,
+                          titleController!.text,
+                        );
+                        print('(R3)${widget.chapter!.path}++++${widget.body}');
                         //%print(
                         //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
 

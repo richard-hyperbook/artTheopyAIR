@@ -263,7 +263,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     //%print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
     if (confirmDialogResponse) {
       List<UsersRecord> userList = <UsersRecord>[];
-      userList = await listUserssListWithEmail(email: _enteredEmail);
+      userList = await listUsersListWithEmail(email: _enteredEmail);
       //%print('(N2011)${userList}&${widget.hyperbook}');
       if (userList.isEmpty) {
         setState(() {
@@ -286,12 +286,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           status: chosenRole,
         ));
         */
+        print('(NY8)${userList[0].reference!.path}');
         ConnectedUsersRecord invitedConnectedUserRecord =
             await getOrCreateConnectedUser(
           user: userList[0].reference,
           status: chosenRole,
           requesting: '',
           parent: widget.hyperbook,
+              displayName: userList[0].displayName,
         );
         DocumentReference invitedConnectedUser =
             invitedConnectedUserRecord.reference!;
@@ -693,6 +695,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 )); */
                             /*£                  setCachedHyperbookAndChapterList(
                                 currentCachedHyperbook!.hyperbook!.reference);*/
+                            updateDocument(
+                              collection: hyperbooksRef,
+                              document: widget.hyperbook,
+                              data: { 'title': _model.titleController.text,
+                                'blurb': _model.blurbController.text,
+                                'nonMemberRole' : _chosenRoleForNonMembers,
+                              }
+                            );
                             invalidateHyperbookCache();
                             toast(context, 'Hyperbook updated',
                                 ToastKind.success);

@@ -57,6 +57,7 @@ String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
 class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
   @override
   Widget build(BuildContext context) {
+    ChaptersRecord? chapter = getChapterFromCache(widget.chapter!);
     return SingleChildScrollView(
         // child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         //GetChapters(
@@ -68,7 +69,8 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         child:// HtmlContentViewer(htmlContent:  widget.body!),
 
         HtmlWidget(
-      widget.body!,
+      //widget.body!,
+       chapter!.body!,
       onTapUrl: (String value) async {
       //  currentCachedChapterList = List.from(FFAppState().hyperbookcurrentCachedChapterList);
         //readReferenceList = List.from(FFAppState().userReadReferenceList);
@@ -90,15 +92,18 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         }
        // chapterIndex = 1;
         if (chapterIndex != -1) {
+          ReadReferencesRecord? readReferenceRecord = getReadReferenceFromChapter(chapter: currentCachedChapterList[chapterIndex].reference,
+           user: currentUser!.reference);
+          DocumentReference? readReference;
+          if(readReferenceRecord != null) readReference = readReferenceRecord.reference;
           changeChapterState(
-            context,
-            currentCachedChapterList[chapterIndex].reference,
-            widget.hyperbook,
-            null,
-            widget.user,
-            1,
-            true,
-            true,
+            context: context,
+            chapter: currentCachedChapterList[chapterIndex].reference,
+            hyperbook: widget.hyperbook,
+            readReference: readReference,
+            user: widget.user,
+            newState: 1,
+
           );
         }
         return true;

@@ -260,7 +260,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           0.0, -0.05),
                                       child: canUserWriteChapter(
                                         user: currentUser!.reference,
-                                        cachedHyperbook: currentCachedHyperbook,
+                                        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
                                         chapter:
                                             listViewChaptersRecord.reference,
                                         chapterAuthor:
@@ -345,7 +345,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                     ),
                                     canUserReadChapter(
                                       user: currentUser!.reference,
-                                      cachedHyperbook: currentCachedHyperbook,
+                                      cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
                                       chapter: listViewChaptersRecord.reference,
                                       chapterAuthor:
                                           listViewChaptersRecord.author,
@@ -378,7 +378,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         : Container(),
                                     canUserDeleteChapter(
                                       user: currentUser!.reference,
-                                      visibleHyperbook: currentCachedHyperbook,
+                                      visibleHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
                                       chapter:
                                           listViewChaptersRecord!.reference!,
                                       chapterAuthor:
@@ -399,7 +399,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             buttonSize: 40.0,
                                             icon: kIconDelete,
                                             onPressed: () async {
-                                              if (currentCachedHyperbook!
+                                              if (cachedHyperbookList[currentCachedHyperbookIndex!]
                                                       .hyperbook!
                                                       .startChapter ==
                                                   listViewChaptersRecord

@@ -91,6 +91,10 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 
  */
 
+RealtimeSubscription? hyperbookSubscription;
+RealtimeSubscription? chapterSubscription;
+RealtimeSubscription? readReferenceSubscription;
+
 const databaseId = 'default';
 const bucketId = 'testBucket';
 const collectionId = 'usernames';
@@ -98,17 +102,23 @@ const collectionId = 'usernames';
 const double kPhonewWidthThreashold = 650;
 const double kIntroductionChapterXCoord = 50.1;
 const double kIntroductionChapterYCoord = 50.2;
+const double kMinRandomXCoord = 20;
+const double kMinRandomYCoord = 20;
+const double kMaxRandomXCoord = 300;
+const double kMaxRandomYCoord = 300;
+
 
 Random random = Random();
 Client? client;
 Databases? appwriteDatabases;
 String result = 'XXX';
-RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
 Account? account;
 models.User? loggedInUser;
 bool loggedIn = false;
-bool appIsSubscribed = false;
+bool hyperbookAppIsSubscribed = false;
+bool chapterAppIsSubscribed = false;
+bool readReferenceAppIsSubscribed = false;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -337,7 +347,7 @@ Future<void> updateDocument({
     documentId: document!.path!,
     data: data,
   );
-  print('(N2021D)${doc}');
+  print('(N2021D)${document.path}');
   return;
 }
 
@@ -378,6 +388,34 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
     print('(N8B)${e}');
   }
   print('(N9)${appwriteDatabases}>>>>${collection}<<<<${value}');
+  return docs;
+}
+
+Future<models.DocumentList> listDocumentsWithTwoQueryDocumentReferences({
+  DocumentReference? collection,
+  String attribute1 = '',
+  DocumentReference? value1,
+  String attribute2 = '',
+  DocumentReference? value2,
+}) async {
+  appwriteDatabases = Databases(client!);
+  models.DocumentList docs = models.DocumentList(total: 0, documents: []);
+  print(
+    '(NY10)${attribute1}&&&&${value1!.path}////${databaseRef.path}ÅÅÅÅ${collection!.path}',
+  );
+  print('(NY11)${appwriteDatabases}>>>>${collection}<<<<${value1}');
+  try {
+    docs = await appwriteDatabases!.listDocuments(
+      databaseId: databaseRef.path!,
+      collectionId: collection!.path!,
+      queries: [Query.equal(attribute1, value1!.path),
+        Query.equal(attribute2, value2!.path)],
+    );
+  } /*on AppwriteException */ catch (e) {
+    //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
+    print('(NY12${e}');
+  }
+  print('(NY13)${docs.documents.length}>>>>${docs.documents}<<<<${docs.total}');
   return docs;
 }
 
@@ -456,6 +494,75 @@ HyperbooksRecord fromDatabaseHyperbookMap({
   return h;
 }
 
+ChaptersRecord fromDatabaseChapterMap({
+  Map<String, dynamic>? docMap,
+}) {
+  double doubleXCoord = 0.0;
+
+  bool isInt = docMap!['xCoord'] is int;
+  if(isInt){
+    int x = docMap['xCoord'] as int;
+    doubleXCoord = x.toDouble();
+  } else {
+    doubleXCoord = docMap['xCoord'] as double;
+  }
+  double doubleYCoord = 0.0;
+  isInt = docMap['yCoord'] is int;
+  if(isInt){
+    int y = docMap['yCoord'] as int;
+    doubleYCoord = y.toDouble();
+  } else {
+    doubleYCoord = docMap['yCoord'] as double;
+  }
+  ChaptersRecord c = ChaptersRecord(
+    reference: DocumentReference(path: docMap!['\$id'] as String),
+    title: (docMap['title'] as String?),
+    body: (docMap['body'] as String?),
+    author: DocumentReference(path: (docMap['author'] as String?)),
+    xCoord: doubleXCoord,
+    yCoord: doubleYCoord,
+    createdTime: DateTime.parse(docMap['createdTime'] as String),
+    modifiedTime: DateTime.parse(docMap['modifiedTime'] as String),
+    parent: DocumentReference(path: (docMap['parent'] as String?)),
+    authorDisplayName: (docMap['authorDisplayName'] as String?),
+  );
+  return c;
+}
+
+ReadReferencesRecord fromDatabaseReadReferenceMap({
+  Map<String, dynamic>? docMap,
+}) {
+  double doubleXCoord = 0.0;
+
+  bool isInt = docMap!['xCoord'] is int;
+  if(isInt){
+    int x = docMap['xCoord'] as int;
+    doubleXCoord = x.toDouble();
+  } else {
+    doubleXCoord = docMap['xCoord'] as double;
+  }
+  double doubleYCoord = 0.0;
+  isInt = docMap['yCoord'] is int;
+  if(isInt){
+    int y = docMap['yCoord'] as int;
+    doubleYCoord = y.toDouble();
+  } else {
+    doubleYCoord = docMap['yCoord'] as double;
+  }
+  ReadReferencesRecord c = ReadReferencesRecord(
+    reference: DocumentReference(path: docMap!['\$id'] as String),
+    chapter: DocumentReference(path: (docMap['chapter'] as String?)),
+    hyperbook: DocumentReference(path: (docMap['hyperbook'] as String?)),
+    readStateIndex: (docMap['readStateIndex'] as int),
+    xCoord: doubleXCoord,
+    yCoord: doubleYCoord,
+    parent: DocumentReference(path: (docMap['parent'] as String?)),
+    
+    
+  );
+  return c;
+}
+
 Future<ChaptersRecord> createChapter({
   String? title,
   String? body,
@@ -494,6 +601,7 @@ Future<ChaptersRecord> createChapter({
     parent: parent,
       authorDisplayName: authorDisplayName,
   );
+  currentCachedChapterList.add(c);
   return c;
 }
 
@@ -505,7 +613,7 @@ Future<ReadReferencesRecord> createReadReference({
   double? yCoord,
   DocumentReference? parent,
 }) async {
-  print('(N101)');
+  print('(N110)');
   models.Document doc = await createDocument(
     collection: readReferencesRef,
     data: {
@@ -554,6 +662,12 @@ Future<ConnectedUsersRecord> createConnectedUser({
     requesting: requesting,
     parent: parent,
   );
+
+  addConnectedUserToCachedHyperbookList(
+    hyperbook: parent,
+    connectedUser: c,
+  );
+  print('(NY3)${parent.path}');
   return c;
 }
 
@@ -565,6 +679,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   DocumentReference? parent,
 }) async {
   List<ConnectedUsersRecord> cc = await listConnectedUsersList(parent: parent);
+  print('(NY9)${cc.length}');
   if (cc.length < 1) {
     ConnectedUsersRecord c = await createConnectedUser(
       user: user,
@@ -605,7 +720,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
           return r;
         }
       }
-      print('(NQ3)${rr.length}');
+      print('(NQ3A)${rr.length}');
 
       return await createReadReference(
 
@@ -685,13 +800,30 @@ Future<ChaptersRecord> getChapter({DocumentReference? document}) async {
   models.Document d =
       await getDocument(collection: chaptersRef, document: document);
   //print('(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  double doubleXCoord = 0.0;
+
+  bool isInt = d.data['xCoord'] is int;
+  if(isInt){
+    int x = d.data['xCoord'] as int;
+    doubleXCoord = x.toDouble();
+  } else {
+    doubleXCoord = d.data['xCoord'] as double;
+  }
+  double doubleYCoord = 0.0;
+  isInt = d.data['yCoord'] is int;
+  if(isInt){
+    int y = d.data['yCoord'] as int;
+    doubleYCoord = y.toDouble();
+  } else {
+    doubleYCoord = d.data['yCoord'] as double;
+  }
   ChaptersRecord c = ChaptersRecord(
     reference: DocumentReference(path: d.$id),
     title: (d.data['title'] as String?),
     body: (d.data['body'] as String?),
     author: DocumentReference(path: (d.data['author'] as String?)),
-    xCoord: (d.data['xCoord'] as double),
-    yCoord: (d.data['yCoord'] as double),
+    xCoord: doubleXCoord,
+    yCoord: doubleYCoord,
     createdTime: DateTime.parse(d.data['createdTime'] as String),
     modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
     parent: DocumentReference(path: (d.data['parent'] as String?)),
@@ -707,13 +839,31 @@ Future<ReadReferencesRecord> getReadReference(
   models.Document d =
       await getDocument(collection: readReferencesRef, document: document);
   //print('(M101)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  double doubleXCoord = 0.0;
+
+  bool isInt = d.data['xCoord'] is int;
+  if(isInt){
+    int x = d.data['xCoord'] as int;
+    doubleXCoord = x.toDouble();
+  } else {
+    doubleXCoord = d.data['xCoord'] as double;
+  }
+  double doubleYCoord = 0.0;
+  isInt = d.data['yCoord'] is int;
+  if(isInt){
+    int y = d.data['yCoord'] as int;
+    doubleYCoord = y.toDouble();
+  } else {
+    doubleYCoord = d.data['yCoord'] as double;
+  }
+
   ReadReferencesRecord r = ReadReferencesRecord(
     reference: DocumentReference(path: d.$id),
     chapter: DocumentReference(path: (d.data['chapter'] as String?)),
     hyperbook: DocumentReference(path: (d.data['hyperbook'] as String?)),
     readStateIndex: (d.data['readStateIndex'] as int),
-    xCoord: (d.data['xCoord'] as double),
-    yCoord: (d.data['yCoord'] as double),
+    xCoord: doubleXCoord,
+    yCoord: doubleYCoord,
     parent: DocumentReference(path: (d.data['parent'] as String?)),
   );
   print('(N6005)${r}');
@@ -764,13 +914,19 @@ Future<HyperbooksRecord> getHyperbook({DocumentReference? document}) async {
 
 Future<List<ConnectedUsersRecord>> listConnectedUsersList({
   DocumentReference? parent,
+  DocumentReference? user,
 }) async {
-  print('(N6)${parent}¤¤¤¤${connectedUsersRef}');
-  models.DocumentList docs = await listDocumentsWithOneQueryDocumentReference(
+  print('(NY20)${parent}¤¤¤¤${connectedUsersRef}');
+  models.DocumentList docs = await listDocumentsWithTwoQueryDocumentReferences(
     collection: connectedUsersRef,
-    attribute: 'parent',
-    value: parent,
+  attribute1: 'parent',
+  value1: parent,
+  attribute2: 'user',
+  value2: user,
+
   );
+  print('(NY21)${docs.documents.length}¤¤¤¤${docs.documents}');
+
   List<ConnectedUsersRecord> cc = [];
   for (models.Document d in docs.documents) {
     ConnectedUsersRecord c = ConnectedUsersRecord(
@@ -787,24 +943,27 @@ Future<List<ConnectedUsersRecord>> listConnectedUsersList({
 }
 
 Future<ConnectedUsersRecord> getRelevantConnectedUsersRecord({
-  DocumentReference? hyperbook,
+  HyperbooksRecord? hyperbook,
   DocumentReference? user,
   String? displayName,
 }) async {
   /*List<ConnectedUsersRecord> uu = await listConnectedUsersList(
     parent: hyperbook,
   );*/
+
   CachedHyperbook? currentCachedHyperbookRecord;
   for (CachedHyperbook ch in cachedHyperbookList) {
-    if (ch.hyperbook!.reference == hyperbook) {
+    if (ch.hyperbook!.reference!.path == hyperbook!.reference!.path) {
       currentCachedHyperbookRecord = ch;
       break;
     }
   }
+  print('(NY6)${user!.path}****${currentCachedHyperbookRecord}');
   ConnectedUsersRecord? currentConnectedUser;
   if (currentCachedHyperbookRecord != null) {
     for (ConnectedUsersRecord c
         in currentCachedHyperbookRecord.connectedUserList) {
+      print('(NY4)${c.reference!.path}^^^^${c.user!.path}++++${user!.path}');
       if (c.user == user) {
         currentConnectedUser = c;
         break;
@@ -816,12 +975,13 @@ Future<ConnectedUsersRecord> getRelevantConnectedUsersRecord({
   } else {
     currentConnectedUser = await createConnectedUser(
       user: user,
-      status: kRoleNone,
+      status: hyperbook!.nonMemberRole,
       displayName: displayName,
       requesting: '',
-      parent: hyperbook,
+      parent: hyperbook.reference,
     );
   }
+  print('(NY5)${currentConnectedUser.reference!.path}');
   return currentConnectedUser;
 }
 /*
@@ -844,14 +1004,32 @@ Future<List<ChaptersRecord>> listChaptersList({
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
     print(
-        '(NA1)${d.data['authorDisplayName']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
+        '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data['yCoord']}****${d.data['xCoord'].runtimeType}');
+    double doubleXCoord = 0.0;
+
+    bool isInt = d.data['xCoord'] is int;
+    if(isInt){
+      int x = d.data['xCoord'] as int;
+      doubleXCoord = x.toDouble();
+    } else {
+      doubleXCoord = d.data['xCoord'] as double;
+    }
+    double doubleYCoord = 0.0;
+    isInt = d.data['yCoord'] is int;
+    if(isInt){
+      int y = d.data['yCoord'] as int;
+      doubleYCoord = y.toDouble();
+    } else {
+      doubleYCoord = d.data['yCoord'] as double;
+    }
+    print('(NZ1)${d.data['yCoord'].runtimeType}&&&&${d.data['yCoord'] is int}££££${isInt}');
     ChaptersRecord c = ChaptersRecord(
       reference: DocumentReference(path: d.$id),
       title: (d.data['title'] as String?),
       body: (d.data['body'] as String?),
       author: DocumentReference(path: (d.data['author'] as String?)),
-      xCoord: (d.data['xCoord'] as double),
-      yCoord: (d.data['yCoord'] as double),
+      xCoord: doubleXCoord,
+      yCoord: doubleYCoord,
       createdTime: DateTime.parse(d.data['createdTime'] as String),
       modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
       parent: DocumentReference(path: (d.data['parent'] as String?)),
@@ -880,13 +1058,29 @@ Future<List<ReadReferencesRecord>> listReadReferencsList({
   for (models.Document d in docs.documents) {
  //  print(
   //      '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data.keys}****${d.data.values}^^^^${d.data.runtimeType}');
+    double doubleXCoord = 0.0;
+    bool isInt = d.data['xCoord'] is int;
+    if(isInt){
+      int x = d.data['xCoord'] as int;
+      doubleXCoord = x.toDouble();
+    } else {
+      doubleXCoord = d.data['xCoord'] as double;
+    }
+    double doubleYCoord = 0.0;
+    isInt = d.data['yCoord'] is int;
+    if(isInt){
+      int y = d.data['yCoord'] as int;
+      doubleYCoord = y.toDouble();
+    } else {
+      doubleYCoord = d.data['yCoord'] as double;
+    }
     ReadReferencesRecord r = ReadReferencesRecord(
       reference: DocumentReference(path: d.$id),
       chapter: DocumentReference(path: (d.data['chapter'] as String?)),
       hyperbook: DocumentReference(path: (d.data['hyperbook'] as String?)),
       readStateIndex: (d.data['readStateIndex'] as int),
-      xCoord: (d.data['xCoord'] as double),
-      yCoord: (d.data['yCoord'] as double),
+      xCoord: doubleXCoord,
+      yCoord: doubleYCoord,
       parent: DocumentReference(path: (d.data['parent'] as String?)),
     );
     rr.add(r);
@@ -894,7 +1088,7 @@ Future<List<ReadReferencesRecord>> listReadReferencsList({
   return rr;
 }
 
-Future<List<UsersRecord>> listUserssListWithEmail({
+Future<List<UsersRecord>> listUsersListWithEmail({
   String? email,
 }) async {
   print('(N2106)${email}¤¤¤¤${usersRef}');
@@ -905,13 +1099,19 @@ Future<List<UsersRecord>> listUserssListWithEmail({
   );
   List<UsersRecord> uu = [];
   for (models.Document d in docs.documents) {
+    List<dynamic> cCIList = d.data['chapterColorInts'] as List<dynamic>;
+    List<int> cCListInt =[];
+    for(var cCIItem in cCIList){
+      cCListInt.add(cCIItem as int);
+    }
+    print('(NY7)${cCListInt}');
     UsersRecord u = UsersRecord(
       reference: DocumentReference(path: d.$id),
       email: (d.data['email'] as String?),
       displayName: (d.data['displayName'] as String?),
       createdTime: DateTime.parse(d.data['createdTime'] as String),
       phoneNumber: (d.data['phoneNumber'] as String?),
-      chapterColorInts: (d.data['chapterColorInts'] as List<int>?),
+      chapterColorInts: cCListInt,
       userReference:
           DocumentReference(path: (d.data['userReference'] as String?)),
     );
@@ -962,10 +1162,11 @@ Future<void> loadCachedHyperbookLists(
   // print('(N10)${cachedHyperbookList.first.hyperbook!.title}%%%%${cachedHyperbookList.first.connectedUserList.first.status}');
 }
 
-Future<void> loadCachedChaptersAndReadReferences(
+Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex(
 {required DocumentReference? hyperbook,
  required UsersRecord? user,
 }) async {
+  currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(hyperbook: hyperbook!);
   currentCachedChapterList = await listChaptersList(parent: hyperbook!);
   print('(NQ1)${currentCachedChapterList.length}');
   currentCachedReadReferenceList.clear();
@@ -990,10 +1191,17 @@ String currentUserEmail = '';
 
 bool hyperbookCacheValid = false;
 bool coonectedUsersCacheValid = false;
+
 List<CachedHyperbook> cachedHyperbookList = [];
-List<ReadReferencesRecord> currentCachedReadReferenceList = [];
-CachedHyperbook? currentCachedHyperbook;
+
+// CachedHyperbook? currentCachedHyperbook;
+int? currentCachedHyperbookIndex;
+int? currentCachedChapterIndex;
+int? currentCachedReadReferenceIndex;
 List<ChaptersRecord> currentCachedChapterList = [];
+List<ReadReferencesRecord> currentCachedReadReferenceList = [];
+
+
 //ChaptersRecord? currentCachedChapter;
 //ReadReferencesRecord? currentCachedReadRecord;
 List<ConnectedUsersRecord> currentCachedConnectedUsers = [];
@@ -1302,9 +1510,10 @@ void setCachedConnectedUsersList(DocumentReference hyperbook) {
 
 Future<void> setCachedHyperbookAndChapterList(
     DocumentReference hyperbook) async {
-  for (CachedHyperbook v in cachedHyperbookList) {
+  for (int i = 0; i < cachedHyperbookList.length; i++) {
+    var v = cachedHyperbookList[i];
     if (v.hyperbook!.reference!.path == hyperbook.path) {
-      currentCachedHyperbook = v;
+      currentCachedHyperbookIndex = i;
       await setCachedChapterList(hyperbook);
       break;
     }
@@ -1322,6 +1531,7 @@ bool canUserCommentChapter(
     DocumentReference? chapterAuthor,
     double? chapterXCoord,
     double? chapterYCoord}) {
+  print('(N408Z)${cachedHyperbook}');
   print('(N408A)${user}}######${cachedHyperbook!.hyperbook}???????${chapter}');
   bool foundConnectedUser = false;
   int? connectedUserIndex;
@@ -1331,6 +1541,7 @@ bool canUserCommentChapter(
       break;
     }
   }
+  print('(N408B)${connectedUserIndex}');
   if (connectedUserIndex == null) return false;
   bool canRead = canUserReadChapter(
     user: user,
@@ -1340,14 +1551,18 @@ bool canUserCommentChapter(
     chapterXCoord: chapterXCoord,
     chapterYCoord: chapterYCoord,
   );
+  print('(N408C)${canRead}');
   if (!canRead) {
     return false;
   }
+  print('(N408D)${canRead}');
   ConnectedUsersRecord c =
       cachedHyperbook.connectedUserList[connectedUserIndex];
+  print('(N408E)${c.status}++++${c.reference!.path}');
   if ((c.status == kRoleReviewer) ||
       (c.status == kRoleContributor) ||
-      (c.status == kRoleAuthor)) {
+      (c.status == kRoleAuthor) ||
+      (c.status == kRoleModerator)) {
     return true;
   }
   return false;
@@ -1361,6 +1576,72 @@ HyperbooksRecord? getHyperbookRecordFromCache({required DocumentReference? hyper
   }
   return null;
 }
+
+ChaptersRecord? getChapterFromCache(DocumentReference cRef){
+  for(ChaptersRecord c in currentCachedChapterList){
+    if(cRef.path == c.reference!.path){
+      return c;
+    }
+  }
+  return null;
+}
+
+int? getCurrentCachedHyperbookIndex({required DocumentReference hyperbook}){
+  for(int i = 0; i < cachedHyperbookList.length; i++){
+    if(cachedHyperbookList[i].hyperbook!.reference!.path == hyperbook.path){
+      return i;
+    }
+  }
+  return null;
+}
+
+void setCurrentCachedChapterIndex({required DocumentReference chapter}){
+  for(int i = 0; i < currentCachedChapterList.length; i++){
+    if(currentCachedChapterList[i].reference!.path == chapter.path){
+      currentCachedChapterIndex = i;
+      return;
+    }
+  }
+  print('(NC17X)${chapter.path}++++${currentCachedChapterList.length}____${currentCachedChapterList.last.reference!.path}');
+  currentCachedChapterIndex = null;
+}
+
+void setCurrentCachedReadReferenceIndex({required DocumentReference readReference}){
+  for(int i = 0; i < currentCachedReadReferenceList.length; i++){
+    if(currentCachedReadReferenceList[i].reference!.path == readReference.path){
+      currentCachedReadReferenceIndex = i;
+      return;
+    }
+  }
+  print('(NC17X)${readReference.path}++++${currentCachedReadReferenceList.length}____${currentCachedReadReferenceList.last.reference!.path}');
+  currentCachedReadReferenceIndex = null;
+}
+
+ReadReferencesRecord? getReadReferenceFromChapter({
+  required DocumentReference? chapter,
+  required DocumentReference? user,
+}){
+  for(int i = 0; i < currentCachedReadReferenceList.length; i++){
+    if((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) && (currentCachedReadReferenceList[i].parent!.path == user!.path)){
+      return currentCachedReadReferenceList[i];
+  }
+  }
+  return null;
+}
+
+void addConnectedUserToCachedHyperbookList({
+  DocumentReference? hyperbook,
+  ConnectedUsersRecord? connectedUser,
+}){
+  int? i = getCurrentCachedHyperbookIndex(hyperbook: hyperbook!);
+  print('(NY1)${i}');
+  if(i != null) {
+    cachedHyperbookList[i].connectedUserList.add(connectedUser!);
+    print('(NY2")${connectedUser.reference!.path}****${cachedHyperbookList[i].connectedUserList.length}');
+  }
+}
+
+
 
 /*Future<void>? updateReadReferences(
     DocumentReference hyperbookReference,

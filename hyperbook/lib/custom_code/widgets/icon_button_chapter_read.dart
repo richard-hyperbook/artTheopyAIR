@@ -45,18 +45,23 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
       buttonSize: 40,
       icon: kIconReadChapter,
       onPressed: () async {
-        print(
-            '(D101-1)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
 
+        ReadReferencesRecord? readReferenceRecord = getReadReferenceFromChapter(chapter: widget.chapter, user: currentUser!.reference);
+        DocumentReference? readReference;
+        if (readReferenceRecord != null){
+          readReference = readReferenceRecord.reference;
+        }
+        print(
+            '(D101-1)${widget.chapter}%%%%${readReference}>>>>$readReferenceFound');
         await changeChapterState(
-          context,
-          widget.chapter,
-          widget.hyperbook,
-          null,
-          widget.user,
-          1,
-          true,
-          true,
+          context: context,
+          chapter: widget.chapter,
+          hyperbook: widget.hyperbook,
+          readReference: readReference,
+          user: widget.user,
+          newState: 1,
+          ifExistNoChange: true,
+          ifReadNewChapter: true,
         );
 
 /*

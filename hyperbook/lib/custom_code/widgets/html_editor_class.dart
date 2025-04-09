@@ -33,9 +33,9 @@ class HtmlEditorClass extends StatefulWidget {
     super.key,
     this.width,
     this.height,
-    this.title,
+    this.title, //unused
     this.chapter,
-    this.body,
+    this.body, //unused
     this.hyperbook,
     this.hyperbookTitle,
     this.authorDisplayName,
@@ -191,8 +191,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     title: newTitleController.text,
                     body: '',
                     author: currentUserReference,
-                    xCoord: random_data.randomDouble(10.0, 500.0),
-                    yCoord: random_data.randomDouble(10.0, 1000.0),
+                    xCoord:  random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
+                     yCoord: random_data.randomDouble(kMinRandomYCoord, kMaxRandomXCoord),
                     chapterSymbol: ' ',
                     awaitingApproval: false,
                     isStartChapter: false,
@@ -203,8 +203,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     title: newTitleController.text,
                     body: '',
                     author: currentUser!.reference,
-                    xCoord: random_data.randomDouble(10.0, 500.0),
-                    yCoord: random_data.randomDouble(10.0, 1000.0),
+                    xCoord: random_data.randomDouble(
+                        kMinRandomXCoord, kMaxRandomXCoord),
+                    yCoord: random_data.randomDouble(
+                        kMinRandomYCoord, kMaxRandomXCoord),
                     createdTime: DateTime.now(),
                     modifiedTime: DateTime.now(),
                     parent: widget.hyperbook,
@@ -268,11 +270,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   title: newTitleController.text,
                   // blurb: newBlurbControlle
                 );*/
-                print('(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
+                print(
+                    '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
                 //await FFAppState().currentChapter!.update(chaptersUpdateData);
-                await updateDocument(collection: chaptersRef,
-                document: FFAppState().currentChapter,
-                data: {'title': newTitleController.text});
+                await updateDocument(
+                    collection: chaptersRef,
+                    document: FFAppState().currentChapter,
+                    data: {'title': newTitleController.text});
                 toast(
                     context,
                     'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
@@ -508,9 +512,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget build(BuildContext context) {
     print('(D1)');
     FFAppState().currentChapter = widget.chapter;
-    titleController.text = widget.title!;
+    setCurrentCachedChapterIndex(chapter: widget.chapter!);
+    titleController.text =
+        currentCachedChapterList[currentCachedChapterIndex!].title!;
     //currentVisibleChapter = widget.chapter;
-    print('(NE100)${widget.body}');
+    print(
+        '(NE100)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -532,7 +539,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   leading: BackButton(color: Colors.white),
                   backgroundColor: FlutterFlowTheme.of(context).primary,
                   title: Text(
-                    'Edit Chapter: ' + widget.title!,
+                    'Edit Chapter: ' +
+                        currentCachedChapterList[currentCachedChapterIndex!]
+                            .title!,
                     style: FlutterFlowTheme.of(context).headlineMedium.override(
                           fontFamily: 'Rubik',
                           color: Colors.white,
@@ -628,7 +637,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         htmlEditorOptions: HtmlEditorOptions(
                           //hint: 'Your text here...',
                           shouldEnsureVisible: true,
-                          initialText: widget.body,
+                          initialText: currentCachedChapterList[
+                                  currentCachedChapterIndex!]
+                              .body,
                           autoAdjustHeight: true,
                         ),
                         htmlToolbarOptions: HtmlToolbarOptions(
