@@ -177,8 +177,8 @@ Future<void> changeChapterState({
   required DocumentReference? readReference,
   required DocumentReference? user,
   required int? newState,
-  bool ifExistNoChange = true,
-  bool ifReadNewChapter = true,}
+  required bool ifExistNoChange,
+  required bool ifReadNewChapter,}
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
@@ -189,7 +189,7 @@ Future<void> changeChapterState({
         createReadReferencesRecordData(
       readStateIndex: newState,
     );*/
-    //%print('(D232-1)');
+    print('(D232-1)');
     //%print(readReferencesUpdateData);
     updateDocument(
       collection: readReferencesRef,

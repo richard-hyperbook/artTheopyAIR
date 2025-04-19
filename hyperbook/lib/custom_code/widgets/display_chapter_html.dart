@@ -14,6 +14,8 @@ import 'permissions.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
 
+import 'toast.dart';
+
 
 class DisplayChapterHtml extends StatefulWidget {
   const DisplayChapterHtml({
@@ -95,16 +97,23 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
           ReadReferencesRecord? readReferenceRecord = getReadReferenceFromChapter(chapter: currentCachedChapterList[chapterIndex].reference,
            user: currentUser!.reference);
           DocumentReference? readReference;
+          print('(NG1)${currentCachedChapterList[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
           if(readReferenceRecord != null) readReference = readReferenceRecord.reference;
-          changeChapterState(
-            context: context,
-            chapter: currentCachedChapterList[chapterIndex].reference,
-            hyperbook: widget.hyperbook,
-            readReference: readReference,
-            user: widget.user,
-            newState: 1,
+       //   if(readReferenceRecord!.readStateIndex == 0) {
+            changeChapterState(
+              context: context,
+              chapter: currentCachedChapterList[chapterIndex].reference,
+              hyperbook: widget.hyperbook,
+              readReference: readReference,
+              user: widget.user,
+              newState: 1,
+              ifExistNoChange: true,
+              ifReadNewChapter: true,
 
-          );
+            );
+         // }
+        } else {
+          toast(context, 'This chapter has been deleted', ToastKind.warning);
         }
         return true;
       },

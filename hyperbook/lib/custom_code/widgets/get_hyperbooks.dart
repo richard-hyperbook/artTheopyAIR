@@ -96,6 +96,7 @@ class _GetHyperbooksState extends State<GetHyperbooks> {
         future:
         populateHyperbooksAndReadReferences(currentUser!.reference),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
+          print('(NB1)');
           if (snapshot.hasData) {
                 //%print('(N600-1)${currentUserReference}');
                 return HyperbookDisplayWidget();

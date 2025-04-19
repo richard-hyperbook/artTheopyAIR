@@ -92,8 +92,10 @@ const DocumentReference aaMilneUserRef = DocumentReference(
  */
 
 RealtimeSubscription? hyperbookSubscription;
-RealtimeSubscription? chapterSubscription;
-RealtimeSubscription? readReferenceSubscription;
+RealtimeSubscription? chapterChapterSubscription;
+RealtimeSubscription? chapterReadReferenceSubscription;
+// RealtimeSubscription? drawMapPageChapterSubscription;
+// RealtimeSubscription? drawMapPageReadReferenceSubscription;
 
 const databaseId = 'default';
 const bucketId = 'testBucket';
@@ -117,8 +119,10 @@ Account? account;
 models.User? loggedInUser;
 bool loggedIn = false;
 bool hyperbookAppIsSubscribed = false;
-bool chapterAppIsSubscribed = false;
-bool readReferenceAppIsSubscribed = false;
+bool chapterReadPageChapterAppIsSubscribed = false;
+bool chapterReadPageReadReferenceAppIsSubscribed = false;
+bool drawMapPageChapterAppIsSubscribed = false;
+bool drawMapPageReadReferenceAppIsSubscribed = false;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -678,7 +682,8 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   String? requesting,
   DocumentReference? parent,
 }) async {
-  List<ConnectedUsersRecord> cc = await listConnectedUsersList(parent: parent);
+  List<ConnectedUsersRecord> cc = await listConnectedUsersList(parent: parent,
+  user: user);
   print('(NY9)${cc.length}');
   if (cc.length < 1) {
     ConnectedUsersRecord c = await createConnectedUser(
@@ -913,18 +918,26 @@ Future<HyperbooksRecord> getHyperbook({DocumentReference? document}) async {
 }
 
 Future<List<ConnectedUsersRecord>> listConnectedUsersList({
-  DocumentReference? parent,
-  DocumentReference? user,
+  required DocumentReference? parent,
+  required DocumentReference? user,
 }) async {
-  print('(NY20)${parent}¤¤¤¤${connectedUsersRef}');
-  models.DocumentList docs = await listDocumentsWithTwoQueryDocumentReferences(
-    collection: connectedUsersRef,
-  attribute1: 'parent',
-  value1: parent,
-  attribute2: 'user',
-  value2: user,
-
-  );
+  print('(NY20)${parent!.path}¤¤¤¤${user}');
+  models.DocumentList? docs;
+  if (user == null) {
+      docs = await listDocumentsWithOneQueryDocumentReference(
+      collection: connectedUsersRef,
+      attribute: 'parent',
+      value: parent,
+    );
+  } else {
+      docs = await listDocumentsWithTwoQueryDocumentReferences(
+      collection: connectedUsersRef,
+      attribute1: 'parent',
+      value1: parent,
+      attribute2: 'user',
+      value2: user,
+    );
+  }
   print('(NY21)${docs.documents.length}¤¤¤¤${docs.documents}');
 
   List<ConnectedUsersRecord> cc = [];
@@ -1135,7 +1148,7 @@ Future<void> loadCachedHyperbookLists(
   for (HyperbooksRecord hyperbook in hyperbookList) {
     print('(N3)${hyperbook!.title}^^^^${hyperbookList.length}');
     List<ConnectedUsersRecord> connectedUsers = await listConnectedUsersList(
-      parent: hyperbook.reference,
+      parent: hyperbook.reference, user: null
     );
     print('(N4A)${connectedUsers}');
     //print('(N73)${0}');
@@ -1637,7 +1650,7 @@ void addConnectedUserToCachedHyperbookList({
   print('(NY1)${i}');
   if(i != null) {
     cachedHyperbookList[i].connectedUserList.add(connectedUser!);
-    print('(NY2")${connectedUser.reference!.path}****${cachedHyperbookList[i].connectedUserList.length}');
+    print('(NY2)${connectedUser.reference!.path}****${cachedHyperbookList[i].connectedUserList.length}');
   }
 }
 

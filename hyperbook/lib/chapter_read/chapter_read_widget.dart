@@ -131,12 +131,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterReadModel());
-    if (!chapterAppIsSubscribed) {
+    if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       readReferenceSubscribe(externalSetState);
-      print('(R10I)${chapterAppIsSubscribed}');
-      chapterAppIsSubscribed = true;
-      readReferenceAppIsSubscribed = true;
+      print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
+      chapterReadPageChapterAppIsSubscribed = true;
+      chapterReadPageReadReferenceAppIsSubscribed = true;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
@@ -144,12 +144,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   void dispose() {
     _model.dispose();
-print('(R10D)${chapterAppIsSubscribed}');
-if(chapterAppIsSubscribed){
-  chapterSubscription!.close();
-  readReferenceSubscription!.close();
-  chapterAppIsSubscribed = false;
-  readReferenceAppIsSubscribed = false;
+print('(R10D)${chapterReadPageChapterAppIsSubscribed}');
+if(chapterReadPageChapterAppIsSubscribed){
+  chapterChapterSubscription!.close();
+  chapterReadReferenceSubscription!.close();
+  chapterReadPageChapterAppIsSubscribed = false;
+  chapterReadPageReadReferenceAppIsSubscribed = false;
 }
     super.dispose();
   }
@@ -309,8 +309,12 @@ if(chapterAppIsSubscribed){
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
-    print('(N2050)${chapterAppIsSubscribed}');
-    if (widget.chapterState == 0 /*Not seen*/) {
+    ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
+    user: currentUser!.reference);
+    int chapterState = readReference!.readStateIndex!;
+    print('(NG2)${chapterReadPageChapterAppIsSubscribed}^^^^${readReference.reference!.path}££££${chapterState}');
+
+    if (chapterState == 0) {
       changeChapterState(
         context: context,
         chapter: widget.chapterReference,
@@ -318,7 +322,6 @@ if(chapterAppIsSubscribed){
         readReference: widget.readReference,
         user: currentUser?.reference,
         newState: 1,
-        /*Visited*/
         ifExistNoChange: false,
         ifReadNewChapter: false,
       );

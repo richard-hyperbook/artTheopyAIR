@@ -2,7 +2,7 @@
 import 'package:html_editor_enhanced/utils/utils.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
-
+import 'package:appwrite/appwrite.dart';
 
 
 
@@ -14,11 +14,11 @@ void chapterSubscribe(Function setStaeCallback) {
     subscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
   }
   print('(NC1)${subscriptionStringList}');
-  chapterSubscription = realtime.subscribe(subscriptionStringList);
+  chapterChapterSubscription = realtime.subscribe(subscriptionStringList);
   print(
-      '(NC2)${chapterSubscription!.channels}^^^^${chapterSubscription!.toString()}');
+      '(NC2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
   /////////////////////////////////////////////
-  chapterSubscription!.stream.listen((data) async {
+  chapterChapterSubscription!.stream.listen((data) async {
     print('(NC3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NC4)${firstEvent}');
@@ -69,11 +69,11 @@ void readReferenceSubscribe(Function setStateCallback) {
     subscriptionStringList.add(readReferenceItemPrefix + c.reference!.path!);
   }
   print('(NCR1)${subscriptionStringList}');
-  readReferenceSubscription = realtime.subscribe(subscriptionStringList);
+  chapterReadReferenceSubscription = realtime.subscribe(subscriptionStringList);
   print(
-      '(NCR2)${readReferenceSubscription!.channels}^^^^${readReferenceSubscription!.toString()}');
+      '(NCR2)${chapterReadReferenceSubscription!.channels}^^^^${chapterReadReferenceSubscription!.toString()}');
   /////////////////////////////////////////////
-  readReferenceSubscription!.stream.listen((data) async {
+  chapterReadReferenceSubscription!.stream.listen((data) async {
     print('(NCR3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NCR4)${firstEvent}');
@@ -99,7 +99,7 @@ void readReferenceSubscribe(Function setStateCallback) {
         }
         break;
       case 'update':
-        print('(NCR17A)${currentCachedReadReferenceIndex}}');
+        print('(NCR17A)${currentCachedReadReferenceIndex}');
         print('(NCR17AA)${currentCachedReadReferenceList.length}****${currentCachedReadReferenceList[currentCachedReadReferenceIndex!]}');
         currentCachedReadReferenceList[currentCachedReadReferenceIndex!] = fromDatabaseReadReferenceMap(docMap: data.payload);
         break;

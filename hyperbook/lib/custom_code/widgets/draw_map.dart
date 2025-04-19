@@ -84,9 +84,9 @@ class _DrawMapState extends State<DrawMap> {
       //   ItemModel(offset: Offset(200, 230), text: 'text3'),
     ];
     _previousDaysToHighlight = 0;
-    print('(NW1)${items!.length}');
+    //print('(NW1)${items!.length}');
 
-    populateChapters();
+   populateChapters();
     areChaptersLoaded = false;
     print('(D1000)${items!.length}');
   }
@@ -240,6 +240,7 @@ class _DrawMapState extends State<DrawMap> {
   }
 
   Widget makeScreen() {
+    print('(RA1)${0}');
     return Scaffold(
         //   key: _keyScreen,
 
@@ -449,6 +450,7 @@ class _DrawMapState extends State<DrawMap> {
 
   @override
   Widget build(BuildContext context) {
+    // populateChapters();
     return makeScreen();
   }
 

@@ -269,13 +269,47 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 ParamType.DocumentReference,
                 false,
                 ['users', 'readReferences']) as DocumentReference?,
+            //  chapter: params.getParam(
+            //      'chapter',
+            //      ParamType.ChaptersRecord,
+            //      false,
+            //      ['hyperbooks', 'chapters']) as ChaptersRecord<Object?>?,
+          ),
+        ),
+
+           /* builder: (context, params) => ChapterReadWidget(
+            chapterReference: params.getParam(
+                'chapterReference',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks', 'chapters']) as DocumentReference?,
+            title: params.getParam('title', ParamType.String) as String,
+            body: params.getParam('body', ParamType.String) as String,
+            hyperbookTitle: params.getParam(
+                'hyperbookTitle', ParamType.String) as String,
+            hyperbook: params.getParam(
+                'hyperbook',
+                ParamType.DocumentReference,
+                false,
+                ['hyperbooks']) as DocumentReference?,
+         ~   chapterState:
+         ~   params.getParam('chapterState', ParamType.int) as int,
+         ~   chosenColors: params.getParam<Color>(
+         ~       'chosenColors', ParamType.Color, true) as List<Color>,
+            chapterReaderIndex:
+            params.getParam('chapterReaderIndex', ParamType.int) as int,
+            readReference: params.getParam(
+                'readReference',
+                ParamType.DocumentReference,
+                false,
+                ['users', 'readReferences']) as DocumentReference?,
           //  chapter: params.getParam(
           //      'chapter',
           //      ParamType.ChaptersRecord,
           //      false,
           //      ['hyperbooks', 'chapters']) as ChaptersRecord<Object?>?,
           ),
-        ),
+        ),*/
         FFRoute(
           name: 'chapter_display',
           path: 'chapterDisplay',

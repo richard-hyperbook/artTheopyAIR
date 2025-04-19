@@ -18,6 +18,7 @@ class IconButtonChapterRead extends StatefulWidget {
     this.chapterTitle,
     this.body,
     this.user,
+
   });
 
   final double? width;
@@ -53,16 +54,18 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
         }
         print(
             '(D101-1)${widget.chapter}%%%%${readReference}>>>>$readReferenceFound');
-        await changeChapterState(
-          context: context,
-          chapter: widget.chapter,
-          hyperbook: widget.hyperbook,
-          readReference: readReference,
-          user: widget.user,
-          newState: 1,
-          ifExistNoChange: true,
-          ifReadNewChapter: true,
-        );
+       // if(readReferenceRecord!.readStateIndex == 0) {
+          await changeChapterState(
+            context: context,
+            chapter: widget.chapter,
+            hyperbook: widget.hyperbook,
+            readReference: readReference,
+            user: widget.user,
+            newState: 1,
+            ifExistNoChange: true,
+            ifReadNewChapter: true,
+          );
+      //  }
 
 /*
 

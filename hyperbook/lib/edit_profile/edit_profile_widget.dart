@@ -480,19 +480,15 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                       .setCChosenColorsDatabaseFieldFromLocalState(
                                           FFAppState().chosenColors.toList()),
                                 });*/
-                                await updateDocument(
-                                  collection: usersRef,
-                                  document: currentUser!.reference,
-                                  data: {'displayName': _model.textController.text,
-                                    'chapterColorInts': functions
-                                      .setCChosenColorsDatabaseFieldFromLocalState(
-                                      FFAppState().chosenColors.toList()),}
-                                );
+
+                                currentUser!.displayName = _model.textController.text;
+                                currentUser!.chapterColorInts = functions
+                                    .setCChosenColorsDatabaseFieldFromLocalState(
+                                    FFAppState().chosenColors.toList());
+                                print('(NG3)${currentUser!.chapterColorInts}++++${ _model.textController.text}');
                                 await updateDocument(collection: usersRef,
                                 document: currentUser!.reference,
-                                data: { 'chapterColorInts': functions
-                                    .setCChosenColorsDatabaseFieldFromLocalState(
-                                    FFAppState().chosenColors.toList()),
+                                data: { 'chapterColorInts': currentUser!.chapterColorInts,
                                 'displayName': _model.textController.text},
                                 );
                                 context.pop();

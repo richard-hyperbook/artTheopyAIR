@@ -170,6 +170,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                     itemBuilder: (BuildContext context, int listViewIndex) {
                       final ChaptersRecord listViewChaptersRecord =
                           currentCachedChapterList[listViewIndex];
+                      ReadReferencesRecord? currentReadReference =
+                          getReadReferenceFromChapter(
+                              chapter: listViewChaptersRecord.reference,
+                              user: currentUser!.reference);
 
                       // return (Text(listViewChaptersRecord.title!));
 
@@ -260,7 +264,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           0.0, -0.05),
                                       child: canUserWriteChapter(
                                         user: currentUser!.reference,
-                                        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+                                        cachedHyperbook: cachedHyperbookList[
+                                            currentCachedHyperbookIndex!],
                                         chapter:
                                             listViewChaptersRecord.reference,
                                         chapterAuthor:
@@ -345,7 +350,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                     ),
                                     canUserReadChapter(
                                       user: currentUser!.reference,
-                                      cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+                                      cachedHyperbook: cachedHyperbookList[
+                                          currentCachedHyperbookIndex!],
                                       chapter: listViewChaptersRecord.reference,
                                       chapterAuthor:
                                           listViewChaptersRecord.author,
@@ -366,6 +372,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               height: 40.0,
                                               hyperbookTitle:
                                                   widget.hyperbookTitle,
+                                              //  widget.hyperbookTitle,
                                               chapterTitle:
                                                   listViewChaptersRecord.title,
                                               body: listViewChaptersRecord.body,
@@ -378,7 +385,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         : Container(),
                                     canUserDeleteChapter(
                                       user: currentUser!.reference,
-                                      visibleHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+                                      visibleHyperbook: cachedHyperbookList[
+                                          currentCachedHyperbookIndex!],
                                       chapter:
                                           listViewChaptersRecord!.reference!,
                                       chapterAuthor:
@@ -399,7 +407,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             buttonSize: 40.0,
                                             icon: kIconDelete,
                                             onPressed: () async {
-                                              if (cachedHyperbookList[currentCachedHyperbookIndex!]
+                                              if (cachedHyperbookList[
+                                                          currentCachedHyperbookIndex!]
                                                       .hyperbook!
                                                       .startChapter ==
                                                   listViewChaptersRecord
@@ -448,6 +457,19 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     document:
                                                         listViewChaptersRecord
                                                             .reference);
+                                                await deleteDocument(
+                                                    collection:
+                                                        readReferencesRef,
+                                                    document:
+                                                        currentReadReference!
+                                                            .reference);
+                                                toast(
+                                                    context,
+                                                    'Chapter ' +
+                                                        listViewChaptersRecord
+                                                            .title! +
+                                                        ' deleted',
+                                                    ToastKind.success);
                                               }
                                             },
                                           )

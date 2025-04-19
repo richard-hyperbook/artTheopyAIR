@@ -9,6 +9,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'map_display_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/custom_code/widgets/draw_map.dart';
+import '/custom_code/widgets/chapter_read_reference_subscribe.dart';
 
 export 'map_display_model.dart';
 
@@ -37,25 +38,43 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
+  void externalSetState(){
+    print('(R10X)${context}');
+    setState(() {});
+  }
+  
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => MapDisplayModel());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    if (!drawMapPageChapterAppIsSubscribed) {
+      chapterSubscribe(externalSetState);
+      readReferenceSubscribe(externalSetState);
+      print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
+      drawMapPageChapterAppIsSubscribed = true;
+      drawMapPageReadReferenceAppIsSubscribed = true;
+    }
+    
   }
 
   @override
   void dispose() {
     _model.dispose();
-
+    if(drawMapPageChapterAppIsSubscribed){
+      chapterChapterSubscription!.close();
+      chapterReadReferenceSubscription!.close();
+      drawMapPageChapterAppIsSubscribed = false;
+      drawMapPageReadReferenceAppIsSubscribed = false;
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    //%print('(N1100)${widget.hyperbookTitle}');
+    print('(N1100)${widget.hyperbookTitle}');
     return Title(
         title: 'map_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
