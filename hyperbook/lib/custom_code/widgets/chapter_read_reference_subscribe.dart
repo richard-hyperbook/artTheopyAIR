@@ -1,16 +1,14 @@
-
 import 'package:html_editor_enhanced/utils/utils.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/appwrite.dart';
 
-
-
 void chapterSubscribe(Function setStaeCallback) {
   final realtime = appwrite.Realtime(client!);
-  final String chapterItemPrefix = 'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
+  final String chapterItemPrefix =
+      'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
   List<String> subscriptionStringList = [];
-  for (ChaptersRecord c in currentCachedChapterList){
+  for (ChaptersRecord c in currentCachedChapterList) {
     subscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
   }
   print('(NC1)${subscriptionStringList}');
@@ -19,11 +17,12 @@ void chapterSubscribe(Function setStaeCallback) {
       '(NC2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
   /////////////////////////////////////////////
   chapterChapterSubscription!.stream.listen((data) async {
-    print('(NC3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
+    print(
+        '(NC3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NC4)${firstEvent}');
     List<String> firstEventList = firstEvent.split('.');
-    if(firstEventList[4] != 'documents'){
+    if (firstEventList[4] != 'documents') {
       print('(ERROR 1)${firstEvent[4]}');
       return;
     }
@@ -33,11 +32,12 @@ void chapterSubscribe(Function setStaeCallback) {
     }
     String payloadOp = firstEventList.last;
     setCurrentCachedChapterIndex(chapter: DocumentReference(path: chapterPath));
-    switch(payloadOp){
+    switch (payloadOp) {
       case 'delete':
         for (int i = 0; i < currentCachedChapterList.length; i++) {
           print('(NC7)${currentCachedChapterList[i].reference!.path}');
-          if (currentCachedChapterList[i].reference!.path == data.payload['\$id']) {
+          if (currentCachedChapterList[i].reference!.path ==
+              data.payload['\$id']) {
             print('(NC8)${data.payload['title']}');
             currentCachedChapterList.removeAt(i);
           }
@@ -45,27 +45,31 @@ void chapterSubscribe(Function setStaeCallback) {
         break;
       case 'update':
         print('(NC17A)${currentCachedChapterIndex}}');
-        print('(NC17AA)${currentCachedChapterList.length}****${currentCachedChapterList[currentCachedChapterIndex!]}');
-        currentCachedChapterList[currentCachedChapterIndex!] = fromDatabaseChapterMap(docMap: data.payload);
+        print(
+            '(NC17AA)${currentCachedChapterList.length}****${currentCachedChapterList[currentCachedChapterIndex!]}');
+        currentCachedChapterList[currentCachedChapterIndex!] =
+            fromDatabaseChapterMap(docMap: data.payload);
         break;
       case 'create':
         print('(NC50)${data.payload}');
         ChaptersRecord chapter = fromDatabaseChapterMap(docMap: data.payload);
         currentCachedChapterList.add(chapter);
-        print('(NC51)${currentCachedChapterList}++++${currentCachedChapterList.last.title}');
+        print(
+            '(NC51)${currentCachedChapterList}++++${currentCachedChapterList.last.title}');
         break;
       default:
         print('(N199)${payloadOp}');
     }
-  setStaeCallback();
+    setStaeCallback();
   });
 }
 
 void readReferenceSubscribe(Function setStateCallback) {
   final realtime = appwrite.Realtime(client!);
-  final String readReferenceItemPrefix = 'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
+  final String readReferenceItemPrefix =
+      'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
   List<String> subscriptionStringList = [];
-  for (ReadReferencesRecord c in currentCachedReadReferenceList){
+  for (ReadReferencesRecord c in currentCachedReadReferenceList) {
     subscriptionStringList.add(readReferenceItemPrefix + c.reference!.path!);
   }
   print('(NCR1)${subscriptionStringList}');
@@ -74,11 +78,12 @@ void readReferenceSubscribe(Function setStateCallback) {
       '(NCR2)${chapterReadReferenceSubscription!.channels}^^^^${chapterReadReferenceSubscription!.toString()}');
   /////////////////////////////////////////////
   chapterReadReferenceSubscription!.stream.listen((data) async {
-    print('(NCR3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
+    print(
+        '(NCR3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NCR4)${firstEvent}');
     List<String> firstEventList = firstEvent.split('.');
-    if(firstEventList[4] != 'documents'){
+    if (firstEventList[4] != 'documents') {
       print('(ERROR 1)${firstEvent[4]}');
       return;
     }
@@ -87,12 +92,14 @@ void readReferenceSubscribe(Function setStateCallback) {
       print('(NCR5)${x}:${data.payload[x]}');
     }
     String payloadOp = firstEventList.last;
-    setCurrentCachedReadReferenceIndex(readReference: DocumentReference(path: readReferencePath));
-    switch(payloadOp){
+    setCurrentCachedReadReferenceIndex(
+        readReference: DocumentReference(path: readReferencePath));
+    switch (payloadOp) {
       case 'delete':
         for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
           print('(NCR7)${currentCachedReadReferenceList[i].reference!.path}');
-          if (currentCachedReadReferenceList[i].reference!.path == data.payload['\$id']) {
+          if (currentCachedReadReferenceList[i].reference!.path ==
+              data.payload['\$id']) {
             print('(NCR8)${data.payload['title']}');
             currentCachedReadReferenceList.removeAt(i);
           }
@@ -100,18 +107,175 @@ void readReferenceSubscribe(Function setStateCallback) {
         break;
       case 'update':
         print('(NCR17A)${currentCachedReadReferenceIndex}');
-        print('(NCR17AA)${currentCachedReadReferenceList.length}****${currentCachedReadReferenceList[currentCachedReadReferenceIndex!]}');
-        currentCachedReadReferenceList[currentCachedReadReferenceIndex!] = fromDatabaseReadReferenceMap(docMap: data.payload);
+        print(
+            '(NCR17AA)${currentCachedReadReferenceList.length}****${currentCachedReadReferenceList[currentCachedReadReferenceIndex!]}');
+        currentCachedReadReferenceList[currentCachedReadReferenceIndex!] =
+            fromDatabaseReadReferenceMap(docMap: data.payload);
         break;
       case 'create':
         print('(NCR50)${data.payload}');
-        ReadReferencesRecord readReference = fromDatabaseReadReferenceMap(docMap: data.payload);
+        ReadReferencesRecord readReference =
+            fromDatabaseReadReferenceMap(docMap: data.payload);
         currentCachedReadReferenceList.add(readReference);
-        print('(NCR51)${currentCachedReadReferenceList}++++${currentCachedReadReferenceList.last.reference!.path}');
+        print(
+            '(NCR51)${currentCachedReadReferenceList}++++${currentCachedReadReferenceList.last.reference!.path}');
         break;
       default:
         print('(NCR199)${payloadOp}');
     }
     setStateCallback();
+  });
+}
+
+void hyperbookDisplaySubscribe(Function setStateCallBack) {
+  final realtime = appwrite.Realtime(client!);
+
+  List<String> subscriptionStringList = [
+    'databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents'
+  ];
+  // for(CachedHyperbook c in cachedHyperbookList){
+  //   subscriptionStringList.add('databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents.' + c.hyperbook!.reference!.path!);
+  // }
+  print('(NS1)${subscriptionStringList}');
+  hyperbookDisplaySubscription = realtime.subscribe(subscriptionStringList);
+  print(
+      '(NS2)${hyperbooksRef.path}++++${hyperbookDisplaySubscription!.channels}^^^^${hyperbookDisplaySubscription!.toString()}');
+  hyperbookDisplaySubscription!.stream.listen((data) async {
+    print(
+        '(NS3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
+    // for (String x in data.events) {
+    //   print('(NS4)${x}');
+    // }
+    String firstEvent = data.events.first;
+    print('(NS4)${firstEvent}');
+    for (String x in data.payload.keys) {
+      print('(NS5)${x}:${data.payload[x]}');
+    }
+    List<String> firstEventList = firstEvent.split('.');
+    String payloadOp = firstEventList.last;
+    switch (payloadOp) {
+      case 'delete':
+        for (int i = 0; i < cachedHyperbookList.length; i++) {
+          print('(NS7)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+          if (cachedHyperbookList[i].hyperbook!.reference!.path ==
+              data.payload['\$id']) {
+            print('(NS8)${data.payload['title']}');
+            cachedHyperbookList.removeAt(i);
+          }
+        }
+        break;
+      case 'update':
+        for (var c in cachedHyperbookList) {
+          print('(N1S7)${c.hyperbook!.reference!.path}');
+          if (c.hyperbook!.reference!.path == data.payload['\$id']) {
+            print('(NS18)${data.payload['title']}');
+            c.hyperbook = fromDatabaseHyperbookMap(docMap: data.payload);
+          }
+        }
+        break;
+      case 'create':
+        print('(NS50)${data.payload}');
+        HyperbooksRecord hyperbook =
+            fromDatabaseHyperbookMap(docMap: data.payload);
+        CachedHyperbook cachedH = CachedHyperbook(hyperbook, null, [], []);
+        cachedHyperbookList.add(cachedH);
+        print(
+            '(NS51)${cachedHyperbookList}++++${cachedHyperbookList.last.hyperbook!.title}');
+        break;
+      default:
+        print('(N199)${payloadOp}');
+    }
+    if (setStateCallBack != null) {
+      setStateCallBack!();
+    }
+  });
+}
+
+void hyperbookEditSubscribe(Function setStateCallBack) {
+final realtime = appwrite.Realtime(client!);
+  CachedHyperbook c = cachedHyperbookList[currentCachedHyperbookIndex!];
+  List<String>
+      subscriptionStringList = [];
+    /*  [
+    'databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents.' +
+        c.hyperbook!.reference!.path!
+  ];*/
+  for (ConnectedUsersRecord cu in c.connectedUserList) {
+    subscriptionStringList.add(
+        'databases.${databaseRef.path}.collections.${connectedUsersRef.path}.documents.' +
+            cu.reference!.path!);
+  }
+
+  print('(NSE1)${subscriptionStringList}');
+  hyperbookEditSubscription = realtime.subscribe(subscriptionStringList);
+  //print(
+  //   '(NSE2)${hyperbooksRef.path}++++${hyperbookSubscription!.channels}^^^^${hyperbookSubscription!.toString()}');
+  hyperbookEditSubscription!.stream.listen((data) async {
+    print(
+        '(NSE3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
+    // for (String x in data.events) {
+    //   print('(NS4)${x}');
+    // }
+    String firstEvent = data.events.first;
+    print('(NSE4)${firstEvent}');
+    for (String x in data.payload.keys) {
+      print('(NS5)${x}:${data.payload[x]}');
+    }
+    List<String> firstEventList = firstEvent.split('.');
+    String payloadOp = firstEventList.last;
+    switch (payloadOp) {
+      case 'delete':
+        for (int i = 0; i < cachedHyperbookList.length; i++) {
+          print('(NSE7)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+          if (cachedHyperbookList[i].connectedUserList != null) {
+            for (int j = 0;
+                j < cachedHyperbookList[i].connectedUserList.length;
+                j++) {
+              if (cachedHyperbookList[i].connectedUserList[j].reference!.path ==
+                  data.payload['\$id']) {
+                print('(NSE8)${data.payload['displayName']}');
+                cachedHyperbookList[i].connectedUserList.removeAt(j);
+                break;
+              }
+            }
+          }
+        }
+        break;
+      case 'update':
+        for (int i = 0; i < cachedHyperbookList.length; i++) {
+          print('(NSE7A)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+          if (cachedHyperbookList[i].connectedUserList != null) {
+            for (int j = 0;
+                j < cachedHyperbookList[i].connectedUserList.length;
+                j++) {
+              if (cachedHyperbookList[i].connectedUserList[j].reference!.path ==
+                  data.payload['\$id']) {
+                print('(NSE8A)${data.payload['displayName']}');
+                cachedHyperbookList[i].connectedUserList[j] =
+                    fromDatabaseConnectedUserMap(docMap: data.payload);
+                break;
+              }
+            }
+          }
+        }
+        break;
+
+      case 'create':
+        print('(NSE50)${data.payload}');
+        for (int i = 0; i < cachedHyperbookList.length; i++) {
+          if(data.payload['parent'] == cachedHyperbookList[i].hyperbook!.reference!.path){
+            ConnectedUsersRecord newConnectedUser = fromDatabaseConnectedUserMap(docMap: data.payload);
+            cachedHyperbookList[i].connectedUserList.add(newConnectedUser);
+            break;
+          }
+        }
+        break;
+      default:
+        print('(N199)${payloadOp}');
+    }
+    print('(NSE21)${setStateCallBack}');
+    if (setStateCallBack != null) {
+      setStateCallBack!();
+    }
   });
 }

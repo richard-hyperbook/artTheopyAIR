@@ -91,7 +91,8 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 
  */
 
-RealtimeSubscription? hyperbookSubscription;
+RealtimeSubscription? hyperbookDisplaySubscription;
+RealtimeSubscription? hyperbookEditSubscription;
 RealtimeSubscription? chapterChapterSubscription;
 RealtimeSubscription? chapterReadReferenceSubscription;
 // RealtimeSubscription? drawMapPageChapterSubscription;
@@ -118,7 +119,8 @@ List<Map<String, dynamic>> items = [];
 Account? account;
 models.User? loggedInUser;
 bool loggedIn = false;
-bool hyperbookAppIsSubscribed = false;
+bool hyperbookDisplayIsSubscribed = false;
+bool hyperbookEditIsSubscribed = false;
 bool chapterReadPageChapterAppIsSubscribed = false;
 bool chapterReadPageReadReferenceAppIsSubscribed = false;
 bool drawMapPageChapterAppIsSubscribed = false;
@@ -496,6 +498,20 @@ HyperbooksRecord fromDatabaseHyperbookMap({
     moderatorDisplayName: docMap['moderatorDisplayName'] as String,
   );
   return h;
+}
+
+ConnectedUsersRecord fromDatabaseConnectedUserMap({
+  Map<String, dynamic>? docMap
+}) {
+  ConnectedUsersRecord c = ConnectedUsersRecord(
+    reference: DocumentReference(path: docMap!['\$id'] as String),
+    user: DocumentReference(path: (docMap['user'] as String?)),
+    status: (docMap['status'] as String?),
+    displayName: (docMap['displayName'] as String?),
+    requesting: (docMap['requesting'] as String?),
+    parent: DocumentReference(path: (docMap['parent'] as String?)),
+  );
+  return c;
 }
 
 ChaptersRecord fromDatabaseChapterMap({
@@ -1214,6 +1230,7 @@ int? currentCachedReadReferenceIndex;
 List<ChaptersRecord> currentCachedChapterList = [];
 List<ReadReferencesRecord> currentCachedReadReferenceList = [];
 
+//Function? setStateCallback;
 
 //ChaptersRecord? currentCachedChapter;
 //ReadReferencesRecord? currentCachedReadRecord;

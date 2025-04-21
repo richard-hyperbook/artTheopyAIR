@@ -24,6 +24,7 @@ import 'dart:math';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
+import '../custom_code/widgets/chapter_read_reference_subscribe.dart';
 
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];
@@ -71,84 +72,36 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     );
   }
 
+  int? externalSetState(){
+    print('(R10X)${context}');
+    setState(() {});
+    return null;
+  }
+
   @override
   void initState() {
-    //%print('(N703)${0}');
+    print('(XXDI)${hyperbookDisplayIsSubscribed}');
     super.initState();
     _model = createModel(context, () => HyperbookDisplayModel());
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
-    if (!hyperbookAppIsSubscribed) {
-      subscribe();
-      hyperbookAppIsSubscribed = true;
+    if (!hyperbookDisplayIsSubscribed) {
+
+      hyperbookDisplaySubscribe(externalSetState);
+      hyperbookDisplayIsSubscribed = true;
     }
   }
 
-  void subscribe() {
-    final realtime = appwrite.Realtime(client!);
-
-    List<String> subscriptionStringList = ['databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents'];
-    // for(CachedHyperbook c in cachedHyperbookList){
-    //   subscriptionStringList.add('databases.${databaseRef.path}.collections.${hyperbooksRef.path}.documents.' + c.hyperbook!.reference!.path!);
-    // }
-    print('(NS1)${subscriptionStringList}');
-    hyperbookSubscription = realtime.subscribe(subscriptionStringList);
-    print(
-        '(NS2)${hyperbooksRef.path}++++${hyperbookSubscription!.channels}^^^^${hyperbookSubscription!.toString()}');
-    hyperbookSubscription!.stream.listen((data) async {
-      print('(NS3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
-      // for (String x in data.events) {
-      //   print('(NS4)${x}');
-      // }
-      String firstEvent = data.events.first;
-      print('(NS4)${firstEvent}');
-      for (String x in data.payload.keys) {
-        print('(NS5)${x}:${data.payload[x]}');
-      }
-      List<String> firstEventList = firstEvent.split('.');
-      String payloadOp = firstEventList.last;
-      switch(payloadOp){
-        case 'delete':
-          for (int i = 0; i < cachedHyperbookList.length; i++) {
-            print('(NS7)${cachedHyperbookList[i].hyperbook!.reference!.path}');
-            if (cachedHyperbookList[i].hyperbook!.reference!.path == data.payload['\$id']) {
-              print('(NS8)${data.payload['title']}');
-              cachedHyperbookList.removeAt(i);
-            }
-          }
-          break;
-        case 'update':
-          for (var c in cachedHyperbookList) {
-            print('(N1S7)${c.hyperbook!.reference!.path}');
-            if (c.hyperbook!.reference!.path == data.payload['\$id']) {
-              print('(NS18)${data.payload['title']}');
-              c.hyperbook = fromDatabaseHyperbookMap(docMap: data.payload);
-            }
-          }
-          break;
-        case 'create':
-          print('(NS50)${data.payload}');
-          HyperbooksRecord hyperbook = fromDatabaseHyperbookMap(docMap: data.payload);
-          CachedHyperbook cachedH = CachedHyperbook(hyperbook, null, [], []);
-          cachedHyperbookList.add(cachedH);
-          print('(NS51)${cachedHyperbookList}++++${cachedHyperbookList.last.hyperbook!.title}');
-          break;
-        default:
-          print('(N199)${payloadOp}');
-      }
-      setState(() {});
-    });
-  }
 
   @override
   void dispose() {
     _model.dispose();
     // hyperbookDisplayscrollController!.dispose();
-    print('(N6000)${hyperbookSubscription!.channels}');
-    if (hyperbookAppIsSubscribed) {
-      hyperbookSubscription!.close();
-      hyperbookAppIsSubscribed = false;
+    print('(XXDD)${hyperbookDisplayIsSubscribed}');
+    if (hyperbookDisplayIsSubscribed) {
+      hyperbookDisplaySubscription!.close();
+      hyperbookDisplayIsSubscribed = false;
     }
     super.dispose();
   }
@@ -159,7 +112,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 */
   @override
   Widget build(BuildContext context) {
-    print('(N702)${cachedHyperbookList}');
+    print('(XXDB)${hyperbookDisplayIsSubscribed}');
     context.watch<FFAppState>();
     // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
