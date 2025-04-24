@@ -1,4 +1,4 @@
-import 'package:html_editor_enhanced/utils/utils.dart';
+// import 'package:html_editor_enhanced/utils/utils.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/appwrite.dart';
@@ -177,7 +177,7 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
         print('(NS50)${data.payload}');
         HyperbooksRecord hyperbook =
             fromDatabaseHyperbookMap(docMap: data.payload);
-        CachedHyperbook cachedH = CachedHyperbook(hyperbook, null, [], []);
+        CachedHyperbook cachedH = CachedHyperbook(hyperbook,/* null,*/ [], []);
         cachedHyperbookList.add(cachedH);
         print(
             '(NS51)${cachedHyperbookList}++++${cachedHyperbookList.last.hyperbook!.title}');
@@ -193,6 +193,7 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
 
 void hyperbookEditSubscribe(Function setStateCallBack) {
 final realtime = appwrite.Realtime(client!);
+print('NW1${currentCachedHyperbookIndex}');
   CachedHyperbook c = cachedHyperbookList[currentCachedHyperbookIndex!];
   List<String>
       subscriptionStringList = [];

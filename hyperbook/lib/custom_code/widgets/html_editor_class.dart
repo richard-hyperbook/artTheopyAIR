@@ -5,7 +5,7 @@ import 'package:file_picker/file_picker.dart';
 // import '../../flutter_flow/upload_media.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:html_editor_enhanced/html_editor.dart';
+// import 'package:html_editor_enhanced/html_editor.dart';
 
 // import '/backend/backend.dart';
 import '/chapter_edit/chapter_edit_model.dart';
@@ -25,6 +25,7 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:fastor_app_ui_widget/fastor_app_ui_widget.dart'  if (dart.library.html)  'dart:ui' as ui;
 
 // final HtmlEditorController htmlController = HtmlEditorController();
 
@@ -56,7 +57,7 @@ class HtmlEditorClass extends StatefulWidget {
 
 class _HtmlEditorClassState extends State<HtmlEditorClass> {
   String result = '';
-  final HtmlEditorController hTMLController = HtmlEditorController();
+  //final HtmlEditorController hTMLController = HtmlEditorController();
   final TextEditingController newLinkTitleController = TextEditingController();
   String? dropDownValue;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -107,7 +108,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Future<void> getOutput() async {
-    output = await hTMLController.getText();
+  //  output = await hTMLController.getText();
   }
 
   Widget insertSaveButton() {
@@ -119,7 +120,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             backgroundColor: FlutterFlowTheme.of(context).alternate),
         onPressed: () async {
           FFAppState().currentChapter = widget.chapter;
-          FFAppState().currentBody = await hTMLController.getText();
+      //    FFAppState().currentBody = await hTMLController.getText();
           FFAppState().currentChapterTitle = titleController.text;
           /*final Map<String, dynamic> chaptersCreateData =
               createChaptersRecordData(
@@ -219,21 +220,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   if (linkController.text == '') {
                     linkText = chapterToLinkTo!.title!;
                   }
-                  print('(N29A)${await hTMLController.getText()}');
-                  hTMLController.insertHtml(before +
+                //  print('(N29A)${await hTMLController.getText()}');
+                 /* hTMLController.insertHtml(before +
                       chapterToLinkTo!.reference!.path! +
                       middle +
                       linkText +
-                      after);
-                  print('(N29B)${await hTMLController.getText()}');
-                  await updateDocument(
+                      after);*/
+                  // print('(N29B)${await hTMLController.getText()}');
+                 /* await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
                       data: {
                         'body': await hTMLController.getText(),
                         'modifiedTime': DateTime.now().toIso8601String(),
                         'title': FFAppState().currentChapterTitle,
-                      });
+                      });*/
                   invalidateHyperbookCache();
                   context.pop();
                 },
@@ -316,11 +317,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 if (linkController.text == '') {
                   linkText = chapterToLinkTo!.title!;
                 }
-                hTMLController.insertHtml(before +
+                /*hTMLController.insertHtml(before +
                     chapterToLinkTo!.reference!.path! +
                     middle +
                     linkText +
-                    after);
+                    after);*/
                 //%print('(D29-3)${controller.getText()}');
                 context.pop();
               },
@@ -359,7 +360,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             photoUrl: uploadedFileUrl,
           );*/
           //%print('(D700)$uploadedFileUrl');
-          hTMLController.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
+          // hTMLController.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
         },
         child: const Text(
           'Insert Image',
@@ -528,7 +529,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 //  key: scaffoldKey,
                 floatingActionButton: FloatingActionButton(
                   onPressed: () {
-                    hTMLController.toggleCodeView();
+                    // hTMLController.toggleCodeView();
                   },
                   child: Text(r'<\>',
                       style:
@@ -552,11 +553,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     IconButton(
                         icon: Icon(Icons.refresh, color: Colors.amber),
                         onPressed: () {
-                          if (kIsWeb) {
+                         /* if (kIsWeb) {
                             hTMLController.reloadWeb();
                           } else {
                             hTMLController.editorController!.reload();
-                          }
+                          }*/
                         }),
                     FlutterFlowIconButton(
                       key: intro!.keys[0],
@@ -632,7 +633,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                      HtmlEditor(
+                              Text('HTMLEDITOR')
+                    /*  HtmlEditor(
                         controller: hTMLController,
                         htmlEditorOptions: HtmlEditorOptions(
                           //hint: 'Your text here...',
@@ -671,7 +673,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             return NavigationActionPolicy.ALLOW;
                           },
                         ),
-                      ),
+                      ),*/
                     ])))));
   }
 }

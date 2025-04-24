@@ -12,7 +12,7 @@ import 'button_change_chapter_state.dart';
 import 'permissions.dart';
 // import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hyperbook/appwrite_interface.dart';
-import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
+// import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
 
 import 'toast.dart';
 

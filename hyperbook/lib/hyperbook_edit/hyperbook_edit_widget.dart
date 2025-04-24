@@ -19,6 +19,8 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/app_state.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import '../custom_code/widgets/chapter_read_reference_subscribe.dart';
+import 'package:number_inc_dec/number_inc_dec.dart';
+
 
 export 'hyperbook_edit_model.dart';
 
@@ -54,6 +56,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   String emailAddress = '';
   TextEditingController roleController = TextEditingController();
+  TextEditingController numberInputTextController = TextEditingController();
 
   Intro? intro;
   _HyperbookEditWidgetState() {
@@ -85,16 +88,16 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     );
   }
 
-  void externalSetState(){
+  void externalSetState() {
     print('(RE10X)${context}');
     setState(() {});
   }
 
-
-
-  HyperbooksRecord getCurrentHyperbook(){
-    int? currenthyperbookIndex = getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!);
-    CachedHyperbook currentCachedHyperbook = cachedHyperbookList[currenthyperbookIndex!];
+  HyperbooksRecord getCurrentHyperbook() {
+    int? currenthyperbookIndex =
+        getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!);
+    CachedHyperbook currentCachedHyperbook =
+        cachedHyperbookList[currenthyperbookIndex!];
     HyperbooksRecord currentHyperbook = currentCachedHyperbook.hyperbook!;
     return currentHyperbook;
   }
@@ -146,11 +149,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       color: const Color(0xFF323B45),
                     ),
               ),
-              Expanded(
-                  flex: 5,
-                  child:
-                      Container()
-                  ),
+              Expanded(flex: 5, child: Container()),
               const SizedBox(
                 width: 16,
               ),
@@ -281,7 +280,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           status: chosenRole,
           requesting: '',
           parent: getCurrentHyperbook().reference,
-              displayName: userList[0].displayName,
+          displayName: userList[0].displayName,
         );
         DocumentReference invitedConnectedUser =
             invitedConnectedUserRecord.reference!;
@@ -386,6 +385,79 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         });
       },
     );
+  }
+
+  int versionNumber = 1;
+
+  void updateNumber(int value) {
+    //%print('(N2100)${_previousDaysToHighlight}&&&&${value}');
+    versionNumber = value;
+  }
+
+  backupHyperbook() async {
+    //await listStorageFiles(bucketId: databaseRef.path);
+
+
+    await showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return StatefulBuilder(builder: (context, setState) {
+            return AlertDialog(
+              title: Text('Backup Hyperbook now?'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [Text('Version number:'),
+                  NumberInputPrefabbed.directionalButtons(
+                    initialValue: 1,
+                    onChanged: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    onIncrement: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    onDecrement: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    isInt: true,
+                    scaleHeight: 0.8,
+                    controller: numberInputTextController,
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: const Text('Cancel'),
+                ),
+                TextButton(
+                  onPressed: () async {
+                    int? hyperbookIndex = getCurrentCachedHyperbookIndex(
+                        hyperbook: widget.hyperbook!);
+                    HyperbookUsers hyperbookUsers = HyperbookUsers(
+                      userList: [currentUser!],
+                      readReferenceList: currentCachedReadReferenceList,
+                    );
+                    HyperbookArchive hyperbookArchive = HyperbookArchive(
+                      cachedHyperbook: cachedHyperbookList[hyperbookIndex!],
+                      hyperbookUsers: hyperbookUsers,
+                    );
+                    String hyperbookJson =
+                        jsonEncode(hyperbookArchive.toJson());
+                    print('(XY4)${hyperbookIndex}++++${hyperbookJson}');
+                    await createStorageFile(
+                      user: currentUser!.reference,
+                      hyperbook: getCurrentHyperbook(),
+                      body: hyperbookJson,
+                      versionNumber: int.tryParse(numberInputTextController.text) ?? 1,
+                    );
+                    context.pop();
+                  },
+                  child: const Text('Confirm'),
+                ),
+              ],
+            );
+          });
+        });
   }
 
   @override
@@ -656,7 +728,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 break;
                               }
                             }
-                            if ((foundExisitingHyperbookTitle) && (_model.titleController.text != getCurrentHyperbook().title)) {
+                            if ((foundExisitingHyperbookTitle) &&
+                                (_model.titleController.text !=
+                                    getCurrentHyperbook().title)) {
                               toast(
                                   context,
                                   'Hyperbook exists, please choose alternative title',
@@ -684,13 +758,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             /*£                  setCachedHyperbookAndChapterList(
                                 currentCachedHyperbook!.hyperbook!.reference);*/
                             updateDocument(
-                              collection: hyperbooksRef,
-                              document: getCurrentHyperbook().reference,
-                              data: { 'title': _model.titleController.text,
-                                'blurb': _model.blurbController.text,
-                                'nonMemberRole' : _chosenRoleForNonMembers,
-                              }
-                            );
+                                collection: hyperbooksRef,
+                                document: getCurrentHyperbook().reference,
+                                data: {
+                                  'title': _model.titleController.text,
+                                  'blurb': _model.blurbController.text,
+                                  'nonMemberRole': _chosenRoleForNonMembers,
+                                });
                             invalidateHyperbookCache();
                             toast(context, 'Hyperbook updated',
                                 ToastKind.success);
@@ -726,19 +800,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           key: intro!.keys[5],
                           onPressed: () async {
-                            context.pushNamed(
-                              'backup_hyperbook',
-                              queryParameters: <String, String?>{
-                                'hyperbook': serializeParam(
-                                  getCurrentHyperbook().reference,
-                                  ParamType.DocumentReference,
-                                ),
-                                'hyperbookTitle': serializeParam(
-                                  getCurrentHyperbook().title,
-                                  ParamType.String,
-                                ),
-                              }.withoutNulls,
-                            );
+                            await backupHyperbook();
                           },
                           text: 'Backup',
                           options: FFButtonOptions(
@@ -801,7 +863,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     ],
                   ),
                 ),
-                if (getCurrentHyperbook().moderator!.path == currentUser!.reference!.path)
+                if (getCurrentHyperbook().moderator!.path ==
+                    currentUser!.reference!.path)
                   Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
                       height: 500.0,
