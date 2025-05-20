@@ -262,20 +262,21 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                     Align(
                                       alignment: const AlignmentDirectional(
                                           0.0, -0.05),
-                                      child: canUserWriteChapter(
-                                        user: currentUser!.reference,
-                                        cachedHyperbook: cachedHyperbookList[
-                                            currentCachedHyperbookIndex!],
-                                        chapter:
-                                            listViewChaptersRecord.reference,
-                                        chapterAuthor:
-                                            listViewChaptersRecord.author,
-                                        chapterXCoord:
-                                            listViewChaptersRecord.xCoord,
-                                        chapterYCoord:
-                                            listViewChaptersRecord.yCoord,
-                                      )
-                                          ? FlutterFlowIconButton(
+                                      child:
+                                          FlutterFlowIconButton(
+                                            enabled: (canUserWriteChapter(
+                                              user: currentUser!.reference,
+                                              cachedHyperbook: cachedHyperbookList[
+                                              currentCachedHyperbookIndex!],
+                                              chapter:
+                                              listViewChaptersRecord.reference,
+                                              chapterAuthor:
+                                              listViewChaptersRecord.author,
+                                              chapterXCoord:
+                                              listViewChaptersRecord.xCoord,
+                                              chapterYCoord:
+                                              listViewChaptersRecord.yCoord,
+                                            )),
                                               key: infoCount == 1
                                                   ? intro!.keys[3]
                                                   : UniqueKey(),
@@ -346,21 +347,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 );
                                               },
                                             )
-                                          : Container(),
+                                          ,
                                     ),
-                                    canUserReadChapter(
-                                      user: currentUser!.reference,
-                                      cachedHyperbook: cachedHyperbookList[
-                                          currentCachedHyperbookIndex!],
-                                      chapter: listViewChaptersRecord.reference,
-                                      chapterAuthor:
-                                          listViewChaptersRecord.author,
-                                      chapterXCoord:
-                                          listViewChaptersRecord.xCoord,
-                                      chapterYCoord:
-                                          listViewChaptersRecord.yCoord,
-                                    )
-                                        ? SizedBox(
+
+                                    SizedBox(
                                             key: infoCount == 1
                                                 ? intro!.keys[4]
                                                 : UniqueKey(),
@@ -368,6 +358,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             height: 40.0,
                                             child: custom_widgets
                                                 .IconButtonChapterRead(
+                                              enabled: (canUserReadChapter(
+                                                user: currentUser!.reference,
+                                                cachedHyperbook: cachedHyperbookList[
+                                                currentCachedHyperbookIndex!],
+                                                chapter: listViewChaptersRecord.reference,
+                                                chapterAuthor:
+                                                listViewChaptersRecord.author,
+                                                chapterXCoord:
+                                                listViewChaptersRecord.xCoord,
+                                                chapterYCoord:
+                                                listViewChaptersRecord.yCoord,
+                                              )),
                                               width: 40.0,
                                               height: 40.0,
                                               hyperbookTitle:
@@ -381,22 +383,21 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                   .reference,
                                               user: currentUser!.reference,
                                             ),
-                                          )
-                                        : Container(),
-                                    canUserDeleteChapter(
-                                      user: currentUser!.reference,
-                                      visibleHyperbook: cachedHyperbookList[
-                                          currentCachedHyperbookIndex!],
-                                      chapter:
-                                          listViewChaptersRecord!.reference!,
-                                      chapterAuthor:
-                                          listViewChaptersRecord.author,
-                                      chapterXCoord:
-                                          listViewChaptersRecord.xCoord,
-                                      chapterYCoord:
-                                          listViewChaptersRecord.yCoord,
-                                    )
-                                        ? FlutterFlowIconButton(
+                                          ),
+                                         FlutterFlowIconButton(
+                                           enabled: (   canUserDeleteChapter(
+                                             user: currentUser!.reference,
+                                             visibleHyperbook: cachedHyperbookList[
+                                             currentCachedHyperbookIndex!],
+                                             chapter:
+                                             listViewChaptersRecord!.reference!,
+                                             chapterAuthor:
+                                             listViewChaptersRecord.author,
+                                             chapterXCoord:
+                                             listViewChaptersRecord.xCoord,
+                                             chapterYCoord:
+                                             listViewChaptersRecord.yCoord,
+                                           )),
                                             key: infoCount == 1
                                                 ? intro!.keys[5]
                                                 : UniqueKey(),
@@ -473,7 +474,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               }
                                             },
                                           )
-                                        : Container(),
+                                        ,
                                   ],
                                 ),
                               ),

@@ -8,7 +8,7 @@ import 'button_change_chapter_state.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 
 class IconButtonChapterRead extends StatefulWidget {
-  const IconButtonChapterRead({
+  IconButtonChapterRead({
     super.key,
     this.width,
     this.height,
@@ -18,6 +18,7 @@ class IconButtonChapterRead extends StatefulWidget {
     this.chapterTitle,
     this.body,
     this.user,
+    this.enabled = true,
 
   });
 
@@ -29,6 +30,7 @@ class IconButtonChapterRead extends StatefulWidget {
   final String? chapterTitle;
   final String? body;
   final DocumentReference? user;
+  bool enabled;
 
   @override
   _IconButtonChapterReadState createState() => _IconButtonChapterReadState();
@@ -39,6 +41,7 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
 
   Widget readIconButton() {
     return FlutterFlowIconButton(
+      enabled: widget.enabled,
       tooltipMessage: 'Read chapter',
       borderColor: Colors.transparent,
       borderRadius: 30,

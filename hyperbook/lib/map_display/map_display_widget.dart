@@ -39,7 +39,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   void externalSetState(){
-    print('(R10X)${context}');
+    print('(R10X)${context}****${mounted}');
     setState(() {});
   }
   

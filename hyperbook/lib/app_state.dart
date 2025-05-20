@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 85;
+final int versionNumber = 86;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -805,8 +805,7 @@ void updateCachedConnectedUserStatus(
 */*/
 const kIconDepreciated = Icon(Icons.thumb_down);
 const kIconInfoStart = Icon(Icons.help_center_rounded);
-const kIconInfoStartWhite =
-Icon(Icons.help_center_rounded, color: Colors.white);
+const kIconInfoStartWhite = Icon(Icons.help_center_rounded, color: Colors.white);
 const kIconNotVisited = Icon(Icons.visibility_off);
 const kIconVisited = Icon(Icons.battery_0_bar);
 const kIconPariallyRead = Icon(Icons.battery_3_bar);
@@ -822,7 +821,6 @@ const kIconPostComment = Icon(Icons.comment);
 const kIconPostCommentWhite = Icon(Icons.comment, color: Colors.white);
 const kIconReadChapter = Icon(Icons.visibility);
 const kIconArrowForward = Icon(Icons.arrow_forward_ios);
-
 const kIconSettings = Icon(Icons.settings);
 final kIconSettingsWhite = Icon(Icons.settings, color: Colors.white);
 const kIconBackArrow = Icon(Icons.arrow_back);
@@ -831,26 +829,102 @@ const kIconTelephone = Icon(Icons.call_rounded);
 const kIconVisible = Icon(Icons.visibility_outlined);
 const kIconNotVisible = Icon(Icons.visibility_off_outlined);
 const kIconList = Icon(Icons.list_alt);
+const kIconListWhite = Icon(Icons.list_alt,  color: Colors.white);
 const kIconRequestsOutstanding = Icon(Icons.star);
 const kIconRequestsOutstandingRed = Icon(Icons.star, color: Colors.red);
 const kIconRequest = Icon(Icons.local_library);
 const kIconTutorial = Icon(Icons.school);
 const kIconTutorialWhite = Icon(Icons.school, color: Colors.white);
-final Widget kIconTutorialReverse =
-Container(child: Icon(Icons.school), color: Colors.white);
+final Widget kIconTutorialReverse = Container(child: Icon(Icons.school), color: Colors.white);
 const kIconLogin = Icon(Icons.login);
 const kIconLoginWhite = Icon(Icons.login, color: Colors.white);
-final Widget kIconLoginReverse =
-Container(child: Icon(Icons.login), color: Colors.white);
+final Widget kIconLoginReverse = Container(child: Icon(Icons.login), color: Colors.white);
 const kIconProfile = Icon(Icons.person);
 const kIconProfileWhite = Icon(Icons.person, color: Colors.white);
-final Widget kIconProfileReverse =
-Container(child: Icon(Icons.person), color: Colors.white);
+final Widget kIconProfileReverse = Container(child: Icon(Icons.person), color: Colors.white);
 const kIconHyperbooks = Icon(Icons.folder_copy);
 const kIconHyperbooksWhite = Icon(Icons.folder_copy, color: Colors.white);
-final Widget kIconHyperbooksReverse =
-Container(child: Icon(Icons.folder_copy), color: Colors.white);
+final Widget kIconHyperbooksReverse = Container(child: Icon(Icons.folder_copy), color: Colors.white);
 const kIconSave = Icon(Icons.save);
+
+
+const Map<String, Icon> kIconMapStandard ={
+'thumb_down': Icon(Icons.thumb_down),
+'help_center_rounded': Icon(Icons.help_center_rounded),
+'white': Icon(Icons.help_center_rounded, color: Colors.white),
+'visibility_off': Icon(Icons.visibility_off),
+'battery_0_bar': Icon(Icons.battery_0_bar),
+'battery_3_bar': Icon(Icons.battery_3_bar),
+'battery_full': Icon(Icons.battery_full),
+'highlight': Icon(Icons.highlight),
+'palette': Icon(Icons.palette),
+'share': Icon(Icons.share),
+'edit_note': Icon(Icons.edit_note),
+'comment': Icon(Icons.comment),
+'visibility': Icon(Icons.visibility),
+'arrow_forward_ios': Icon(Icons.arrow_forward_ios),
+'settings': Icon(Icons.settings),
+'arrow_back': Icon(Icons.arrow_back),
+'delete': Icon(Icons.delete),
+'call_rounded': Icon(Icons.call_rounded),
+'visibility_outlined': Icon(Icons.visibility_outlined),
+'visibility_off_outlined': Icon(Icons.visibility_off_outlined),
+'list_alt': Icon(Icons.list_alt),
+'star': Icon(Icons.star),
+'local_library': Icon(Icons.local_library),
+'school': Icon(Icons.school),
+'login': Icon(Icons.login),
+'person': Icon(Icons.person),
+'folder_copy': Icon(Icons.folder_copy),
+'save': Icon(Icons.save),
+};
+
+const Map<String, Widget> kIconMap =
+{"kIconDepreciated": kIconDepreciated,
+  "kIconInfoStart": kIconInfoStart,
+  "kIconInfoStartWhite": kIconInfoStartWhite,
+  "kIconNotVisited": kIconNotVisited,
+  "kIconVisited": kIconVisited,
+  "kIconPariallyRead": kIconPariallyRead,
+  "kIconFullyRead": kIconFullyRead,
+  "kIconHighlighted": kIconHighlighted,
+  "kIconChooseChapterState": kIconChooseChapterState,
+  "kIconChooseChapterStateWhite": kIconChooseChapterStateWhite,
+  "kIconHyperbookMap": kIconHyperbookMap,
+  "kIconHyperbookMapWhite": kIconHyperbookMapWhite,
+  "kIconEditChapter": kIconEditChapter,
+  "kIconEditChapterWhite": kIconEditChapterWhite,
+  "kIconPostComment": kIconPostComment,
+  "kIconPostCommentWhite": kIconPostCommentWhite,
+  "kIconReadChapter": kIconReadChapter,
+  "kIconArrowForward": kIconArrowForward,
+  "kIconSettings": kIconSettings,
+//  "kIconSettingsWhite": kIconSettingsWhite,
+  "kIconBackArrow": kIconBackArrow,
+  "kIconDelete": kIconDelete,
+  "kIconTelephone": kIconTelephone,
+  "kIconVisible": kIconVisible,
+  "kIconNotVisible": kIconNotVisible,
+  "kIconList": kIconList,
+  "kIconListWhite": kIconListWhite,
+  "kIconRequestsOutstanding": kIconRequestsOutstanding,
+  "kIconRequestsOutstandingRed": kIconRequestsOutstandingRed,
+  "kIconRequest": kIconRequest,
+  "kIconTutorial": kIconTutorial,
+  "kIconTutorialWhite": kIconTutorialWhite,
+ // "kIconTutorialReverse": kIconTutorialReverse,
+  "kIconLogin": kIconLogin,
+  "kIconLoginWhite": kIconLoginWhite,
+//  "kIconLoginReverse": kIconLoginReverse,
+  "kIconProfile": kIconProfile,
+  "kIconProfileWhite": kIconProfileWhite,
+//  "kIconProfileReverse": kIconProfileReverse,
+  "kIconHyperbooks": kIconHyperbooks,
+  "kIconHyperbooksWhite": kIconHyperbooksWhite,
+//  "kIconHyperbooksReverse": kIconHyperbooksReverse,
+  "kIconSave": kIconSave,
+};
+
 
 ScrollController? hyperbookDisplayscrollController;
 

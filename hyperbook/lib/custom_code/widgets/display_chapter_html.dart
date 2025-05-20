@@ -13,9 +13,12 @@ import 'permissions.dart';
 // import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 // import 'package:flutter_super_html_viewer/flutter_super_html_viewer.dart';
+// import 'package:fwfh_svg/fwfh_svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:fwfh_svg/fwfh_svg.dart';
 
 import 'toast.dart';
-
 
 class DisplayChapterHtml extends StatefulWidget {
   const DisplayChapterHtml({
@@ -41,12 +44,15 @@ class DisplayChapterHtml extends StatefulWidget {
 
 // final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-class MyWidgetFactory extends WidgetFactory with WebViewFactory {
+/*class MyWidgetFactory extends WidgetFactory with WebViewFactory {
   // optional: override getter to configure how WebViews are built
   @override
   bool get webViewMediaPlaybackAlwaysAllow => true;
   @override
   String? get webViewUserAgent => 'My app';
+}*/
+
+class MyWidgetFactory extends WidgetFactory with SvgFactory {
 }
 
 const String _chars =
@@ -68,50 +74,88 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //  hyperbook: widget.hyperbook!,
         //  user: widget.user!),
         //   Expanded(child:
-        child:// HtmlContentViewer(htmlContent:  widget.body!),
+        child: // HtmlContentViewer(htmlContent:  widget.body!),
 
-        HtmlWidget(
+            HtmlWidget(
       //widget.body!,
-       chapter!.body!,
+      chapter!.body!,
+      // factoryBuilder: (){return HTMLWidgetFactory();},
+      customWidgetBuilder: (element) {
+        print(
+            '(DX3)${element.localName}----${element.text}++++${element.outerHtml}****${element.nodeType}');
+        if (element.localName =='s') {
+          print(
+              '(DX6)${element.text}++++${element.outerHtml}****${element.nodeType}');
+          Icon? icon = kIconMapStandard[element.text];
+          if (icon == null) {
+            print('(DX6A)');
+            return InlineCustomWidget(
+                child: Text(element.text,
+                    style: TextStyle(decoration: TextDecoration.lineThrough)));
+          } else {
+            return InlineCustomWidget(child: (kIconMapStandard[element.text]!));
+          }
+        }
+        if (element.localName == 'img') {
+          print(
+              '(DX41)${element.text}++++${element.outerHtml}****${element.innerHtml}');
+          List<String> elementList = element.outerHtml.split('"');
+          print('(DX41A)${elementList[1]}');
+          return Image.network(elementList[1]);
+        }/*
+        if (element.outerHtml.contains('<h1>')) {
+          // String strippedInnerHtml =
+          //     (element.innerHtml).replaceAll(RegExp(r"\s+"), "");
+          //  Icon icon = kIconMapStandard[strippedInnerHtml]!;
+          print(
+              '(DX70)${element.text}****${element.innerHtml}%%%%${element.outerHtml}');
+          return Text(element.outerHtml, style: TextStyle(color: Colors.red));
+        }*/
+      },
+      //element.classes.contains('name') ? {'color': 'green'} : null;},
       onTapUrl: (String value) async {
-      //  currentCachedChapterList = List.from(FFAppState().hyperbookcurrentCachedChapterList);
+        //  currentCachedChapterList = List.from(FFAppState().hyperbookcurrentCachedChapterList);
         //readReferenceList = List.from(FFAppState().userReadReferenceList);
         //%print(
         //    '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
         //var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
-        print(
-           '(D44-1)$correctedValue');
+        print('(D44-1)$correctedValue');
         int chapterIndex = -1;
-        if ((currentCachedChapterList != null) && (currentCachedChapterList.isNotEmpty)) {
+        if ((currentCachedChapterList != null) &&
+            (currentCachedChapterList.isNotEmpty)) {
           for (int i = 0; i < currentCachedChapterList.length; i++) {
-            print('(D44-2)${i}^${currentCachedChapterList![i].reference!.path}*');
+            print(
+                '(D44-2)${i}^${currentCachedChapterList![i].reference!.path}*');
             if (value == ('#${currentCachedChapterList[i].reference!.path}')) {
               chapterIndex = i;
               break;
             }
           }
         }
-       // chapterIndex = 1;
+        // chapterIndex = 1;
         if (chapterIndex != -1) {
-          ReadReferencesRecord? readReferenceRecord = getReadReferenceFromChapter(chapter: currentCachedChapterList[chapterIndex].reference,
-           user: currentUser!.reference);
+          ReadReferencesRecord? readReferenceRecord =
+              getReadReferenceFromChapter(
+                  chapter: currentCachedChapterList[chapterIndex].reference,
+                  user: currentUser!.reference);
           DocumentReference? readReference;
-          print('(NG1)${currentCachedChapterList[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
-          if(readReferenceRecord != null) readReference = readReferenceRecord.reference;
-       //   if(readReferenceRecord!.readStateIndex == 0) {
-            changeChapterState(
-              context: context,
-              chapter: currentCachedChapterList[chapterIndex].reference,
-              hyperbook: widget.hyperbook,
-              readReference: readReference,
-              user: widget.user,
-              newState: 1,
-              ifExistNoChange: true,
-              ifReadNewChapter: true,
-
-            );
-         // }
+          print(
+              '(NG1)${currentCachedChapterList[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
+          if (readReferenceRecord != null)
+            readReference = readReferenceRecord.reference;
+          //   if(readReferenceRecord!.readStateIndex == 0) {
+          changeChapterState(
+            context: context,
+            chapter: currentCachedChapterList[chapterIndex].reference,
+            hyperbook: widget.hyperbook,
+            readReference: readReference,
+            user: widget.user,
+            newState: 1,
+            ifExistNoChange: true,
+            ifReadNewChapter: true,
+          );
+          // }
         } else {
           toast(context, 'This chapter has been deleted', ToastKind.warning);
         }
@@ -119,7 +163,6 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
       },
       factoryBuilder: () => MyWidgetFactory(),
     )
-
 
         // )
         // ])

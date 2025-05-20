@@ -8,7 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:json_path/json_path.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:url_launcher/url_launcher.dart';
-import 'package:hyperbook/appwrite_interface.dart';
+//import 'package:hyperbook/appwrite_interface.dart';
 import '../main.dart';
 
 export 'dart:convert' show jsonDecode, jsonEncode;

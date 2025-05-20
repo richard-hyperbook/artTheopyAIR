@@ -1,5 +1,7 @@
 //import 'dart:js_interop';
 
+//import 'dart:js_interop';
+
 import 'package:flutter/material.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
@@ -50,7 +52,7 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 );
 
 
- */
+ *//*
 //intelvid.co.uk
 
 const endpoint = 'http://intelvid.co.uk:82/v1';
@@ -76,32 +78,48 @@ final DocumentReference aaMilneUserRef = DocumentReference(
 final DocumentReference readReferencesRef = DocumentReference(
   path: '67ee381100135ad7a75c',
 );
-final DocumentReference storageRef = DocumentReference(
+final DocumentReference backupStorageRef = DocumentReference(
   path: '680746de003983073d29',
 );
-
-/*
-//Appwrite cloud
-const endpoint = 'https://intelvid.co.uk:83/v1';
-const project = '67de63e50016722dfea7';
-const DocumentReference databaseRef = DocumentReference(
-  path: '67cd5e2c0011a37a550c',
+final DocumentReference imageStorageRef = DocumentReference(
+  path: '680cd737001f208054fb',
 );
-const DocumentReference hyperbooksRef = DocumentReference(
+
+*/
+//Appwrite cloud
+
+const endpoint = 'https://fra.cloud.appwrite.io/v1';
+const project = '67e0e82c002ec1de0dfd';
+ DocumentReference databaseRef = DocumentReference(
+  path: '67e0e91c002b78b7cd15',
+);
+ DocumentReference hyperbooksRef = DocumentReference(
   path: '67d25aaf003d6b9507b6',
 );
-const DocumentReference connectedUsersRef = DocumentReference(
+ DocumentReference connectedUsersRef = DocumentReference(
   path: '67d26456000deb78fa6a',
 );
-const DocumentReference chaptersRef = DocumentReference(
+ DocumentReference chaptersRef = DocumentReference(
   path: '67d260ec0037564b2569',
 );
-const DocumentReference aaMilneUserRef = DocumentReference(
+final DocumentReference usersRef = DocumentReference(
+  path: '67e2c962000f5a8055d0',
+);
+ DocumentReference aaMilneUserRef = DocumentReference(
   path: '67cdf1e76e9881bd3a5c',
+);
+final DocumentReference readReferencesRef = DocumentReference(
+  path: '67ee381100135ad7a75c',
+);
+final DocumentReference backupStorageRef = DocumentReference(
+  path: '680746de003983073d29',
+);
+final DocumentReference imageStorageRef = DocumentReference(
+  path: '680cd737001f208054fb',
 );
 
 
- */
+
 
 RealtimeSubscription? hyperbookDisplaySubscription;
 RealtimeSubscription? hyperbookEditSubscription;
@@ -1766,7 +1784,7 @@ Future<void> createStorageFile(
       '.json';
   print('(XY3)${expandedFilename}++++${body}');
   models.File result = await storage.createFile(
-    bucketId: storageRef.path!,
+    bucketId: backupStorageRef.path!,
     fileId: expandedFilename,
     file: InputFile.fromBytes(
         bytes: utf8.encode(body!), filename: expandedFilename),
@@ -1774,11 +1792,38 @@ Future<void> createStorageFile(
   print('(XY4)${currentUser!.reference!.path!}++++${result}');
 }
 
+Future<String?> createStorageImageFile(
+    {required DocumentReference? user,
+      required String? path,
+      required String? name,
+      required Uint8List bytes,
+}) async {
+  final DateTime now = DateTime.now();
+  final DateFormat formatter = DateFormat('yyyyMMddkkmms');
+  String randomFileNumber = getRandomNumericString(10);
+  List<String> splitFilename = name!.split('.');
+  String suffix = splitFilename.last;
+  String expandedFilename = user!.path! +
+      '_' +
+     randomFileNumber + '.' + suffix;;
+  print('(QE30)${expandedFilename}++++${name}');
+  models.File result = await storage.createFile(
+    bucketId: imageStorageRef.path!,
+    fileId: expandedFilename,
+    file: InputFile.fromBytes(bytes: bytes, filename: name),
+  );
+  const String head = 'https://intelvid.co.uk:83/v1/storage/buckets/680cd737001f208054fb/files/';
+  const String tail = '/view?project=67cd5b6e000fe41c331e&project=67cd5b6e000fe41c331e&mode=admin';
+  String url = head + expandedFilename + tail;
+  print('(QE31)${url}');
+  return url;
+}
+
 Future<String?> getStorageFileDownload({
   models.File? file,
 }) async {
   Uint8List bytes = await storage.getFileDownload(
-    bucketId: storageRef.path!,
+    bucketId: backupStorageRef.path!,
     fileId: file!.$id,
   );
   String s =  utf8.decode(bytes);
@@ -1798,7 +1843,7 @@ async {
       versionNumber.toString() +
       '.json';
   Uint8List bytes = await storage.getFileDownload(
-    bucketId: storageRef.path!,
+    bucketId: backupStorageRef.path!,
     fileId: expandedFilename,
    );
    String s =  utf8.decode(bytes);

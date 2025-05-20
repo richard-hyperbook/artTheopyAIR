@@ -45,11 +45,13 @@ void main() async {
   usePathUrlStrategy();
   // await initFirebase();
   initAppwrite();
-  if (true) { // Only for debug mode.
+  if (true) {
+    // Only for debug mode.
     try {
-      final emulatorHost = false // defaultTargetPlatform == TargetPlatform.android
-          ? "10.0.2.2"
-          : "localhost";
+      final emulatorHost =
+          false // defaultTargetPlatform == TargetPlatform.android
+              ? "10.0.2.2"
+              : "localhost";
       // FirebaseStorage.instance.useStorageEmulator(emulatorHost, 9199);
       // FirebaseFirestore.instance.useFirestoreEmulator(emulatorHost, 8080);
       // FirebaseAuth.instance.useAuthEmulator(emulatorHost, 9099);
@@ -59,7 +61,6 @@ void main() async {
       print('(N4000)$e');
     }
   }
-
 
   await FlutterFlowTheme.initialize();
 
@@ -79,9 +80,6 @@ class MyApp extends StatefulWidget {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
-
-
-
 
   // This widget is the root of your application.
   @override
@@ -106,7 +104,8 @@ class _MyAppState extends State<MyApp> {
   //     fcmTokenUserStream.listen((_) {});
 
   Future<void> login(String email, String password) async {
-    await widget.account!.createEmailPasswordSession(email: email, password: password);
+    await widget.account!
+        .createEmailPasswordSession(email: email, password: password);
     final user = await widget.account!.get();
     setState(() async {
       loggedInUser = user;
@@ -117,6 +116,7 @@ class _MyAppState extends State<MyApp> {
       currentUserEmail = currentUser!.email!;
     });
   }
+
 /*
   Future<void> register(String email, String password, String name) async {
     await widget.account!.create(
@@ -139,50 +139,65 @@ class _MyAppState extends State<MyApp> {
     //   await authManager.signInWithEmail(
     //       context,'info@hyperbook.co.uk', '244891'
     //   );
-    FFAppState().chosenColors[0] = Colors.grey;
+    UsersRecord? user;
+    try {
+      user = await appwriteLogin(
+        'info@hyperbook.co.uk',
+        '244891244891',
+      );
+    } catch (e) {
+      print('(N?91X)${e}');
+    }
+    loggedIn = true;
+    hyperbookCacheValid = false;
+    coonectedUsersCacheValid = false;
+    await loadCachedHyperbookLists(
+        DocumentReference(path: loggedInUser!.$id) /*, fromCache: false*/);
+    // await setCurrentReadReferences();
+    print('(N230-7)${cachedHyperbookList.length}');
+
+   /* FFAppState().chosenColors[0] = Colors.grey;
     FFAppState().chosenColors[1] = Colors.green;
     FFAppState().chosenColors[2] = Colors.blueGrey;
     FFAppState().chosenColors[3] = Colors.blue;
     FFAppState().chosenColors[4] = Colors.yellow;
     FFAppState().chosenColors[5] = Colors.brown;
-
-   /* await actions.setupUserOnLogin(
+*/
+    await actions.setupUserOnLogin(
       context,
       currentUser!.chapterColorInts!
           .toList() ??
           <int>[]);
           // .toList(),
-     // );*/
+     // );
   }
-
 
   @override
   void initState() {
-    //%print('(M5)');
+    /*M*/ print('(M5)');
     super.initState();
-    //%print('(M50)');
+    /*M*/ print('(M50)');
     _appStateNotifier = AppStateNotifier.instance;
-    //%print('(M51)');
+    /*M*/ print('(M51)');
     _router = createRouter(_appStateNotifier);
-    //%print('(M52)');
+    /*M*/ print('(M52)');
     // userStream = hyperbookFirebaseUserStream()
     //   ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
-    //%print('(M53)');
+    /*M*/ print('(M53)');
     // jwtTokenStream.listen((_) {});
-    //%print('(M54)');
+    /*M*/ print('(M54)');
     // SharedPreferences.setMockInitialValues({});
     Future.delayed(
       const Duration(seconds: 1),
       () {
-        //%print('(M55)');
+        /*M*/ print('(M55)');
         _appStateNotifier.stopShowingSplashImage();
 
-        //%print('(M56)');
+        /*M*/ print('(M56)');
       },
     );
     print('(M57)');
-    setupTutorialUser();
-
+    //setupTutorialUser();
   }
 
   @override
@@ -203,7 +218,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    //%print('(M3)');
+    /*M*/ print('(M3)');
 
     return MaterialApp.router(
       title: 'hyperbook',
@@ -218,7 +233,7 @@ class _MyAppState extends State<MyApp> {
       supportedLocales: const <Locale>[
         Locale('en'),
       ],
-      theme: ThemeData(brightness: Brightness.light),
+      theme: ThemeData(brightness: Brightness.light,iconTheme: IconThemeData(color: Colors.black)),
       darkTheme: ThemeData(brightness: Brightness.dark),
       themeMode: _themeMode,
       routerConfig: _router,
@@ -243,29 +258,28 @@ class _NavBarPageState extends State<NavBarPage> {
 
   bool isNavBarVisible = true;
 
-
-
   @override
   void initState() {
-    //%print('(M4)');
+    /*M*/ print('(M4)');
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
     hyperbookDisplayscrollController = ScrollController();
+
   }
 
   @override
   Widget build(BuildContext context) {
-    //%print('(M1A)');
+    /*M*/ print('(M1A)');
 
     hyperbookDisplayscrollController!.addListener(() {
-      if(hyperbookDisplayscrollController!.hasClients) {
+      if (hyperbookDisplayscrollController!.hasClients) {
         if (hyperbookDisplayscrollController!.position.userScrollDirection ==
             ScrollDirection.reverse) {
           if (isNavBarVisible)
             setState(() {
               isNavBarVisible = false;
-              //%print('(N4001)$isNavBarVisible up');
+              /*M*/ print('(N4001)$isNavBarVisible up');
             });
         }
         if (hyperbookDisplayscrollController!.position.userScrollDirection ==
@@ -273,132 +287,130 @@ class _NavBarPageState extends State<NavBarPage> {
           if (!isNavBarVisible)
             setState(() {
               isNavBarVisible = true;
-              //%print('(N4002) $isNavBarVisible down');
+              /*M*/ print('(N4002) $isNavBarVisible down');
             });
         }
-
       }
-      //%print('(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+      /*M*/ print(
+          '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
     });
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),
-      'hyperbook_display': const /* GetHyperbooks(), */ HyperbookDisplayWidget(),
+      'hyperbook_display':
+          const /* GetHyperbooks(), */ HyperbookDisplayWidget(),
     };
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
-
     final MediaQueryData queryData = MediaQuery.of(context);
-    //%print('(M2)');
+    /*M*/ print('(M2)');
     return Scaffold(
-      body: MediaQuery(
-          data: queryData
-              .removeViewInsets(removeBottom: true)
-              .removeViewPadding(removeBottom: true),
-          child: _currentPage ?? tabs[_currentPageName]!),
-      extendBody: true,
-      bottomNavigationBar:
-    ScrollToHide(
-      hideDirection: Axis.vertical,
-    scrollController: hyperbookDisplayscrollController!,
-    //height: 60, // The initial height of the widget.
-    duration: Duration(milliseconds: 300), // Duration of the hide/show animation.
-    child:
-
-      FloatingNavbar(
-        width: isNavBarVisible ? double.infinity : 60,
-        currentIndex: currentIndex,
-        onTap: (int i) => setState(() {
-          _currentPage = null;
-          _currentPageName = tabs.keys.toList()[i];
-        }),
-        backgroundColor: FlutterFlowTheme.of(context).secondary,
-        selectedItemColor: FlutterFlowTheme.of(context).tertiary,
-        unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
-        selectedBackgroundColor: const Color(0x00000000),
-        margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        items: <FloatingNavbarItem>[
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                // currentIndex == 0
-                //   ? kIconTutorialReverse : kIconTutorialWhite,
-                Text(
-                  'Tutorial',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 0
-                        ? FlutterFlowTheme.of(context).tertiary
-                        : FlutterFlowTheme.of(context).iconGray,
-                    fontSize: 11.0,
-                  ),
+        body: MediaQuery(
+            data: queryData
+                .removeViewInsets(removeBottom: true)
+                .removeViewPadding(removeBottom: true),
+            child: _currentPage ?? tabs[_currentPageName]!),
+        extendBody: true,
+        bottomNavigationBar: ScrollToHide(
+          hideDirection: Axis.vertical,
+          scrollController: hyperbookDisplayscrollController!,
+          //height: 60, // The initial height of the widget.
+          duration: Duration(
+              milliseconds: 300), // Duration of the hide/show animation.
+          child: FloatingNavbar(
+            width: isNavBarVisible ? double.infinity : 60,
+            currentIndex: currentIndex,
+            onTap: (int i) => setState(() {
+              _currentPage = null;
+              _currentPageName = tabs.keys.toList()[i];
+            }),
+            backgroundColor: FlutterFlowTheme.of(context).secondary,
+            selectedItemColor: FlutterFlowTheme.of(context).tertiary,
+            unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
+            selectedBackgroundColor: const Color(0x00000000),
+            margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+            padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+            items: <FloatingNavbarItem>[
+              FloatingNavbarItem(
+                customWidget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    // currentIndex == 0
+                    //   ? kIconTutorialReverse : kIconTutorialWhite,
+                    Text(
+                      'Tutorial',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: currentIndex == 0
+                            ? FlutterFlowTheme.of(context).tertiary
+                            : FlutterFlowTheme.of(context).iconGray,
+                        fontSize: 11.0,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              FloatingNavbarItem(
+                customWidget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    // currentIndex == 1
+                    // ? kIconLoginReverse : kIconLoginWhite,
+                    Text(
+                      'Login',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: currentIndex == 1
+                            ? FlutterFlowTheme.of(context).tertiary
+                            : FlutterFlowTheme.of(context).iconGray,
+                        fontSize: 11.0,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              FloatingNavbarItem(
+                customWidget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    // currentIndex == 2
+                    // ? kIconProfileReverse : kIconProfileWhite,
+                    Text(
+                      'Profile',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: currentIndex == 2
+                            ? FlutterFlowTheme.of(context).tertiary
+                            : FlutterFlowTheme.of(context).iconGray,
+                        fontSize: 11.0,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              FloatingNavbarItem(
+                customWidget: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    // currentIndex == 3
+                    // ? kIconHyperbooksReverse : kIconHyperbooksWhite,
+                    Text(
+                      'Hyperbooks',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: currentIndex == 3
+                            ? FlutterFlowTheme.of(context).tertiary
+                            : FlutterFlowTheme.of(context).iconGray,
+                        fontSize: 11.0,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
           ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                // currentIndex == 1
-                // ? kIconLoginReverse : kIconLoginWhite,
-                Text(
-                  'Login',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 1
-                        ? FlutterFlowTheme.of(context).tertiary
-                        : FlutterFlowTheme.of(context).iconGray,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                // currentIndex == 2
-                // ? kIconProfileReverse : kIconProfileWhite,
-                Text(
-                  'Profile',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 2
-                        ? FlutterFlowTheme.of(context).tertiary
-                        : FlutterFlowTheme.of(context).iconGray,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          FloatingNavbarItem(
-            customWidget: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                // currentIndex == 3
-                // ? kIconHyperbooksReverse : kIconHyperbooksWhite,
-                Text(
-                  'Hyperbooks',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: currentIndex == 3
-                        ? FlutterFlowTheme.of(context).tertiary
-                        : FlutterFlowTheme.of(context).iconGray,
-                    fontSize: 11.0,
-                  ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    ));
+        ));
   }
 }
 /*

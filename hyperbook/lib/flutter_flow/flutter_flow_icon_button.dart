@@ -17,6 +17,7 @@ class FlutterFlowIconButton extends StatefulWidget {
     this.onPressed,
     this.showLoadingIndicator = false,
     this.tooltipMessage,
+    this.enabled = true,
   });
 
   final Widget icon;
@@ -32,6 +33,7 @@ class FlutterFlowIconButton extends StatefulWidget {
   final bool showLoadingIndicator;
   final Function()? onPressed;
   final String? tooltipMessage;
+  final bool enabled;
 
   @override
   State<FlutterFlowIconButton> createState() => _FlutterFlowIconButtonState();
@@ -129,7 +131,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
           child: IgnorePointer(
             ignoring: widget.showLoadingIndicator && loading,
             child: IconButton(
-             // color: Colors.red,
+              //disabledColor: Colors.red,
               icon: (widget.showLoadingIndicator && loading)
                   ? SizedBox(
                       width: iconSize,
@@ -141,7 +143,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
                       ),
                     )
                   : effectiveIcon,
-              onPressed: widget.onPressed == null
+              onPressed: widget.enabled ? widget.onPressed == null
                   ? null
                   : () async {
                       if (loading) {
@@ -155,7 +157,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
                           setState(() => loading = false);
                         }
                       }
-                    },
+                    } : null,
               splashRadius: widget.buttonSize,
               style: style,
             ),

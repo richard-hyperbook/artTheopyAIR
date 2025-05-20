@@ -13,6 +13,7 @@ import '/flutter_flow/upload_data.dart';
 import 'chapter_edit_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/custom_code/widgets/html_editor_class.dart';
+// import 'package:hyperbook/custom_code/widgets/quill_editor_class.dart';
 
 export 'chapter_edit_model.dart';
 
@@ -70,7 +71,9 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
-      child: HtmlEditorClass(
+      child: //
+       HtmlEditorClass(
+      // QuillEditor(
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,
         chapter: widget.chapter,

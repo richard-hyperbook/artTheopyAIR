@@ -311,13 +311,14 @@ if(chapterReadPageChapterAppIsSubscribed){
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
     user: currentUser!.reference);
+    print('(NG2A)${chapterReadPageChapterAppIsSubscribed}^^^^${readReference}');
     int chapterState = readReference!.readStateIndex!;
     print('(NG2)${chapterReadPageChapterAppIsSubscribed}^^^^${readReference.reference!.path}££££${chapterState}');
 
     if (chapterState == 0) {
       changeChapterState(
         context: context,
-        chapter: widget.chapterReference,
+        chapter: widget.chapterReference, 
         hyperbook: widget.hyperbook,
         readReference: widget.readReference,
         user: currentUser?.reference,
@@ -356,7 +357,13 @@ if(chapterReadPageChapterAppIsSubscribed){
                     ),
               ),
               actions: <Widget>[
-                SizedBox(
+              SizedBox(
+              width: 40,
+              height: 40,
+                child:Container(
+                color: widget.chosenColors![widget.chapterState!],
+                )),
+              SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(

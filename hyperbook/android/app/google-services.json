@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:759857387012:android:6924946923da1f4ebcc751",
         "android_client_info": {
-          "package_name": "uk.co.hyperbook.testa"
+          "package_name": "uk.co.hyperbook.hyperbook"
         }
       },
       "oauth_client": [
@@ -34,7 +34,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.co.lifegroup.hyperbook"
+                "bundle_id": "uk.co.hyperbook.hyperbook"
               }
             }
           ]
@@ -70,7 +70,7 @@
               "client_id": "759857387012-f79ujkcarralh5bp8ca6g9ib4nfoqam2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "uk.co.lifegroup.hyperbook"
+                "bundle_id": "uk.co.hyperbook.hyperbook"
               }
             }
           ]

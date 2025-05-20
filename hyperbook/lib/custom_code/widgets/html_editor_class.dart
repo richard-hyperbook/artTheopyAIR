@@ -1,11 +1,12 @@
 // Automatic FlutterFlow imports
 import 'dart:convert';
 
-import 'package:file_picker/file_picker.dart';
+//import 'package:file_picker/file_picker.dart';
 // import '../../flutter_flow/upload_media.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-// import 'package:html_editor_enhanced/html_editor.dart';
+//import '../html_editor.dart';
+// import '../../editor_git/lib/html_editor.dart';
 
 // import '/backend/backend.dart';
 import '/chapter_edit/chapter_edit_model.dart';
@@ -17,6 +18,7 @@ import '/flutter_flow/upload_data.dart';
 import 'permissions.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/random_data_util.dart' as random_data;
+// import 'package:html_editor_enhanced/html_editor.dart';
 
 export '/chapter_edit/chapter_edit_model.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -25,7 +27,12 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/appwrite_interface.dart';
-import 'package:fastor_app_ui_widget/fastor_app_ui_widget.dart'  if (dart.library.html)  'dart:ui' as ui;
+// import 'package:fastor_app_ui_widget/fastor_app_ui_widget.dart'
+//     if (dart.library.html) 'dart:ui' as ui;
+
+
+import 'package:quill_html_editor/quill_html_editor.dart';
+
 
 // final HtmlEditorController htmlController = HtmlEditorController();
 
@@ -57,7 +64,7 @@ class HtmlEditorClass extends StatefulWidget {
 
 class _HtmlEditorClassState extends State<HtmlEditorClass> {
   String result = '';
-  //final HtmlEditorController hTMLController = HtmlEditorController();
+  // final HtmlEditorController hTMLController = HtmlEditorController();
   final TextEditingController newLinkTitleController = TextEditingController();
   String? dropDownValue;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -103,12 +110,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterEditModel());
-
+    quillController = QuillEditorController();
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
   Future<void> getOutput() async {
-  //  output = await hTMLController.getText();
+    //  output = await hTMLController.getText();
   }
 
   Widget insertSaveButton() {
@@ -120,7 +127,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             backgroundColor: FlutterFlowTheme.of(context).alternate),
         onPressed: () async {
           FFAppState().currentChapter = widget.chapter;
-      //    FFAppState().currentBody = await hTMLController.getText();
+          //    FFAppState().currentBody = await hTMLController.getText();
           FFAppState().currentChapterTitle = titleController.text;
           /*final Map<String, dynamic> chaptersCreateData =
               createChaptersRecordData(
@@ -220,14 +227,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   if (linkController.text == '') {
                     linkText = chapterToLinkTo!.title!;
                   }
-                //  print('(N29A)${await hTMLController.getText()}');
-                 /* hTMLController.insertHtml(before +
+                  //  print('(N29A)${await hTMLController.getText()}');
+                  /* hTMLController.insertHtml(before +
                       chapterToLinkTo!.reference!.path! +
                       middle +
                       linkText +
                       after);*/
                   // print('(N29B)${await hTMLController.getText()}');
-                 /* await updateDocument(
+                  /* await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
                       data: {
@@ -509,9 +516,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
+  bool _hasFocus = false;
+  void setHtmlText(String text) async {
+     await quillController.setText(text);
+  }
+
+  QuillEditorController quillController = QuillEditorController();
   @override
   Widget build(BuildContext context) {
     print('(D1)');
+    setHtmlText('This is some text');
     FFAppState().currentChapter = widget.chapter;
     setCurrentCachedChapterIndex(chapter: widget.chapter!);
     titleController.text =
@@ -550,15 +564,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         ),
                   ),
                   actions: <Widget>[
-                    IconButton(
+                    /* IconButton(
                         icon: Icon(Icons.refresh, color: Colors.amber),
                         onPressed: () {
-                         /* if (kIsWeb) {
+                          if (kIsWeb) {
                             hTMLController.reloadWeb();
                           } else {
                             hTMLController.editorController!.reload();
-                          }*/
-                        }),
+                          }
+                        }),*/
                     FlutterFlowIconButton(
                       key: intro!.keys[0],
                       tooltipMessage: 'Click to see list of chapters',
@@ -633,13 +647,59 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              Text('HTMLEDITOR')
-                    /*  HtmlEditor(
+                      // Text('HTMLEDITOR'),
+                      QuillHtmlEditor(
+                        text:
+                            "<h1>Hello</h1>This is a quill html editor example 😊",
+                        hintText: '',
+                        controller: quillController,
+                        isEnabled: true,
+                        ensureVisible: true,
+                        minHeight: 500,
+                        autoFocus: true,
+
+                        //textStyle: _editorTextStyle,
+                        //hintTextStyle: _hintTextStyle,
+                        hintTextAlign: TextAlign.start,
+                        padding: const EdgeInsets.only(left: 10, top: 10),
+                        hintTextPadding: const EdgeInsets.only(left: 20),
+                        backgroundColor: Colors.amber,
+                        inputAction: InputAction.newline,
+                        onEditingComplete: (s) =>
+                            debugPrint('Editing completed $s'),
+                        loadingBuilder: (context) {
+                          return const Center(
+                              child: CircularProgressIndicator(
+                            strokeWidth: 1,
+                            color: Colors.red,
+                          ));
+                        },
+                        onFocusChanged: (focus) {
+                          debugPrint('has focus $focus');
+                          setState(() {
+                            _hasFocus = focus;
+                          });
+                        },
+                        onTextChanged: (text) =>
+                            debugPrint('widget text change $text'),
+                        onEditorCreated: () {
+                          debugPrint('Editor has been loaded');
+                          setHtmlText('Testing text on load');
+                        },
+                        onEditorResized: (height) =>
+                            debugPrint('Editor resized $height'),
+                        onSelectionChanged: (sel) => debugPrint(
+                            'index ${sel.index}, range ${sel.length}'),
+                      ),
+
+        /*            HtmlEditor(
                         controller: hTMLController,
                         htmlEditorOptions: HtmlEditorOptions(
                           //hint: 'Your text here...',
+
                           shouldEnsureVisible: true,
-                          initialText: currentCachedChapterList[
+                          initialText:
+                          currentCachedChapterList[
                                   currentCachedChapterIndex!]
                               .body,
                           autoAdjustHeight: true,
@@ -673,7 +733,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             return NavigationActionPolicy.ALLOW;
                           },
                         ),
-                      ),*/
-                    ])))));
+                      ), */
+                    ]
+                        )
+                    )
+            )
+        ));
   }
 }
