@@ -403,6 +403,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       loggedIn = true;
                                       hyperbookCacheValid = false;
                                       coonectedUsersCacheValid = false;
+
                                       await loadCachedHyperbookLists(
                                           DocumentReference(
                                               path: loggedInUser!

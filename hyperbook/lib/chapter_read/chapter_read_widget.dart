@@ -62,23 +62,22 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   Intro? intro;
 
   void externalSetState(){
-    print('(R10X)${context}');
+    print('(R10X)chapter_read++++${context}');
     setState(() {});
   }
 
   _ChapterReadWidgetState() {
-    //%//%print('(XI3A)');
-    if (MediaQueryData.fromWindow(WidgetsBinding.instance.window)
-            .size
-            .width
-            .toInt() <
-        kPhonewWidthThreashold) {
+    print('(XI3A)');
+    double screenWidth = WidgetsBinding.instance.platformDispatcher.views.first.physicalSize.width;
+    print('(XI3AA)${screenWidth}++++${kPhonewWidthThreashold}');
+    if (screenWidth < kPhonewWidthThreashold) {
       intro = Intro(
         borderRadius: BorderRadius.all(Radius.circular(10)),
-        stepCount: 9,
+        stepCount: 10,
         maskClosable: true,
         widgetBuilder: StepWidgetBuilder.useDefaultTheme(
           texts: [
+            '\nThis colour shows the state of this chapter',
             '\nClick to see hyperbook map',
             '\nClick to edit this chapter',
             "\nClick to change chapter state",
@@ -98,10 +97,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     } else {
       intro = Intro(
         borderRadius: BorderRadius.all(Radius.circular(10)),
-        stepCount: 9,
+        stepCount: 10,
         maskClosable: true,
         widgetBuilder: StepWidgetBuilder.useDefaultTheme(
           texts: [
+            '\nThis colour shows the state of this chapter',
             '\nClick to see hyperbook map',
             '\nClick to edit this chapter',
             "\nClick to change chapter state to 'Not visited'",
@@ -133,7 +133,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     _model = createModel(context, () => ChapterReadModel());
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
-      readReferenceSubscribe(externalSetState);
+      readReferenceSubscribe(externalSetState, 'chapter_read');
       print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
       chapterReadPageChapterAppIsSubscribed = true;
       chapterReadPageReadReferenceAppIsSubscribed = true;
@@ -154,12 +154,15 @@ if(chapterReadPageChapterAppIsSubscribed){
     super.dispose();
   }
 
-  Widget insertStateChangeButtons() {
+  Widget insertStateChangeButtons({
+    bool onAppBar = false
+}) {
+    print('(ISCB1)${onAppBar}');
     return Container(
       width: 500,
       child: Wrap(children: [
         SizedBox(
-          key: intro!.keys[2],
+          key: onAppBar ? intro!.keys[3] : Key('Not visited'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -177,7 +180,7 @@ if(chapterReadPageChapterAppIsSubscribed){
           ),
         ),
         SizedBox(
-          key: intro!.keys[3],
+          key: onAppBar ? intro!.keys[4] : Key('Visited'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -195,7 +198,7 @@ if(chapterReadPageChapterAppIsSubscribed){
           ),
         ),
         SizedBox(
-          key: intro!.keys[4],
+          key: onAppBar ? intro!.keys[5] : Key('Partially read'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -213,7 +216,7 @@ if(chapterReadPageChapterAppIsSubscribed){
           ),
         ),
         SizedBox(
-          key: intro!.keys[5],
+          key: onAppBar ? intro!.keys[6] : Key('Fully read'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -231,7 +234,7 @@ if(chapterReadPageChapterAppIsSubscribed){
           ),
         ),
         SizedBox(
-          key: intro!.keys[6],
+          key: onAppBar ? intro!.keys[7] : Key('Highlighted'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -249,7 +252,7 @@ if(chapterReadPageChapterAppIsSubscribed){
           ),
         ),
         SizedBox(
-          key: intro!.keys[7],
+          key: onAppBar ? intro!.keys[8] : Key('Depreciated'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -276,12 +279,12 @@ if(chapterReadPageChapterAppIsSubscribed){
           width: 40,
           height: 40,
           child: FlutterFlowIconButton(
-              key: intro!.keys[2],
+              key: intro!.keys[3],
               tooltipMessage: 'Change chapter state',
               borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-              borderRadius: 30,
+              borderRadius: abbBarButtonSize / 2.0,
               borderWidth: 1,
-              buttonSize: 60,
+              buttonSize: abbBarButtonSize,
               icon: kIconChooseChapterStateWhite,
               onPressed: () async {
                 await showDialog<bool>(
@@ -301,7 +304,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                 );
               }));
     } else {
-      return insertStateChangeButtons();
+      return insertStateChangeButtons(onAppBar: true);
     }
   }
 
@@ -311,9 +314,10 @@ if(chapterReadPageChapterAppIsSubscribed){
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
     user: currentUser!.reference);
-    print('(NG2A)${chapterReadPageChapterAppIsSubscribed}^^^^${readReference}');
+    print('NN90Build chapter_read');
+    print('(NN20)${widget.chosenColors}');
     int chapterState = readReference!.readStateIndex!;
-    print('(NG2)${chapterReadPageChapterAppIsSubscribed}^^^^${readReference.reference!.path}££££${chapterState}');
+    print('(NN20)${readReference.readStateIndex!}');
 
     if (chapterState == 0) {
       changeChapterState(
@@ -358,21 +362,22 @@ if(chapterReadPageChapterAppIsSubscribed){
               ),
               actions: <Widget>[
               SizedBox(
-              width: 40,
-              height: 40,
+              key: intro!.keys[0],
+              width: abbBarButtonSize,
+              height: abbBarButtonSize,
                 child:Container(
-                color: widget.chosenColors![widget.chapterState!],
+                color: widget.chosenColors![readReference.readStateIndex!],
                 )),
               SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
-                    key: intro!.keys[0],
+                    key: intro!.keys[1],
                     tooltipMessage: 'Go to see hyperbook map',
                     borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                    borderRadius: 30,
+                    borderRadius: abbBarButtonSize / 2.0,
                     borderWidth: 1,
-                    buttonSize: 60,
+                    buttonSize: abbBarButtonSize,
                     icon: kIconHyperbookMapWhite,
                     onPressed: () async {
                       context.pushNamed(
@@ -395,12 +400,12 @@ if(chapterReadPageChapterAppIsSubscribed){
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
-                    key: intro!.keys[1],
+                    key: intro!.keys[2],
                     tooltipMessage: 'Edit this chapter',
                     borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                    borderRadius: 30,
+                    borderRadius: abbBarButtonSize / 2.0,
                     borderWidth: 1,
-                    buttonSize: 60,
+                    buttonSize: abbBarButtonSize,
                     icon: kIconEditChapterWhite,
                     onPressed: () async {
                       print('(N1105)${widget.chapterReference!.path}');
@@ -454,7 +459,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                         chapterXCoord: widget.chapterXCoord,
                         chapterYCoord: widget.chapterYCoord)
                     ? SizedBox(
-                        key: intro!.keys[8],
+                        key: intro!.keys[9],
                         width: 40.0,
                         height: 40.0,
                         child: custom_widgets.ButtonCreateChapterWithLinkTitle(

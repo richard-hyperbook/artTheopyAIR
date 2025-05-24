@@ -3,7 +3,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/appwrite.dart';
 
-void chapterSubscribe(Function setStaeCallback) {
+void chapterSubscribe(Function setStateCallback) {
   final realtime = appwrite.Realtime(client!);
   final String chapterItemPrefix =
       'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
@@ -60,11 +60,13 @@ void chapterSubscribe(Function setStaeCallback) {
       default:
         print('(N199)${payloadOp}');
     }
-    setStaeCallback();
+    if (!isDrawingMap) {
+      setStateCallback();
+    }
   });
 }
 
-void readReferenceSubscribe(Function setStateCallback) {
+void readReferenceSubscribe(Function setStateCallback, String caller) {
   final realtime = appwrite.Realtime(client!);
   final String readReferenceItemPrefix =
       'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
@@ -106,9 +108,9 @@ void readReferenceSubscribe(Function setStateCallback) {
         }
         break;
       case 'update':
-        print('(NCR17A)${currentCachedReadReferenceIndex}');
+        print('(NCR17A)${currentCachedReadReferenceIndex}++++${caller}&&&&${data.payload}');
         print(
-            '(NCR17AA)${currentCachedReadReferenceList.length}****${currentCachedReadReferenceList[currentCachedReadReferenceIndex!]}');
+            '(NCR17AA)${currentCachedReadReferenceList.length}****${currentCachedReadReferenceList[currentCachedReadReferenceIndex!].readStateIndex}');
         currentCachedReadReferenceList[currentCachedReadReferenceIndex!] =
             fromDatabaseReadReferenceMap(docMap: data.payload);
         break;
@@ -123,7 +125,9 @@ void readReferenceSubscribe(Function setStateCallback) {
       default:
         print('(NCR199)${payloadOp}');
     }
-    setStateCallback();
+    if (!isDrawingMap) {
+      setStateCallback();
+    }
   });
 }
 

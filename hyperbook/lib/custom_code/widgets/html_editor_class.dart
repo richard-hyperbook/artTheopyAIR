@@ -18,7 +18,7 @@ import '/flutter_flow/upload_data.dart';
 import 'permissions.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/random_data_util.dart' as random_data;
-// import 'package:html_editor_enhanced/html_editor.dart';
+import 'package:html_editor_enhanced/html_editor.dart';
 
 export '/chapter_edit/chapter_edit_model.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
@@ -30,11 +30,9 @@ import 'package:hyperbook/appwrite_interface.dart';
 // import 'package:fastor_app_ui_widget/fastor_app_ui_widget.dart'
 //     if (dart.library.html) 'dart:ui' as ui;
 
+// import 'package:quill_html_editor/quill_html_editor.dart';
 
-import 'package:quill_html_editor/quill_html_editor.dart';
-
-
-// final HtmlEditorController htmlController = HtmlEditorController();
+final HtmlEditorController htmlController = HtmlEditorController();
 
 class HtmlEditorClass extends StatefulWidget {
   const HtmlEditorClass({
@@ -64,7 +62,7 @@ class HtmlEditorClass extends StatefulWidget {
 
 class _HtmlEditorClassState extends State<HtmlEditorClass> {
   String result = '';
-  // final HtmlEditorController hTMLController = HtmlEditorController();
+  final HtmlEditorController hTMLController = HtmlEditorController();
   final TextEditingController newLinkTitleController = TextEditingController();
   String? dropDownValue;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -73,6 +71,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   bool isMediaUploading = false;
   String uploadedFileUrl = '';
   late ChapterEditModel _model;
+  bool hasChanged = false;
 
   String? output = 'XXX';
 
@@ -110,13 +109,52 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterEditModel());
-    quillController = QuillEditorController();
+    // quillController = QuillEditorController();
+    hasChanged = false;
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
   Future<void> getOutput() async {
-    //  output = await hTMLController.getText();
+    output = await hTMLController.getText();
   }
+
+  Future<void> saveText() async {
+    FFAppState().currentChapter = widget.chapter;
+    FFAppState().currentBody = await hTMLController.getText();
+    FFAppState().currentChapterTitle = titleController.text;
+    /*final Map<String, dynamic> chaptersCreateData =
+              createChaptersRecordData(
+            title: FFAppState().currentChapterTitle,
+            body: FFAppState().currentBody,
+          );*/
+    //%print('(D501-1)${FFAppState().currentChapter}');
+    /*final Map<String, dynamic> chaptersUpdateData =
+              createChaptersRecordData(
+            body: FFAppState().currentBody,
+            modifiedTime: DateTime.now(),
+            title: FFAppState().currentChapterTitle,
+          );*/
+    print('(D720A)${FFAppState().currentBody}');
+    //await FFAppState().currentChapter!.update(chaptersUpdateData);
+    print('(D720B)${widget.chapter!.path}');
+    await updateDocument(
+        collection: chaptersRef,
+        document: widget.chapter,
+        data: {
+          'body': FFAppState().currentBody,
+          'modifiedTime': DateTime.now().toIso8601String(),
+          'title': FFAppState().currentChapterTitle,
+        });
+    hasChanged = false;
+    toast(
+        context,
+        'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
+        ToastKind.success);
+    //£ String? token = await FirebaseMessaging.instance.getToken();
+    //%print('(N401)${token}');
+    // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
+  }
+
 
   Widget insertSaveButton() {
     return Padding(
@@ -126,39 +164,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         style: TextButton.styleFrom(
             backgroundColor: FlutterFlowTheme.of(context).alternate),
         onPressed: () async {
-          FFAppState().currentChapter = widget.chapter;
-          //    FFAppState().currentBody = await hTMLController.getText();
-          FFAppState().currentChapterTitle = titleController.text;
-          /*final Map<String, dynamic> chaptersCreateData =
-              createChaptersRecordData(
-            title: FFAppState().currentChapterTitle,
-            body: FFAppState().currentBody,
-          );*/
-          //%print('(D501-1)${FFAppState().currentChapter}');
-          /*final Map<String, dynamic> chaptersUpdateData =
-              createChaptersRecordData(
-            body: FFAppState().currentBody,
-            modifiedTime: DateTime.now(),
-            title: FFAppState().currentChapterTitle,
-          );*/
-          print('(D720A)${FFAppState().currentBody}');
-          //await FFAppState().currentChapter!.update(chaptersUpdateData);
-          print('(D720B)${widget.chapter!.path}');
-          await updateDocument(
-              collection: chaptersRef,
-              document: widget.chapter,
-              data: {
-                'body': FFAppState().currentBody,
-                'modifiedTime': DateTime.now().toIso8601String(),
-                'title': FFAppState().currentChapterTitle,
-              });
-          toast(
-              context,
-              'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
-              ToastKind.success);
-          //£ String? token = await FirebaseMessaging.instance.getToken();
-          //%print('(N401)${token}');
-          // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
+          await saveText();
         },
         child: Text('Save',
             style: TextStyle(color: FlutterFlowTheme.of(context).primaryColor)),
@@ -177,7 +183,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: SizedBox(
               width: 150,
               child: textInputField(context, 'Link caption',
-                  'If blank, the chapter title will be used', linkController),
+                  'If blank, the chapter title will be used', linkNewChapterController),
             ),
           ),
           Padding(
@@ -185,7 +191,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: SizedBox(
               width: 150,
               child: textInputField(context, 'Title of new chapter', 'Unknown',
-                  newTitleController),
+                  newChapterTitleController),
             ),
           ),
           Padding(
@@ -208,7 +214,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     modifiedTime: DateTime.now(),
                   );*/
                   chapterToLinkTo = await createChapter(
-                    title: newTitleController.text,
+                    title: newChapterTitleController.text,
                     body: '',
                     author: currentUser!.reference,
                     xCoord: random_data.randomDouble(
@@ -223,25 +229,25 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   /*  DocumentReference doc =
                       ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
                   await doc.set(chaptersCreateData);*/
-                  String linkText = linkController.text;
-                  if (linkController.text == '') {
+                  String linkText = linkNewChapterController.text;
+                  if (linkNewChapterController.text == '') {
                     linkText = chapterToLinkTo!.title!;
                   }
-                  //  print('(N29A)${await hTMLController.getText()}');
-                  /* hTMLController.insertHtml(before +
+                  print('(N29A)${await hTMLController.getText()}');
+                  hTMLController.insertHtml(before +
                       chapterToLinkTo!.reference!.path! +
                       middle +
                       linkText +
-                      after);*/
-                  // print('(N29B)${await hTMLController.getText()}');
-                  /* await updateDocument(
+                      after);
+                  print('(N29B)${await hTMLController.getText()}');
+                  await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
                       data: {
                         'body': await hTMLController.getText(),
                         'modifiedTime': DateTime.now().toIso8601String(),
                         'title': FFAppState().currentChapterTitle,
-                      });*/
+                      });
                   invalidateHyperbookCache();
                   context.pop();
                 },
@@ -262,7 +268,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: SizedBox(
               width: 150,
               child: textInputField(context, 'New chapter title',
-                  FFAppState().currentChapterTitle, newTitleController),
+                  FFAppState().currentChapterTitle, newChapterTitleController),
             ),
           ),
           TextButton(
@@ -272,7 +278,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
               onPressed: () async {
                 //%print('(N80)${FFAppState().currentChapter}');
-                FFAppState().currentChapterTitle = newTitleController.text;
+                FFAppState().currentChapterTitle = newChapterTitleController.text;
                 /* final Map<String, dynamic> chaptersUpdateData =
                     createChaptersRecordData(
                   title: newTitleController.text,
@@ -284,7 +290,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 await updateDocument(
                     collection: chaptersRef,
                     document: FFAppState().currentChapter,
-                    data: {'title': newTitleController.text});
+                    data: {'title': newChapterTitleController.text});
                 toast(
                     context,
                     'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
@@ -308,7 +314,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           SizedBox(
             width: 150,
             child: textInputField(context, 'Link caption',
-                'If blank, the chapter title will be used', linkController),
+                'If blank, the chapter title will be used', linkExistingChapterController),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -320,15 +326,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               style: TextButton.styleFrom(
                   backgroundColor: FlutterFlowTheme.of(context).primaryColor),
               onPressed: () {
-                String linkText = linkController.text;
-                if (linkController.text == '') {
+                String linkText = linkExistingChapterController.text;
+                if (linkExistingChapterController.text == '') {
                   linkText = chapterToLinkTo!.title!;
                 }
-                /*hTMLController.insertHtml(before +
+                hTMLController.insertHtml(before +
                     chapterToLinkTo!.reference!.path! +
                     middle +
                     linkText +
-                    after);*/
+                    after);
                 //%print('(D29-3)${controller.getText()}');
                 context.pop();
               },
@@ -341,45 +347,46 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget insertImageButton() {
     return Padding(
-      key: intro!.keys[7],
-      padding: const EdgeInsets.all(8.0),
-      child: TextButton(
-        style: TextButton.styleFrom(
-            backgroundColor: FlutterFlowTheme.of(context).primaryColor),
-        //   FFButtonWidget(
-        onPressed: () async {
-          const selectedMedia = null;
-          if (selectedMedia != null) {
-            final List<String> downloadUrls = <String>[];
-            try {} finally {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              isMediaUploading = false;
+        key: intro!.keys[7],
+        padding: const EdgeInsets.all(8.0),
+        child: TextButton(
+          style: TextButton.styleFrom(
+              backgroundColor: FlutterFlowTheme.of(context).primaryColor),
+          //   FFButtonWidget(
+          onPressed: () async {
+            const selectedMedia = null;
+            if (selectedMedia != null) {
+              final List<String> downloadUrls = <String>[];
+              try {} finally {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                isMediaUploading = false;
+              }
+              if (downloadUrls.length == selectedMedia.length) {
+                setState(() => uploadedFileUrl = downloadUrls.first);
+              } else {
+                setState(() {});
+                return;
+              }
             }
-            if (downloadUrls.length == selectedMedia.length) {
-              setState(() => uploadedFileUrl = downloadUrls.first);
-            } else {
-              setState(() {});
-              return;
-            }
-          }
 
-          /*£final Map<String, dynamic> usersUpdateData = createUsersRecordData(
+            /*£final Map<String, dynamic> usersUpdateData = createUsersRecordData(
             photoUrl: uploadedFileUrl,
           );*/
-          //%print('(D700)$uploadedFileUrl');
-          // hTMLController.insertNetworkImage(uploadedFileUrl, filename: 'IMAGE');
-        },
-        child: const Text(
-          'Insert Image',
-          style: TextStyle(color: Colors.white),
-        ),
-      ),
-    );
+            //%print('(D700)$uploadedFileUrl');
+            hTMLController.insertNetworkImage(uploadedFileUrl,
+                filename: 'IMAGE');
+          },
+          child: const Text(
+            'Insert Image',
+            style: TextStyle(color: Colors.white),
+          ),
+        ));
   }
 
   TextEditingController titleController = TextEditingController();
-  TextEditingController linkController = TextEditingController();
-  TextEditingController newTitleController = TextEditingController();
+  TextEditingController linkNewChapterController = TextEditingController();
+  TextEditingController linkExistingChapterController = TextEditingController();
+  TextEditingController newChapterTitleController = TextEditingController();
   TextEditingController newBlurbController = TextEditingController();
 
   Widget dropdownWidget() {
@@ -482,10 +489,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget insertSettingsButton() {
     return FlutterFlowIconButton(
       tooltipMessage: 'Chapter settings',
-      borderColor: Colors.white,
-      borderRadius: 30,
+      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+      borderRadius: abbBarButtonSize / 2.0,
       borderWidth: 1,
-      buttonSize: 40,
+      buttonSize: abbBarButtonSize,
       icon: kIconSettingsWhite,
       onPressed: () async {
         //%print('(D10-1)');
@@ -518,10 +525,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   bool _hasFocus = false;
   void setHtmlText(String text) async {
-     await quillController.setText(text);
+    // await quillController.setText(text);
   }
 
-  QuillEditorController quillController = QuillEditorController();
+  // QuillEditorController quillController = QuillEditorController();
   @override
   Widget build(BuildContext context) {
     print('(D1)');
@@ -543,7 +550,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 //  key: scaffoldKey,
                 floatingActionButton: FloatingActionButton(
                   onPressed: () {
-                    // hTMLController.toggleCodeView();
+                    hTMLController.toggleCodeView();
                   },
                   child: Text(r'<\>',
                       style:
@@ -551,7 +558,42 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 ),
                 backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
                 appBar: AppBar(
-                  leading: BackButton(color: Colors.white),
+                  leading: BackButton(
+                      color: Colors.white,
+                      onPressed: () async {
+                        if (hasChanged) {
+                          print('(PH2)');
+                          bool? confirmDialogResponse = await showDialog<bool>(
+                              context: context,
+                              builder: (BuildContext alertDialogContext) {
+                                return StatefulBuilder(
+                                    builder: (context, setState) {
+                                  return PointerInterceptor(
+                                      child: AlertDialog(
+                                          title: Text('Save modified text?'),
+                                          content: Text('XXX'),
+                                          actions: [
+                                        TextButton(
+                                          onPressed: () => Navigator.pop(
+                                              alertDialogContext, false),
+                                          child: const Text('Cancel'),
+                                        ),
+                                        TextButton(
+                                          onPressed: () => Navigator.pop(
+                                              alertDialogContext, true),
+                                          child: const Text('Confirm'),
+                                        ),
+                                      ]));
+                                });
+                              });
+                          if(confirmDialogResponse!) {
+                            print('(PH3)');
+                            await saveText();
+                          }
+                          Navigator.pop(context, true);
+                        }
+                          Navigator.pop(context, true);
+                      }),
                   backgroundColor: FlutterFlowTheme.of(context).primary,
                   title: Text(
                     'Edit Chapter: ' +
@@ -564,7 +606,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         ),
                   ),
                   actions: <Widget>[
-                    /* IconButton(
+                    IconButton(
                         icon: Icon(Icons.refresh, color: Colors.amber),
                         onPressed: () {
                           if (kIsWeb) {
@@ -572,15 +614,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           } else {
                             hTMLController.editorController!.reload();
                           }
-                        }),*/
+                        }),
                     FlutterFlowIconButton(
                       key: intro!.keys[0],
                       tooltipMessage: 'Click to see list of chapters',
-                      borderColor: Colors.transparent,
-                      borderRadius: 30.0,
-                      borderWidth: 1.0,
-                      buttonSize: 60.0,
-                      icon: kIconList,
+                      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                      borderRadius: abbBarButtonSize / 2.0,
+                      borderWidth: 1,
+                      buttonSize: abbBarButtonSize,
+                      //icon: kIconHyperbookMapWhite,
+                      icon: kIconListWhite,
                       onPressed: () async {
                         context.pushNamed(
                           'chapter_display',
@@ -600,11 +643,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     FlutterFlowIconButton(
                       key: intro!.keys[1],
                       tooltipMessage: 'Click to see hyperbook map',
-                      borderColor: Colors.transparent,
-                      borderRadius: 30.0,
-                      borderWidth: 1.0,
-                      buttonSize: 60.0,
-                      icon: kIconHyperbookMap,
+                      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                      borderRadius: abbBarButtonSize / 2.0,
+                      borderWidth: 1,
+                      buttonSize: abbBarButtonSize,
+                      icon: kIconHyperbookMapWhite,
                       onPressed: () async {
                         //%print('(N1101)${widget.hyperbookTitle}');
                         context.pushNamed(
@@ -648,7 +691,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
                       // Text('HTMLEDITOR'),
-                      QuillHtmlEditor(
+                      /* QuillHtmlEditor(
                         text:
                             "<h1>Hello</h1>This is a quill html editor example 😊",
                         hintText: '',
@@ -690,16 +733,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             debugPrint('Editor resized $height'),
                         onSelectionChanged: (sel) => debugPrint(
                             'index ${sel.index}, range ${sel.length}'),
-                      ),
+                      ),*/
 
-        /*            HtmlEditor(
+                      HtmlEditor(
                         controller: hTMLController,
                         htmlEditorOptions: HtmlEditorOptions(
-                          //hint: 'Your text here...',
-
+                          hint: 'Your text here...',
                           shouldEnsureVisible: true,
-                          initialText:
-                          currentCachedChapterList[
+                          initialText: currentCachedChapterList[
                                   currentCachedChapterIndex!]
                               .body,
                           autoAdjustHeight: true,
@@ -715,8 +756,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           onBeforeCommand: (String? currentHtml) {
                             //%print('html before change is $currentHtml');
                           },
-                          onChangeContent: (String? changed) {
-                            //%print('content changed to $changed');
+                          onChangeContent: (String? changed) async {
+                            if (await hTMLController.getText() !=
+                                currentCachedChapterList[
+                                        currentCachedChapterIndex!]
+                                    .body) {
+                              print(
+                                  '(PH1)$changed****${await hTMLController.getText()}++++${currentCachedChapterList[currentCachedChapterIndex!].body}');
+                              hasChanged = true;
+                            }
                           },
                           onImageUploadError: (FileUpload? file,
                               String? base64Str, UploadError error) {
@@ -733,11 +781,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             return NavigationActionPolicy.ALLOW;
                           },
                         ),
-                      ), */
-                    ]
-                        )
-                    )
-            )
-        ));
+                      ),
+                    ])))));
   }
 }

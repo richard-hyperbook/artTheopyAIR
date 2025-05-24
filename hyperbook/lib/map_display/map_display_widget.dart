@@ -39,8 +39,13 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   void externalSetState(){
-    print('(R10X)${context}****${mounted}');
-    setState(() {});
+    print('(MD1)${context}');
+    if (context != null) {
+      if (context.mounted) {
+        print('(MD2)${context}');
+        setState(() {});
+      }
+    }
   }
   
   @override
@@ -51,7 +56,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
     if (!drawMapPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
-      readReferenceSubscribe(externalSetState);
+      readReferenceSubscribe(externalSetState, 'map_display');
       print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
       drawMapPageChapterAppIsSubscribed = true;
       drawMapPageReadReferenceAppIsSubscribed = true;

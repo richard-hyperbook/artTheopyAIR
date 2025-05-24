@@ -52,7 +52,7 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 );
 
 
- *//*
+ */ /*
 //intelvid.co.uk
 
 const endpoint = 'http://intelvid.co.uk:82/v1';
@@ -90,22 +90,22 @@ final DocumentReference imageStorageRef = DocumentReference(
 
 const endpoint = 'https://fra.cloud.appwrite.io/v1';
 const project = '67e0e82c002ec1de0dfd';
- DocumentReference databaseRef = DocumentReference(
+DocumentReference databaseRef = DocumentReference(
   path: '67e0e91c002b78b7cd15',
 );
- DocumentReference hyperbooksRef = DocumentReference(
+DocumentReference hyperbooksRef = DocumentReference(
   path: '67d25aaf003d6b9507b6',
 );
- DocumentReference connectedUsersRef = DocumentReference(
+DocumentReference connectedUsersRef = DocumentReference(
   path: '67d26456000deb78fa6a',
 );
- DocumentReference chaptersRef = DocumentReference(
+DocumentReference chaptersRef = DocumentReference(
   path: '67d260ec0037564b2569',
 );
 final DocumentReference usersRef = DocumentReference(
   path: '67e2c962000f5a8055d0',
 );
- DocumentReference aaMilneUserRef = DocumentReference(
+DocumentReference aaMilneUserRef = DocumentReference(
   path: '67cdf1e76e9881bd3a5c',
 );
 final DocumentReference readReferencesRef = DocumentReference(
@@ -117,9 +117,6 @@ final DocumentReference backupStorageRef = DocumentReference(
 final DocumentReference imageStorageRef = DocumentReference(
   path: '680cd737001f208054fb',
 );
-
-
-
 
 RealtimeSubscription? hyperbookDisplaySubscription;
 RealtimeSubscription? hyperbookEditSubscription;
@@ -154,6 +151,10 @@ bool chapterReadPageChapterAppIsSubscribed = false;
 bool chapterReadPageReadReferenceAppIsSubscribed = false;
 bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
+bool isDrawingMap = false;
+
+const double abbBarButtonSize = 40;
+const double arrowPadSize = 100;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -1368,6 +1369,15 @@ Future<UsersRecord?> appwriteLogin(String email, String password) async {
   //setState(() {
   loggedInUser = user;
   currentUser = await getUser(document: DocumentReference(path: user.$id));
+  if (currentUser != null) {
+    if (currentUser!.chapterColorInts != null) {
+      FFAppState().chosenColors.clear();
+      for (int i = 0; i < currentUser!.chapterColorInts!.length; i++) {
+        FFAppState().chosenColors.add(
+            Color(currentUser!.chapterColorInts![i]));
+      }
+    }
+  }
   print(
       '(N57)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
@@ -1723,7 +1733,7 @@ void setCurrentCachedChapterIndex({required DocumentReference chapter}) {
     }
   }
   print(
-      '(NC17X)${chapter.path}++++${currentCachedChapterList.length}____${currentCachedChapterList.last.reference!.path}');
+      '(NC17XA)${chapter.path}++++${currentCachedChapterList.length}____${currentCachedChapterList.last.reference!.path}');
   currentCachedChapterIndex = null;
 }
 
@@ -1737,7 +1747,7 @@ void setCurrentCachedReadReferenceIndex(
     }
   }
   print(
-      '(NC17X)${readReference.path}++++${currentCachedReadReferenceList.length}____${currentCachedReadReferenceList.last.reference!.path}');
+      '(NC17XB)${readReference.path}++++${currentCachedReadReferenceList.length}____${currentCachedReadReferenceList.last.reference!.path}');
   currentCachedReadReferenceIndex = null;
 }
 
@@ -1770,9 +1780,9 @@ void addConnectedUserToCachedHyperbookList({
 Storage storage = Storage(client!);
 Future<void> createStorageFile(
     {required DocumentReference? user,
-      required HyperbooksRecord? hyperbook,
-      required String? body,
-      required int? versionNumber}) async {
+    required HyperbooksRecord? hyperbook,
+    required String? body,
+    required int? versionNumber}) async {
   final DateTime now = DateTime.now();
   final DateFormat formatter = DateFormat('yyyyMMddkkmms');
   final String formattedDate = formatter.format(now);
@@ -1792,28 +1802,29 @@ Future<void> createStorageFile(
   print('(XY4)${currentUser!.reference!.path!}++++${result}');
 }
 
-Future<String?> createStorageImageFile(
-    {required DocumentReference? user,
-      required String? path,
-      required String? name,
-      required Uint8List bytes,
+Future<String?> createStorageImageFile({
+  required DocumentReference? user,
+  required String? path,
+  required String? name,
+  required Uint8List bytes,
 }) async {
   final DateTime now = DateTime.now();
   final DateFormat formatter = DateFormat('yyyyMMddkkmms');
   String randomFileNumber = getRandomNumericString(10);
   List<String> splitFilename = name!.split('.');
   String suffix = splitFilename.last;
-  String expandedFilename = user!.path! +
-      '_' +
-     randomFileNumber + '.' + suffix;;
+  String expandedFilename = user!.path! + '_' + randomFileNumber + '.' + suffix;
+  ;
   print('(QE30)${expandedFilename}++++${name}');
   models.File result = await storage.createFile(
     bucketId: imageStorageRef.path!,
     fileId: expandedFilename,
     file: InputFile.fromBytes(bytes: bytes, filename: name),
   );
-  const String head = 'https://intelvid.co.uk:83/v1/storage/buckets/680cd737001f208054fb/files/';
-  const String tail = '/view?project=67cd5b6e000fe41c331e&project=67cd5b6e000fe41c331e&mode=admin';
+  const String head =
+      'https://intelvid.co.uk:83/v1/storage/buckets/680cd737001f208054fb/files/';
+  const String tail =
+      '/view?project=67cd5b6e000fe41c331e&project=67cd5b6e000fe41c331e&mode=admin';
   String url = head + expandedFilename + tail;
   print('(QE31)${url}');
   return url;
@@ -1826,16 +1837,15 @@ Future<String?> getStorageFileDownload({
     bucketId: backupStorageRef.path!,
     fileId: file!.$id,
   );
-  String s =  utf8.decode(bytes);
+  String s = utf8.decode(bytes);
   print('(XY30)${file!.$id}++++${bytes.length}****${s}');
   return s;
 }
 
-Future<String?> readStorageFile({
-required DocumentReference? user,
-required String? hyperbookTitle,
-required int? versionNumber})
-async {
+Future<String?> readStorageFile(
+    {required DocumentReference? user,
+    required String? hyperbookTitle,
+    required int? versionNumber}) async {
   String expandedFilename = user!.path! +
       '_' +
       hyperbookTitle! +
@@ -1845,10 +1855,10 @@ async {
   Uint8List bytes = await storage.getFileDownload(
     bucketId: backupStorageRef.path!,
     fileId: expandedFilename,
-   );
-   String s =  utf8.decode(bytes);
-   print('(XY10)${expandedFilename}++++${bytes.length}****${s}');
-   return s;
+  );
+  String s = utf8.decode(bytes);
+  print('(XY10)${expandedFilename}++++${bytes.length}****${s}');
+  return s;
 }
 
 Future<models.FileList?> listStorageFiles({String? bucketId}) async {
@@ -1863,7 +1873,7 @@ Future<models.FileList?> listStorageFiles({String? bucketId}) async {
       String filename = file.name;
       print('(XY8)${filename}');
     }
-  } catch (e){
+  } catch (e) {
     print('(XY9)${e.toString()}');
     return null;
   }

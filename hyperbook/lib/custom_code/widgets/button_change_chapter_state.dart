@@ -271,7 +271,7 @@ Future<void> changeChapterState({
       finalState = readReferenceRec.readStateIndex;
       //%print('(D243)$finalState');
     }*/
-
+    print('(NN40£)${FFAppState().chosenColors.toList()}');
     await Navigator.push(
       context!,
       PageTransition(
