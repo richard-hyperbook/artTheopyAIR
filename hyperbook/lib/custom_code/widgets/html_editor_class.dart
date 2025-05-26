@@ -490,9 +490,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     return FlutterFlowIconButton(
       tooltipMessage: 'Chapter settings',
       borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-      borderRadius: abbBarButtonSize / 2.0,
+      borderRadius: kAbbBarButtonSize / 2.0,
       borderWidth: 1,
-      buttonSize: abbBarButtonSize,
+      buttonSize: kAbbBarButtonSize,
       icon: kIconSettingsWhite,
       onPressed: () async {
         //%print('(D10-1)');
@@ -619,9 +619,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       key: intro!.keys[0],
                       tooltipMessage: 'Click to see list of chapters',
                       borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                      borderRadius: abbBarButtonSize / 2.0,
+                      borderRadius: kAbbBarButtonSize / 2.0,
                       borderWidth: 1,
-                      buttonSize: abbBarButtonSize,
+                      buttonSize: kAbbBarButtonSize,
                       //icon: kIconHyperbookMapWhite,
                       icon: kIconListWhite,
                       onPressed: () async {
@@ -644,9 +644,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       key: intro!.keys[1],
                       tooltipMessage: 'Click to see hyperbook map',
                       borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                      borderRadius: abbBarButtonSize / 2.0,
+                      borderRadius: kAbbBarButtonSize / 2.0,
                       borderWidth: 1,
-                      buttonSize: abbBarButtonSize,
+                      buttonSize: kAbbBarButtonSize,
                       icon: kIconHyperbookMapWhite,
                       onPressed: () async {
                         //%print('(N1101)${widget.hyperbookTitle}');

@@ -86,7 +86,7 @@ class _DrawMapState extends State<DrawMap> {
     _previousDaysToHighlight = 0;
     //print('(NW1)${items!.length}');
 
-    // populateChapters();
+    populateChapters();
     areChaptersLoaded = false;
     print('(D1000)${items!.length}');
   }
@@ -98,64 +98,57 @@ class _DrawMapState extends State<DrawMap> {
 
   String arrowPadValue = '';
   Widget insertArrowPad(Function externalSetState) {
-    return Row(
-      children: [
-        SizedBox(
-          height: arrowPadSize + 30.0,
-          width: arrowPadSize + 30.0,
-          child: ArrowPad(
-              padding: const EdgeInsets.all(8.0),
-              height: arrowPadSize,
-              width: arrowPadSize,
-              iconColor: Colors.white,
-              innerColor: FlutterFlowTheme.of(context).primary,
-              outerColor: FlutterFlowTheme.of(context).secondary,
-              splashColor: FlutterFlowTheme.of(context).accent1,
-              hoverColor: FlutterFlowTheme.of(context).accent2,
-              clickTrigger: ClickTrigger.onTapUp,
-              onPressed: (direction) {
-                switch (direction) {
-                  case PressDirection.up:
-                    {
-                      yOffset = yOffset + increment;
-                      break;
-                    }
-                    ;
-                  case PressDirection.right:
-                    {
-                      xOffset = xOffset - increment;
-                      break;
-                    }
-                    ;
-                  case PressDirection.down:
-                    {
-                      yOffset = yOffset - increment;
-                      break;
-                    }
-                    ;
-                  case PressDirection.left:
-                    {
-                      xOffset = xOffset + increment;
-                      break;
-                    }
-                    ;
-                  default:
-                    {
-                      arrowPadValue = 'Left Pressed (tapDown)';
-                    }
-                }
-                print('(AP1)${xOffset}:${yOffset}');
-                externalSetState(() {});
-              }),
-        ),
-        Column(
-          children: [
-            Text('X offset: ${xOffset}'),
-            Text('Y offset: ${yOffset}'),
-          ],
-        ),
-      ],
-    );
+    return ArrowPad(
+        padding: const EdgeInsets.all(8.0),
+        height: kArrowPadSize,
+        width: kArrowPadSize,
+        iconColor: Colors.white,
+        innerColor: FlutterFlowTheme.of(context).primary,
+        outerColor: FlutterFlowTheme.of(context).secondary,
+        splashColor: FlutterFlowTheme.of(context).accent1,
+        hoverColor: FlutterFlowTheme.of(context).accent2,
+        clickTrigger: ClickTrigger.onTapUp,
+        onPressed: (direction) {
+          xOffset = 0;
+          yOffset = 0;
+          switch (direction) {
+            case PressDirection.up:
+              {
+                yOffset = -increment;
+                break;
+              }
+              ;
+            case PressDirection.right:
+              {
+                xOffset = increment;
+                break;
+              }
+              ;
+            case PressDirection.down:
+              {
+                yOffset = increment;
+                break;
+              }
+              ;
+            case PressDirection.left:
+              {
+                xOffset = -increment;
+                break;
+              }
+              ;
+            default:
+              {
+                break;
+              }
+          }
+          print('(AP1)${xOffset}:${yOffset}');
+          for (int i = 0; i < items!.length; i++) {
+            items![i] = items![i].copyWithNewOffset(Offset(
+                items![i].offset!.dx + xOffset,
+                items![i].offset!.dy + yOffset));
+          }
+          externalSetState(() {});
+        });
   }
 
   Widget insertRecentHighlightControl() {
@@ -207,8 +200,8 @@ class _DrawMapState extends State<DrawMap> {
           isDrawingMap = true;
           for (int i = 0; i < items!.length; i++) {
             items![i] = items![i].copyWithNewOffset(Offset(
-                items![i].offset!.dx + xOffset,
-                items![i].offset!.dy + yOffset));
+                items![i].offset!.dx /*+ xOffset*/,
+                items![i].offset!.dy /*+ yOffset*/));
             for (ReadReferencesRecord rr in currentCachedReadReferenceList) {
               print(
                   '(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
@@ -309,7 +302,7 @@ class _DrawMapState extends State<DrawMap> {
 
   Widget makeScreen() {
     print('(RA1A)${0}');
-    populateChapters();
+    //populateChapters();
     print('(RA1B)${0}');
     return Scaffold(
       //   key: _keyScreen,
@@ -335,64 +328,71 @@ class _DrawMapState extends State<DrawMap> {
       clipBehavior: Clip.none,
 
       child: */
-          Column(children: <Widget>[
-        if (widget.isIntroductionMap!)
-          Container()
-        else
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: FlutterFlowIconButton(
-                tooltipMessage: 'Map preferences',
-                borderColor: Colors.black,
-                borderRadius: 30,
-                borderWidth: 1,
-                buttonSize: 60,
-                icon: kIconSettings,
-                onPressed: () async {
-                  //%print('(D10-1)');
-                  showDialog<ChaptersRecord>(
-                    context: context,
-                    builder: (context) {
-                      bool chapterCreateRequested = false;
-                      return StatefulBuilder(builder: (context, setState) {
-                        return AlertDialog(
-                            title: Text('Map preferences'),
-                            content: SingleChildScrollView(
-                              child: Column(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: <Widget>[
-                                    insertArrowPad(setState),
-                                    insertRecentHighlightControl(),
-                                    insertMapCancelButton(),
-                                    insertMapSaveButton(),
-                                  ]),
-                            ));
-                      });
-                    },
-                  );
-                }),
-          ),
-        Expanded(
-          child: SizedBox(
-            height: 500,
-            width: 2000,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: <Widget>[
-                CustomPaint(
-                  size: const Size(double.infinity, double.infinity),
-                  painter: CurvedPainter(
-                      //  links: links,//links.map((item) => item.offset!).toList(),
+
+        SizedBox(
+          height: 500,
+          width: 2000,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              CustomPaint(
+                size: const Size(double.infinity, double.infinity),
+                painter: CurvedPainter(
+                    //  links: links,//links.map((item) => item.offset!).toList(),
+                    ),
+              ),
+              ..._buildItems(),
+              Positioned(
+                left: 0,
+                top: 0,
+                child: insertArrowPad(setState),
+              ),
+              Positioned(
+                left: 0,
+                top: 0,
+                child: widget.isIntroductionMap!
+                    ? Container()
+                    : SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: FlutterFlowIconButton(
+                            tooltipMessage: 'Map preferences',
+                            borderColor: Colors.black,
+                            borderRadius: 30,
+                            borderWidth: 1,
+                            buttonSize: 60,
+                            icon: kIconSettings,
+                            onPressed: () async {
+                              //%print('(D10-1)');
+                              showDialog<ChaptersRecord>(
+                                context: context,
+                                builder: (context) {
+                                  bool chapterCreateRequested = false;
+                                  return StatefulBuilder(
+                                      builder: (context, setState) {
+                                    return AlertDialog(
+                                        title: Text('Map preferences'),
+                                        content: SingleChildScrollView(
+                                          child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: <Widget>[
+                                                insertRecentHighlightControl(),
+                                                insertMapCancelButton(),
+                                                insertMapSaveButton(),
+                                              ]),
+                                        ));
+                                  });
+                                },
+                              );
+                            }),
                       ),
-                ),
-                ..._buildItems()
-              ],
-            ),
+              )
+            ],
           ),
-        )
-      ]),
+
+      ),
       //   )
       //)
     );

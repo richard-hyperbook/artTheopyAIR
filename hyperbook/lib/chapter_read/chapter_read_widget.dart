@@ -282,9 +282,9 @@ if(chapterReadPageChapterAppIsSubscribed){
               key: intro!.keys[3],
               tooltipMessage: 'Change chapter state',
               borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-              borderRadius: abbBarButtonSize / 2.0,
+              borderRadius: kAbbBarButtonSize / 2.0,
               borderWidth: 1,
-              buttonSize: abbBarButtonSize,
+              buttonSize: kAbbBarButtonSize,
               icon: kIconChooseChapterStateWhite,
               onPressed: () async {
                 await showDialog<bool>(
@@ -363,8 +363,8 @@ if(chapterReadPageChapterAppIsSubscribed){
               actions: <Widget>[
               SizedBox(
               key: intro!.keys[0],
-              width: abbBarButtonSize,
-              height: abbBarButtonSize,
+              width: kAbbBarButtonSize,
+              height: kAbbBarButtonSize,
                 child:Container(
                 color: widget.chosenColors![readReference.readStateIndex!],
                 )),
@@ -375,9 +375,9 @@ if(chapterReadPageChapterAppIsSubscribed){
                     key: intro!.keys[1],
                     tooltipMessage: 'Go to see hyperbook map',
                     borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                    borderRadius: abbBarButtonSize / 2.0,
+                    borderRadius: kAbbBarButtonSize / 2.0,
                     borderWidth: 1,
-                    buttonSize: abbBarButtonSize,
+                    buttonSize: kAbbBarButtonSize,
                     icon: kIconHyperbookMapWhite,
                     onPressed: () async {
                       context.pushNamed(
@@ -403,9 +403,9 @@ if(chapterReadPageChapterAppIsSubscribed){
                     key: intro!.keys[2],
                     tooltipMessage: 'Edit this chapter',
                     borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                    borderRadius: abbBarButtonSize / 2.0,
+                    borderRadius: kAbbBarButtonSize / 2.0,
                     borderWidth: 1,
-                    buttonSize: abbBarButtonSize,
+                    buttonSize: kAbbBarButtonSize,
                     icon: kIconEditChapterWhite,
                     onPressed: () async {
                       print('(N1105)${widget.chapterReference!.path}');

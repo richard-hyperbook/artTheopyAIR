@@ -15,6 +15,7 @@ import 'login_model.dart';
 import '/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
+import 'package:flutter_svg/flutter_svg.dart';
 
 export 'login_model.dart';
 
@@ -71,15 +72,31 @@ class _LoginWidgetState extends State<LoginWidget> {
             child: Align(
               alignment: const AlignmentDirectional(0.0, 1.0),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: <Widget>[
-                  const Padding(
+
+                  Padding(
                     padding:
                         EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
-                    child: Row(),
+                    child: Row(children: [
+                    ]),
                   ),
-                  Text(
-                    'Hyperbook',
-                    style: FlutterFlowTheme.of(context).headlineMedium,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SvgPicture.asset('assets/images/hyperbooklogosvg3.svg',
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          'Hyperbook',
+                          style: FlutterFlowTheme.of(context).headlineMedium,
+                        ),
+                      ),
+                    ],
                   ),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -387,8 +404,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           _model.passwordController.text,
                                         );
                                       } on AppwriteException catch (e) {
-                                        print('(N91X)${e.type}****${e.message}');
-
+                                        print(
+                                            '(N91X)${e.type}****${e.message}');
                                       }
                                       print('(N230-3)${loggedInUser}');
                                       print('(N50)${user.toString()}');
@@ -409,7 +426,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               path: loggedInUser!
                                                   .$id) /*, fromCache: false*/);
                                       // await setCurrentReadReferences();
-                                      print('(N230-7)${cachedHyperbookList.length}');
+                                      print(
+                                          '(N230-7)${cachedHyperbookList.length}');
                                       context.goNamedAuth('hyperbook_display',
                                           /*true*/ context.mounted);
                                       // print('(N230-8)${currentReadReferences.length}');

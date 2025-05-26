@@ -153,8 +153,8 @@ bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
 bool isDrawingMap = false;
 
-const double abbBarButtonSize = 40;
-const double arrowPadSize = 100;
+const double kAbbBarButtonSize = 40;
+const double kArrowPadSize = 100;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
