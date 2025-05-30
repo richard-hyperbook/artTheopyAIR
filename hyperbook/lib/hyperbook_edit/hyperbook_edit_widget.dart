@@ -21,7 +21,6 @@ import 'package:hyperbook/appwrite_interface.dart';
 import '../custom_code/widgets/chapter_read_reference_subscribe.dart';
 import 'package:number_inc_dec/number_inc_dec.dart';
 
-
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
@@ -397,7 +396,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   backupHyperbook() async {
     //await listStorageFiles(bucketId: databaseRef.path);
 
-
     await showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
@@ -406,7 +404,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               title: Text('Backup Hyperbook now?'),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [Text('Version number:'),
+                children: [
+                  Text('Version number:'),
                   NumberInputPrefabbed.directionalButtons(
                     initialValue: 1,
                     onChanged: (value) {
@@ -448,7 +447,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       user: currentUser!.reference,
                       hyperbook: getCurrentHyperbook(),
                       body: hyperbookJson,
-                      versionNumber: int.tryParse(numberInputTextController.text) ?? 1,
+                      versionNumber:
+                          int.tryParse(numberInputTextController.text) ?? 1,
                     );
                     context.pop();
                   },
@@ -897,156 +897,198 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                           listViewIndex];
                                   String requesting =
                                       listViewConnectedUsersRecord.requesting!;
+                                  //chosenRole = listViewConnectedUsersRecord.status!;
                                   bool isRequesting = (requesting != '');
                                   print(
                                       '(HE2)${listViewConnectedUsersRecord.reference!.path}****${listViewConnectedUsersRecord.displayName}');
                                   return Material(
-                                    color: Colors.transparent,
-                                    elevation: 5.0,
-                                    child: Container(
-                                      margin: EdgeInsets.all(5),
-                                      padding: EdgeInsets.all(5),
-                                      width: MediaQuery.sizeOf(context).width *
-                                          1.0,
-                                      height: 40.0,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                            Radius.circular(5)),
-                                        color: FlutterFlowTheme.of(context)
-                                            .secondaryBackground,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            blurRadius: 4.0,
-                                            color: Color(0x33000000),
-                                            offset: Offset(0.0, 2.0),
-                                          )
-                                        ],
-                                        border: Border.all(
-                                          width: 2.0,
-                                        ),
-                                      ),
-                                      child: isRequesting
-                                          ? InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                final bool
-                                                    confirmDialogResponse =
-                                                    await showDialog<bool>(
-                                                          context: context,
-                                                          builder: (BuildContext
-                                                              context) {
-                                                            return StatefulBuilder(
-                                                                builder: (context,
-                                                                    setState) {
-                                                              return AlertDialog(
-                                                                title: Text(
-                                                                    'Approve request?'),
-                                                                actions: [
-                                                                  TextButton(
-                                                                    onPressed: () =>
-                                                                        Navigator.pop(
-                                                                            context,
-                                                                            false),
-                                                                    child: const Text(
-                                                                        'Cancel'),
-                                                                  ),
-                                                                  TextButton(
-                                                                    onPressed:
-                                                                        () async {
-                                                                      await updateDocument(
-                                                                          collection:
-                                                                              connectedUsersRef,
-                                                                          document:
-                                                                              listViewConnectedUsersRecord.reference,
-                                                                          data: {
-                                                                            'requesting':
-                                                                                '',
-                                                                            'status':
-                                                                                requesting,
-                                                                          });
-                                                                      await setCachedHyperbookAndChapterList(
-                                                                          widget
-                                                                              .hyperbook!);
-                                                                      /*£ await updateReadReferencesFromRole(
-                                                                        user: listViewConnectedUsersRecord
-                                                                            .user!,
-                                                                        hyperbookReference:
-                                                                            getCurrentHyperbook().reference,
-                                                                        role:
-                                                                            requesting,
-                                                                      );*/
-                                                                      toast(
-                                                                          context,
-                                                                          'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',
-                                                                          ToastKind
-                                                                              .success);
-
-                                                                      //%print(
-                                                                      //     '(N3600)${requesting}####${getCurrentHyperbook().reference}');
-                                                                      setState(
-                                                                          () {
-                                                                        currentCachedConnectedUsers[listViewIndex].status =
-                                                                            requesting;
-                                                                        currentCachedConnectedUsers[listViewIndex].requesting =
-                                                                            '';
-                                                                      });
-                                                                      context
-                                                                          .pop();
-                                                                    },
-                                                                    child: const Text(
-                                                                        'Confirm'),
-                                                                  ),
-                                                                ],
-                                                              );
-                                                            });
-                                                          },
-                                                        ) ??
-                                                        false;
-                                                if (confirmDialogResponse) {
-                                                  //%print('(N3901)${0}');
-                                                  /*
-                                              if (listViewConnectedUsersRecord
-                                                      .requesting !=
-                                                  '') {
-                                                //      setHyperbookPermissions(
-                                                //          getCurrentHyperbook().reference,
-                                                //          listViewConnectedUsersRecord
-                                                //              .requesting,
-                                                //          listViewConnectedUsersRecord);
-                                                String requesting =
-                                                    listViewConnectedUsersRecord
-                                                        .requesting;
-                                                getOrCreateConnectedUsersRecord(
-                                                  role: requesting,
-                                                  hyperbook: currentHyperbook!
-                                                      .reference,
-                                                  user: currentUserReference,
-                                                  displayName:
-                                                      currentUserDisplayName,
-                                                );
-                                              }
-                                              */
-                                                }
-                                              },
-                                              child: Text(
-                                                '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}, requesting; ${requesting}',
-                                                style:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium,
-                                              ),
+                                      color: Colors.transparent,
+                                      elevation: 5.0,
+                                      child: Container(
+                                        margin: EdgeInsets.all(5),
+                                        padding: EdgeInsets.all(5),
+                                        width:
+                                            MediaQuery.sizeOf(context).width *
+                                                1.0,
+                                        height: 40.0,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.all(
+                                              Radius.circular(5)),
+                                          color: FlutterFlowTheme.of(context)
+                                              .secondaryBackground,
+                                          boxShadow: [
+                                            BoxShadow(
+                                              blurRadius: 4.0,
+                                              color: Color(0x33000000),
+                                              offset: Offset(0.0, 2.0),
                                             )
-                                          : Text(
-                                              '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}',
-                                              style:
-                                                  FlutterFlowTheme.of(context)
+                                          ],
+                                          border: Border.all(
+                                            width: 2.0,
+                                          ),
+                                        ),
+                                        child: isRequesting
+                                            ? InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  final bool
+                                                      confirmDialogResponse =
+                                                      await showDialog<bool>(
+                                                            context: context,
+                                                            builder:
+                                                                (BuildContext
+                                                                    context) {
+                                                              return StatefulBuilder(
+                                                                  builder: (context,
+                                                                      setState) {
+                                                                return AlertDialog(
+                                                                  title: Text(
+                                                                      'Approve request?'),
+                                                                  actions: [
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          context,
+                                                                          false),
+                                                                      child: const Text(
+                                                                          'Cancel'),
+                                                                    ),
+                                                                    TextButton(
+                                                                      onPressed:
+                                                                          () async {
+                                                                        await updateDocument(
+                                                                            collection:
+                                                                                connectedUsersRef,
+                                                                            document:
+                                                                                listViewConnectedUsersRecord.reference,
+                                                                            data: {
+                                                                              'requesting': '',
+                                                                              'status': requesting,
+                                                                            });
+                                                                        await setCachedHyperbookAndChapterList(
+                                                                            widget.hyperbook!);
+                                                                        toast(
+                                                                            context,
+                                                                            'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',
+                                                                            ToastKind.success);
+
+                                                                        //%print(
+                                                                        //     '(N3600)${requesting}####${getCurrentHyperbook().reference}');
+                                                                        setState(
+                                                                            () {
+                                                                          currentCachedConnectedUsers[listViewIndex].status =
+                                                                              requesting;
+                                                                          currentCachedConnectedUsers[listViewIndex].requesting =
+                                                                              '';
+                                                                        });
+                                                                        context
+                                                                            .pop();
+                                                                      },
+                                                                      child: const Text(
+                                                                          'Confirm'),
+                                                                    ),
+                                                                  ],
+                                                                );
+                                                              });
+                                                            },
+                                                          ) ??
+                                                          false;
+                                                  if (confirmDialogResponse) {
+                                                    //%print('(N3901)${0}');
+                                                  }
+                                                },
+                                                child: Text(
+                                                  '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}, requesting; ${requesting}',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
                                                       .bodyMedium,
-                                            ),
-                                    ),
-                                  );
+                                                ),
+                                              )
+                                            : InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  final bool
+                                                      confirmDialogResponse =
+                                                      await showDialog<bool>(
+                                                            context: context,
+                                                            builder:
+                                                                (BuildContext
+                                                                    context) {
+                                                              return StatefulBuilder(
+                                                                  builder: (context,
+                                                                      setState) {
+                                                                    chosenRole = listViewConnectedUsersRecord.status!;
+                                                                return AlertDialog(
+                                                                  title: Text(
+                                                                      'Change role of user?'),
+                                                                  content: insertRoleGrantDialog(),
+                                                                  actions: [
+                                                                    TextButton(
+                                                                      onPressed: () => Navigator.pop(
+                                                                          context,
+                                                                          false),
+                                                                      child: const Text(
+                                                                          'Cancel'),
+                                                                    ),
+                                                                    TextButton(
+                                                                      onPressed:
+                                                                          () async {
+                                                                        await updateDocument(
+                                                                            collection:
+                                                                                connectedUsersRef,
+                                                                            document:
+                                                                                listViewConnectedUsersRecord.reference,
+                                                                            data: {
+                                                                              'requesting': '',
+                                                                              'status': chosenRole,
+                                                                            });
+                                                                        await setCachedHyperbookAndChapterList(
+                                                                            widget.hyperbook!);
+                                                                        toast(
+                                                                            context,
+                                                                            'Role of ${listViewConnectedUsersRecord.displayName} updated to ${chosenRole} for ${_model.titleController.text}',
+                                                                            ToastKind.success);
+
+                                                                        //%print(
+                                                                        //     '(N3600A)${requesting}####${getCurrentHyperbook().reference}');
+                                                                        setState(
+                                                                            () {
+                                                                          currentCachedConnectedUsers[listViewIndex].status =
+                                                                              chosenRole;
+                                                                          currentCachedConnectedUsers[listViewIndex].requesting =
+                                                                              '';
+                                                                        });
+                                                                        context
+                                                                            .pop();
+                                                                      },
+                                                                      child: const Text(
+                                                                          'Confirm'),
+                                                                    ),
+                                                                  ],
+                                                                );
+                                                              });
+                                                            },
+                                                          ) ??
+                                                          false;
+                                                  if (confirmDialogResponse) {
+                                                    //%print('(N3901)${0}');
+                                                  }
+                                                },
+                                                child: Text(
+                                                  '${listViewConnectedUsersRecord.displayName} : ${listViewConnectedUsersRecord.status}',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium,
+                                                ),
+                                              ),
+                                      ));
                                 },
                               ),
                             )

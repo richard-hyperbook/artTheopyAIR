@@ -18,6 +18,8 @@ import 'permissions.dart';
 import 'package:infinity_view/infinity_view.dart';
 
 GlobalKey _keyScreen = GlobalKey();
+// double _nodeSize = kDefaultNodeSize;
+bool _nodeSizeHasChanged = false;
 
 class Link {
   Link({this.start, this.end});
@@ -65,13 +67,15 @@ TextEditingController _numberInputTextController = TextEditingController();
 int _previousDaysToHighlight = 0;
 double xOffset = 0.0;
 double yOffset = 0.0;
-const double increment = 5.0;
 
 class _DrawMapState extends State<DrawMap> {
   bool areChaptersLoaded = false;
 
   TextEditingController numberInputTextController = TextEditingController();
+  TextEditingController zoomTextController = TextEditingController();
+  TextEditingController nodeSizeTextController = TextEditingController();
   HyperbooksRecord? thisHyperbook;
+
   @override
   void initState() {
     super.initState();
@@ -114,25 +118,25 @@ class _DrawMapState extends State<DrawMap> {
           switch (direction) {
             case PressDirection.up:
               {
-                yOffset = -increment;
+                yOffset = -mapShiftIncrement;
                 break;
               }
               ;
             case PressDirection.right:
               {
-                xOffset = increment;
+                xOffset = mapShiftIncrement;
                 break;
               }
               ;
             case PressDirection.down:
               {
-                yOffset = increment;
+                yOffset = mapShiftIncrement;
                 break;
               }
               ;
             case PressDirection.left:
               {
-                xOffset = -increment;
+                xOffset = -mapShiftIncrement;
                 break;
               }
               ;
@@ -149,6 +153,45 @@ class _DrawMapState extends State<DrawMap> {
           }
           externalSetState(() {});
         });
+  }
+
+  Widget insertZoomControl(Function externalSetState) {
+    final centerX = MediaQuery.sizeOf(context).width * 0.5;
+    final centerY = MediaQuery.sizeOf(context).height * 0.5;
+
+    actionZoomChange(int value) {
+      double changeMulipyer = zoomChangeMultiplyer;
+      if (value < 0) {
+        changeMulipyer = 1.0 / zoomChangeMultiplyer;
+      }
+      print('(AP20)$changeMulipyer}');
+      for (int i = 0; i < items!.length; i++) {
+        items![i] = items![i].copyWithNewOffset(Offset(
+            (items![i].offset!.dx - centerX) * changeMulipyer + centerX,
+            (items![i].offset!.dy - centerY) * changeMulipyer + centerY));
+      }
+      externalSetState(() {});
+    }
+
+    return SizedBox(
+        width: 80,
+        height: 60,
+        child: Container(
+          width: 100,
+          child: NumberInputPrefabbed.directionalButtons(
+            initialValue: 0,
+            onIncrement: (value) {
+              actionZoomChange(1);
+            },
+            onDecrement: (value) {
+              actionZoomChange(-1);
+            },
+            isInt: true,
+            scaleHeight: 0.8,
+            controller: zoomTextController,
+            style: TextStyle(fontSize: 0.1),
+          ),
+        ));
   }
 
   Widget insertRecentHighlightControl() {
@@ -177,6 +220,47 @@ class _DrawMapState extends State<DrawMap> {
             ),
           ),
           Text(' days'),
+        ],
+      ),
+    );
+  }
+
+  Widget insertNodeSizeControl() {
+    setCachedConnectedUsersList(widget.hyperbook!);
+    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    return Container(
+      width: 400,
+      height: 100,
+      child: Wrap(
+        children: [
+          Text('Set size of nodes in map  '),
+          Container(
+            width: 100,
+            child: NumberInputPrefabbed.directionalButtons(
+              initialValue:
+                  currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
+              onChanged: (value) {
+                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
+                    value.toDouble();
+                _nodeSizeHasChanged = true;
+              },
+              onIncrement: (value) {
+                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
+                    value.toDouble();
+                _nodeSizeHasChanged = true;
+              },
+              onDecrement: (value) {
+                print('(N3910)${value}');
+                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
+                    value.toDouble();
+                _nodeSizeHasChanged = true;
+              },
+              isInt: true,
+              scaleHeight: 0.8,
+              controller: nodeSizeTextController,
+            ),
+          ),
+          Text(' pixels'),
         ],
       ),
     );
@@ -244,6 +328,22 @@ class _DrawMapState extends State<DrawMap> {
               }
             }
           }
+          int? connectedUserIndex =
+              getCurrentConnectedUserIndex(widget.hyperbook!);
+          print(
+              '(N3900)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
+          DocumentReference connectedUser;
+          if (currentCachedConnectedUsers[connectedUserIndex] != null) {
+            _nodeSizeHasChanged = false;
+            await updateDocument(
+              collection: connectedUsersRef,
+              document:
+                  currentCachedConnectedUsers[connectedUserIndex].reference,
+              data: {
+                'nodeSize': currentCachedConnectedUsers[connectedUserIndex].nodeSize,
+              },
+            );
+          }
           isDrawingMap = false;
           setState(() {});
           context.pop();
@@ -303,7 +403,20 @@ class _DrawMapState extends State<DrawMap> {
   Widget makeScreen() {
     print('(RA1A)${0}');
     //populateChapters();
-    print('(RA1B)${0}');
+    setCachedConnectedUsersList(widget.hyperbook!);
+    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
+    if (currentCachedConnectedUsers[connectedUserIndex!] == null) {
+      if (!_nodeSizeHasChanged) {
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize = kDefaultNodeSize;
+      }
+    } else {
+      if (!_nodeSizeHasChanged) {
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize = currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
+      }
+    }
+    print(
+        '(RA1C)${currentCachedConnectedUsers[connectedUserIndex].nodeSize}');
     return Scaffold(
       //   key: _keyScreen,
 
@@ -329,69 +442,75 @@ class _DrawMapState extends State<DrawMap> {
 
       child: */
 
-        SizedBox(
-          height: 500,
-          width: 2000,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: <Widget>[
-              CustomPaint(
-                size: const Size(double.infinity, double.infinity),
-                painter: CurvedPainter(
-                    //  links: links,//links.map((item) => item.offset!).toList(),
+          SizedBox(
+        height: 500,
+        width: 2000,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+            CustomPaint(
+              size: const Size(double.infinity, double.infinity),
+              painter: CurvedPainter(
+                  //  links: links,//links.map((item) => item.offset!).toList(),
+                  ),
+            ),
+            ..._buildItems(),
+            Positioned(
+              left: 0,
+              top: 0,
+              child: insertArrowPad(setState),
+            ),
+            Positioned(
+              left: 0,
+              top: 0,
+              child: widget.isIntroductionMap!
+                  ? Container()
+                  : SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: FlutterFlowIconButton(
+                          tooltipMessage: 'Map preferences',
+                          borderColor: Colors.black,
+                          borderRadius: 30,
+                          borderWidth: 1,
+                          buttonSize: 60,
+                          icon: kIconSettings,
+                          onPressed: () async {
+                            //%print('(D10-1)');
+                            showDialog<ChaptersRecord>(
+                              context: context,
+                              builder: (context) {
+                                bool chapterCreateRequested = false;
+                                return StatefulBuilder(
+                                    builder: (context, setState) {
+                                  return AlertDialog(
+                                      title: Text('Map preferences'),
+                                      content: SingleChildScrollView(
+                                        child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: <Widget>[
+                                              insertRecentHighlightControl(),
+                                              insertNodeSizeControl(),
+                                              insertMapCancelButton(),
+                                              insertMapSaveButton(),
+                                            ]),
+                                      ));
+                                });
+                              },
+                            );
+                          }),
                     ),
-              ),
-              ..._buildItems(),
-              Positioned(
-                left: 0,
-                top: 0,
-                child: insertArrowPad(setState),
-              ),
-              Positioned(
-                left: 0,
-                top: 0,
-                child: widget.isIntroductionMap!
-                    ? Container()
-                    : SizedBox(
-                        width: 40,
-                        height: 40,
-                        child: FlutterFlowIconButton(
-                            tooltipMessage: 'Map preferences',
-                            borderColor: Colors.black,
-                            borderRadius: 30,
-                            borderWidth: 1,
-                            buttonSize: 60,
-                            icon: kIconSettings,
-                            onPressed: () async {
-                              //%print('(D10-1)');
-                              showDialog<ChaptersRecord>(
-                                context: context,
-                                builder: (context) {
-                                  bool chapterCreateRequested = false;
-                                  return StatefulBuilder(
-                                      builder: (context, setState) {
-                                    return AlertDialog(
-                                        title: Text('Map preferences'),
-                                        content: SingleChildScrollView(
-                                          child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: <Widget>[
-                                                insertRecentHighlightControl(),
-                                                insertMapCancelButton(),
-                                                insertMapSaveButton(),
-                                              ]),
-                                        ));
-                                  });
-                                },
-                              );
-                            }),
-                      ),
-              )
-            ],
-          ),
-
+            ),
+            Positioned(
+              left: -50,
+              top: 100,
+              child: widget.isIntroductionMap!
+                  ? Container(child: Text('XXX'))
+                  : insertZoomControl(setState),
+            )
+          ],
+        ),
       ),
       //   )
       //)
@@ -592,7 +711,7 @@ class _Item extends StatelessWidget {
     this.modifiedTime,
   });
 
-  final double? size = 40;
+  // final double? size = 40;
   final Offset? offset;
   final Function? onDragStart;
   final String? text;
@@ -631,9 +750,10 @@ class _Item extends StatelessWidget {
   Widget build(BuildContext context) {
     print('(D27)$textÄ${offset!.dx}^${offset!.dy}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
+    int? connectedUserIndex = getCurrentConnectedUserIndex(hyperbook!);
     return Positioned(
-      left: offset!.dx - size! / 2 /*+ xOffset*/,
-      top: offset!.dy - size! / 2 /*+ yOffset*/,
+      left: offset!.dx - currentCachedConnectedUsers[connectedUserIndex!].nodeSize! / 2 /*+ xOffset*/,
+      top: offset!.dy -  currentCachedConnectedUsers[connectedUserIndex!].nodeSize! / 2 /*+ yOffset*/,
       child: GestureDetector(
           onPanStart: (details) {
             //%print('(N1000)${details}');
@@ -673,8 +793,8 @@ class _Item extends StatelessWidget {
                 MouseRegion(
                   cursor: SystemMouseCursors.precise,
                   child: Container(
-                    width: size,
-                    height: size,
+                    width: currentCachedConnectedUsers[connectedUserIndex!].nodeSize,
+                    height: currentCachedConnectedUsers[connectedUserIndex!].nodeSize,
                     decoration: BoxDecoration(
                       color: color,
                       border: Border.all(
@@ -685,8 +805,8 @@ class _Item extends StatelessWidget {
                     ),
                     child: Center(
                       child: Container(
-                        width: size! - 8.0,
-                        height: size! - 8.0,
+                        width: currentCachedConnectedUsers[connectedUserIndex!].nodeSize! - 8.0,
+                        height: currentCachedConnectedUsers[connectedUserIndex!].nodeSize! - 8.0,
                         child: Text(
                           chapterSymbol!,
                           textAlign: TextAlign.center,

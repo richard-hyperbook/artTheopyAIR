@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 88;
+final int versionNumber = 89;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -334,22 +334,6 @@ Color? _colorFromIntValue(int? val) {
   return Color(val);
 }
 
-/*
-
-
-CONNECTEDUSER STATUS: Moderator, Reader, Writer (modify only own chapters, add chapters as comments),
-Editor (modify all chapters)
-
-HYPERBOOK VISIBILITY: Open, Only to Readers, Writers and Editors, Only to Moderator, Only Title and Blurb
-
-1. Discussion Group: Moderator invites writers. Hyperbook hidden.
-2. Collaborative Document: Moderator invites writers and editors. Hyperbook hidden.
-3. Invited Forum: Writers can request to be admitted; Open to all readers. Hyperbook on public list.
-4. Open for comments: Open to all as writers. Hyperbook on public list
-5. Frozen Document: Readers can request to gain access. Hyperbook on public list.
-6. Closed Document: Moderator invites readers. Hyperbook hidden.
-
-*/
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
 Random _rnd = Random();

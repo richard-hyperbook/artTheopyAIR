@@ -690,50 +690,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                      // Text('HTMLEDITOR'),
-                      /* QuillHtmlEditor(
-                        text:
-                            "<h1>Hello</h1>This is a quill html editor example 😊",
-                        hintText: '',
-                        controller: quillController,
-                        isEnabled: true,
-                        ensureVisible: true,
-                        minHeight: 500,
-                        autoFocus: true,
 
-                        //textStyle: _editorTextStyle,
-                        //hintTextStyle: _hintTextStyle,
-                        hintTextAlign: TextAlign.start,
-                        padding: const EdgeInsets.only(left: 10, top: 10),
-                        hintTextPadding: const EdgeInsets.only(left: 20),
-                        backgroundColor: Colors.amber,
-                        inputAction: InputAction.newline,
-                        onEditingComplete: (s) =>
-                            debugPrint('Editing completed $s'),
-                        loadingBuilder: (context) {
-                          return const Center(
-                              child: CircularProgressIndicator(
-                            strokeWidth: 1,
-                            color: Colors.red,
-                          ));
-                        },
-                        onFocusChanged: (focus) {
-                          debugPrint('has focus $focus');
-                          setState(() {
-                            _hasFocus = focus;
-                          });
-                        },
-                        onTextChanged: (text) =>
-                            debugPrint('widget text change $text'),
-                        onEditorCreated: () {
-                          debugPrint('Editor has been loaded');
-                          setHtmlText('Testing text on load');
-                        },
-                        onEditorResized: (height) =>
-                            debugPrint('Editor resized $height'),
-                        onSelectionChanged: (sel) => debugPrint(
-                            'index ${sel.index}, range ${sel.length}'),
-                      ),*/
 
                       HtmlEditor(
                         controller: hTMLController,
@@ -747,9 +704,18 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         ),
                         htmlToolbarOptions: HtmlToolbarOptions(
                           toolbarPosition: ToolbarPosition.aboveEditor,
-                          //by default
                           toolbarType: ToolbarType.nativeScrollable,
-                          //by default
+                          defaultToolbarButtons: [
+
+                            StyleButtons(style: true),
+                            FontSettingButtons(fontName: true, fontSize: true,fontSizeUnit: true),
+                            ColorButtons(foregroundColor: true, highlightColor: true),
+                            ListButtons(ul: true, ol: true, listStyles: true,),
+                            ParagraphButtons(),
+
+
+                            InsertButtons(link: false, audio:false, video: false, otherFile: false,),
+                          ],
                         ),
                         // otherOptions: OtherOptions(height: 550),
                         callbacks: Callbacks(

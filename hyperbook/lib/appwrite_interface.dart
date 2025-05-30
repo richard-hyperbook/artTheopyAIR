@@ -136,6 +136,7 @@ const double kMinRandomXCoord = 20;
 const double kMinRandomYCoord = 20;
 const double kMaxRandomXCoord = 300;
 const double kMaxRandomYCoord = 300;
+const double zoomChangeMultiplyer = 1.1;
 
 Random random = Random();
 Client? client;
@@ -155,6 +156,8 @@ bool isDrawingMap = false;
 
 const double kAbbBarButtonSize = 40;
 const double kArrowPadSize = 100;
+const double mapShiftIncrement = 15.0;
+const double kDefaultNodeSize = 40.0;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -229,6 +232,7 @@ class ConnectedUsersRecord {
   String? displayName;
   String? requesting;
   DocumentReference? parent;
+  double? nodeSize;
   ConnectedUsersRecord({
     this.reference,
     this.user,
@@ -236,6 +240,7 @@ class ConnectedUsersRecord {
     this.displayName,
     this.requesting,
     this.parent,
+    this.nodeSize,
   });
   factory ConnectedUsersRecord.fromJson(Map<String, dynamic> json) =>
       _$ConnectedUsersRecordFromJson(json);
@@ -592,6 +597,14 @@ HyperbooksRecord fromDatabaseHyperbookMap({
 
 ConnectedUsersRecord fromDatabaseConnectedUserMap(
     {Map<String, dynamic>? docMap}) {
+  double nodeSize = kDefaultNodeSize;
+  bool isInt = docMap!['nodeSize'] is int;
+  if (isInt) {
+    int x = docMap['nodeSize'] as int;
+    nodeSize = x.toDouble();
+  } else {
+    nodeSize = docMap['nodeSize'] as double;
+  }
   ConnectedUsersRecord c = ConnectedUsersRecord(
     reference: DocumentReference(path: docMap!['\$id'] as String),
     user: DocumentReference(path: (docMap['user'] as String?)),
@@ -599,6 +612,7 @@ ConnectedUsersRecord fromDatabaseConnectedUserMap(
     displayName: (docMap['displayName'] as String?),
     requesting: (docMap['requesting'] as String?),
     parent: DocumentReference(path: (docMap['parent'] as String?)),
+    nodeSize: nodeSize,
   );
   return c;
 }
@@ -755,6 +769,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
   required String? requesting,
   required DocumentReference? parent,
   String id = '',
+  required double? nodeSize,
 }) async {
   models.Document doc = await createDocument(
     collection: connectedUsersRef,
@@ -764,6 +779,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
       'displayName': displayName,
       'requesting': requesting,
       'parent': parent!.path,
+      'nodeSize': nodeSize,
     },
     id: id,
   );
@@ -774,6 +790,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
     displayName: displayName,
     requesting: requesting,
     parent: parent,
+    nodeSize: nodeSize,
   );
 
   addConnectedUserToCachedHyperbookList(
@@ -790,6 +807,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   String? displayName,
   String? requesting,
   DocumentReference? parent,
+  double? nodeSize,
 }) async {
   List<ConnectedUsersRecord> cc =
       await listConnectedUsersList(parent: parent, user: user);
@@ -801,6 +819,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
       displayName: displayName,
       requesting: requesting,
       parent: parent,
+      nodeSize: nodeSize,
     );
     return c;
   } else {
@@ -1047,6 +1066,14 @@ Future<List<ConnectedUsersRecord>> listConnectedUsersList({
 
   List<ConnectedUsersRecord> cc = [];
   for (models.Document d in docs.documents) {
+    double nodeSize = kDefaultNodeSize;
+    bool isInt = d.data['nodeSize'] is int;
+    if (isInt) {
+      int x = d.data['nodeSize'] as int;
+      nodeSize = x.toDouble();
+    } else {
+      nodeSize = d.data['nodeSize'] as double;
+    }
     ConnectedUsersRecord c = ConnectedUsersRecord(
       reference: DocumentReference(path: d.$id),
       user: DocumentReference(path: (d.data['user'] as String?)),
@@ -1054,6 +1081,7 @@ Future<List<ConnectedUsersRecord>> listConnectedUsersList({
       displayName: (d.data['displayName'] as String?),
       requesting: (d.data['requesting'] as String?),
       parent: DocumentReference(path: (d.data['parent'] as String?)),
+      nodeSize: nodeSize,
     );
     cc.add(c);
   }
@@ -1097,6 +1125,7 @@ Future<ConnectedUsersRecord> getRelevantConnectedUsersRecord({
       displayName: displayName,
       requesting: '',
       parent: hyperbook.reference,
+      nodeSize: kDefaultNodeSize,
     );
   }
   print('(NY5)${currentConnectedUser.reference!.path}');
@@ -1499,7 +1528,10 @@ bool canUserRequestHyperbook(
 
 bool canUserReadHyperbook(
     DocumentReference? user, HyperbooksRecord? hyperbook) {
-  print('(N4800)${user}&&&${hyperbook!.title}');
+  print('(N4800A)${user}&&&${hyperbook!.title}');
+  print(
+      '(N4800B)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
+  if (hyperbook.moderator!.path == currentUser!.reference!.path) return true;
   if (!canUserSeeHyperbook(user, hyperbook)) {
     return false;
   }
@@ -1625,6 +1657,28 @@ bool canUserDeleteChapter(
     }
   }
   return ([], []);
+}
+
+ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook){
+  setCachedConnectedUsersList(hyperbook);
+  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+    print('(N3800)${currentCachedConnectedUsers[i].user!.path}');
+    if(currentCachedConnectedUsers[i].user!.path == currentUser!.reference){
+      return currentCachedConnectedUsers[i];
+    }
+  }
+  return null;
+}
+
+int? getCurrentConnectedUserIndex(DocumentReference hyperbook){
+  setCachedConnectedUsersList(hyperbook);
+  print('(N3801A)${currentCachedConnectedUsers.length}');
+  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+    print('(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
+    if(currentCachedConnectedUsers[i].user!.path == currentUser!.reference!.path){
+      return i;
+    }
+  }
 }
 
 void setCachedConnectedUsersList(DocumentReference hyperbook) {

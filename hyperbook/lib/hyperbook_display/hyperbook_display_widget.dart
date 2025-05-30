@@ -176,7 +176,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
             displayName: connectedUser.displayName,
             requesting: connectedUser.requesting,
             parent: connectedUser.parent,
-            id: connectedUser.reference!.path!);
+            id: connectedUser.reference!.path!,
+            nodeSize: connectedUser.nodeSize);
       }
       List<dynamic> chaptersListJSON =
           cachedHyperbookMap["chapterList"] as List<dynamic>;
@@ -684,6 +685,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       requesting: '',
                                       parent:
                                           _model.createdHyperbook!.reference,
+                                      nodeSize: kDefaultNodeSize,
                                     );
                                     await updateDocument(
                                       collection: hyperbooksRef,
