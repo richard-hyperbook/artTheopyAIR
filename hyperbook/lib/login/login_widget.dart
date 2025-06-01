@@ -399,7 +399,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       UsersRecord? user;
                                       models.User? appwriteUser;
                                       try {
-                                        user = await appwriteLogin(
+                                        user = await appwriteLogin(context,
                                           _model.emailAddressController.text,
                                           _model.passwordController.text,
                                         );

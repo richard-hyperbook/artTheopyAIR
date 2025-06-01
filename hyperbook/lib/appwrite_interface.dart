@@ -19,6 +19,7 @@ import 'dart:io';
 import 'package:intl/intl.dart';
 import 'dart:typed_data';
 // import 'package:http/http.dart';
+import '../custom_code/widgets/toast.dart';
 
 part 'appwrite_interface.g.dart';
 
@@ -154,6 +155,10 @@ bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
 bool isDrawingMap = false;
 
+const int kUserLevelFree = 0;
+const int kUserLevelPro = 1;
+const int kUserLevelSupervisor = 99;
+
 const double kAbbBarButtonSize = 40;
 const double kArrowPadSize = 100;
 const double mapShiftIncrement = 15.0;
@@ -286,6 +291,7 @@ class UsersRecord {
   String? phoneNumber;
   List<int>? chapterColorInts;
   DocumentReference? userReference;
+  int? userLevel;
 
   UsersRecord({
     this.reference,
@@ -295,6 +301,7 @@ class UsersRecord {
     this.phoneNumber,
     this.chapterColorInts,
     this.userReference,
+    this.userLevel,
   });
   factory UsersRecord.fromJson(Map<String, dynamic> json) =>
       _$UsersRecordFromJson(json);
@@ -548,6 +555,8 @@ Future<HyperbooksRecord> createHyperbook({
   required DocumentReference? startChapter,
   required String? nonMemberRole,
   required String? moderatorDisplayName,
+  required DateTime? createdTime,
+  required DateTime? modifiedTime,
   String id = '',
 }) async {
   print('(NW60)${id}');
@@ -560,6 +569,8 @@ Future<HyperbooksRecord> createHyperbook({
       'startChapter': startChapter!.path,
       'nonMemberRole': nonMemberRole,
       'moderatorDisplayName': moderatorDisplayName,
+      'createdTime': createdTime!.toIso8601String(),
+      'modifiedTime': modifiedTime!.toIso8601String(),
     },
     id: id,
   );
@@ -571,8 +582,8 @@ Future<HyperbooksRecord> createHyperbook({
     blurb: blurb,
     startChapter: startChapter,
     nonMemberRole: nonMemberRole,
-    modifiedTime: DateTime.now(),
-    createdTime: DateTime.now(),
+    createdTime: createdTime,
+    modifiedTime: modifiedTime,
     moderatorDisplayName: moderatorDisplayName,
   );
   return h;
@@ -771,6 +782,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
   String id = '',
   required double? nodeSize,
 }) async {
+  print('NW2000)${nodeSize}');
   models.Document doc = await createDocument(
     collection: connectedUsersRef,
     data: {
@@ -783,6 +795,7 @@ Future<ConnectedUsersRecord> createConnectedUser({
     },
     id: id,
   );
+  print('NW2001)${doc}');
   ConnectedUsersRecord c = ConnectedUsersRecord(
     reference: DocumentReference(path: doc.$id),
     user: user,
@@ -874,6 +887,7 @@ Future<UsersRecord> createUser({
   String? phoneNumber,
   List<int>? chapterColorInts,
   DocumentReference? userReference,
+  int? userLevel,
   String id = '',
 }) async {
   print('(M10`)${createdTime!.hour}');
@@ -886,6 +900,7 @@ Future<UsersRecord> createUser({
       'phoneNumber': phoneNumber,
       'chapterColorInts': chapterColorInts,
       'userReference': userReference!.path,
+      'userLevel': userLevel,
     },
     id: id,
   );
@@ -897,6 +912,7 @@ Future<UsersRecord> createUser({
     phoneNumber: phoneNumber,
     chapterColorInts: chapterColorInts,
     userReference: userReference,
+    userLevel: userLevel,
   );
   return u;
 }
@@ -921,6 +937,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
     chapterColorInts: colorInts,
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),
+    userLevel: (doc.data['userLevel']) as int,
   );
   print('(N2005)${u}');
   return u;
@@ -1262,6 +1279,7 @@ Future<List<UsersRecord>> listUsersListWithEmail({
       chapterColorInts: cCListInt,
       userReference:
           DocumentReference(path: (d.data['userReference'] as String?)),
+      userLevel: (d.data['userLevel'] as int?),
     );
     uu.add(u);
   }
@@ -1383,7 +1401,7 @@ Future<void> setUserPrefs({
   }
 }
 
-Future<UsersRecord?> appwriteLogin(String email, String password) async {
+Future<UsersRecord?> appwriteLogin(BuildContext context, String email, String password) async {
   try {
     await account!.createEmailPasswordSession(
       email: email,
@@ -1391,7 +1409,24 @@ Future<UsersRecord?> appwriteLogin(String email, String password) async {
     );
   } on AppwriteException catch (e) {
     print('(N91P)${e.type}****${e.message}');
-    if (e.message!.startsWith('Creation of a session is prohibited')) {}
+    if (e.message!.startsWith('Creation of a session is prohibited')) {
+      try {
+      await appwriteLogout();
+      } on AppwriteException catch (e) {
+        print('(N91X)${e.type}****${e.message}');
+        toast(context, 'Error on logging in', ToastKind.error);
+      }
+      loggedIn = false;
+      try {
+        await account!.createEmailPasswordSession(
+          email: email,
+          password: password,
+        );
+      } on AppwriteException catch (e) {
+        print('(N91Y)${e.type}****${e.message}');
+        toast(context, 'Error on logging in', ToastKind.error);
+      }
+    }
   }
   final models.User user = await account!.get();
 
@@ -1420,7 +1455,7 @@ Future<void> getCurrentUserDetails() async {
 }
 
 Future<void> appwriteLogout() async {
-  account!.deleteSessions();
+  await account!.deleteSessions();
 }
 
 Future<void> appwritePhoneLogin() async {
@@ -1445,6 +1480,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     chapterColorInts: functions.returnDefaultChapterColorsInts(),
     userReference: DocumentReference(path: id),
     id: id,
+    userLevel: kUserLevelFree,
   );
 
   print('(N5001)${userRecord}****${userRecord.email}');
@@ -1501,7 +1537,8 @@ bool canUserSeeHyperbook(DocumentReference? user, HyperbooksRecord? hyperbook) {
         (role == kRoleContributor) ||
         (role == kRoleReviewer) ||
         (role == kRoleEditor) ||
-        (role == kRoleModerator)) {
+        (role == kRoleModerator) /*||
+        (role == kRoleSupervisor)*/) {
       print('(N404S)${role}');
       return true;
     } else {
@@ -1562,7 +1599,8 @@ bool canUserReadHyperbook(
         (role == kRoleReviewer) ||
         (role == kRoleEditor) ||
         (role == kRoleAuthor) ||
-        (role == kRoleModerator)) {
+        (role == kRoleModerator) /*||
+        (role == kRoleSupervisor)*/) {
       print('(N804)${role}');
       return true;
     } else {
@@ -1745,7 +1783,8 @@ bool canUserCommentChapter(
   if ((c.status == kRoleReviewer) ||
       (c.status == kRoleContributor) ||
       (c.status == kRoleAuthor) ||
-      (c.status == kRoleModerator)) {
+      (c.status == kRoleModerator) /*||
+      (c.status == kRoleSupervisor)*/) {
     return true;
   }
   return false;

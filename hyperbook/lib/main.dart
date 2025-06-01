@@ -141,7 +141,7 @@ class _MyAppState extends State<MyApp> {
     //   );
     UsersRecord? user;
     try {
-      user = await appwriteLogin(
+      user = await appwriteLogin(context,
         'info@hyperbook.co.uk',
         '244891244891',
       );

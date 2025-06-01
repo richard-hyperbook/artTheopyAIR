@@ -51,7 +51,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       widgetBuilder: StepWidgetBuilder.useDefaultTheme(
         texts: [
           'Click to restore hyperbook from backup store',
-              'Click to create new hyperbook',
+          'Click to create new hyperbook',
           'Hyperbook title',
           'Hyperbook blurb (short description)',
           'Hyperbook moderator (creator and manager)',
@@ -154,6 +154,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       if (hyperbookTitleExists(hyperbook.title!)) {
         return;
       }
+
       await createHyperbook(
           moderator: hyperbook!.moderator,
           title: hyperbook.title,
@@ -161,7 +162,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           startChapter: hyperbook.startChapter,
           nonMemberRole: hyperbook.nonMemberRole,
           moderatorDisplayName: hyperbook.moderatorDisplayName,
-          id: hyperbook.reference!.path!);
+          id: hyperbook.reference!.path!,
+          createdTime: hyperbook.createdTime,
+          modifiedTime: hyperbook.modifiedTime);
       print('(NW15B)${hyperbook.title}');
       List<dynamic> connectedUsersListJSON =
           cachedHyperbookMap["connectedUserList"] as List<dynamic>;
@@ -170,6 +173,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
         ConnectedUsersRecord connectedUser = ConnectedUsersRecord.fromJson(
             connectedUsersListJSON[i] as Map<String, dynamic>);
         print('(NW16B)${i}++++${connectedUser}');
+        if(connectedUser.nodeSize == null){
+          connectedUser.nodeSize = kDefaultNodeSize;
+        }
         await createConnectedUser(
             user: connectedUser.user,
             status: connectedUser.status,
@@ -208,8 +214,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     print('(XXDB)${hyperbookDisplayIsSubscribed}');
-    String s = jsonEncode(cachedHyperbookList.first.toJson());
-    print('(XY2)${s}');
+    // String s = jsonEncode(cachedHyperbookList.first.toJson());
+    // print('(XY2)${s}');
     context.watch<FFAppState>();
     // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
@@ -370,7 +376,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: Wrap(
-                         // mainAxisAlignment: MainAxisAlignment.end,
+                          // mainAxisAlignment: MainAxisAlignment.end,
                           children: <Widget>[
                             Container(),
                             Padding(
@@ -663,6 +669,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       nonMemberRole: kRoleNone,
                                       moderatorDisplayName:
                                           currentUser!.displayName,
+                                      createdTime: DateTime.now(),
+                                      modifiedTime: DateTime.now(),
                                     );
                                     _model.createdIntroductionChapter =
                                         await createChapter(
@@ -933,9 +941,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         Axis.horizontal,
                                                     child: Text(
                                                       'Blurb: ${listViewHyperbooksRecord.blurb}',
-                                                      style: FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium,
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium,
                                                     ),
                                                   ),
                                                 ],
@@ -1174,10 +1183,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     onPressed: () async {
                                                       final bool
                                                           confirmDialogResponse =
-                                                          await showDialog<bool>(
-                                                                context: context,
-                                                                builder: (BuildContext
-                                                                    alertDialogContext) {
+                                                          await showDialog<
+                                                                  bool>(
+                                                                context:
+                                                                    context,
+                                                                builder:
+                                                                    (BuildContext
+                                                                        alertDialogContext) {
                                                                   return AlertDialog(
                                                                     title: const Text(
                                                                         'Delete Hyperbook?'),
@@ -1205,7 +1217,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         List<DocumentReference>
                                                             chapterList = [];
                                                         List<DocumentReference>
-                                                            conectedUserList = [];
+                                                            conectedUserList =
+                                                            [];
                                                         (
                                                           chapterList,
                                                           conectedUserList
@@ -1251,9 +1264,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                             .contains(
                                                                 listViewHyperbooksRecord
                                                                     .reference))),
-                                                      key: infoCount == 1
-                                                         ? intro!.keys[9]
-                                                         : UniqueKey(),
+                                                    key: infoCount == 1
+                                                        ? intro!.keys[9]
+                                                        : UniqueKey(),
                                                     tooltipMessage:
                                                         'Requests outstanding',
                                                     borderColor:
@@ -1296,9 +1309,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     },
                                                   ),
                                                   FlutterFlowIconButton(
-                                                    enabled: (canUserRequestHyperbook(
-                                                        currentUser!.reference,
-                                                        listViewHyperbooksRecord)),
+                                                    enabled:
+                                                        (canUserRequestHyperbook(
+                                                            currentUser!
+                                                                .reference,
+                                                            listViewHyperbooksRecord)),
                                                     key: infoCount == 1
                                                         ? intro!.keys[10]
                                                         : UniqueKey(),

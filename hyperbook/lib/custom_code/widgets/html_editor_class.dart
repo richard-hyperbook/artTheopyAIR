@@ -345,6 +345,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         ]));
   }
 
+
   Widget insertImageButton() {
     return Padding(
         key: intro!.keys[7],
@@ -399,21 +400,52 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     }
     return PointerInterceptor(
         child: DropdownMenu(
-      inputDecorationTheme: InputDecorationTheme(
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          constraints: BoxConstraints.tight(const Size.fromHeight(40)),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-          )),
-      //key: GlobalKey(),
-      dropdownMenuEntries: listOfEntries,
-      onSelected: (ChaptersRecord? value) {
-        setState(() {
-          chapterToLinkTo = value;
-        });
-      },
-    ));
+          inputDecorationTheme: InputDecorationTheme(
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              )),
+          //key: GlobalKey(),
+          dropdownMenuEntries: listOfEntries,
+          onSelected: (ChaptersRecord? value) {
+            setState(() {
+              chapterToLinkTo = value;
+            });
+          },
+        ));
+  }
+
+  Widget insertInsertIcon() {
+    List<DropdownMenuEntry<String>> listOfEntries = [];
+    for (var key in kIconMapStandard.keys) {
+      listOfEntries.add(DropdownMenuEntry(
+        value: key,
+        label: key,
+      ));
+    }
+    return PointerInterceptor(
+        child: DropdownMenu<String>(
+          inputDecorationTheme: InputDecorationTheme(
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              )),
+          //key: GlobalKey(),
+          dropdownMenuEntries: listOfEntries,
+          onSelected: (value) {
+            setState(() {
+              const String before = "<span style=\"font-family: 'material-icons';height:100px;background-color: powderblue;\">";
+              const String after = "</span>";
+              String iconString = before + value! + after;
+              print('(N3930)${iconString}');
+              hTMLController.insertHtml(iconString);
+            });
+          },
+        ));
   }
 
   Widget textInputField(BuildContext context, String label, String hint,
@@ -514,6 +546,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               Divider(),
                               insertNewChapter(),
                               Divider(),
+                              currentUser!.userLevel == kUserLevelSupervisor ? insertInsertIcon() : Container(),
+                              currentUser!.userLevel == kUserLevelSupervisor ? Divider() : Container(),
                               insertCancel()
                               //  insertImageButton(),
                             ]),

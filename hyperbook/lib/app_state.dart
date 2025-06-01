@@ -927,6 +927,7 @@ const kRoleContributor = 'Contributor';
 const kRoleEditor = 'Editor';
 const kRoleAuthor = 'Author';
 const kRoleModerator = 'Moderator';
+// const kRoleSupervisor = 'Supervisor';
 
 const List<String> kRoleList = [
   kRoleNone,
@@ -934,7 +935,8 @@ const List<String> kRoleList = [
   kRoleReader,
   kRoleReviewer,
   kRoleContributor,
-  kRoleEditor
+  kRoleEditor,
+ // kRoleSupervisor
 ];
 /*
 class HyperbookType {
@@ -1448,5 +1450,39 @@ List<ChaptersRecord> currentCachedChapterList = [];
 ChaptersRecord? currentCachedChapter;
 ReadReferencesRecord? currentCachedReadRecord;
 List<ConnectedUsersRecord> currentCachedConnectedUsers = [];
+
+
+
+
+<span class='material-icons'>thumb_down</span>
+<span class='material-icons'>help_center_rounded</span>
+<span class='material-icons'>visibility_off</span>
+<span class='material-icons'>battery_0_bar</span>
+<span class='material-icons'>battery_3_bar</span>
+<span class='material-icons'>battery_full</span>
+<span class='material-icons'>highlight</span>
+<span class='material-icons'>palette</span>
+<span class='material-icons'>share</span>
+<span class='material-icons'>edit_note</span>
+<span class='material-icons'>comment</span>
+<span class='material-icons'>visibility</span>
+<span class='material-icons'>arrow_forward_ios</span>
+<span class='material-icons'>settings</span>
+<span class='material-icons'>arrow_back</span>
+<span class='material-icons'>delete</span>
+<span class='material-icons'>call_rounded</span>
+<span class='material-icons'>visibility_outlined</span>
+<span class='material-icons'>visibility_off_outlined</span>
+<span class='material-icons'>list_alt</span>
+<span class='material-icons'>star</span>
+<span class='material-icons'>local_library</span>
+<span class='material-icons'>school</span>
+<span class='material-icons'>login</span>
+<span class='material-icons'>person</span>
+<span class='material-icons'>folder_copy</span>
+<span class='material-icons'>save</span>
+
+
+
 
  */

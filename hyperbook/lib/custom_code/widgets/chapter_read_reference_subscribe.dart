@@ -197,6 +197,7 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
 
 void hyperbookEditSubscribe(Function setStateCallBack) {
 final realtime = appwrite.Realtime(client!);
+
 print('NW1${currentCachedHyperbookIndex}');
   CachedHyperbook c = cachedHyperbookList[currentCachedHyperbookIndex!];
   List<String>

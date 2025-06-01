@@ -114,6 +114,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     roleController.text = _chosenRoleForNonMembers;
     print('(XXEI)${hyperbookDisplayIsSubscribed}');
     if (!hyperbookEditIsSubscribed) {
+      currentCachedHyperbookIndex =
+          getCurrentCachedHyperbookIndex(hyperbook: getCurrentHyperbook().reference!);
       hyperbookEditSubscribe(externalSetState);
       hyperbookEditIsSubscribed = true;
     }
@@ -900,7 +902,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   //chosenRole = listViewConnectedUsersRecord.status!;
                                   bool isRequesting = (requesting != '');
                                   print(
-                                      '(HE2)${listViewConnectedUsersRecord.reference!.path}****${listViewConnectedUsersRecord.displayName}');
+                                      '(HE2)${listViewConnectedUsersRecord.reference!.path}++++${listViewConnectedUsersRecord.displayName}>>>>${listViewConnectedUsersRecord.status}');
                                   return Material(
                                       color: Colors.transparent,
                                       elevation: 5.0,
