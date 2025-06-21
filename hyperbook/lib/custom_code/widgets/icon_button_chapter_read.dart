@@ -19,7 +19,8 @@ class IconButtonChapterRead extends StatefulWidget {
     this.body,
     this.user,
     this.enabled = true,
-
+    required this.chapxCoord,
+    required this.chapyCoord,
   });
 
   final double? width;
@@ -31,6 +32,8 @@ class IconButtonChapterRead extends StatefulWidget {
   final String? body;
   final DocumentReference? user;
   bool enabled;
+  final double? chapxCoord;
+  final double? chapyCoord;
 
   @override
   _IconButtonChapterReadState createState() => _IconButtonChapterReadState();
@@ -49,26 +52,33 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
       buttonSize: 40,
       icon: kIconReadChapter,
       onPressed: () async {
-
-        ReadReferencesRecord? readReferenceRecord = getReadReferenceFromChapter(chapter: widget.chapter, user: currentUser!.reference);
+        ReadReferencesRecord? readReferenceRecord =
+            await getReadReferenceFromChapterOrCreate(
+          chapter: widget.chapter,
+          user: currentUser!.reference,
+          hyperbook: widget.hyperbook,
+          chapxCoord: widget.chapxCoord!,
+          chapyCoord: widget.chapyCoord!,
+        );
         DocumentReference? readReference;
-        if (readReferenceRecord != null){
+        if (readReferenceRecord != null) {
           readReference = readReferenceRecord.reference;
         }
         print(
             '(D101-1)${widget.chapter}%%%%${readReference}>>>>$readReferenceFound');
-       // if(readReferenceRecord!.readStateIndex == 0) {
-          await changeChapterState(
-            context: context,
-            chapter: widget.chapter,
-            hyperbook: widget.hyperbook,
-            readReference: readReference,
-            user: widget.user,
-            newState: 1,
-            ifExistNoChange: true,
-            ifReadNewChapter: true,
-          );
-      //  }
+        // if(readReferenceRecord!.readStateIndex == 0) {
+        await changeChapterState(
+          context: context,
+          chapter: widget.chapter,
+          hyperbook: widget.hyperbook,
+          readReference: readReference,
+          user: widget.user,
+          newState: 1,
+          ifExistNoChange: true,
+          ifReadNewChapter: true,
+          existingState: 0,
+        );
+        //  }
 
 /*
 
@@ -83,7 +93,7 @@ class _IconButtonChapterReadState extends State<IconButtonChapterRead> {
 */
 
         //%print(
-         //   '(D101-4)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
+        //   '(D101-4)${widget.chapter}%${widget.chapterTitle}>$readReferenceFound');
       },
     );
   }

@@ -16,6 +16,7 @@ import '/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hyperbook/custom_code/widgets/toast.dart';
 
 export 'login_model.dart';
 
@@ -30,6 +31,7 @@ class _LoginWidgetState extends State<LoginWidget> {
   late LoginModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  UsersRecord? user;
 
   @override
   void initState() {
@@ -74,30 +76,40 @@ class _LoginWidgetState extends State<LoginWidget> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: <Widget>[
-
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(24.0, 70.0, 0.0, 0.0),
-                    child: Row(children: [
-                    ]),
+                        EdgeInsetsDirectional.fromSTEB(24.0, 30.0, 0.0, 0.0),
+                    child: Row(children: []),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: SvgPicture.asset('assets/images/hyperbooklogosvg3.svg',
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          'Hyperbook',
-                          style: FlutterFlowTheme.of(context).headlineMedium,
-                        ),
-                      ),
-                    ],
-                  ),
+                  SizedBox(
+                      width: MediaQuery.sizeOf(context).width * 0.95,
+                      child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: SvgPicture.asset(
+                                'assets/images/hyperbooklogosvg10.svg',
+                                width: 100,
+                                height: 100,
+                              ),
+                            ),
+                            Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: FittedBox(
+                                    fit: BoxFit.contain,
+                                    child: Text(
+                                      'Hyperbook App',
+                                      //   style: FlutterFlowTheme.of(context)
+                                      //      .headlineMedium,),
+                                      style: TextStyle(
+                                          fontSize:
+                                              MediaQuery.sizeOf(context).width <
+                                                      500
+                                                  ? 25
+                                                  : 100),
+                                    )))
+                          ])),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                         0.0, 36.0, 0.0, 0.0),
@@ -120,44 +132,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 children: <Widget>[
                                   Expanded(
                                     child: AutoSizeText(
-                                      'Welcome Back,',
+                                      'Welcome Back',
                                       style: FlutterFlowTheme.of(context)
                                           .displaySmall,
-                                    ),
-                                  ),
-                                  InkWell(
-                                    splashColor: Colors.transparent,
-                                    focusColor: Colors.transparent,
-                                    hoverColor: Colors.transparent,
-                                    highlightColor: Colors.transparent,
-                                    onTap: () async {
-                                      context.pushNamed('phoneSignIn');
-                                    },
-                                    child: Container(
-                                      width: 40.0,
-                                      height: 40.0,
-                                      decoration: BoxDecoration(
-                                        color:
-                                            FlutterFlowTheme.of(context).white,
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                          color: const Color(0xFFDBE2E7),
-                                        ),
-                                      ),
-                                      child: InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          context.pushNamed('phoneSignIn');
-                                        },
-                                        child: const Icon(
-                                          Icons.call_rounded,
-                                          color: Color(0xFF090F13),
-                                          size: 24.0,
-                                        ),
-                                      ),
                                     ),
                                   ),
                                 ],
@@ -396,10 +373,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         _model.passwordController.text =
                                             'aaaaaaaa';
                                       }
-                                      UsersRecord? user;
                                       models.User? appwriteUser;
                                       try {
-                                        user = await appwriteLogin(context,
+                                        user = await appwriteLogin(
+                                          context,
                                           _model.emailAddressController.text,
                                           _model.passwordController.text,
                                         );
@@ -549,15 +526,42 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   0.0, 0.0, 0.0, 12.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  GoRouter.of(context).prepareAuthEvent();
-                                  /*      final BaseAuthUser? user = await authManager
-                                      .signInAnonymously(context);
-                            */
-                                  if (loggedInUser == null) {
-                                    return;
-                                  }
 
-                                  context.goNamedAuth(
+
+                                  /*        GoRouter.of(context).prepareAuthEvent();
+                                  // final BaseAuthUser? user = await authManager
+                                  // .signInAnonymously(context);
+                                  print('(CA1)${loggedInUser}');
+                                  try {
+                                    await appwriteLogout();
+                                  } on AppwriteException catch (e) {
+                                    print('(CA1E)${e}');
+                                  }
+                                  print('(CA2)${loggedInUser}');
+                                  final guestUser =
+                                      await account!.createAnonymousSession();
+                                  loggedInUser = await account!.get();
+                                  print('(CA3)${guestUser}****${loggedInUser}');
+                                  toast(context, 'Please create account',
+                                      ToastKind.warning);
+                                  if (guestUser == null) {
+                                    return;
+                                  } else {
+                                    print(
+                                        '(CA4)${guestUser.clientName}%%%%${guestUser.clientType}');
+                                    loggedIn = true;
+                                    hyperbookCacheValid = false;
+                                    coonectedUsersCacheValid = false;
+                                    await loadCachedHyperbookLists(
+                                        DocumentReference(
+                                            path:
+                                                'Guest') *//*, fromCache: false*//*);
+                                    // await setCurrentReadReferences();
+
+                                    print(
+                                        '(CA5)${guestUser.clientName}++++${cachedHyperbookList.length}');
+                                  }
+                          */        context.goNamedAuth(
                                       'hyperbook_display', context.mounted);
                                 },
                                 text: 'Continue as Guest',

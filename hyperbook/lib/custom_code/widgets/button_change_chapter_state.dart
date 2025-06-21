@@ -12,6 +12,7 @@ import '../../flutter_flow/flutter_flow_icon_button.dart';
 import 'permissions.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import '../../flutter_flow/random_data_util.dart' as random_data;
+import 'package:hyperbook/flutter_flow/flutter_flow_theme.dart';
 
 class CustomIcons {
   CustomIcons._();
@@ -89,6 +90,7 @@ class ButtonChangeChapterState extends StatefulWidget {
     this.hyperbook,
     this.customIconString,
     this.tooltipMessage,
+    required this.existingState,
   });
 
   final double? width;
@@ -102,6 +104,7 @@ class ButtonChangeChapterState extends StatefulWidget {
   final DocumentReference? hyperbook;
   final String? customIconString;
   final String? tooltipMessage;
+  final int? existingState;
 
   @override
   _ButtonChangeChapterStateState createState() =>
@@ -147,6 +150,7 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
                 newState: widget.newState,
                 ifExistNoChange: false,
                 ifReadNewChapter: false,
+                existingState: widget.existingState,
               );
               await showDialog(
                 context: context,
@@ -178,7 +182,8 @@ Future<void> changeChapterState({
   required DocumentReference? user,
   required int? newState,
   required bool ifExistNoChange,
-  required bool ifReadNewChapter,}
+  required bool ifReadNewChapter,
+  required int? existingState,}
 ) async {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
@@ -189,8 +194,21 @@ Future<void> changeChapterState({
         createReadReferencesRecordData(
       readStateIndex: newState,
     );*/
-    print('(D232-1)');
-    //%print(readReferencesUpdateData);
+    print('(SC1)${finalState}****${existingState}');
+    if(currentUser!.userLevel == kUserLevelNotLoggedIn){
+      globalSharedPrefs!.setInt(
+          readReference.path! +
+              '.' +
+              kConectedUserReadStateIndexPrefLabel, finalState);
+      updateDocument(
+          collection: readReferencesRef,
+          document: readReference,
+          data: {
+            'readStateIndex': existingState,
+          }
+      );
+    } else {
+      print('(SC2)${finalState}****${existingState}');
     updateDocument(
       collection: readReferencesRef,
       document: readReference,
@@ -204,16 +222,16 @@ Future<void> changeChapterState({
       //%print(readReferencesUpdateData);
       isNewState = true;
     }*/
-    //%print('(D233)');
-  } else {
+/*    print('(D233)');
+
     createReadReference(
       chapter: chapter,
       hyperbook: hyperbook,
       readStateIndex: finalState,
-      xCoord:  random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
+      xCoord: random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
       yCoord: random_data.randomDouble(kMinRandomYCoord, kMaxRandomXCoord),
       parent: currentUser!.reference,
-    );
+    );*/
     /*readReferenceList = await queryReadReferencesRecordOnce(
       parent: user,
       queryBuilder: (Query<Object?> ReadReferencesRecord) =>
@@ -251,6 +269,7 @@ Future<void> changeChapterState({
       }
       //%print('(D240)');
     }*/
+  }
   }
 
   if (ifReadNewChapter) {

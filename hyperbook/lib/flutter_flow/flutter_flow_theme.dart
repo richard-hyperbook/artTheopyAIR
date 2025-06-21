@@ -6,13 +6,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const String kThemeModeKey = '__theme_mode__';
-SharedPreferences? _prefs;
+SharedPreferences? globalSharedPrefs;
 
 abstract class FlutterFlowTheme {
   static Future initialize() async =>
-      _prefs = await SharedPreferences.getInstance();
+      globalSharedPrefs = await SharedPreferences.getInstance();
   static ThemeMode get themeMode {
-    final bool? darkMode = _prefs?.getBool(kThemeModeKey);
+    final bool? darkMode = globalSharedPrefs?.getBool(kThemeModeKey);
     return darkMode == null
         ? ThemeMode.system
         : darkMode
@@ -21,8 +21,8 @@ abstract class FlutterFlowTheme {
   }
 
   static void saveThemeMode(ThemeMode mode) => mode == ThemeMode.system
-      ? _prefs?.remove(kThemeModeKey)
-      : _prefs?.setBool(kThemeModeKey, mode == ThemeMode.dark);
+      ? globalSharedPrefs?.remove(kThemeModeKey)
+      : globalSharedPrefs?.setBool(kThemeModeKey, mode == ThemeMode.dark);
 
   static FlutterFlowTheme of(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark

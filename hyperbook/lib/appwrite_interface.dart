@@ -20,8 +20,11 @@ import 'package:intl/intl.dart';
 import 'dart:typed_data';
 // import 'package:http/http.dart';
 import '../custom_code/widgets/toast.dart';
+import 'flutter_flow/flutter_flow_theme.dart';
+import '/custom_code/actions/index.dart' as actions;
 
 part 'appwrite_interface.g.dart';
+
 
 const String _numericChars = '1234567890';
 Random _numericRnd = Random();
@@ -155,14 +158,23 @@ bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
 bool isDrawingMap = false;
 
-const int kUserLevelFree = 0;
-const int kUserLevelPro = 1;
+const int kUserLevelNotLoggedIn = 0;
+const int kUserLevelFree = 1;
+const int kUserLevelPro = 2;
 const int kUserLevelSupervisor = 99;
 
 const double kAbbBarButtonSize = 40;
 const double kArrowPadSize = 100;
 const double mapShiftIncrement = 15.0;
 const double kDefaultNodeSize = 40.0;
+
+const String kGuestUserDisplayName = 'Guest';
+
+const kConectedUserNodeSizePrefLabel = 'conectedUserNodeSize';
+const kConectedUserXCoordPrefLabel = 'xCoord';
+const kConectedUserYCoordPrefLabel = 'yCoord';
+const kConectedUserReadStateIndexPrefLabel = 'readStateIndex';
+
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -782,36 +794,25 @@ Future<ConnectedUsersRecord> createConnectedUser({
   String id = '',
   required double? nodeSize,
 }) async {
+  ConnectedUsersRecord? c;
   print('NW2000)${nodeSize}');
-  models.Document doc = await createDocument(
-    collection: connectedUsersRef,
-    data: {
-      'user': user!.path,
-      'status': status,
-      'displayName': displayName,
-      'requesting': requesting,
-      'parent': parent!.path,
-      'nodeSize': nodeSize,
-    },
-    id: id,
-  );
-  print('NW2001)${doc}');
-  ConnectedUsersRecord c = ConnectedUsersRecord(
-    reference: DocumentReference(path: doc.$id),
-    user: user,
-    status: status,
-    displayName: displayName,
-    requesting: requesting,
-    parent: parent,
-    nodeSize: nodeSize,
-  );
+
+      c = ConnectedUsersRecord(
+      reference: DocumentReference(path: getRandomString(20)),
+      user: currentUser!.reference,
+      status: status,
+      displayName: displayName,
+      requesting: requesting,
+      parent: parent,
+      nodeSize: nodeSize,
+    );
 
   addConnectedUserToCachedHyperbookList(
     hyperbook: parent,
     connectedUser: c,
   );
-  print('(NY3)${parent.path}');
-  return c;
+  print('(NY3)');
+  return c!;
 }
 
 Future<ConnectedUsersRecord> getOrCreateConnectedUser({
@@ -845,38 +846,39 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   DocumentReference? hyperbook,
   ChaptersRecord? chapter,
 }) async {
-  List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
-  print('(NQ2)${rr.length}');
-  if (rr.length < 1) {
-    print('(NQ3)${rr.length}');
 
-    return await createReadReference(
-      chapter: chapter!.reference,
-      hyperbook: hyperbook,
-      readStateIndex: kNotVisitedIndex,
-      xCoord: chapter.xCoord,
-      yCoord: chapter.yCoord,
-      parent: user,
-    );
-  } else {
-    print('(NQ20)${rr.length}');
-    for (var r in rr) {
-      print('(NQ20)${r.chapter!.path}||||${chapter!.reference!.path}');
-      if (r.chapter!.path == chapter!.reference!.path) {
-        return r;
+    List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
+    print('(NQ2)${rr.length}');
+    if (rr.length < 1) {
+      print('(NQ3)${rr.length}');
+
+      return await createReadReference(
+        chapter: chapter!.reference,
+        hyperbook: hyperbook,
+        readStateIndex: kNotVisitedIndex,
+        xCoord: chapter.xCoord,
+        yCoord: chapter.yCoord,
+        parent: user,
+      );
+    } else {
+      print('(NQ20)${rr.length}');
+      for (var r in rr) {
+        print('(NQ20)${r.chapter!.path}||||${chapter!.reference!.path}');
+        if (r.chapter!.path == chapter!.reference!.path) {
+          return r;
+        }
       }
-    }
-    print('(NQ3A)${rr.length}');
+      print('(NQ3A)${rr.length}');
 
-    return await createReadReference(
-      chapter: chapter!.reference,
-      hyperbook: hyperbook,
-      readStateIndex: kNotVisitedIndex,
-      xCoord: chapter.xCoord,
-      yCoord: chapter.yCoord,
-      parent: user,
-    );
-  }
+      return await createReadReference(
+        chapter: chapter!.reference,
+        hyperbook: hyperbook,
+        readStateIndex: kNotVisitedIndex,
+        xCoord: chapter.xCoord,
+        yCoord: chapter.yCoord,
+        parent: user,
+      );
+    }
 }
 
 Future<UsersRecord> createUser({
@@ -1298,21 +1300,20 @@ Future<void> loadCachedHyperbookLists(
   print('(N13B)${appwriteDatabases}');
   hyperbookList = await listHyperbookList();
   print('(N2)${hyperbookList.length}');
+  List<ConnectedUsersRecord> connectedUsers = [];
+
   for (HyperbooksRecord hyperbook in hyperbookList) {
-    print('(N3)${hyperbook!.title}^^^^${hyperbookList.length}');
-    List<ConnectedUsersRecord> connectedUsers =
-        await listConnectedUsersList(parent: hyperbook.reference, user: null);
-    print('(N4A)${connectedUsers}');
-    //print('(N73)${0}');
+         connectedUsers =
+      await listConnectedUsersList(parent: hyperbook.reference, user: null);
+      print('(N4A)${connectedUsers}');
+      ConnectedUsersRecord? firstConnectedUser;
+      if ((connectedUsers != null) && (connectedUsers.length > 0)) {
+        firstConnectedUser = connectedUsers.first;
+      }
     List<ChaptersRecord> chapters = await listChaptersList(
       parent: hyperbook.reference,
     );
     print('(N4B)${chapters}');
-    //print('(N73)${0}');
-    ConnectedUsersRecord? firstConnectedUser;
-    if ((connectedUsers != null) && (connectedUsers.length > 0)) {
-      firstConnectedUser = connectedUsers.first;
-    }
     cachedHyperbookList.add(
       CachedHyperbook(
         hyperbook,
@@ -1401,7 +1402,8 @@ Future<void> setUserPrefs({
   }
 }
 
-Future<UsersRecord?> appwriteLogin(BuildContext context, String email, String password) async {
+Future<UsersRecord?> appwriteLogin(
+    BuildContext context, String email, String password) async {
   try {
     await account!.createEmailPasswordSession(
       email: email,
@@ -1411,7 +1413,7 @@ Future<UsersRecord?> appwriteLogin(BuildContext context, String email, String pa
     print('(N91P)${e.type}****${e.message}');
     if (e.message!.startsWith('Creation of a session is prohibited')) {
       try {
-      await appwriteLogout();
+        await appwriteLogout();
       } on AppwriteException catch (e) {
         print('(N91X)${e.type}****${e.message}');
         toast(context, 'Error on logging in', ToastKind.error);
@@ -1437,8 +1439,7 @@ Future<UsersRecord?> appwriteLogin(BuildContext context, String email, String pa
     if (currentUser!.chapterColorInts != null) {
       FFAppState().chosenColors.clear();
       for (int i = 0; i < currentUser!.chapterColorInts!.length; i++) {
-        FFAppState().chosenColors.add(
-            Color(currentUser!.chapterColorInts![i]));
+        FFAppState().chosenColors.add(Color(currentUser!.chapterColorInts![i]));
       }
     }
   }
@@ -1533,12 +1534,13 @@ bool canUserSeeHyperbook(DocumentReference? user, HyperbooksRecord? hyperbook) {
     return false;
   } else {
     if ((role == kRoleObserver) ||
-        (role == kRoleReader) ||
-        (role == kRoleContributor) ||
-        (role == kRoleReviewer) ||
-        (role == kRoleEditor) ||
-        (role == kRoleModerator) /*||
-        (role == kRoleSupervisor)*/) {
+            (role == kRoleReader) ||
+            (role == kRoleContributor) ||
+            (role == kRoleReviewer) ||
+            (role == kRoleEditor) ||
+            (role == kRoleModerator) /*||
+        (role == kRoleSupervisor)*/
+        ) {
       print('(N404S)${role}');
       return true;
     } else {
@@ -1595,12 +1597,13 @@ bool canUserReadHyperbook(
     return false;
   } else {
     if ((role == kRoleReader) ||
-        (role == kRoleContributor) ||
-        (role == kRoleReviewer) ||
-        (role == kRoleEditor) ||
-        (role == kRoleAuthor) ||
-        (role == kRoleModerator) /*||
-        (role == kRoleSupervisor)*/) {
+            (role == kRoleContributor) ||
+            (role == kRoleReviewer) ||
+            (role == kRoleEditor) ||
+            (role == kRoleAuthor) ||
+            (role == kRoleModerator) /*||
+        (role == kRoleSupervisor)*/
+        ) {
       print('(N804)${role}');
       return true;
     } else {
@@ -1697,26 +1700,62 @@ bool canUserDeleteChapter(
   return ([], []);
 }
 
-ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook){
+ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook) {
   setCachedConnectedUsersList(hyperbook);
-  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
     print('(N3800)${currentCachedConnectedUsers[i].user!.path}');
-    if(currentCachedConnectedUsers[i].user!.path == currentUser!.reference){
+    if (currentCachedConnectedUsers[i].user!.path == currentUser!.reference) {
       return currentCachedConnectedUsers[i];
     }
   }
   return null;
 }
 
-int? getCurrentConnectedUserIndex(DocumentReference hyperbook){
+int? getCurrentConnectedUserIndex(DocumentReference hyperbook) {
   setCachedConnectedUsersList(hyperbook);
   print('(N3801A)${currentCachedConnectedUsers.length}');
-  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-    print('(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
-    if(currentCachedConnectedUsers[i].user!.path == currentUser!.reference!.path){
+  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+    print(
+        '(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
+    if (currentCachedConnectedUsers[i].user!.path ==
+        currentUser!.reference!.path) {
       return i;
     }
   }
+}
+
+Future<int?> getCurrentConnectedUserIndexOrCreate(
+    DocumentReference hyperbook) async {
+  int? index = getCurrentConnectedUserIndex(hyperbook);
+  print('(CC1)${index}');
+  if (index != null) {
+    return index;
+  } else {
+    String? status;
+    for (int i = 0; i < cachedHyperbookList.length; i++) {
+      print(
+          '(CC2)${i}****${cachedHyperbookList[i].hyperbook!.reference!.path}££££${hyperbook.path}');
+      if (cachedHyperbookList[i].hyperbook!.reference!.path == hyperbook.path) {
+        status = cachedHyperbookList[i].hyperbook!.nonMemberRole;
+        index = i;
+        break;
+      }
+    }
+    print('(CC3)${index}****${status}');
+    if ((index != null) && (status != kRoleNone)) {
+
+        await createConnectedUser(
+            user: currentUser!.reference,
+            status: status,
+            displayName: currentUser!.displayName,
+            requesting: '',
+            parent: hyperbook,
+            nodeSize: kDefaultNodeSize);
+        return index;
+      }
+
+  }
+  return null;
 }
 
 void setCachedConnectedUsersList(DocumentReference hyperbook) {
@@ -1781,10 +1820,12 @@ bool canUserCommentChapter(
       cachedHyperbook.connectedUserList[connectedUserIndex];
   print('(N408E)${c.status}++++${c.reference!.path}');
   if ((c.status == kRoleReviewer) ||
-      (c.status == kRoleContributor) ||
-      (c.status == kRoleAuthor) ||
-      (c.status == kRoleModerator) /*||
-      (c.status == kRoleSupervisor)*/) {
+          (c.status == kRoleContributor) ||
+          (c.status == kRoleAuthor) ||
+          (c.status ==
+              kRoleModerator) /*||
+      (c.status == kRoleSupervisor)*/
+      ) {
     return true;
   }
   return false;
@@ -1855,6 +1896,29 @@ ReadReferencesRecord? getReadReferenceFromChapter({
     }
   }
   return null;
+}
+
+Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
+  required DocumentReference? chapter,
+  required DocumentReference? user,
+  required DocumentReference? hyperbook,
+  required double chapxCoord,
+  required double chapyCoord,
+}) async {
+  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+    if ((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) &&
+        (currentCachedReadReferenceList[i].parent!.path == user!.path)) {
+      return currentCachedReadReferenceList[i];
+    }
+  }
+  print('(NY0)');
+  return await createReadReference(
+      chapter: chapter,
+      hyperbook: hyperbook,
+      readStateIndex: kNotVisitedIndex,
+      xCoord: chapxCoord,
+      yCoord: chapyCoord,
+      parent: currentUser!.reference);
 }
 
 void addConnectedUserToCachedHyperbookList({
@@ -1971,4 +2035,46 @@ Future<models.FileList?> listStorageFiles({String? bucketId}) async {
     return null;
   }
   return fileList;
+}
+
+
+setupTutorialUser(BuildContext context) async {
+  // BaseAuthUser? user =
+  //   await authManager.signInWithEmail(
+  //       context,'info@hyperbook.co.uk', '244891'
+  //   );
+  UsersRecord? user;
+
+
+  try {
+    user = await appwriteLogin(context,
+      'info@hyperbook.co.uk',
+      '244891244891',
+    );
+  } catch (e) {
+    print('(TU1)${e}');
+  }
+  loggedIn = true;
+  hyperbookCacheValid = false;
+  coonectedUsersCacheValid = false;
+  await loadCachedHyperbookLists(
+      DocumentReference(path: loggedInUser!.$id) /*, fromCache: false*/);
+  // await setCurrentReadReferences();
+  print('(TU2)${user}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
+
+  /* FFAppState().chosenColors[0] = Colors.grey;
+    FFAppState().chosenColors[1] = Colors.green;
+    FFAppState().chosenColors[2] = Colors.blueGrey;
+    FFAppState().chosenColors[3] = Colors.blue;
+    FFAppState().chosenColors[4] = Colors.yellow;
+    FFAppState().chosenColors[5] = Colors.brown;
+*/
+  await actions.setupUserOnLogin(
+      context,
+      currentUser!.chapterColorInts!
+          .toList() ??
+          <int>[]);
+  // .toList(),
+  // );
+  print('(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
 }

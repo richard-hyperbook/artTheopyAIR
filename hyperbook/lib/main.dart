@@ -134,43 +134,6 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-  setupTutorialUser() async {
-    // BaseAuthUser? user =
-    //   await authManager.signInWithEmail(
-    //       context,'info@hyperbook.co.uk', '244891'
-    //   );
-    UsersRecord? user;
-    try {
-      user = await appwriteLogin(context,
-        'info@hyperbook.co.uk',
-        '244891244891',
-      );
-    } catch (e) {
-      print('(N?91X)${e}');
-    }
-    loggedIn = true;
-    hyperbookCacheValid = false;
-    coonectedUsersCacheValid = false;
-    await loadCachedHyperbookLists(
-        DocumentReference(path: loggedInUser!.$id) /*, fromCache: false*/);
-    // await setCurrentReadReferences();
-    print('(N230-7)${cachedHyperbookList.length}');
-
-   /* FFAppState().chosenColors[0] = Colors.grey;
-    FFAppState().chosenColors[1] = Colors.green;
-    FFAppState().chosenColors[2] = Colors.blueGrey;
-    FFAppState().chosenColors[3] = Colors.blue;
-    FFAppState().chosenColors[4] = Colors.yellow;
-    FFAppState().chosenColors[5] = Colors.brown;
-*/
-    await actions.setupUserOnLogin(
-      context,
-      currentUser!.chapterColorInts!
-          .toList() ??
-          <int>[]);
-          // .toList(),
-     // );
-  }
 
   @override
   void initState() {
@@ -197,7 +160,7 @@ class _MyAppState extends State<MyApp> {
       },
     );
     print('(M57)');
-    //setupTutorialUser();
+    setupTutorialUser(context);
   }
 
   @override

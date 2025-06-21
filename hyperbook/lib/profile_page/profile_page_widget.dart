@@ -14,6 +14,7 @@ export 'profile_page_model.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_intro/flutter_intro.dart';
 
+
 class ProfilePageWidget extends StatefulWidget {
   const ProfilePageWidget({super.key});
 
@@ -116,7 +117,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           24.0, 0.0, 0.0, 0.0),
                       child: Column(
                         children: <Widget>[
-                          Row(
+                         /* //CODE TO DISPLAY PHOTO OF USER
+                         Row(
                             children: <Widget>[
                               Padding(
                                 padding: const EdgeInsetsDirectional.fromSTEB(
@@ -150,7 +152,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 ),
 
                             ],
-                          ),
+                          ),*/
                           Row(
                             children: <Widget>[
                               Padding(
@@ -356,8 +358,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   //await authManager.signOut();
                                   await appwriteLogout();
                                   loggedIn = false;
+                                  await setupTutorialUser(context);
                                   GoRouter.of(context).clearRedirectLocation();
-
                                   context.goNamedAuth(
                                       'introduction', context.mounted);
                                 },

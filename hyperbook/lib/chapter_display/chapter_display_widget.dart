@@ -382,6 +382,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               chapter: listViewChaptersRecord
                                                   .reference,
                                               user: currentUser!.reference,
+                                              chapxCoord: listViewChaptersRecord.xCoord,
+                                              chapyCoord: listViewChaptersRecord.yCoord,
+
                                             ),
                                           ),
                                          FlutterFlowIconButton(

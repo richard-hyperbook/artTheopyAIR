@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 
 import '../custom_code/widgets/permissions.dart';
@@ -177,6 +178,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             hyperbook: widget.hyperbook,
             customIconString: ' ',
             tooltipMessage: 'Not visited',
+            existingState: widget.chapterState,
           ),
         ),
         SizedBox(
@@ -195,6 +197,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Visited',
+            existingState: widget.chapterState,
           ),
         ),
         SizedBox(
@@ -213,6 +216,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Partially read',
+            existingState: widget.chapterState,
           ),
         ),
         SizedBox(
@@ -231,6 +235,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Fully read',
+            existingState: widget.chapterState,
           ),
         ),
         SizedBox(
@@ -249,6 +254,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Highlighted',
+            existingState: widget.chapterState,
           ),
         ),
         SizedBox(
@@ -267,6 +273,7 @@ if(chapterReadPageChapterAppIsSubscribed){
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Depreciated',
+            existingState: widget.chapterState,
           ),
         ),
       ]),
@@ -314,10 +321,10 @@ if(chapterReadPageChapterAppIsSubscribed){
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
     user: currentUser!.reference);
-    print('NN90Build chapter_read');
+    print('(NN90Build chapter_read)${readReference}');
     print('(NN20)${widget.chosenColors}');
     int chapterState = readReference!.readStateIndex!;
-    print('(NN20)${readReference.readStateIndex!}');
+    print('(NN20A)${readReference.readStateIndex!}');
 
     if (chapterState == 0) {
       changeChapterState(
@@ -329,6 +336,7 @@ if(chapterReadPageChapterAppIsSubscribed){
         newState: 1,
         ifExistNoChange: false,
         ifReadNewChapter: false,
+        existingState: widget.chapterState,
       );
     }
 

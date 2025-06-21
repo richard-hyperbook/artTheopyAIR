@@ -13,6 +13,7 @@ import '/chapter_edit/chapter_edit_model.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
 // import '../../backend/firebase_storage/storage.dart';
 import 'permissions.dart';
@@ -31,6 +32,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 //     if (dart.library.html) 'dart:ui' as ui;
 
 // import 'package:quill_html_editor/quill_html_editor.dart';
+import 'package:clipboard/clipboard.dart';
 
 final HtmlEditorController htmlController = HtmlEditorController();
 
@@ -155,7 +157,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
   }
 
-
   Widget insertSaveButton() {
     return Padding(
       key: intro!.keys[3],
@@ -182,8 +183,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: textInputField(context, 'Link caption',
-                  'If blank, the chapter title will be used', linkNewChapterController),
+              child: textInputField(
+                  context,
+                  'Link caption',
+                  'If blank, the chapter title will be used',
+                  linkNewChapterController),
             ),
           ),
           Padding(
@@ -226,6 +230,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     parent: widget.hyperbook,
                     authorDisplayName: currentUser!.displayName,
                   );
+                  await createReadReference(
+                      chapter: chapterToLinkTo!.reference,
+                      hyperbook: widget.hyperbook,
+                      readStateIndex: kNotVisitedIndex,
+                      xCoord: chapterToLinkTo!.xCoord,
+                      yCoord: chapterToLinkTo!.yCoord,
+                      parent: currentUser!.reference);
                   /*  DocumentReference doc =
                       ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
                   await doc.set(chaptersCreateData);*/
@@ -278,7 +289,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
               onPressed: () async {
                 //%print('(N80)${FFAppState().currentChapter}');
-                FFAppState().currentChapterTitle = newChapterTitleController.text;
+                FFAppState().currentChapterTitle =
+                    newChapterTitleController.text;
                 /* final Map<String, dynamic> chaptersUpdateData =
                     createChaptersRecordData(
                   title: newTitleController.text,
@@ -313,8 +325,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         child: Column(children: [
           SizedBox(
             width: 150,
-            child: textInputField(context, 'Link caption',
-                'If blank, the chapter title will be used', linkExistingChapterController),
+            child: textInputField(
+                context,
+                'Link caption',
+                'If blank, the chapter title will be used',
+                linkExistingChapterController),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -344,7 +359,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           ),
         ]));
   }
-
 
   Widget insertImageButton() {
     return Padding(
@@ -400,21 +414,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     }
     return PointerInterceptor(
         child: DropdownMenu(
-          inputDecorationTheme: InputDecorationTheme(
-              isDense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              )),
-          //key: GlobalKey(),
-          dropdownMenuEntries: listOfEntries,
-          onSelected: (ChaptersRecord? value) {
-            setState(() {
-              chapterToLinkTo = value;
-            });
-          },
-        ));
+      inputDecorationTheme: InputDecorationTheme(
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+          )),
+      //key: GlobalKey(),
+      dropdownMenuEntries: listOfEntries,
+      onSelected: (ChaptersRecord? value) {
+        setState(() {
+          chapterToLinkTo = value;
+        });
+      },
+    ));
   }
 
   Widget insertInsertIcon() {
@@ -427,25 +441,58 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     }
     return PointerInterceptor(
         child: DropdownMenu<String>(
-          inputDecorationTheme: InputDecorationTheme(
-              isDense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-              constraints: BoxConstraints.tight(const Size.fromHeight(40)),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              )),
-          //key: GlobalKey(),
-          dropdownMenuEntries: listOfEntries,
-          onSelected: (value) {
-            setState(() {
-              const String before = "<span style=\"font-family: 'material-icons';height:100px;background-color: powderblue;\">";
-              const String after = "</span>";
-              String iconString = before + value! + after;
-              print('(N3930)${iconString}');
-              hTMLController.insertHtml(iconString);
-            });
-          },
-        ));
+      inputDecorationTheme: InputDecorationTheme(
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          constraints: BoxConstraints.tight(const Size.fromHeight(40)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+          )),
+      //key: GlobalKey(),
+      dropdownMenuEntries: listOfEntries,
+      onSelected: (value) {
+        setState(() {
+          const String before =
+              "<span style=\"font-family: 'material-icons';height:100px;\">";
+          const String after = "</span>";
+          String iconString = before + value! + after;
+          print('(N3930)${iconString}');
+          hTMLController.insertHtml(iconString);
+        });
+      },
+    ));
+  }
+
+  Widget insertInsertRawHTMLFromCliboard() {
+    return FFButtonWidget(
+      key: intro!.keys[0],
+      tooltipMessage: 'Enter raw HTML',
+      onPressed: () async {
+        String rawHTML = '';
+        rawHTML = await FlutterClipboard.paste();
+        print('(CB1)${rawHTML}');
+        hTMLController.insertHtml(rawHTML);
+      },
+      text: 'Enter HTML from clipboard',
+      options: FFButtonOptions(
+        width: 200.0,
+        height: 50.0,
+        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        color: FlutterFlowTheme.of(context).primary,
+        textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+              fontFamily: 'Rubik',
+              color: Colors.white,
+              fontSize: 18.0,
+              fontWeight: FontWeight.bold,
+            ),
+        elevation: 2.0,
+        borderSide: const BorderSide(
+          color: Colors.transparent,
+        ),
+        borderRadius: BorderRadius.circular(8.0),
+      ),
+    );
   }
 
   Widget textInputField(BuildContext context, String label, String hint,
@@ -453,6 +500,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     //%print('(D20)$label');
     return Container(
       height: 40,
+      width: 200,
       child: TextFormField(
         controller: controller,
         decoration: InputDecoration(
@@ -546,8 +594,18 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               Divider(),
                               insertNewChapter(),
                               Divider(),
-                              currentUser!.userLevel == kUserLevelSupervisor ? insertInsertIcon() : Container(),
-                              currentUser!.userLevel == kUserLevelSupervisor ? Divider() : Container(),
+                              currentUser!.userLevel == kUserLevelSupervisor
+                                  ? insertInsertIcon()
+                                  : Container(),
+                              currentUser!.userLevel == kUserLevelSupervisor
+                                  ? Divider()
+                                  : Container(),
+                              currentUser!.userLevel == kUserLevelSupervisor
+                                  ? insertInsertRawHTMLFromCliboard()
+                                  : Container(),
+                              currentUser!.userLevel == kUserLevelSupervisor
+                                  ? Divider()
+                                  : Container(),
                               insertCancel()
                               //  insertImageButton(),
                             ]),
@@ -620,13 +678,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                       ]));
                                 });
                               });
-                          if(confirmDialogResponse!) {
+                          if (confirmDialogResponse!) {
                             print('(PH3)');
                             await saveText();
                           }
                           Navigator.pop(context, true);
                         }
-                          Navigator.pop(context, true);
+                        Navigator.pop(context, true);
                       }),
                   backgroundColor: FlutterFlowTheme.of(context).primary,
                   title: Text(
@@ -724,8 +782,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-
-
                       HtmlEditor(
                         controller: hTMLController,
                         htmlEditorOptions: HtmlEditorOptions(
@@ -740,15 +796,25 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           toolbarPosition: ToolbarPosition.aboveEditor,
                           toolbarType: ToolbarType.nativeScrollable,
                           defaultToolbarButtons: [
-
                             StyleButtons(style: true),
-                            FontSettingButtons(fontName: true, fontSize: true,fontSizeUnit: true),
-                            ColorButtons(foregroundColor: true, highlightColor: true),
-                            ListButtons(ul: true, ol: true, listStyles: true,),
+                            FontSettingButtons(
+                                fontName: true,
+                                fontSize: true,
+                                fontSizeUnit: true),
+                            ColorButtons(
+                                foregroundColor: true, highlightColor: true),
+                            ListButtons(
+                              ul: true,
+                              ol: true,
+                              listStyles: true,
+                            ),
                             ParagraphButtons(),
-
-
-                            InsertButtons(link: false, audio:false, video: false, otherFile: false,),
+                            InsertButtons(
+                              link: false,
+                              audio: false,
+                              video: false,
+                              otherFile: false,
+                            ),
                           ],
                         ),
                         // otherOptions: OtherOptions(height: 550),

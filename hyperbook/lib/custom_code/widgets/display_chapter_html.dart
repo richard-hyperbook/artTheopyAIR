@@ -52,8 +52,7 @@ class DisplayChapterHtml extends StatefulWidget {
   String? get webViewUserAgent => 'My app';
 }*/
 
-class MyWidgetFactory extends WidgetFactory with SvgFactory {
-}
+class MyWidgetFactory extends WidgetFactory with SvgFactory {}
 
 const String _chars =
     'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
@@ -83,7 +82,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
       customWidgetBuilder: (element) {
         print(
             '(DX3)${element.localName}----${element.text}++++${element.outerHtml}****${element.nodeType}');
-        if (element.localName =='s') {
+        if (element.localName == 's') {
           print(
               '(DX6)${element.text}++++${element.outerHtml}****${element.nodeType}');
           Icon? icon = kIconMapStandard[element.text];
@@ -102,7 +101,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
           List<String> elementList = element.outerHtml.split('"');
           print('(DX41A)${elementList[1]}');
           return Image.network(elementList[1]);
-        }/*
+        } /*
         if (element.outerHtml.contains('<h1>')) {
           // String strippedInnerHtml =
           //     (element.innerHtml).replaceAll(RegExp(r"\s+"), "");
@@ -136,9 +135,13 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         // chapterIndex = 1;
         if (chapterIndex != -1) {
           ReadReferencesRecord? readReferenceRecord =
-              getReadReferenceFromChapter(
-                  chapter: currentCachedChapterList[chapterIndex].reference,
-                  user: currentUser!.reference);
+              await getReadReferenceFromChapterOrCreate(
+            chapter: currentCachedChapterList[chapterIndex].reference,
+            user: currentUser!.reference,
+            hyperbook: widget.hyperbook,
+            chapxCoord: currentCachedChapterList[chapterIndex].xCoord!,
+            chapyCoord: currentCachedChapterList[chapterIndex].yCoord!,
+          );
           DocumentReference? readReference;
           print(
               '(NG1)${currentCachedChapterList[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
@@ -154,6 +157,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
             newState: 1,
             ifExistNoChange: true,
             ifReadNewChapter: true,
+            existingState: 0,
           );
           // }
         } else {

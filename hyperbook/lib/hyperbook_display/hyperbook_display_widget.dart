@@ -1081,6 +1081,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord!
                                                                   .reference,
                                                           user: currentUser);
+                                                      int? index = await getCurrentConnectedUserIndexOrCreate(listViewHyperbooksRecord!
+                                                          .reference!);
                                                       context.pushNamed(
                                                         'map_display',
                                                         queryParameters:
@@ -1140,6 +1142,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord!
                                                                   .reference,
                                                           user: currentUser);
+                                                      int? index = await getCurrentConnectedUserIndexOrCreate(listViewHyperbooksRecord!
+                                                          .reference!);
                                                       context.pushNamed(
                                                         'chapter_display',
                                                         queryParameters:

@@ -282,6 +282,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           requesting: '',
           parent: getCurrentHyperbook().reference,
           displayName: userList[0].displayName,
+          nodeSize: kDefaultNodeSize,
         );
         DocumentReference invitedConnectedUser =
             invitedConnectedUserRecord.reference!;
