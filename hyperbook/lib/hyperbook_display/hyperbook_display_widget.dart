@@ -24,7 +24,7 @@ import 'dart:math';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
-import '../custom_code/widgets/chapter_read_reference_subscribe.dart';
+import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];

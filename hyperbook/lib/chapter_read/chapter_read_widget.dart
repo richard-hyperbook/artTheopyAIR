@@ -17,7 +17,7 @@ import 'package:flutter_intro/flutter_intro.dart';
 // import '/backend/backend.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
-import '/custom_code/widgets/chapter_read_reference_subscribe.dart';
+import '/custom_code/widgets/appwrite_realtime_subscribe.dart';
 
 
 

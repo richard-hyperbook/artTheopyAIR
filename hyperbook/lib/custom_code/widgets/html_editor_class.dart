@@ -183,19 +183,23 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: textInputField(
+              child:
+              insertFormField(linkNewChapterController, 'Link caption', 'If blank, the chapter title will be used'),
+/*              textInputField(
                   context,
                   'Link caption',
                   'If blank, the chapter title will be used',
-                  linkNewChapterController),
+                  linkNewChapterController),*/
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: textInputField(context, 'Title of new chapter', 'Unknown',
-                  newChapterTitleController),
+              child:
+              insertFormField(newChapterTitleController, 'Title of new chapter', 'Enter title of new chapter')
+             /* textInputField(context, 'Title of new chapter', 'Unknown',
+                  newChapterTitleController),*/
             ),
           ),
           Padding(
@@ -268,6 +272,75 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         ]));
   }
 
+  Widget insertFormField(TextEditingController controller, String labelText, String hintText){
+    return TextFormField(
+      controller: controller,
+      decoration: InputDecoration(
+        labelText: labelText,
+        labelStyle: FlutterFlowTheme.of(context)
+            .bodyMedium
+            .override(
+          fontFamily: 'Rubik',
+          color: const Color(0xFF95A1AC),
+        ),
+        hintText: hintText,
+        hintStyle: FlutterFlowTheme.of(context)
+            .bodyMedium
+            .override(
+          fontFamily: 'Rubik',
+          color: const Color(0xFF95A1AC),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Color(0xFFDBE2E7),
+            width: 2.0,
+          ),
+          borderRadius:
+          BorderRadius.circular(8.0),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Color(0x00000000),
+            width: 2.0,
+          ),
+          borderRadius:
+          BorderRadius.circular(8.0),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Color(0x00000000),
+            width: 2.0,
+          ),
+          borderRadius:
+          BorderRadius.circular(8.0),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            color: Color(0x00000000),
+            width: 2.0,
+          ),
+          borderRadius:
+          BorderRadius.circular(8.0),
+        ),
+        filled: true,
+        fillColor:
+        FlutterFlowTheme.of(context).white,
+        contentPadding:
+        const EdgeInsetsDirectional
+            .fromSTEB(
+            8, 8, 8, 8),
+      ),
+      style: FlutterFlowTheme.of(context)
+          .bodyMedium
+          .override(
+        fontFamily: 'Rubik',
+        color: const Color(0xFF2B343A),
+      ),
+    );
+  }
+
+
+
   Widget insertChangeTitle() {
     return Padding(
       key: intro!.keys[4],
@@ -278,8 +351,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: textInputField(context, 'New chapter title',
-                  FFAppState().currentChapterTitle, newChapterTitleController),
+              child:
+              insertFormField(newChapterTitleController,
+                  'New chapter title', 'Enter new title')
+              // textInputField(context, 'New chapter title',
+              //     FFAppState().currentChapterTitle, newChapterTitleController),
             ),
           ),
           TextButton(
@@ -325,11 +401,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         child: Column(children: [
           SizedBox(
             width: 150,
-            child: textInputField(
+            child:
+            insertFormField(linkExistingChapterController, 'Link caption', 'If blank, the chapter title will be used')
+/*
+            textInputField(
                 context,
                 'Link caption',
                 'If blank, the chapter title will be used',
-                linkExistingChapterController),
+                linkExistingChapterController),*/
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),

@@ -8,8 +8,9 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'map_display_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
-import 'package:hyperbook/custom_code/widgets/draw_map.dart';
-import '/custom_code/widgets/chapter_read_reference_subscribe.dart';
+// import 'package:hyperbook/custom_code/widgets/draw_map.dart';
+import 'package:hyperbook/custom_code/widgets/draw_map2.dart';
+import '/custom_code/widgets/appwrite_realtime_subscribe.dart';
 
 export 'map_display_model.dart';
 
@@ -117,7 +118,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                        SizedBox(
                           width: MediaQuery.sizeOf(context).width * 1.0,
                           height: MediaQuery.sizeOf(context).height * 0.95,
-                          child: DrawMap(
+                          child: DrawMap2(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: MediaQuery.sizeOf(context).height * 0.95,
                             user: currentUser!.reference,

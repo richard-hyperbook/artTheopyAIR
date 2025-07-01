@@ -18,7 +18,7 @@ import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/app_state.dart';
 import 'package:hyperbook/appwrite_interface.dart';
-import '../custom_code/widgets/chapter_read_reference_subscribe.dart';
+import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:number_inc_dec/number_inc_dec.dart';
 
 export 'hyperbook_edit_model.dart';

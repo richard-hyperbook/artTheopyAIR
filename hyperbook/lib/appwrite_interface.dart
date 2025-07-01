@@ -206,7 +206,7 @@ client
 
 @JsonSerializable()
 class DocumentReference {
-  final String? path;
+  String? path;
   DocumentReference({this.path = '0'});
   factory DocumentReference.fromJson(Map<String, dynamic> json) =>
       _$DocumentReferenceFromJson(json);
@@ -1889,6 +1889,7 @@ ReadReferencesRecord? getReadReferenceFromChapter({
   required DocumentReference? chapter,
   required DocumentReference? user,
 }) {
+  print('(GRR1)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList}');
   for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
     if ((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) &&
         (currentCachedReadReferenceList[i].parent!.path == user!.path)) {
@@ -2057,10 +2058,11 @@ setupTutorialUser(BuildContext context) async {
   loggedIn = true;
   hyperbookCacheValid = false;
   coonectedUsersCacheValid = false;
+  print('(TU2A)${user}++++${loggedInUser}');
   await loadCachedHyperbookLists(
       DocumentReference(path: loggedInUser!.$id) /*, fromCache: false*/);
   // await setCurrentReadReferences();
-  print('(TU2)${user}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
+  print('(TU2B)${user}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
 
   /* FFAppState().chosenColors[0] = Colors.grey;
     FFAppState().chosenColors[1] = Colors.green;

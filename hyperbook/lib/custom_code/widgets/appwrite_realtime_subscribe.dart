@@ -18,7 +18,7 @@ void chapterSubscribe(Function setStateCallback) {
   /////////////////////////////////////////////
   chapterChapterSubscription!.stream.listen((data) async {
     print(
-        '(NC3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
+        '(NC3C)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NC4)${firstEvent}');
     List<String> firstEventList = firstEvent.split('.');
@@ -66,6 +66,14 @@ void chapterSubscribe(Function setStateCallback) {
   });
 }
 
+Future<void>  chapterUnsubscribe() async {
+  print('(US2)${chapterChapterSubscription}');
+  if(chapterChapterSubscription != null) {
+    await chapterChapterSubscription!.close();
+    print('(US2A)${chapterChapterSubscription!.channels}');
+  }
+}
+
 void readReferenceSubscribe(Function setStateCallback, String caller) {
   final realtime = appwrite.Realtime(client!);
   final String readReferenceItemPrefix =
@@ -81,7 +89,7 @@ void readReferenceSubscribe(Function setStateCallback, String caller) {
   /////////////////////////////////////////////
   chapterReadReferenceSubscription!.stream.listen((data) async {
     print(
-        '(NCR3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
+        '(NCR3R)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
     print('(NCR4)${firstEvent}');
     List<String> firstEventList = firstEvent.split('.');
@@ -129,6 +137,14 @@ void readReferenceSubscribe(Function setStateCallback, String caller) {
       setStateCallback();
     }
   });
+}
+
+Future<void>  readReferenceUnsubscribe() async {
+  print('(US1)${chapterReadReferenceSubscription}');
+  if(chapterReadReferenceSubscription != null) {
+    await chapterReadReferenceSubscription!.close();
+    print('(US1A)${chapterReadReferenceSubscription}');
+  }
 }
 
 void hyperbookDisplaySubscribe(Function setStateCallBack) {
@@ -193,6 +209,12 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
       setStateCallBack!();
     }
   });
+}
+
+Future<void>  hyperbookDisplayUnsubscribe() async {
+  if(hyperbookDisplaySubscription != null) {
+    await hyperbookDisplaySubscription!.close();
+  }
 }
 
 void hyperbookEditSubscribe(Function setStateCallBack) {
@@ -284,4 +306,10 @@ print('NW1${currentCachedHyperbookIndex}');
       setStateCallBack!();
     }
   });
+}
+
+Future<void>  hyperbookEditUnsubscribe() async {
+  if(hyperbookEditSubscription != null) {
+    await hyperbookEditSubscription!.close();
+  }
 }

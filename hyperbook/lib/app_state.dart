@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 93;
+final int versionNumber = 94;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -830,6 +830,10 @@ const kIconHyperbooks = Icon(Icons.folder_copy);
 const kIconHyperbooksWhite = Icon(Icons.folder_copy, color: Colors.white);
 final Widget kIconHyperbooksReverse = Container(child: Icon(Icons.folder_copy), color: Colors.white);
 const kIconSave = Icon(Icons.save);
+const kIconOpenBook = Icon(Icons.import_contacts);
+const kIconFitScreen = Icon(Icons.fit_screen);
+const kIconMinimize = Icon(Icons.minimize);
+
 
 
 const Map<String, Icon> kIconMapStandard ={
@@ -861,6 +865,9 @@ const Map<String, Icon> kIconMapStandard ={
 'person': Icon(Icons.person),
 'folder_copy': Icon(Icons.folder_copy),
 'save': Icon(Icons.save),
+'open_book': Icon(Icons.import_contacts),
+'fit_screen': Icon(Icons.fit_screen),
+  'minimize': Icon(Icons.minimize),
 };
 
 const Map<String, Widget> kIconMap =
@@ -907,6 +914,9 @@ const Map<String, Widget> kIconMap =
   "kIconHyperbooksWhite": kIconHyperbooksWhite,
 //  "kIconHyperbooksReverse": kIconHyperbooksReverse,
   "kIconSave": kIconSave,
+  "kIconOpenBook": kIconOpenBook,
+  "kIconFitScreen": kIconFitScreen,
+  "kIconMinimize": kIconMinimize,
 };
 
 
