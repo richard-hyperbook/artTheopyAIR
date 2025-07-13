@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 94;
+final int versionNumber = 95;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {

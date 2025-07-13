@@ -160,6 +160,7 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
   hyperbookDisplaySubscription = realtime.subscribe(subscriptionStringList);
   print(
       '(NS2)${hyperbooksRef.path}++++${hyperbookDisplaySubscription!.channels}^^^^${hyperbookDisplaySubscription!.toString()}');
+  /////////////////////////////////////////////
   hyperbookDisplaySubscription!.stream.listen((data) async {
     print(
         '(NS3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
@@ -238,7 +239,8 @@ print('NW1${currentCachedHyperbookIndex}');
   hyperbookEditSubscription = realtime.subscribe(subscriptionStringList);
   //print(
   //   '(NSE2)${hyperbooksRef.path}++++${hyperbookSubscription!.channels}^^^^${hyperbookSubscription!.toString()}');
-  hyperbookEditSubscription!.stream.listen((data) async {
+/////////////////////////////////////////////
+hyperbookEditSubscription!.stream.listen((data) async {
     print(
         '(NSE3)${data.events.length}****${data.payload.length}????${data.payload.entries}');
     // for (String x in data.events) {

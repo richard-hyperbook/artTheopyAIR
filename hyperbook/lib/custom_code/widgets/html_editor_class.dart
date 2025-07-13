@@ -33,6 +33,8 @@ import 'package:hyperbook/appwrite_interface.dart';
 
 // import 'package:quill_html_editor/quill_html_editor.dart';
 import 'package:clipboard/clipboard.dart';
+// import 'package:platform_file/platform_file.dart';
+import 'package:file_picker/file_picker.dart';
 
 final HtmlEditorController htmlController = HtmlEditorController();
 
@@ -699,6 +701,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // await quillController.setText(text);
   }
 
+/*  FutureOr<bool> imageCaptor(*//*PlatformFile*//* PlatformFile, String insertFileType) async {
+    print('(IC1)${PlatformFile.runtimeType}++++${insertFileType}');
+    //String? url = await createStorageImageFile(user: currentUser!.reference, path: PlatformFile.path,  name: platformFile.name, bytes: platformFile.bytes! );
+    //print('(IC2)${url}');
+    return false;
+  }*/
+
   // QuillEditorController quillController = QuillEditorController();
   @override
   Widget build(BuildContext context) {
@@ -870,11 +879,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                   currentCachedChapterIndex!]
                               .body,
                           autoAdjustHeight: true,
+                          spellCheck: true,
                         ),
                         htmlToolbarOptions: HtmlToolbarOptions(
                           toolbarPosition: ToolbarPosition.aboveEditor,
-                          toolbarType: ToolbarType.nativeScrollable,
-                          defaultToolbarButtons: [
+                          toolbarType: ToolbarType.nativeExpandable,
+                          defaultToolbarButtons: [ 
                             StyleButtons(style: true),
                             FontSettingButtons(
                                 fontName: true,
@@ -894,7 +904,21 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               video: false,
                               otherFile: false,
                             ),
+
                           ],
+                          mediaUploadInterceptor:
+                              (PlatformFile file, InsertFileType type) async {
+                            print('(MI1)');
+                            print(file.name); //filename
+                            print(file.size); //size in bytes
+                            print(file.extension); //file extension (eg jpeg or mp4)
+                            String? url = await createStorageImageFile(user: currentUser!.reference, path: '', name: file.name, bytes: file.bytes!);
+                            print('(MI2)${url}');
+                            final String imageHTML = '<img src="${url}">';
+                            hTMLController.insertHtml(imageHTML);
+                            print('(MI3)${imageHTML}');
+                            return false;
+                          },
                         ),
                         // otherOptions: OtherOptions(height: 550),
                         callbacks: Callbacks(

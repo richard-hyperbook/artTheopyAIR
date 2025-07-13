@@ -448,7 +448,6 @@ class _DrawMapState2 extends State<DrawMap2> {
     }
   }
 
-
   Widget insertZoomControl(Function externalSetState) {
     if (_showMapControls) {
       final centerX = MediaQuery.sizeOf(context).width * 0.5;
@@ -585,6 +584,10 @@ class _DrawMapState2 extends State<DrawMap2> {
                 isEqualTo: widget.hyperbook),
           );
           */
+          for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+            print(
+                '(MS1)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+          }
           isDrawingMap = true;
           // await readReferenceUnsubscribe();
           // await chapterUnsubscribe();
@@ -653,7 +656,7 @@ class _DrawMapState2 extends State<DrawMap2> {
           int? connectedUserIndex =
               getCurrentConnectedUserIndex(widget.hyperbook!);
           print(
-              '(N3900)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
+              '(N3900C)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
           DocumentReference connectedUser;
           if (currentCachedConnectedUsers[connectedUserIndex] != null) {
             _nodeSizeHasChanged = false;
@@ -757,15 +760,15 @@ class _DrawMapState2 extends State<DrawMap2> {
       padding: const EdgeInsets.all(8.0),
       child: FFButtonWidget(
         onPressed: () async {
-
-            for (int i = 0; i < items!.length; i++) {
-              print('(RM1)${items![i].offset!.dx}++++${items![i].offset!.dy}====${currentCachedChapterList[i].xCoord}????${currentCachedChapterList[i].yCoord}');
-              items![i] = items![i] = items![i].copyWithNewOffset(Offset(
-                currentCachedChapterList[i].xCoord!,
-                currentCachedChapterList[i].yCoord!,
-              ));
-            }
-            setState(() {});
+          for (int i = 0; i < items!.length; i++) {
+            print(
+                '(RM1)${items![i].offset!.dx}++++${items![i].offset!.dy}====${currentCachedChapterList[i].xCoord}????${currentCachedChapterList[i].yCoord}');
+            items![i] = items![i] = items![i].copyWithNewOffset(Offset(
+              currentCachedChapterList[i].xCoord!,
+              currentCachedChapterList[i].yCoord!,
+            ));
+          }
+          setState(() {});
           context.pop();
         },
         text: 'Reset map',
@@ -776,10 +779,10 @@ class _DrawMapState2 extends State<DrawMap2> {
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           color: FlutterFlowTheme.of(context).primary,
           textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-            fontFamily: 'Rubik',
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
           elevation: 0.0,
           borderSide: const BorderSide(
             color: Colors.transparent,
@@ -790,75 +793,71 @@ class _DrawMapState2 extends State<DrawMap2> {
     );
   }
 
-Widget insertAllInScreen() {
-  return Padding(
-    padding: const EdgeInsets.all(8.0),
-    child: FFButtonWidget(
-      text: 'All on screen',
-      onPressed: () async {
-        for (int i = 0; i < items!.length; i++) {
-          if (items![i].offset!.dx < 0) {
-            items![i] = items![i].copyWithNewOffset(
-              Offset(kScreenPadding, items![i].offset!.dy),
-            );
+  Widget insertAllInScreen() {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: FFButtonWidget(
+        text: 'All on screen',
+        onPressed: () async {
+          for (int i = 0; i < items!.length; i++) {
+            if (items![i].offset!.dx < 0) {
+              items![i] = items![i].copyWithNewOffset(
+                Offset(kScreenPadding, items![i].offset!.dy),
+              );
+            }
+            if (items![i].offset!.dx > MediaQuery.sizeOf(context).width) {
+              items![i] = items![i].copyWithNewOffset(
+                Offset(
+                  MediaQuery.sizeOf(context).width - kScreenPadding,
+                  items![i].offset!.dy,
+                ),
+              );
+            }
+            if (items![i].offset!.dy < 0) {
+              items![i] = items![i].copyWithNewOffset(
+                Offset(items![i].offset!.dx, kScreenPadding),
+              );
+            }
+            if (items![i].offset!.dy > MediaQuery.sizeOf(context).height) {
+              items![i] = items![i].copyWithNewOffset(
+                Offset(
+                  items![i].offset!.dx,
+                  MediaQuery.sizeOf(context).height - kScreenPadding,
+                ),
+              );
+            }
           }
-          if (items![i].offset!.dx > MediaQuery
-              .sizeOf(context)
-              .width) {
-            items![i] = items![i].copyWithNewOffset(
-              Offset(
-                MediaQuery
-                    .sizeOf(context)
-                    .width - kScreenPadding,
-                items![i].offset!.dy,
+          // populateChapters();
+          setState(() {});
+          context.pop();
+        },
+        options: FFButtonOptions(
+          width: 120.0,
+          height: 40.0,
+          padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          color: FlutterFlowTheme.of(context).primary,
+          textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
               ),
-            );
-          }
-          if (items![i].offset!.dy < 0) {
-            items![i] = items![i].copyWithNewOffset(
-              Offset(items![i].offset!.dx, kScreenPadding),
-            );
-          }
-          if (items![i].offset!.dy > MediaQuery
-              .sizeOf(context)
-              .height) {
-            items![i] = items![i].copyWithNewOffset(
-              Offset(
-                items![i].offset!.dx,
-                MediaQuery
-                    .sizeOf(context)
-                    .height - kScreenPadding,
-              ),
-            );
-          }
-        }
-        // populateChapters();
-        setState(() {});
-        context.pop();
-      },
-      options: FFButtonOptions(
-        width: 120.0,
-        height: 40.0,
-        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-        color: FlutterFlowTheme.of(context).primary,
-        textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-          fontFamily: 'Rubik',
-          color: Colors.white,
-          fontSize: 12.0,
+          elevation: 0.0,
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
+          borderRadius: BorderRadius.circular(12.0),
         ),
-        elevation: 0.0,
-        borderSide: const BorderSide(
-          color: Colors.transparent,
-        ),
-        borderRadius: BorderRadius.circular(12.0),
       ),
-    ),
-  );
-}
+    );
+  }
 
   Widget makeScreen() {
     print('(RA1A)${0}');
+    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+      print(
+          '(MS3)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    }
     //populateChapters();
     // setCachedConnectedUsersList(widget.hyperbook!);
     // int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
@@ -1510,6 +1509,15 @@ class _Item extends StatelessWidget {
         if ((items![i].chapter!.path == chapterClicked.path) &&
             (items![i].color == FFAppState().chosenColors[kNotVisitedIndex])) {
           items![i].color = FFAppState().chosenColors[kVisitedIndex];
+          ReadReferencesRecord? readReference = getReadReferenceFromChapter(
+              chapter: chapterClicked, user: currentUser!.reference);
+          setCurrentCachedReadReferenceIndex(
+              readReference: readReference!.reference!);
+          print(
+            '(HW3B2)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
+          );
+          currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
+              .readStateIndex = kVisitedIndex;
           break;
         }
       }
@@ -1746,9 +1754,19 @@ class _Item extends StatelessWidget {
                                                   kNotVisitedIndex])) {
                                         items![i].color = FFAppState()
                                             .chosenColors[kVisitedIndex];
+                                        ReadReferencesRecord? readReference =
+                                            getReadReferenceFromChapter(
+                                                chapter: chapterClicked,
+                                                user: currentUser!.reference);
+                                        setCurrentCachedReadReferenceIndex(
+                                            readReference:
+                                                readReference!.reference!);
                                         print(
-                                          '(HW3B)${i}++++${chapterClicked.path}',
+                                          '(HW3B1)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
                                         );
+                                        currentCachedReadReferenceList[
+                                                currentCachedReadReferenceIndex!]
+                                            .readStateIndex = kVisitedIndex;
                                         // break;
                                       }
                                     }

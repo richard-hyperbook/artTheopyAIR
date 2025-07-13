@@ -81,6 +81,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     print('(N1100)${widget.hyperbookTitle}');
+    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+      print('(MS10)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    }
     return Title(
         title: 'map_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),

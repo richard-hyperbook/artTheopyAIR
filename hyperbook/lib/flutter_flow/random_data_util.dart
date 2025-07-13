@@ -30,7 +30,7 @@ String randomString(
     chars += '0123456789';
   }
   return List.generate(randomInteger(minLength, maxLength),
-      (int index) => chars[_random.nextInt(chars.length)]).join();
+          (int index) => chars[_random.nextInt(chars.length)]).join();
 }
 
 // Random date between 1970 and 2025.

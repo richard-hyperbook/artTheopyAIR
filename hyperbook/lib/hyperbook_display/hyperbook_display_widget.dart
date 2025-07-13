@@ -214,6 +214,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     print('(XXDB)${hyperbookDisplayIsSubscribed}');
+    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+      print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    }
     // String s = jsonEncode(cachedHyperbookList.first.toJson());
     // print('(XY2)${s}');
     context.watch<FFAppState>();
@@ -225,6 +228,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       }
     }
 */
+    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+      print('(MS4)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    }
     String requestedRole = '';
     void showRoleRequestDialog(
         HyperbooksRecord listViewHyperbooksRecord, String currentRole) async {
@@ -268,7 +274,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     onPressed: () async {
                       // UsersRecord moderator = await UsersRecord.getDocumentOnce(
                       //     listViewHyperbooksRecord.moderator!);
-                      print('(N3900)${listViewHyperbooksRecord.moderator}');
+                      print('(N3900A)${listViewHyperbooksRecord.moderator}');
                       UsersRecord moderator = await getUser(
                           document: listViewHyperbooksRecord.moderator!);
                       /*updateConnectedUsersWithRequestedRole(
@@ -304,6 +310,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     int infoCount = 0;
     _hyperbookListRequesting.clear();
     _iHaveRequests = false;
+    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+      print('(MS5)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    }
     return Title(
         title: 'hyperbook_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -1076,6 +1085,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 listViewHyperbooksRecord,
                                                                 false,
                                                                 false);*/
+                                                      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+                                                        print('(MS7)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                      }
                                                       await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord!
@@ -1083,6 +1095,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           user: currentUser);
                                                       int? index = await getCurrentConnectedUserIndexOrCreate(listViewHyperbooksRecord!
                                                           .reference!);
+                                                      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+                                                        print('(MS8)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                      }
                                                       context.pushNamed(
                                                         'map_display',
                                                         queryParameters:

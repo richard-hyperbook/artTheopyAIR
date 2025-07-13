@@ -357,7 +357,7 @@ class _DrawMapState extends State<DrawMap> {
           int? connectedUserIndex =
               getCurrentConnectedUserIndex(widget.hyperbook!);
           print(
-              '(N3900)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
+              '(N3900B)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
           DocumentReference connectedUser;
           if (currentCachedConnectedUsers[connectedUserIndex] != null) {
             _nodeSizeHasChanged = false;

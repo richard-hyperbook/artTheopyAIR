@@ -95,13 +95,15 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
             return InlineCustomWidget(child: (kIconMapStandard[element.text]!));
           }
         }
-        if (element.localName == 'img') {
+        /*if (element.localName == 'img') {
           print(
               '(DX41)${element.text}++++${element.outerHtml}****${element.innerHtml}');
           List<String> elementList = element.outerHtml.split('"');
           print('(DX41A)${elementList[1]}');
           return Image.network(elementList[1]);
-        } /*
+        }*/
+
+        /*
         if (element.outerHtml.contains('<h1>')) {
           // String strippedInnerHtml =
           //     (element.innerHtml).replaceAll(RegExp(r"\s+"), "");

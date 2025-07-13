@@ -795,24 +795,36 @@ Future<ConnectedUsersRecord> createConnectedUser({
   required double? nodeSize,
 }) async {
   ConnectedUsersRecord? c;
-  print('NW2000)${nodeSize}');
+  print('(NW2000)${nodeSize}');
 
-      c = ConnectedUsersRecord(
-      reference: DocumentReference(path: getRandomString(20)),
-      user: currentUser!.reference,
-      status: status,
-      displayName: displayName,
-      requesting: requesting,
-      parent: parent,
-      nodeSize: nodeSize,
-    );
+  models.Document doc = await createDocument(
+    collection: connectedUsersRef,
+    data: {
+      'user': user!.path,
+      'status': status,
+      'displayName': displayName,
+      'requesting': requesting,
+      'parent': parent!.path,
+      'nodeSize': nodeSize,
+    },
+    id: id,
+  );
+  c = ConnectedUsersRecord(
+    reference: DocumentReference(path: doc.$id),
+    user: user,
+    status: status,
+    displayName: displayName,
+    requesting: requesting,
+    parent: parent,
+    nodeSize: nodeSize,
+  );
 
   addConnectedUserToCachedHyperbookList(
     hyperbook: parent,
     connectedUser: c,
   );
   print('(NY3)');
-  return c!;
+  return c;
 }
 
 Future<ConnectedUsersRecord> getOrCreateConnectedUser({
@@ -1306,6 +1318,9 @@ Future<void> loadCachedHyperbookLists(
          connectedUsers =
       await listConnectedUsersList(parent: hyperbook.reference, user: null);
       print('(N4A)${connectedUsers}');
+      for (ConnectedUsersRecord c in connectedUsers) {
+        print('(N4AA)${c.user!.path}****${c.reference!.path}');
+      }
       ConnectedUsersRecord? firstConnectedUser;
       if ((connectedUsers != null) && (connectedUsers.length > 0)) {
         firstConnectedUser = connectedUsers.first;
@@ -1344,6 +1359,9 @@ Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex({
       hyperbook: hyperbook,
       chapter: c,
     ));
+  }
+  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+    print('(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
   }
 }
 
@@ -1761,8 +1779,15 @@ Future<int?> getCurrentConnectedUserIndexOrCreate(
 void setCachedConnectedUsersList(DocumentReference hyperbook) {
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference!.path == hyperbook.path) {
-      currentCachedConnectedUsers = v.connectedUserList;
+      currentCachedConnectedUsers.clear();
+      for(int i = 0; i < v.connectedUserList.length; i++){
+        currentCachedConnectedUsers.add(v.connectedUserList[i]);
+      }
+      //currentCachedConnectedUsers = v.connectedUserList;
       print('(N3210)${currentCachedConnectedUsers.length}');
+      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+        print('(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
+      }
       break;
     }
   }
@@ -1881,7 +1906,7 @@ void setCurrentCachedReadReferenceIndex(
     }
   }
   print(
-      '(NC17XB)${readReference.path}++++${currentCachedReadReferenceList.length}____${currentCachedReadReferenceList.last.reference!.path}');
+      '(NC17XB)${readReference.path}++++${currentCachedReadReferenceList.length}');
   currentCachedReadReferenceIndex = null;
 }
 
@@ -1974,17 +1999,23 @@ Future<String?> createStorageImageFile({
   String expandedFilename = user!.path! + '_' + randomFileNumber + '.' + suffix;
   ;
   print('(QE30)${expandedFilename}++++${name}');
+
   models.File result = await storage.createFile(
     bucketId: imageStorageRef.path!,
     fileId: expandedFilename,
     file: InputFile.fromBytes(bytes: bytes, filename: name),
   );
-  const String head =
-      'https://intelvid.co.uk:83/v1/storage/buckets/680cd737001f208054fb/files/';
-  const String tail =
-      '/view?project=67cd5b6e000fe41c331e&project=67cd5b6e000fe41c331e&mode=admin';
-  String url = head + expandedFilename + tail;
-  print('(QE31)${url}');
+  var file = await storage.getFile(bucketId: imageStorageRef.path!, fileId: expandedFilename);
+  //String url = file.
+  print('(QE31)${file.toString()}');
+
+  const String head = 'https://fra.cloud.appwrite.io/v1/storage/buckets';
+  final b_id = imageStorageRef.path!;
+  final f_id = expandedFilename;
+  final p_id = project;
+  //https://fra.cloud.appwrite.io/v1/storage/buckets/B_ID/files/F_ID/preview?project=P_ID
+  final String url = '${head}/${b_id}/files/${f_id}/preview?project=${p_id}&mode=admin';
+  print('(MI1)${url}');
   return url;
 }
 

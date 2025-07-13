@@ -384,8 +384,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         print(
                                             '(N91X)${e.type}****${e.message}');
                                       }
-                                      print('(N230-3)${loggedInUser}');
-                                      print('(N50)${user.toString()}');
+                                      print('(N230-3A)${loggedInUser}');
+                                      // print('(N230-3B)${loggedInUser!.email}');
+                                      print('(N50A)${user}');
+                                      print('(N50B)${user!.displayName}');
 
                                       /*         await actions.setupUserOnLogin(
                                         context,
