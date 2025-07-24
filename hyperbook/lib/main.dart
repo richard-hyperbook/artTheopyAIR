@@ -134,7 +134,6 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-
   @override
   void initState() {
     /*M*/ print('(M5)');
@@ -184,7 +183,6 @@ class _MyAppState extends State<MyApp> {
     /*M*/ print('(M3)');
 
     return MaterialApp.router(
-
       title: 'hyperbook',
       debugShowCheckedModeBanner: false,
       localizationsDelegates: [
@@ -197,7 +195,9 @@ class _MyAppState extends State<MyApp> {
       supportedLocales: const <Locale>[
         Locale('en'),
       ],
-      theme: ThemeData(brightness: Brightness.light,iconTheme: IconThemeData(color: Colors.black)),
+      theme: ThemeData(
+          brightness: Brightness.light,
+          iconTheme: IconThemeData(color: Colors.black)),
       darkTheme: ThemeData(brightness: Brightness.dark),
       themeMode: _themeMode,
       routerConfig: _router,
@@ -228,8 +228,7 @@ class _NavBarPageState extends State<NavBarPage> {
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
-    hyperbookDisplayscrollController = ScrollController();
-
+    //hyperbookDisplayscrollController = ScrollController();
   }
 
   @override
@@ -279,7 +278,7 @@ class _NavBarPageState extends State<NavBarPage> {
         bottomNavigationBar: ScrollToHide(
           hideDirection: Axis.vertical,
           scrollController: hyperbookDisplayscrollController!,
-          //height: 60, // The initial height of the widget.
+          height: 60, // The initial height of the widget.
           duration: Duration(
               milliseconds: 300), // Duration of the hide/show animation.
           child: FloatingNavbar(
@@ -290,87 +289,27 @@ class _NavBarPageState extends State<NavBarPage> {
               _currentPageName = tabs.keys.toList()[i];
             }),
             backgroundColor: FlutterFlowTheme.of(context).secondary,
-            selectedItemColor: FlutterFlowTheme.of(context).tertiary,
+            selectedItemColor: FlutterFlowTheme.of(context).warning,
             unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
             selectedBackgroundColor: const Color(0x00000000),
             margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
             padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
             items: <FloatingNavbarItem>[
               FloatingNavbarItem(
-                customWidget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    // currentIndex == 0
-                    //   ? kIconTutorialReverse : kIconTutorialWhite,
-                    Text(
-                      'Tutorial',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: currentIndex == 0
-                            ? FlutterFlowTheme.of(context).tertiary
-                            : FlutterFlowTheme.of(context).iconGray,
-                        fontSize: 11.0,
-                      ),
-                    ),
-                  ],
-                ),
+                icon: Icons.school,
+                title: 'Tutorial',
               ),
               FloatingNavbarItem(
-                customWidget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    // currentIndex == 1
-                    // ? kIconLoginReverse : kIconLoginWhite,
-                    Text(
-                      'Login',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: currentIndex == 1
-                            ? FlutterFlowTheme.of(context).tertiary
-                            : FlutterFlowTheme.of(context).iconGray,
-                        fontSize: 11.0,
-                      ),
-                    ),
-                  ],
-                ),
+                icon: Icons.login,
+                title: 'Login'
               ),
               FloatingNavbarItem(
-                customWidget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    // currentIndex == 2
-                    // ? kIconProfileReverse : kIconProfileWhite,
-                    Text(
-                      'Profile',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: currentIndex == 2
-                            ? FlutterFlowTheme.of(context).tertiary
-                            : FlutterFlowTheme.of(context).iconGray,
-                        fontSize: 11.0,
-                      ),
-                    ),
-                  ],
-                ),
+                icon:Icons.person,
+                  title: 'Profile',
               ),
               FloatingNavbarItem(
-                customWidget: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    // currentIndex == 3
-                    // ? kIconHyperbooksReverse : kIconHyperbooksWhite,
-                    Text(
-                      'Hyperbooks',
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: currentIndex == 3
-                            ? FlutterFlowTheme.of(context).tertiary
-                            : FlutterFlowTheme.of(context).iconGray,
-                        fontSize: 11.0,
-                      ),
-                    ),
-                  ],
-                ),
+                icon: Icons.folder_copy,
+                  title: 'Hyperbooks',
               )
             ],
           ),

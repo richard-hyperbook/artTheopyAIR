@@ -87,6 +87,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     _model = createModel(context, () => HyperbookDisplayModel());
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
+    hyperbookDisplayscrollController = ScrollController();
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
     if (!hyperbookDisplayIsSubscribed) {
       hyperbookDisplaySubscribe(externalSetState);
@@ -97,7 +98,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   @override
   void dispose() {
     _model.dispose();
-    // hyperbookDisplayscrollController!.dispose();
+    hyperbookDisplayscrollController!.dispose();
     print('(XXDD)${hyperbookDisplayIsSubscribed}');
     if (hyperbookDisplayIsSubscribed) {
       hyperbookDisplaySubscription!.close();
@@ -209,6 +210,68 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       toast(context, 'Error in restoring hyperbook', ToastKind.error);
     }
     //createDocument(collection: hyperbooksRef, data: hyperbookMap);
+  }
+
+
+  void gotoEditHyperbook(HyperbooksRecord listViewHyperbooksRecord) async {
+    FFAppState().update(() {
+      FFAppState()
+          .currentHyperbook =
+          listViewHyperbooksRecord
+              .reference;
+    });
+    //%print(
+    //    '(N62)$listViewHyperbooksRecord');
+    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+    hyperbook:
+    listViewHyperbooksRecord!
+        .reference,
+    user: currentUser);
+    context.pushNamed(
+      'hyperbook_edit',
+      queryParameters:
+      <String, String?>{
+        'hyperbook':
+        serializeParam(
+          listViewHyperbooksRecord
+              .reference,
+          ParamType
+              .DocumentReference,
+        ),
+        'hyperbookTitle':
+        serializeParam(
+          listViewHyperbooksRecord
+              .title,
+          ParamType.String,
+        ),
+        'hyperbookBlurb':
+        serializeParam(
+          listViewHyperbooksRecord
+              .blurb,
+          ParamType.String,
+        ),
+        'nonMemberRole':
+        serializeParam(
+          listViewHyperbooksRecord
+              .nonMemberRole,
+          ParamType.String,
+        ),
+        'startChapter':
+        serializeParam(
+          listViewHyperbooksRecord
+              .startChapter,
+          ParamType
+              .DocumentReference,
+        ),
+        'moderator':
+        serializeParam(
+          listViewHyperbooksRecord
+              .moderator,
+          ParamType
+              .DocumentReference,
+        ),
+      }.withoutNulls,
+    );
   }
 
   @override
@@ -368,20 +431,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      /*£AuthUserStreamWidget(
-                        builder: (BuildContext context) => SizedBox(
-                          width: MediaQuery.sizeOf(context).width * 1.0,
-                          height: 20.0,
-                          child: custom_widgets.Permissions(
-                            width: MediaQuery.sizeOf(context).width * 1.0,
-                            height: 20.0,
-                            currentColorsIntsFromDatabase: currentUserDocument
-                                    ?.chapterColorsInts
-                                    .toList() ??
-                                <int>[],
-                          ),
-                        ),
-                      ),*/
                       Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: Wrap(
@@ -999,64 +1048,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     buttonSize: 40.0,
                                                     icon: kIconSettings,
                                                     onPressed: () async {
-                                                      FFAppState().update(() {
-                                                        FFAppState()
-                                                                .currentHyperbook =
-                                                            listViewHyperbooksRecord
-                                                                .reference;
-                                                      });
-                                                      //%print(
-                                                      //    '(N62)$listViewHyperbooksRecord');
-                                                      await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-                                                          hyperbook:
-                                                              listViewHyperbooksRecord!
-                                                                  .reference,
-                                                          user: currentUser);
-                                                      context.pushNamed(
-                                                        'hyperbook_edit',
-                                                        queryParameters:
-                                                            <String, String?>{
-                                                          'hyperbook':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .reference,
-                                                            ParamType
-                                                                .DocumentReference,
-                                                          ),
-                                                          'hyperbookTitle':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .title,
-                                                            ParamType.String,
-                                                          ),
-                                                          'hyperbookBlurb':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .blurb,
-                                                            ParamType.String,
-                                                          ),
-                                                          'nonMemberRole':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .nonMemberRole,
-                                                            ParamType.String,
-                                                          ),
-                                                          'startChapter':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .startChapter,
-                                                            ParamType
-                                                                .DocumentReference,
-                                                          ),
-                                                          'moderator':
-                                                              serializeParam(
-                                                            listViewHyperbooksRecord
-                                                                .moderator,
-                                                            ParamType
-                                                                .DocumentReference,
-                                                          ),
-                                                        }.withoutNulls,
-                                                      );
+                                                       gotoEditHyperbook(listViewHyperbooksRecord);
                                                     },
                                                   ) /*: Container()*/,
                                                   FlutterFlowIconButton(
@@ -1219,6 +1211,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                             false),
                                                                         child: const Text(
                                                                             'Cancel'),
+                                                                      ),
+                                                                      TextButton(
+                                                                        onPressed: () =>  gotoEditHyperbook(listViewHyperbooksRecord),
+                                                                        child: const Text(
+                                                                            'Create backup'),
                                                                       ),
                                                                       TextButton(
                                                                         onPressed: () => Navigator.pop(

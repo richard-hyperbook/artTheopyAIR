@@ -294,8 +294,8 @@ const String kAwaitingApprovalString = 'Awaiting approval';
 const double kScreenPadding = 20;
 const double kButtonHeight = 22;
 const FFButtonOptions kButtonOptions = FFButtonOptions(height: kButtonHeight);
-const double kBoxSizeWidthFactor = 50.0;
-const double kBoxSizeHeightFactor = 20.0;
+const double kBoxSizeWidthFactor = 100.0; //50.0;
+const double kBoxSizeHeightFactor = 40.0; //20.0;
 const double kCollapsedBoxWidth = 75.0;
 const double kCollapsedBoxHeight = 75.0;
 const double kMinBoxWidth = 300.0;
@@ -1607,7 +1607,38 @@ class _Item extends StatelessWidget {
           _handleDrag(details);
           _enableTranslation = true;
         },
-        onDoubleTap: () {
+        onDoubleTap: () async  {
+          print('(DT1)${chapterClicked.path}++++${ chapterReference!.path}');
+          if(chapterClicked.path == chapterReference!.path){
+
+
+            await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (BuildContext context) =>
+                      ChapterReadWidget(
+                        chapterReference:
+                        chapterReference,
+                        title: title,
+                        body: body,
+                        hyperbook: hyperbook,
+                        chapterState: chapterState,
+                        readReference: readReference,
+                        chosenColors: FFAppState()
+                            .chosenColors
+                            .toList(),
+                        hyperbookTitle: hyperbookTitle,
+                        chapterAuthor: chapterAuthor,
+                        chapterXCoord: chapterXCoord,
+                        chapterYCoord: chapterYCoord,
+                      ),
+                )).then((_) {
+              //%print('(D1001)');
+            });
+
+
+
+          }
           animateHeightWidth(chapterReference!);
         },
         child: AnimatedContainer(

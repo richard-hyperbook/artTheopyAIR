@@ -456,7 +456,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                       ) ??
                                                       false;
                                               if (confirmDialogResponse) {
-                                                await deleteDocument(
+                                                await deleteImagesInChapter(chapter: listViewChaptersRecord
+                                                    .reference!);
+
+                                               /* await deleteDocument(
                                                     collection: chaptersRef,
                                                     document:
                                                         listViewChaptersRecord
@@ -466,7 +469,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                         readReferencesRef,
                                                     document:
                                                         currentReadReference!
-                                                            .reference);
+                                                            .reference);*/
                                                 toast(
                                                     context,
                                                     'Chapter ' +

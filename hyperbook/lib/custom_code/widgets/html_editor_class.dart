@@ -35,8 +35,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:clipboard/clipboard.dart';
 // import 'package:platform_file/platform_file.dart';
 import 'package:file_picker/file_picker.dart';
-
-final HtmlEditorController htmlController = HtmlEditorController();
+import 'package:chiclet/chiclet.dart';
 
 class HtmlEditorClass extends StatefulWidget {
   const HtmlEditorClass({
@@ -76,6 +75,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   String uploadedFileUrl = '';
   late ChapterEditModel _model;
   bool hasChanged = false;
+
+  List<Widget> imageWidgetList = [];
+  List<String> imageFilenameList = [];
+  List<void Function(int imageNumber)> imageWidthChange = [];
+  // List<TextEditingController> imageWidthTextEditingController = [];
+  // List<TextEditingController> imageHeightTextEditingController = [];
+  static const String kImageTag = '<img';
+  List<ImageHtmlValues> imageHtmlList = [];
+  String preImageHtml = '';
 
   String? output = 'XXX';
 
@@ -126,6 +134,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     FFAppState().currentChapter = widget.chapter;
     FFAppState().currentBody = await hTMLController.getText();
     FFAppState().currentChapterTitle = titleController.text;
+    currentCachedChapterList[
+    currentCachedChapterIndex!]
+        .body = FFAppState().currentBody;
     /*final Map<String, dynamic> chaptersCreateData =
               createChaptersRecordData(
             title: FFAppState().currentChapterTitle,
@@ -152,7 +163,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     hasChanged = false;
     toast(
         context,
-        'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
+        'Chapter "${FFAppState().currentChapterTitle}" of hyperbook "${widget.hyperbookTitle}" saved',
         ToastKind.success);
     //£ String? token = await FirebaseMessaging.instance.getToken();
     //%print('(N401)${token}');
@@ -185,8 +196,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child:
-              insertFormField(linkNewChapterController, 'Link caption', 'If blank, the chapter title will be used'),
+              child: insertFormField(linkNewChapterController, 'Link caption',
+                  'If blank, the chapter title will be used'),
 /*              textInputField(
                   context,
                   'Link caption',
@@ -197,12 +208,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
-              width: 150,
-              child:
-              insertFormField(newChapterTitleController, 'Title of new chapter', 'Enter title of new chapter')
-             /* textInputField(context, 'Title of new chapter', 'Unknown',
+                width: 150,
+                child: insertFormField(newChapterTitleController,
+                    'Title of new chapter', 'Enter title of new chapter')
+                /* textInputField(context, 'Title of new chapter', 'Unknown',
                   newChapterTitleController),*/
-            ),
+                ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
@@ -274,74 +285,59 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         ]));
   }
 
-  Widget insertFormField(TextEditingController controller, String labelText, String hintText){
+  Widget insertFormField(
+      TextEditingController controller, String labelText, String hintText) {
     return TextFormField(
       controller: controller,
       decoration: InputDecoration(
         labelText: labelText,
-        labelStyle: FlutterFlowTheme.of(context)
-            .bodyMedium
-            .override(
-          fontFamily: 'Rubik',
-          color: const Color(0xFF95A1AC),
-        ),
+        labelStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+              fontFamily: 'Rubik',
+              color: const Color(0xFF95A1AC),
+            ),
         hintText: hintText,
-        hintStyle: FlutterFlowTheme.of(context)
-            .bodyMedium
-            .override(
-          fontFamily: 'Rubik',
-          color: const Color(0xFF95A1AC),
-        ),
+        hintStyle: FlutterFlowTheme.of(context).bodyMedium.override(
+              fontFamily: 'Rubik',
+              color: const Color(0xFF95A1AC),
+            ),
         enabledBorder: OutlineInputBorder(
           borderSide: const BorderSide(
             color: Color(0xFFDBE2E7),
             width: 2.0,
           ),
-          borderRadius:
-          BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: const BorderSide(
             color: Color(0x00000000),
             width: 2.0,
           ),
-          borderRadius:
-          BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         errorBorder: OutlineInputBorder(
           borderSide: const BorderSide(
             color: Color(0x00000000),
             width: 2.0,
           ),
-          borderRadius:
-          BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderSide: const BorderSide(
             color: Color(0x00000000),
             width: 2.0,
           ),
-          borderRadius:
-          BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(8.0),
         ),
         filled: true,
-        fillColor:
-        FlutterFlowTheme.of(context).white,
-        contentPadding:
-        const EdgeInsetsDirectional
-            .fromSTEB(
-            8, 8, 8, 8),
+        fillColor: FlutterFlowTheme.of(context).white,
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(8, 8, 8, 8),
       ),
-      style: FlutterFlowTheme.of(context)
-          .bodyMedium
-          .override(
-        fontFamily: 'Rubik',
-        color: const Color(0xFF2B343A),
-      ),
+      style: FlutterFlowTheme.of(context).bodyMedium.override(
+            fontFamily: 'Rubik',
+            color: const Color(0xFF2B343A),
+          ),
     );
   }
-
-
 
   Widget insertChangeTitle() {
     return Padding(
@@ -352,13 +348,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
-              width: 150,
-              child:
-              insertFormField(newChapterTitleController,
-                  'New chapter title', 'Enter new title')
-              // textInputField(context, 'New chapter title',
-              //     FFAppState().currentChapterTitle, newChapterTitleController),
-            ),
+                width: 150,
+                child: insertFormField(newChapterTitleController,
+                    'New chapter title', 'Enter new title')
+                // textInputField(context, 'New chapter title',
+                //     FFAppState().currentChapterTitle, newChapterTitleController),
+                ),
           ),
           TextButton(
               style: TextButton.styleFrom(
@@ -402,16 +397,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         padding: const EdgeInsets.all(8.0),
         child: Column(children: [
           SizedBox(
-            width: 150,
-            child:
-            insertFormField(linkExistingChapterController, 'Link caption', 'If blank, the chapter title will be used')
+              width: 150,
+              child: insertFormField(linkExistingChapterController,
+                  'Link caption', 'If blank, the chapter title will be used')
 /*
             textInputField(
                 context,
                 'Link caption',
                 'If blank, the chapter title will be used',
                 linkExistingChapterController),*/
-          ),
+              ),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: dropdownWidget(),
@@ -512,6 +507,85 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     ));
   }
 
+  Widget insertImageList(String chapterBody, Function setState) {
+
+    imageWidgetList.clear();
+    for (int i = 0; i < imageHtmlList.length; i++) {
+      print('(MI70)${i}++++${imageHtmlList[i].float}');
+      imageWidgetList.add(Column(children: [
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(imageHtmlList[i].filename ?? ''),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+              // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      textInputField(context, 'Width', '',
+                          imageHtmlList[i].imageWidthTextEditingController!,
+                          width: 70, height: 30),
+                      textInputField(context, 'Height', '',
+                          imageHtmlList[i].imageHeightTextEditingController!,
+                          width: 70, height: 30),
+                    ]),
+                Text('Float'),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ChoiceChip(
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                      showCheckmark: false,
+                      selectedColor: FlutterFlowTheme.of(context).tertiary,
+                      selected: (imageHtmlList[i].float == FloatEnum.none),
+                      // height: kChickletHeight,
+                      onSelected: (ok) {
+                        imageHtmlList[i].float = FloatEnum.none;
+                        setState(() {});
+                      },
+                      label: Text('Inline'),
+                    ),
+                    ChoiceChip(
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                      showCheckmark: false,
+                      selectedColor: FlutterFlowTheme.of(context).tertiary,
+                      selected: (imageHtmlList[i].float == FloatEnum.left),
+                      // height: kChickletHeight,
+                      onSelected: (ok) {
+                        imageHtmlList[i].float = FloatEnum.left;
+                        setState(() {});
+                      },
+                      label: Text('Left'),
+                    ),
+                    ChoiceChip(
+                      visualDensity:
+                          VisualDensity(horizontal: -4, vertical: -4),
+                      showCheckmark: false,
+                      selectedColor: FlutterFlowTheme.of(context).tertiary,
+                      selected: (imageHtmlList[i].float == FloatEnum.right),
+                      // height: kChickletHeight,
+                      onSelected: (ok) {
+                        imageHtmlList[i].float = FloatEnum.right;
+                        setState(() {});
+                      },
+                      label: Text('Right'),
+                    ),
+                  ],
+                ),
+              ]),
+        ),
+        Divider(height: 3, thickness: 3, color: Colors.black),
+      ]));
+    }
+    print('(MI50)${imageWidgetList.length}');
+    return Column(children: imageWidgetList);
+  }
+
   Widget insertInsertIcon() {
     List<DropdownMenuEntry<String>> listOfEntries = [];
     for (var key in kIconMapStandard.keys) {
@@ -534,7 +608,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       onSelected: (value) {
         setState(() {
           const String before =
-              "<span style=\"font-family: 'material-icons';height:100px;\">";
+              "<span style=\"font-family:'material-icons';font-size:30px;\">";
           const String after = "</span>";
           String iconString = before + value! + after;
           print('(N3930)${iconString}');
@@ -546,7 +620,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget insertInsertRawHTMLFromCliboard() {
     return FFButtonWidget(
-      key: intro!.keys[0],
       tooltipMessage: 'Enter raw HTML',
       onPressed: () async {
         String rawHTML = '';
@@ -577,11 +650,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Widget textInputField(BuildContext context, String label, String hint,
-      TextEditingController controller) {
+      TextEditingController controller,
+      {double width = 200, double height = 40}) {
     //%print('(D20)$label');
     return Container(
-      height: 40,
-      width: 200,
+      height: height,
+      width: width,
       child: TextFormField(
         controller: controller,
         decoration: InputDecoration(
@@ -625,7 +699,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           ),
           filled: true,
           fillColor: FlutterFlowTheme.of(context).white,
-          contentPadding: const EdgeInsetsDirectional.fromSTEB(16, 24, 0, 24),
+          contentPadding: const EdgeInsetsDirectional.fromSTEB(
+              5, 0, 10, 0) /*(16, 24, 0, 24)*/,
         ),
         style: FlutterFlowTheme.of(context).bodyText1.override(
               fontFamily: 'Overpass',
@@ -657,6 +732,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       icon: kIconSettingsWhite,
       onPressed: () async {
         //%print('(D10-1)');
+        String chapterBody = await hTMLController.getText();
         showDialog<ChaptersRecord>(
             context: context,
             builder: (context) {
@@ -670,22 +746,34 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
                               insertChangeTitle(),
-                              Divider(),
+                              Divider(
+                                  height: 3, thickness: 3, color: Colors.black),
                               insertChapterDropdown(),
-                              Divider(),
+
+                               Divider(
+                                   height: 3, thickness: 3, color: Colors.black),
+                              // insertImageList(chapterBody),
                               insertNewChapter(),
-                              Divider(),
+                              Divider(
+                                  height: 3, thickness: 3, color: Colors.black),
+
                               currentUser!.userLevel == kUserLevelSupervisor
                                   ? insertInsertIcon()
                                   : Container(),
                               currentUser!.userLevel == kUserLevelSupervisor
-                                  ? Divider()
+                                  ? Divider(
+                                      height: 3,
+                                      thickness: 3,
+                                      color: Colors.black)
                                   : Container(),
                               currentUser!.userLevel == kUserLevelSupervisor
                                   ? insertInsertRawHTMLFromCliboard()
                                   : Container(),
                               currentUser!.userLevel == kUserLevelSupervisor
-                                  ? Divider()
+                                  ? Divider(
+                                      height: 3,
+                                      thickness: 3,
+                                      color: Colors.black)
                                   : Container(),
                               insertCancel()
                               //  insertImageButton(),
@@ -696,12 +784,292 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
+  Widget insertImageEditorButton() {
+    return FlutterFlowIconButton(
+      tooltipMessage: 'Set width, height, etc. for images',
+      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+      borderRadius: kAbbBarButtonSize / 2.0,
+      borderWidth: 1,
+      buttonSize: kAbbBarButtonSize,
+      icon: kIconImageWhite,
+      onPressed: () async {
+        //%print('(D10-1)');
+
+        await populateImageHTMLList();
+
+        String chapterBody = await hTMLController.getText();
+
+        showDialog<ChaptersRecord>(
+            context: context,
+            builder: (context) {
+              bool chapterCreateRequested = false;
+              return StatefulBuilder(builder: (context, setState) {
+                //   child:
+                return PointerInterceptor(
+                  child: AlertDialog(
+                      title: Text('Images editor'),
+                      content: SingleChildScrollView(
+                        child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: <Widget>[
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: FFButtonWidget(
+                                  tooltipMessage: 'Change',
+                                  onPressed: () async {
+                                    print('(MI40)');
+                                    bool changed = false;
+                                    for (int i = 0;
+                                        i < imageHtmlList.length;
+                                        i++) {
+                                      //  String imageString = imageHtmlList[i].htmlSegment!;
+                                      double? newWidth = double.tryParse(
+                                          imageHtmlList[i]
+                                              .imageWidthTextEditingController
+                                              .text);
+                                      print('(MI41)${newWidth}');
+                                      if (newWidth != null) {
+                                        String newWidthString = newWidth
+                                            .floor()
+                                            .toDouble()
+                                            .toString()
+                                            .padLeft(4);
+                                        print('(MI42)${newWidthString}%');
+
+                                        imageHtmlList[i].htmlSegment =
+                                            imageHtmlList[i]
+                                                .htmlSegment!
+                                                .replaceRange(
+                                                    imageHtmlList[i]
+                                                            .widthStartPos +
+                                                        6,
+                                                    imageHtmlList[i]
+                                                            .widthStartPos +
+                                                        10,
+                                                    newWidthString);
+                                        print(
+                                            '(MI43)${imageHtmlList[i].widthStartPos}****${imageHtmlList[i].heightStartPos}++++${imageHtmlList[i].htmlSegment}');
+
+                                        changed = true;
+                                      }
+                                      double? newHeight = double.tryParse(
+                                          imageHtmlList[i]
+                                              .imageHeightTextEditingController
+                                              .text);
+                                      if (newHeight != null) {
+                                        String newHeightString = newHeight
+                                            .floor()
+                                            .toDouble()
+                                            .toString()
+                                            .padLeft(4);
+                                        imageHtmlList[i].htmlSegment =
+                                            imageHtmlList[i]
+                                                .htmlSegment!
+                                                .replaceRange(
+                                                    imageHtmlList[i]
+                                                            .heightStartPos +
+                                                        7,
+                                                    imageHtmlList[i]
+                                                            .heightStartPos +
+                                                        11,
+                                                    newHeightString);
+                                        changed = true;
+                                      }
+                                      FloatEnum float = imageHtmlList[i].float;
+                                      int floatPos = imageHtmlList[i].floatPos;
+                                      print('MI90${floatPos}++++${float}----${floatPos}');
+                                     /* if (floatPos != -1) {
+                                        String floatString = imageHtmlList[i]
+                                            .htmlSegment!
+                                            .substring(floatPos, floatPos + 5);
+                                        FloatEnum oldFloatValue =
+                                            FloatEnum.none;
+                                     */
+                                      print('MI91${floatPos}----${imageHtmlList[i].htmlSegment}');
+                                     /*   switch (floatString) {
+                                          case ' none':
+                                          case '     ':
+                                            oldFloatValue = FloatEnum.none;
+                                            break;
+                                          case ' left':
+                                            oldFloatValue = FloatEnum.left;
+                                            break;
+                                          case ' right':
+                                            oldFloatValue = FloatEnum.right;
+                                            break;
+                                          default:
+                                            oldFloatValue = FloatEnum.none;
+                                            break;
+                                        }
+                                     */
+                                        // if (oldFloatValue !=
+                                        //     imageHtmlList[i].float) {
+                                          String newFloatString = ' none';
+                                          switch (float) {
+                                            case FloatEnum.none:
+                                              newFloatString = ' none';
+                                              break;
+                                            case FloatEnum.left:
+                                              newFloatString = ' left';
+                                              break;
+                                            case FloatEnum.right:
+                                              newFloatString = 'right';
+                                              break;
+                                          }
+                                          imageHtmlList[i].htmlSegment =
+                                              imageHtmlList[i]
+                                                  .htmlSegment!
+                                                  .replaceRange(
+                                                      imageHtmlList[i]
+                                                              .floatPos +
+                                                          6,
+                                                      imageHtmlList[i]
+                                                              .floatPos +
+                                                          11,
+                                                      newFloatString);
+                                          changed = true;
+
+
+                                      print(
+                                          '(MI80)${float}++++${floatPos}&&&&${imageHtmlList[i].htmlSegment}');
+                                    }
+                                    String newEditorText = preImageHtml;
+                                    for (int i = 0;
+                                        i < imageHtmlList.length;
+                                        i++) {
+                                      newEditorText = newEditorText +
+                                          kImageTag +
+                                          imageHtmlList[i].htmlSegment!;
+                                      print('(MI45)${newEditorText}}');
+                                    }
+                                    hTMLController.clear();
+                                    hTMLController.insertHtml(newEditorText);
+                                    setState(() {});
+                                    print('(MI46)${newEditorText}}');
+                                    context.pop();
+                                  },
+                                  text: 'Change',
+                                  options: FFButtonOptions(
+                                    width: 100.0,
+                                    height: 50.0,
+                                    padding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                            8.0, 8.0, 8.0, 8.0),
+                                    iconPadding:
+                                        const EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 0.0),
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          fontFamily: 'Rubik',
+                                          color: Colors.white,
+                                          fontSize: 18.0,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                    elevation: 2.0,
+                                    borderSide: const BorderSide(
+                                      color: Colors.transparent,
+                                    ),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                ),
+                              ),
+                              Divider(
+                                  height: 3, thickness: 3, color: Colors.black),
+                              insertImageList(chapterBody, setState),
+                              insertCancel()
+                              //  insertImageButton(),
+                            ]),
+                      )),
+                );
+              });
+            });
+      },
+    );
+  }
+
   bool _hasFocus = false;
   void setHtmlText(String text) async {
     // await quillController.setText(text);
   }
 
-/*  FutureOr<bool> imageCaptor(*//*PlatformFile*//* PlatformFile, String insertFileType) async {
+  Future<void> populateImageHTMLList() async {
+    String chapterBody = await hTMLController.getText();
+    List<String> imageStrings = chapterBody.split(kImageTag);
+    preImageHtml = imageStrings[0];
+    imageHtmlList.clear();
+    for (int i = 1; i < imageStrings.length; i++) {
+      String imageString = imageStrings[i];
+      print('(MI12)${imageString}');
+      final int startFilenamePos =
+          imageString.indexOf(kStorageFilenameStartString);
+      print('(MI13)${startFilenamePos}');
+      final int endFilenamePos = imageString.indexOf(kStorageFilenameEndString);
+      print('(MI14)${endFilenamePos}');
+      final String filename =
+          imageString.substring(startFilenamePos + 2, endFilenamePos);
+      print('(MI15)${filename}');
+      imageFilenameList.add(filename);
+      final int widthStartPos = imageString.indexOf('width:');
+      String widthString = '';
+      int widthEndPos = -1;
+      if (widthStartPos != -1) {
+        widthEndPos = widthStartPos + 10;
+        widthString = imageString.substring(widthStartPos + 6, widthEndPos);
+        print('(MI16)$widthStartPos&$widthEndPos+$widthString?');
+      }
+      final int heightStartPos = imageString.indexOf('height:');
+      String heightString = '';
+      int heightEndPos = -1;
+      if (heightStartPos != -1) {
+        heightEndPos = heightStartPos + 11;
+        heightString = imageString.substring(heightStartPos + 7, heightEndPos);
+        print('(MI16)$heightStartPos+$heightString?');
+      }
+      final int floatPos = imageString.indexOf('float:');
+      String floatString = imageString.substring(floatPos + 6, floatPos + 11);
+      FloatEnum float = FloatEnum.none;
+      switch (floatString) {
+        case ' none':
+        case '     ':
+          float = FloatEnum.none;
+          break;
+        case ' left':
+          float = FloatEnum.left;
+          break;
+        case 'right':
+          float = FloatEnum.right;
+          break;
+        default:
+          float = FloatEnum.none;
+          break;
+      }
+      imageHtmlList.add(ImageHtmlValues(
+        widthStartPos: widthStartPos,
+        // widthEndPos: widthEndPos,
+        width: double.tryParse(widthString),
+        imageWidthTextEditingController: TextEditingController(),
+        heightStartPos: heightStartPos,
+        // heightEndPos: heightEndPos,
+        height: double.tryParse(heightString),
+        imageHeightTextEditingController: TextEditingController(),
+        filename: filename,
+        htmlSegment: imageString,
+        float: float,
+        floatPos: floatPos,
+      ));
+      imageHtmlList.last.imageWidthTextEditingController.text = widthString;
+      imageHtmlList.last.imageHeightTextEditingController.text = heightString;
+      print('(MI99A)${floatPos}++++${floatString}^^^^${float}');
+
+    }
+    for (var x in imageHtmlList)
+      print(
+          '(MI60)${x.filename}****${x.widthStartPos}++++${x.widthStartPos + 4}====${x.width}@@@@${x.floatPos}');
+  }
+
+/*  FutureOr<bool> imageCaptor(*/ /*PlatformFile*/ /* PlatformFile, String insertFileType) async {
     print('(IC1)${PlatformFile.runtimeType}++++${insertFileType}');
     //String? url = await createStorageImageFile(user: currentUser!.reference, path: PlatformFile.path,  name: platformFile.name, bytes: platformFile.bytes! );
     //print('(IC2)${url}');
@@ -751,7 +1119,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                   return PointerInterceptor(
                                       child: AlertDialog(
                                           title: Text('Save modified text?'),
-                                          content: Text('XXX'),
+                                          content: Text(''),
                                           actions: [
                                         TextButton(
                                           onPressed: () => Navigator.pop(
@@ -846,6 +1214,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       },
                     ),
                     insertSettingsButton(),
+                    insertImageEditorButton(),
                     insertSaveButton(),
                     InkWell(
                       onTap: () async {
@@ -878,13 +1247,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           initialText: currentCachedChapterList[
                                   currentCachedChapterIndex!]
                               .body,
-                          autoAdjustHeight: true,
+                          // autoAdjustHeight: true,
                           spellCheck: true,
                         ),
                         htmlToolbarOptions: HtmlToolbarOptions(
                           toolbarPosition: ToolbarPosition.aboveEditor,
                           toolbarType: ToolbarType.nativeExpandable,
-                          defaultToolbarButtons: [ 
+                          defaultToolbarButtons: [
                             StyleButtons(style: true),
                             FontSettingButtons(
                                 fontName: true,
@@ -904,17 +1273,29 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               video: false,
                               otherFile: false,
                             ),
-
                           ],
                           mediaUploadInterceptor:
                               (PlatformFile file, InsertFileType type) async {
                             print('(MI1)');
                             print(file.name); //filename
                             print(file.size); //size in bytes
-                            print(file.extension); //file extension (eg jpeg or mp4)
-                            String? url = await createStorageImageFile(user: currentUser!.reference, path: '', name: file.name, bytes: file.bytes!);
+                            print(file
+                                .extension); //file extension (eg jpeg or mp4)
+                            setCurrentCachedChapterIndex(
+                                chapter: widget.chapter!);
+                            DocumentReference chapter =
+                                currentCachedChapterList[
+                                        currentCachedChapterIndex!]
+                                    .reference!;
+                            String? url = await createStorageImageFile(
+                                chapter: chapter,
+                                user: currentUser!.reference,
+                                path: '',
+                                name: file.name,
+                                bytes: file.bytes!);
                             print('(MI2)${url}');
-                            final String imageHTML = '<img src="${url}">';
+                            final String imageHTML =
+                                '<img style="width:    px;height:    px;float:     ;/*${file.name}*/" src="${url}">';
                             hTMLController.insertHtml(imageHTML);
                             print('(MI3)${imageHTML}');
                             return false;
@@ -930,8 +1311,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                 currentCachedChapterList[
                                         currentCachedChapterIndex!]
                                     .body) {
-                              print(
-                                  '(PH1)$changed****${await hTMLController.getText()}++++${currentCachedChapterList[currentCachedChapterIndex!].body}');
+                              // print(
+                              //     '(PH1)$changed****${await hTMLController.getText()}++++${currentCachedChapterList[currentCachedChapterIndex!].body}');
                               hasChanged = true;
                             }
                           },
@@ -953,4 +1334,36 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       ),
                     ])))));
   }
+}
+
+enum FloatEnum { none, left, right }
+
+class ImageHtmlValues {
+  int widthStartPos;
+  // int widthEndPos = -1;
+  double? width;
+  TextEditingController? imageWidthTextEditingController;
+  int heightStartPos;
+  // int heightEndPos = -1;
+  double? height;
+  TextEditingController? imageHeightTextEditingController;
+  String? filename;
+  String? htmlSegment;
+  FloatEnum float;
+  int floatPos;
+
+  ImageHtmlValues({
+    this.widthStartPos = -1,
+    // this.widthEndPos = -1,
+    this.width,
+    this.imageWidthTextEditingController,
+    this.heightStartPos = -1,
+    // this.heightEndPos = -1,
+    this.height,
+    this.imageHeightTextEditingController,
+    this.filename,
+    this.htmlSegment,
+    this.float = FloatEnum.none,
+    this.floatPos = -1,
+  });
 }

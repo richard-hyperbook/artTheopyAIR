@@ -2,6 +2,8 @@
 
 //import 'dart:js_interop';
 
+// import 'dart:js_interop';
+
 import 'package:flutter/material.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
@@ -22,9 +24,9 @@ import 'dart:typed_data';
 import '../custom_code/widgets/toast.dart';
 import 'flutter_flow/flutter_flow_theme.dart';
 import '/custom_code/actions/index.dart' as actions;
+import 'flutter_flow/random_data_util.dart';
 
 part 'appwrite_interface.g.dart';
-
 
 const String _numericChars = '1234567890';
 Random _numericRnd = Random();
@@ -142,6 +144,12 @@ const double kMaxRandomXCoord = 300;
 const double kMaxRandomYCoord = 300;
 const double zoomChangeMultiplyer = 1.1;
 
+const String kStorageFilenameSpitString = '_';
+const String kStorageFilenameStartString = '/*';
+const String kStorageFilenameEndString = '*/';
+
+const double kChickletHeight = 40;
+
 Random random = Random();
 Client? client;
 Databases? appwriteDatabases;
@@ -175,7 +183,6 @@ const kConectedUserXCoordPrefLabel = 'xCoord';
 const kConectedUserYCoordPrefLabel = 'yCoord';
 const kConectedUserReadStateIndexPrefLabel = 'readStateIndex';
 
-
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
 set currentHyperbook(DocumentReference? value) {
@@ -192,7 +199,8 @@ const kRoleEditor = 'Editor';
 const kRoleAuthor = 'Author';*/
 
 void initAppwrite() {
-  client = Client().setEndpoint(endpoint).setProject(project);
+  client = Client().setEndpoint(endpoint).setProject(project).setDevKey(
+      '9ae3760bd9c25e8bbb4bf3321863ec7a46ec8505bda6ec53f80c81f7436936d2439ebf488028861b07dab97328bc4d35a4a6f1188f722217a2b54cfcacb2f84b67eff4820e256ab5e3961f2f929c160969646c9f1a427bcc75448036eae98e71f072246f48702d862ad82dd823300f70dd4c857706b9edc099ef0189a3caa197');
   account = Account(client!);
 }
 
@@ -782,6 +790,7 @@ Future<ReadReferencesRecord> createReadReference({
     yCoord: yCoord,
     parent: parent,
   );
+  currentCachedReadReferenceList.add(r);
   return r;
 }
 
@@ -858,39 +867,38 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   DocumentReference? hyperbook,
   ChaptersRecord? chapter,
 }) async {
+  List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
+  print('(NQ2)${rr.length}');
+  if (rr.length < 1) {
+    print('(NQ3)${rr.length}');
 
-    List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
-    print('(NQ2)${rr.length}');
-    if (rr.length < 1) {
-      print('(NQ3)${rr.length}');
-
-      return await createReadReference(
-        chapter: chapter!.reference,
-        hyperbook: hyperbook,
-        readStateIndex: kNotVisitedIndex,
-        xCoord: chapter.xCoord,
-        yCoord: chapter.yCoord,
-        parent: user,
-      );
-    } else {
-      print('(NQ20)${rr.length}');
-      for (var r in rr) {
-        print('(NQ20)${r.chapter!.path}||||${chapter!.reference!.path}');
-        if (r.chapter!.path == chapter!.reference!.path) {
-          return r;
-        }
+    return await createReadReference(
+      chapter: chapter!.reference,
+      hyperbook: hyperbook,
+      readStateIndex: kNotVisitedIndex,
+      xCoord: chapter.xCoord,
+      yCoord: chapter.yCoord,
+      parent: user,
+    );
+  } else {
+    print('(NQ20)${rr.length}');
+    for (var r in rr) {
+      print('(NQ20)${r.chapter!.path}||||${chapter!.reference!.path}');
+      if (r.chapter!.path == chapter!.reference!.path) {
+        return r;
       }
-      print('(NQ3A)${rr.length}');
-
-      return await createReadReference(
-        chapter: chapter!.reference,
-        hyperbook: hyperbook,
-        readStateIndex: kNotVisitedIndex,
-        xCoord: chapter.xCoord,
-        yCoord: chapter.yCoord,
-        parent: user,
-      );
     }
+    print('(NQ3A)${rr.length}');
+
+    return await createReadReference(
+      chapter: chapter!.reference,
+      hyperbook: hyperbook,
+      readStateIndex: kNotVisitedIndex,
+      xCoord: chapter.xCoord,
+      yCoord: chapter.yCoord,
+      parent: user,
+    );
+  }
 }
 
 Future<UsersRecord> createUser({
@@ -1315,16 +1323,16 @@ Future<void> loadCachedHyperbookLists(
   List<ConnectedUsersRecord> connectedUsers = [];
 
   for (HyperbooksRecord hyperbook in hyperbookList) {
-         connectedUsers =
-      await listConnectedUsersList(parent: hyperbook.reference, user: null);
-      print('(N4A)${connectedUsers}');
-      for (ConnectedUsersRecord c in connectedUsers) {
-        print('(N4AA)${c.user!.path}****${c.reference!.path}');
-      }
-      ConnectedUsersRecord? firstConnectedUser;
-      if ((connectedUsers != null) && (connectedUsers.length > 0)) {
-        firstConnectedUser = connectedUsers.first;
-      }
+    connectedUsers =
+        await listConnectedUsersList(parent: hyperbook.reference, user: null);
+    print('(N4A)${connectedUsers}');
+    for (ConnectedUsersRecord c in connectedUsers) {
+      print('(N4AA)${c.user!.path}****${c.reference!.path}');
+    }
+    ConnectedUsersRecord? firstConnectedUser;
+    if ((connectedUsers != null) && (connectedUsers.length > 0)) {
+      firstConnectedUser = connectedUsers.first;
+    }
     List<ChaptersRecord> chapters = await listChaptersList(
       parent: hyperbook.reference,
     );
@@ -1360,8 +1368,9 @@ Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex({
       chapter: c,
     ));
   }
-  for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-    print('(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+    print(
+        '(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
   }
 }
 
@@ -1761,17 +1770,15 @@ Future<int?> getCurrentConnectedUserIndexOrCreate(
     }
     print('(CC3)${index}****${status}');
     if ((index != null) && (status != kRoleNone)) {
-
-        await createConnectedUser(
-            user: currentUser!.reference,
-            status: status,
-            displayName: currentUser!.displayName,
-            requesting: '',
-            parent: hyperbook,
-            nodeSize: kDefaultNodeSize);
-        return index;
-      }
-
+      await createConnectedUser(
+          user: currentUser!.reference,
+          status: status,
+          displayName: currentUser!.displayName,
+          requesting: '',
+          parent: hyperbook,
+          nodeSize: kDefaultNodeSize);
+      return index;
+    }
   }
   return null;
 }
@@ -1780,13 +1787,14 @@ void setCachedConnectedUsersList(DocumentReference hyperbook) {
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference!.path == hyperbook.path) {
       currentCachedConnectedUsers.clear();
-      for(int i = 0; i < v.connectedUserList.length; i++){
+      for (int i = 0; i < v.connectedUserList.length; i++) {
         currentCachedConnectedUsers.add(v.connectedUserList[i]);
       }
       //currentCachedConnectedUsers = v.connectedUserList;
       print('(N3210)${currentCachedConnectedUsers.length}');
-      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-        print('(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
+      for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+        print(
+            '(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
       }
       break;
     }
@@ -1914,8 +1922,11 @@ ReadReferencesRecord? getReadReferenceFromChapter({
   required DocumentReference? chapter,
   required DocumentReference? user,
 }) {
-  print('(GRR1)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList}');
+  print(
+      '(GRR1)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList.length}');
   for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+    print(
+        '(GRR10)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList[i].chapter!.path}@@@@${currentCachedReadReferenceList[i].parent!.path}');
     if ((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) &&
         (currentCachedReadReferenceList[i].parent!.path == user!.path)) {
       return currentCachedReadReferenceList[i];
@@ -1962,30 +1973,36 @@ void addConnectedUserToCachedHyperbookList({
 
 Storage storage = Storage(client!);
 Future<void> createStorageFile(
-    {required DocumentReference? user,
-    required HyperbooksRecord? hyperbook,
+    {required HyperbooksRecord? hyperbook,
     required String? body,
     required int? versionNumber}) async {
   final DateTime now = DateTime.now();
   final DateFormat formatter = DateFormat('yyyyMMddkkmms');
   final String formattedDate = formatter.format(now);
-  String expandedFilename = user!.path! +
+  print('(XY3)${hyperbook!.title!.length}&&&&${hyperbook!.title!}++++${body}');
+  final int titleLength = hyperbook.title!.length;
+  final int versionNumberLength = versionNumber!.toString().length;
+  final String limitedTitle = ((titleLength + versionNumberLength) < 10)
+      ? hyperbook.title!
+      : hyperbook.title!.substring(0, (9 - versionNumberLength));
+  final String expandedFilename = hyperbook.moderator!.path! +
       '_' +
-      hyperbook!.title! +
+      limitedTitle +
       '-' +
       versionNumber.toString() +
       '.json';
-  print('(XY3)${expandedFilename}++++${body}');
+  print('(XY3)${titleLength}&&&&${versionNumberLength}++++${expandedFilename}');
   models.File result = await storage.createFile(
     bucketId: backupStorageRef.path!,
     fileId: expandedFilename,
     file: InputFile.fromBytes(
         bytes: utf8.encode(body!), filename: expandedFilename),
   );
-  print('(XY4)${currentUser!.reference!.path!}++++${result}');
+  print('(XY5)${currentUser!.reference!.path!}++++${result}');
 }
 
 Future<String?> createStorageImageFile({
+  required DocumentReference? chapter,
   required DocumentReference? user,
   required String? path,
   required String? name,
@@ -1993,29 +2010,37 @@ Future<String?> createStorageImageFile({
 }) async {
   final DateTime now = DateTime.now();
   final DateFormat formatter = DateFormat('yyyyMMddkkmms');
-  String randomFileNumber = getRandomNumericString(10);
-  List<String> splitFilename = name!.split('.');
-  String suffix = splitFilename.last;
-  String expandedFilename = user!.path! + '_' + randomFileNumber + '.' + suffix;
-  ;
-  print('(QE30)${expandedFilename}++++${name}');
+  String randomFileNumber = getRandomNumericString(15);
+  // List<String> splitFilename = name!.split('.');
+  // final String preffix = splitFilename.first;
+  // final String suffix = splitFilename.last;
+  final String truncatedName =
+      (name!.length > 15) ? name.substring(0, 15) : name;
+  final String fileId =
+      chapter!.path! + kStorageFilenameSpitString + randomFileNumber;
+  final String storageFilename =
+      chapter.path! + kStorageFilenameSpitString + truncatedName;
+  print('(QE30)${fileId}++++${storageFilename}');
 
   models.File result = await storage.createFile(
     bucketId: imageStorageRef.path!,
-    fileId: expandedFilename,
-    file: InputFile.fromBytes(bytes: bytes, filename: name),
+    fileId: fileId,
+    file: InputFile.fromBytes(bytes: bytes, filename: storageFilename),
   );
-  var file = await storage.getFile(bucketId: imageStorageRef.path!, fileId: expandedFilename);
+  var file =
+      await storage.getFile(bucketId: imageStorageRef.path!, fileId: fileId);
   //String url = file.
   print('(QE31)${file.toString()}');
 
   const String head = 'https://fra.cloud.appwrite.io/v1/storage/buckets';
   final b_id = imageStorageRef.path!;
-  final f_id = expandedFilename;
+  final f_id = fileId;
   final p_id = project;
   //https://fra.cloud.appwrite.io/v1/storage/buckets/B_ID/files/F_ID/preview?project=P_ID
-  final String url = '${head}/${b_id}/files/${f_id}/preview?project=${p_id}&mode=admin';
+  final String url =
+      '${head}/${b_id}/files/${f_id}/preview?project=${p_id}&mode=admin';
   print('(MI1)${url}');
+
   return url;
 }
 
@@ -2069,6 +2094,22 @@ Future<models.FileList?> listStorageFiles({String? bucketId}) async {
   return fileList;
 }
 
+Future<void> deleteImagesInChapter({
+  required DocumentReference chapter,
+}) async {
+  print('(MI5)${chapter.path}');
+  models.FileList fileList = await storage.listFiles(
+    bucketId: imageStorageRef.path!, // bucketId
+    queries: [
+      Query.contains("name", [chapter.path])
+    ], // queries (optional)
+  );
+  for (models.File f in fileList.files) {
+    print(
+        '(MI6)${imageStorageRef.path!}~~~~${f.name}++++${f.signature}&&&&${f.$id}');
+    storage.deleteFile(bucketId: imageStorageRef.path!, fileId: f.$id);
+  }
+}
 
 setupTutorialUser(BuildContext context) async {
   // BaseAuthUser? user =
@@ -2077,9 +2118,9 @@ setupTutorialUser(BuildContext context) async {
   //   );
   UsersRecord? user;
 
-
   try {
-    user = await appwriteLogin(context,
+    user = await appwriteLogin(
+      context,
       'info@hyperbook.co.uk',
       '244891244891',
     );
@@ -2093,7 +2134,8 @@ setupTutorialUser(BuildContext context) async {
   await loadCachedHyperbookLists(
       DocumentReference(path: loggedInUser!.$id) /*, fromCache: false*/);
   // await setCurrentReadReferences();
-  print('(TU2B)${user}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
+  print(
+      '(TU2B)${user}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
 
   /* FFAppState().chosenColors[0] = Colors.grey;
     FFAppState().chosenColors[1] = Colors.green;
@@ -2103,11 +2145,9 @@ setupTutorialUser(BuildContext context) async {
     FFAppState().chosenColors[5] = Colors.brown;
 */
   await actions.setupUserOnLogin(
-      context,
-      currentUser!.chapterColorInts!
-          .toList() ??
-          <int>[]);
+      context, currentUser!.chapterColorInts!.toList() ?? <int>[]);
   // .toList(),
   // );
-  print('(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
+  print(
+      '(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
 }

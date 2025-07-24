@@ -9,7 +9,7 @@ void toast(BuildContext context, String message, ToastKind toastKind){
       toastDuration: Duration(seconds : 5),
       description: Text(
         message,
-        style: TextStyle(fontSize: 12),
+        style: TextStyle(fontSize: 14),
       ),
       dismissable: true,
       opacity: .5,
@@ -20,7 +20,7 @@ void toast(BuildContext context, String message, ToastKind toastKind){
     MotionToast toast = MotionToast.warning(
       description: Text(
         message,
-        style: TextStyle(fontSize: 7),
+        style: TextStyle(fontSize: 14),
       ),
       dismissable: true,
       opacity: .5,
@@ -31,7 +31,7 @@ void toast(BuildContext context, String message, ToastKind toastKind){
     MotionToast toast = MotionToast.warning(
       description: Text(
         message,
-        style: TextStyle(fontSize: 7),
+        style: TextStyle(fontSize: 14),
       ),
       dismissable: true,
       opacity: .5,

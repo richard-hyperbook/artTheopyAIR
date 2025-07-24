@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 95;
+final int versionNumber = 96;
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -833,6 +833,12 @@ const kIconSave = Icon(Icons.save);
 const kIconOpenBook = Icon(Icons.import_contacts);
 const kIconFitScreen = Icon(Icons.fit_screen);
 const kIconMinimize = Icon(Icons.minimize);
+const kIconImage = Icon(Icons.image);
+final Widget kIconImageWhite = Icon(Icons.image, color: Colors.white);
+const kIconLeft = Icon(Icons.keyboard_arrow_left);
+const kIconRight = Icon(Icons.keyboard_arrow_right);
+const kIconNone = Icon(Icons.keyboard_arrow_down);
+
 
 
 
@@ -868,6 +874,7 @@ const Map<String, Icon> kIconMapStandard ={
 'open_book': Icon(Icons.import_contacts),
 'fit_screen': Icon(Icons.fit_screen),
   'minimize': Icon(Icons.minimize),
+  'image': Icon(Icons.image),
 };
 
 const Map<String, Widget> kIconMap =
@@ -917,6 +924,8 @@ const Map<String, Widget> kIconMap =
   "kIconOpenBook": kIconOpenBook,
   "kIconFitScreen": kIconFitScreen,
   "kIconMinimize": kIconMinimize,
+  "kIconImage": kIconImage,
+  // "kIconImageReverse": kIconImageReverse,
 };
 
 

@@ -132,10 +132,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterReadModel());
+    print('(R10IA)${chapterReadPageChapterAppIsSubscribed}');
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       readReferenceSubscribe(externalSetState, 'chapter_read');
-      print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
+      print('(R10IB)${chapterReadPageChapterAppIsSubscribed}');
       chapterReadPageChapterAppIsSubscribed = true;
       chapterReadPageReadReferenceAppIsSubscribed = true;
     }
