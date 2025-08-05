@@ -7,9 +7,8 @@ TODO
 * Submit to Play and Apple stores
 * Investigate monetization
 * add tooltips to Chapter Read, Hyperbook Display, etc.
-* Remove 'Hyperbook App' etc. after first view of map
-* Hyperbook Dissplay not scrolling
-* 
+* Speed up saving map and other operations
+
 
 ENHANCEMENTS
 

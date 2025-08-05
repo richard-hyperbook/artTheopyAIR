@@ -67,7 +67,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     setCurrentCachedChapterIndex(chapter: widget.chapter!);
     print('(N1103A)${currentCachedChapterIndex}++++${currentCachedChapterList.length}');
     print('(N1103B)${widget.chapter!.path}');
-    print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
+    // print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
@@ -79,8 +79,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
         chapter: widget.chapter,
         hyperbook: widget.hyperbook,
         hyperbookTitle: widget.hyperbookTitle,
-        title: currentCachedChapterList[currentCachedChapterIndex!].title,
-        body: currentCachedChapterList[currentCachedChapterIndex!].body,
+        title: currentCachedChapterList[currentCachedChapterIndex ?? 0].title,
+        body: currentCachedChapterList[currentCachedChapterIndex ?? 0].body,
         authorDisplayName: widget.authorDisplayName,
       )
 

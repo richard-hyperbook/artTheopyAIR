@@ -490,12 +490,12 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 onPressed: () async {
                                   context.pushNamed(
                                     'createAccount',
-                                    extra: <String, dynamic>{
-                                      kTransitionInfoKey: const TransitionInfo(
-                                        hasTransition: true,
-                                        duration: Duration(milliseconds: 250),
-                                      ),
-                                    },
+                                    // extra: <String, dynamic>{
+                                    //   kTransitionInfoKey: const TransitionInfo(
+                                    //     hasTransition: true,
+                                    //     duration: Duration(milliseconds: 250),
+                                    //   ),
+                                    // },
                                   );
                                 },
                                 text: 'Create Account',

@@ -11,16 +11,16 @@ void chapterSubscribe(Function setStateCallback) {
   for (ChaptersRecord c in currentCachedChapterList) {
     subscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
   }
-  print('(SS1)${subscriptionStringList}');
+  print('(SSC1)${subscriptionStringList}');
   chapterChapterSubscription = realtime.subscribe(subscriptionStringList);
   print(
-      '(SS2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
+      '(SSC2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
   /////////////////////////////////////////////
   chapterChapterSubscription!.stream.listen((data) async {
     print(
-        '(SS3C)${data.events.first}****${data.payload.length}????${data.payload.entries}');
+        '(SSC3)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
-    print('(SS4)${firstEvent}');
+    print('(SSC4)${firstEvent}');
     List<String> firstEventList = firstEvent.split('.');
     if (firstEventList[4] != 'documents') {
       print('(ERROR 1)${firstEvent[4]}');
@@ -28,37 +28,37 @@ void chapterSubscribe(Function setStateCallback) {
     }
     String chapterPath = firstEventList[5];
     for (String x in data.payload.keys) {
-      print('(SS5)${x}:${data.payload[x]}');
+      print('(SSC5)${x}:${data.payload[x]}');
     }
     String payloadOp = firstEventList.last;
     setCurrentCachedChapterIndex(chapter: DocumentReference(path: chapterPath));
     switch (payloadOp) {
       case 'delete':
         for (int i = 0; i < currentCachedChapterList.length; i++) {
-          print('(SS7)${currentCachedChapterList[i].reference!.path}');
+          print('(SSC7)${currentCachedChapterList[i].reference!.path}');
           if (currentCachedChapterList[i].reference!.path ==
               data.payload['\$id']) {
-            print('(SS8)${data.payload['title']}');
+            print('(SSC8)${data.payload['title']}');
             currentCachedChapterList.removeAt(i);
           }
         }
         break;
       case 'update':
-        print('(SS17A)${currentCachedChapterIndex}}');
+        print('(SSC17A)${currentCachedChapterIndex}}');
         print(
-            '(SS17AA)${currentCachedChapterList.length}****${currentCachedChapterList[currentCachedChapterIndex!]}');
+            '(SSC17AA)${currentCachedChapterList.length}****${currentCachedChapterList[currentCachedChapterIndex!]}');
         currentCachedChapterList[currentCachedChapterIndex!] =
             fromDatabaseChapterMap(docMap: data.payload);
         break;
       case 'create':
-        print('(SS50)${data.payload}');
+        print('(SSC50)${data.payload}');
         ChaptersRecord chapter = fromDatabaseChapterMap(docMap: data.payload);
         currentCachedChapterList.add(chapter);
         print(
-            '(SS51)${currentCachedChapterList}++++${currentCachedChapterList.last.title}');
+            '(SSC51)${currentCachedChapterList}++++${currentCachedChapterList.last.title}');
         break;
       default:
-        print('(SS199)${payloadOp}');
+        print('(SSC199)${payloadOp}');
     }
     if (!isDrawingMap) {
       setStateCallback();
@@ -222,7 +222,7 @@ Future<void>  hyperbookDisplayUnsubscribe() async {
 void hyperbookEditSubscribe(Function setStateCallBack) {
 final realtime = appwrite.Realtime(client!);
 
-print('NCW1${currentCachedHyperbookIndex}');
+print('(SSNCW1)${currentCachedHyperbookIndex}');
   CachedHyperbook c = cachedHyperbookList[currentCachedHyperbookIndex!];
   List<String>
       subscriptionStringList = [];

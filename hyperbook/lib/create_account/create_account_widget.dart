@@ -315,16 +315,27 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     tooltipMessage:
                                         'Click to create an account',
                                     onPressed: () async {
+                                      UsersRecord? user;
                                       GoRouter.of(context).prepareAuthEvent();
                                       print('(N91A)${_model.emailAddressController.text}');
                                       try {
-                                        appwriteCreateAccount(
+                                        user = await appwriteCreateAccount(
                                             _model.emailAddressController.text,
                                             _model.passwordController.text);
                                       } on AppwriteException catch (e) {
                                         print('(N91C)${e.message}');
                                       }
+                                      // loggedInUser = user!;
+                                      currentUser = await getUser(document: DocumentReference(path: user!.reference!.path));
 
+                                      loggedIn = true;
+                                      hyperbookCacheValid = false;
+                                      coonectedUsersCacheValid = false;
+
+                                      await loadCachedHyperbookLists(
+                                          DocumentReference(
+                                              path: loggedInUser!
+                                                  .$id) /*, fromCache: false*/);
                                       /*£ final BaseAuthUser? user =
                                           await authManager
                                               .createAccountWithEmail(

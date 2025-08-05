@@ -156,7 +156,7 @@ class _GetChaptersStateOLD extends State<GetChaptersOLD> {
             if (widget.drawMapWhenComplete!) {
               if (okToRead) {
                 print('(D200-1)${widget.hyperbook}');
-                return DrawMap(
+                return DrawMap2(
                   width: MediaQuery.of(context).size.width,
                   height: widget.height,
                   user: widget.user,

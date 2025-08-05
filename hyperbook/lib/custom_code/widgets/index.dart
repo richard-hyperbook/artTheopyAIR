@@ -5,7 +5,7 @@ export 'button_create_chapter_with_link_title.dart'
 //export 'display_chapter_author.dart' show DisplayChapterAuthor;
 export 'display_chapter_html.dart' show DisplayChapterHtml;
 export 'display_hyperbook_moderator.dart' show DisplayHyperbookModerator;
-export 'draw_map.dart' show DrawMap;
+// export 'draw_map.dart' show DrawMap;
 export 'draw_map2.dart' show DrawMap2;
 export 'get_chapters.dart' show GetChapters;
 export 'html_editor_class.dart' show HtmlEditorClass;

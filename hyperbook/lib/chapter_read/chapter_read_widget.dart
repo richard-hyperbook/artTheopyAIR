@@ -159,7 +159,7 @@ if(chapterReadPageChapterAppIsSubscribed){
   Widget insertStateChangeButtons({
     bool onAppBar = false
 }) {
-    print('(ISCB1)${onAppBar}');
+    print('(ISCB1)${onAppBar}^^^^${widget.readReference}');
     return Container(
       width: 500,
       child: Wrap(children: [
@@ -318,11 +318,12 @@ if(chapterReadPageChapterAppIsSubscribed){
 
   @override
   Widget build(BuildContext context) {
+
     context.watch<FFAppState>();
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
+    print('(NN90Build chapter_read)${widget.readReference}');
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
-    user: currentUser!.reference);
-    print('(NN90Build chapter_read)${readReference}');
+        user: currentUser!.reference);
     print('(NN20)${widget.chosenColors}');
     int chapterState = readReference!.readStateIndex!;
     print('(NN20A)${readReference.readStateIndex!}');

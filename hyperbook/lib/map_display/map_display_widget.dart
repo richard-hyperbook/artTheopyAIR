@@ -87,26 +87,11 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
     return Title(
         title: 'map_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
-        child: Scaffold(
+        child: /*Scaffold(
           key: scaffoldKey,
           backgroundColor: const Color(0xFFF5F5F5),
-          appBar: AppBar(
-            leading: BackButton(
-                color: Colors.white
-            ),
-            backgroundColor: FlutterFlowTheme.of(context).primary,
-            title: Text(
-              '${widget.hyperbookTitle}',
-              style: FlutterFlowTheme.of(context).headlineMedium.override(
-                    fontFamily: 'Rubik',
-                    color: FlutterFlowTheme.of(context).alternate,
-                  ),
-            ),
-            actions: [],
-            centerTitle: false,
-            elevation: 2.0,
-          ),
-          body: SafeArea(
+
+          body:*/ SafeArea(
             child: Container(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
@@ -166,6 +151,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
               ),
             ),
           ),
-        ));
+    //    )
+    );
   }
 }

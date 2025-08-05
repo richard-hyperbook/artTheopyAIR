@@ -58,13 +58,14 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 );
 
 
- */ /*
+ */
 //intelvid.co.uk
 
-const endpoint = 'http://intelvid.co.uk:82/v1';
-const project = '67cd5b6e000fe41c331e';
+const endpoint = 'https://intelvid.co.uk/v1';
+const project = '68872b090005e77a3f5e';
+const devKey = 'c23c3aa177d6e9d01411f35c293991f632fd9f6b90689f03bfa0c9ac2581dc5472d4672c0c573acd1219c712f21fd112d9fd5fd9c4a661e08d5738ee484ec662f7e68995662f3054720c728395700090f6fb4d4f5d5710c0364e0472db6ed29c3f2d2fa4864b366b17e8c69e6c78ebc8b3852883b656747c63d0c44772d25b05';
 final DocumentReference databaseRef = DocumentReference(
-  path: '67cd5e2c0011a37a550c',
+  path: '67e0e91c002b78b7cd15',
 );
 final DocumentReference hyperbooksRef = DocumentReference(
   path: '67d25aaf003d6b9507b6',
@@ -91,11 +92,14 @@ final DocumentReference imageStorageRef = DocumentReference(
   path: '680cd737001f208054fb',
 );
 
-*/
+
 //Appwrite cloud
+/*
 
 const endpoint = 'https://fra.cloud.appwrite.io/v1';
 const project = '67e0e82c002ec1de0dfd';
+const devKey = '9ae3760bd9c25e8bbb4bf3321863ec7a46ec8505bda6ec53f80c81f7436936d2439ebf488028861b07dab97328bc4d35a4a6f1188f722217a2b54cfcacb2f84b67eff4820e256ab5e3961f2f929c160969646c9f1a427bcc75448036eae98e71f072246f48702d862ad82dd823300f70dd4c857706b9edc099ef0189a3caa197');
+
 DocumentReference databaseRef = DocumentReference(
   path: '67e0e91c002b78b7cd15',
 );
@@ -123,6 +127,7 @@ final DocumentReference backupStorageRef = DocumentReference(
 final DocumentReference imageStorageRef = DocumentReference(
   path: '680cd737001f208054fb',
 );
+*/
 
 RealtimeSubscription? hyperbookDisplaySubscription;
 RealtimeSubscription? hyperbookEditSubscription;
@@ -183,6 +188,8 @@ const kConectedUserXCoordPrefLabel = 'xCoord';
 const kConectedUserYCoordPrefLabel = 'yCoord';
 const kConectedUserReadStateIndexPrefLabel = 'readStateIndex';
 
+bool showLogoEtcOnMap = true;
+
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
 set currentHyperbook(DocumentReference? value) {
@@ -198,9 +205,11 @@ const kRoleContributor = 'Contributor';
 const kRoleEditor = 'Editor';
 const kRoleAuthor = 'Author';*/
 
+
+
 void initAppwrite() {
-  client = Client().setEndpoint(endpoint).setProject(project).setDevKey(
-      '9ae3760bd9c25e8bbb4bf3321863ec7a46ec8505bda6ec53f80c81f7436936d2439ebf488028861b07dab97328bc4d35a4a6f1188f722217a2b54cfcacb2f84b67eff4820e256ab5e3961f2f929c160969646c9f1a427bcc75448036eae98e71f072246f48702d862ad82dd823300f70dd4c857706b9edc099ef0189a3caa197');
+  client = Client().setEndpoint(endpoint).setProject(project).setDevKey(devKey)
+       .setSelfSigned();
   account = Account(client!);
 }
 
@@ -509,7 +518,10 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
     print('(N8B)${e}');
   }
-  print('(N9)${appwriteDatabases}>>>>${collection}<<<<${value}');
+  print('(N9A)${docs.documents.length}');
+  if(docs.documents.length > 0) {
+    print('(N9)${docs.documents.length}>>>>${docs.documents.first.$id}<<<<${docs.documents.first.data.entries}');
+  }
   return docs;
 }
 
@@ -868,9 +880,9 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   ChaptersRecord? chapter,
 }) async {
   List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
-  print('(NQ2)${rr.length}');
+  // print('(NQ2)${rr.length}');
   if (rr.length < 1) {
-    print('(NQ3)${rr.length}');
+    // print('(NQ3)${rr.length}');
 
     return await createReadReference(
       chapter: chapter!.reference,
@@ -881,16 +893,16 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       parent: user,
     );
   } else {
-    print('(NQ20)${rr.length}');
+    // print('(NQ20)${rr.length}');
     for (var r in rr) {
-      print('(NQ20)${r.chapter!.path}||||${chapter!.reference!.path}');
+      // print('(NQ20A)${r.chapter!.path}||||${chapter!.reference!.path}');
       if (r.chapter!.path == chapter!.reference!.path) {
         return r;
       }
     }
-    print('(NQ3A)${rr.length}');
 
-    return await createReadReference(
+
+    ReadReferencesRecord createdR = await createReadReference(
       chapter: chapter!.reference,
       hyperbook: hyperbook,
       readStateIndex: kNotVisitedIndex,
@@ -898,6 +910,9 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       yCoord: chapter.yCoord,
       parent: user,
     );
+
+    print('(NQ3A)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
+    return createdR;
   }
 }
 
@@ -955,7 +970,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
     email: (doc.data['email']) as String,
     displayName: (doc.data['displayName']) as String,
     createdTime: DateTime.parse(doc.data['createdTime'] as String),
-    phoneNumber: (doc.data['phoneNumber']) as String,
+    phoneNumber: ((doc.data['phoneNumber'])?? '') as String,
     chapterColorInts: colorInts,
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),

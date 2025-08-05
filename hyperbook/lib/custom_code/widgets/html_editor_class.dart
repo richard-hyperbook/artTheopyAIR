@@ -339,7 +339,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
-  Widget insertChangeTitle() {
+  Widget insertChangeTitle(String currentChapterTitle) {
     return Padding(
       key: intro!.keys[4],
       padding: const EdgeInsets.all(8.0),
@@ -350,7 +350,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: SizedBox(
                 width: 150,
                 child: insertFormField(newChapterTitleController,
-                    'New chapter title', 'Enter new title')
+                    'New title', currentChapterTitle,)
                 // textInputField(context, 'New chapter title',
                 //     FFAppState().currentChapterTitle, newChapterTitleController),
                 ),
@@ -722,7 +722,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 TextStyle(color: FlutterFlowTheme.of(context).primaryColor)));
   }
 
-  Widget insertSettingsButton() {
+  Widget insertSettingsButton(String currentChapterTitle) {
     return FlutterFlowIconButton(
       tooltipMessage: 'Chapter settings',
       borderColor: FlutterFlowTheme.of(context).primaryBtnText,
@@ -745,7 +745,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: <Widget>[
-                              insertChangeTitle(),
+                              insertChangeTitle(currentChapterTitle),
                               Divider(
                                   height: 3, thickness: 3, color: Colors.black),
                               insertChapterDropdown(),
@@ -1213,7 +1213,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         );
                       },
                     ),
-                    insertSettingsButton(),
+                    insertSettingsButton(currentCachedChapterList[currentCachedChapterIndex!]
+                        .title!),
                     insertImageEditorButton(),
                     insertSaveButton(),
                     InkWell(

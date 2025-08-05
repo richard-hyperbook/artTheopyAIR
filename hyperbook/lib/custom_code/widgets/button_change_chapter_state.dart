@@ -117,7 +117,8 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
 
   @override
   Widget build(BuildContext context) {
-    print('(D230-1)${widget.chapter}£${widget.hyperbook}');
+    print('(D230-1A)${widget.chapter}£££££${widget.hyperbook}^^^^${widget.readReference}');
+    // print('(D230-1B)${widget.chapter!.path}£££££${widget.hyperbook!.path}^^^^${widget.readReference!.path}');
     print(
       '(D230-11)${FFAppState().currentChapterStateIndex}£${FFAppState().chosenColors}');
     Widget icon = widget.buttonIcon!;

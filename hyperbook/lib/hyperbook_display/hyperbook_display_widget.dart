@@ -59,7 +59,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           'Click to see hyperbook map',
           'Click for list of chapters',
           'Click to delete hyperbook',
-          'Click to grant access to this hyperbook',
+          'Click to respond to access requests for this hyperbook',
           'Click to request access to hyperbook'
         ],
         buttonTextBuilder: (currPage, totalPage) {
@@ -1284,7 +1284,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         ? intro!.keys[9]
                                                         : UniqueKey(),
                                                     tooltipMessage:
-                                                        'Requests outstanding',
+                                                        'Enabled if you need to respond to requests',
                                                     borderColor:
                                                         Colors.transparent,
                                                     borderRadius: 0.0,
@@ -1325,6 +1325,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     },
                                                   ),
                                                   FlutterFlowIconButton(
+                                                    tooltipMessage: 'Click to request access to this hyperbook',
                                                     enabled:
                                                         (canUserRequestHyperbook(
                                                             currentUser!

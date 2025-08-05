@@ -46,10 +46,13 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     super.dispose();
   }
 
+  static const kStateSelectorWidthFactor = 0.5;
+
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(NP1)${currentUser!.chapterColorInts}&&&&${currentUser!.reference!.path}');
+    print(
+        '(NP1)${currentUser!.chapterColorInts}&&&&${currentUser!.reference!.path}');
     return Title(
         title: 'editProfile',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -57,7 +60,6 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           key: scaffoldKey,
           backgroundColor: Colors.white,
           appBar: AppBar(
-
             backgroundColor: Colors.white,
             automaticallyImplyLeading: false,
             leading: InkWell(
@@ -90,8 +92,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(
-                children:[/* <Widget>[Text('PHOTO')*/
-                 /* Row(
+                children: [
+                  /* <Widget>[Text('PHOTO')*/
+                  /* Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Container(
@@ -125,7 +128,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       ),
                     ],
                   )*/
-                 /* Padding(
+                  /* Padding(
                     padding:
                         const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
                     child: Row(
@@ -162,7 +165,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                         ))
                                     .toList();
 
-                      *//*£          downloadUrls = (await Future.wait(
+                      */ /*£          downloadUrls = (await Future.wait(
                                   selectedMedia.map(
                                     (SelectedFile m) async => uploadData(
                                         m.storagePath, m.bytes),
@@ -170,7 +173,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 ))
                                     .where((String? u) => u != null)
                                     .map((String? u) => u!)
-                                    .toList();*//*
+                                    .toList();*/ /*
 
                               } finally {
                                 ScaffoldMessenger.of(context)
@@ -194,10 +197,10 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               }
                             }
 
-              *//*£              await currentUserReference!
+              */ /*£              await currentUserReference!
                                 .update(createUsersRecordData(
                               photoUrl: _model.uploadedFileUrl,
-                            ));*//*
+                            ));*/ /*
                           },
                           text: 'Change Photo',
                           options: FFButtonOptions(
@@ -226,76 +229,75 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       ],
                     ),
                   ),*/
-                  const Row(
-                    
-                  ),
+                  const Row(),
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 20.0, 16.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        20.0, 20.0, 20.0, 16.0),
                     child: /*AuthUserStreamWidget(
-                      builder: (BuildContext context) =>*/ TextFormField(
-                        controller: _model.textController,
-                        decoration: InputDecoration(
-                          labelText: 'Full Name',
-                          labelStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Lexend Deca',
-                                    color: const Color(0xFF95A1AC),
-                                    fontSize: 14.0,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                          hintText: 'Your full name...',
-                          hintStyle:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    fontFamily: 'Lexend Deca',
-                                    color: const Color(0xFF95A1AC),
-                                    fontSize: 14.0,
-                                    fontWeight: FontWeight.normal,
-                                  ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                              color: Color(0xFFDBE2E7),
-                              width: 2.0,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
+                      builder: (BuildContext context) =>*/
+                        TextFormField(
+                      controller: _model.textController,
+                      decoration: InputDecoration(
+                        labelText: 'Full Name',
+                        labelStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  fontFamily: 'Lexend Deca',
+                                  color: const Color(0xFF95A1AC),
+                                  fontSize: 14.0,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                        hintText: 'Your full name...',
+                        hintStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.override(
+                                  fontFamily: 'Lexend Deca',
+                                  color: const Color(0xFF95A1AC),
+                                  fontSize: 14.0,
+                                  fontWeight: FontWeight.normal,
+                                ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0xFFDBE2E7),
+                            width: 2.0,
                           ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                              color: Color(0x00000000),
-                              width: 2.0,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          errorBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                              color: Color(0x00000000),
-                              width: 2.0,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          focusedErrorBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                              color: Color(0x00000000),
-                              width: 2.0,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                          filled: true,
-                          fillColor: Colors.white,
-                          contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                              20.0, 24.0, 0.0, 24.0),
+                          borderRadius: BorderRadius.circular(8.0),
                         ),
-                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Lexend Deca',
-                              color: const Color(0xFF14181B),
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.normal,
-                            ),
-                        validator:
-                            _model.textControllerValidator.asValidator(context),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        errorBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        focusedErrorBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                            color: Color(0x00000000),
+                            width: 2.0,
+                          ),
+                          borderRadius: BorderRadius.circular(8.0),
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
+                        contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                            20.0, 24.0, 0.0, 24.0),
                       ),
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Lexend Deca',
+                            color: const Color(0xFF14181B),
+                            fontSize: 14.0,
+                            fontWeight: FontWeight.normal,
+                          ),
+                      validator:
+                          _model.textControllerValidator.asValidator(context),
                     ),
-                /*  ),*/
+                  ),
+                  /*  ),*/
                   if (functions.returnFalse())
                     Text(
                       'Role: ',
@@ -328,14 +330,15 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       borderColor: Colors.transparent,
                       borderWidth: 0.0,
                       borderRadius: 0.0,
-                      margin:
-                          const EdgeInsetsDirectional.fromSTEB(12.0, 4.0, 12.0, 4.0),
+                      margin: const EdgeInsetsDirectional.fromSTEB(
+                          12.0, 4.0, 12.0, 4.0),
                       hidesUnderline: true,
                     ),
                   Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(16.0, 12.0, 16.0, 0.0),
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                        16.0, 12.0, 16.0, 0.0),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Align(
                           alignment: const AlignmentDirectional(-1.0, 0.0),
@@ -346,125 +349,125 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           ),
                         ),
                         /*AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Not seen',
-                              index: 0,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 0,
-                              icon: const Icon(
-                                FFIcons.keyeSlash,
-                              ),
+                            label: 'Not seen',
+                            index: 0,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 0,
+                            icon: const Icon(
+                              FFIcons.keyeSlash,
                             ),
                           ),
-                       /* ),*/
+                        ),
+                        /* ),*/
                         /*AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Visited',
-                              index: 1,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 1,
-                              icon: const Icon(
-                                FFIcons.kprogressOne,
-                              ),
+                            label: 'Visited',
+                            index: 1,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 1,
+                            icon: const Icon(
+                              FFIcons.kprogressOne,
                             ),
                           ),
-                       /* ),*/
-                       /* AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                        ),
+                        /* ),*/
+                        /* AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Partially read',
-                              index: 2,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 2,
-                              icon: const Icon(
-                                FFIcons.kprogressTwo,
-                              ),
+                            label: 'Partially read',
+                            index: 2,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 2,
+                            icon: const Icon(
+                              FFIcons.kprogressTwo,
                             ),
                           ),
-                       /* ),*/
-                       /* AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                        ),
+                        /* ),*/
+                        /* AuthUserStreamWidget(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Fully read',
-                              index: 3,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 3,
-                              icon: const Icon(
-                                FFIcons.kprogressFull,
-                              ),
+                            label: 'Fully read',
+                            index: 3,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 3,
+                            icon: const Icon(
+                              FFIcons.kprogressFull,
                             ),
                           ),
-                       /* ),*/
+                        ),
+                        /* ),*/
                         /*AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Highlighted',
-                              index: 4,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 4,
-                              icon: const Icon(
-                                FFIcons.khighlight,
-                              ),
+                            label: 'Highlighted',
+                            index: 4,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 4,
+                            icon: const Icon(
+                              FFIcons.khighlight,
                             ),
                           ),
-                       /* ),*/
+                        ),
+                        /* ),*/
                         /*AuthUserStreamWidget(
-                          builder: (BuildContext context) =>*/ SizedBox(
+                          builder: (BuildContext context) =>*/
+                        SizedBox(
+                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          height: 50.0,
+                          child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 50.0,
-                            child: custom_widgets.MyColorPicker(
-                              width: MediaQuery.sizeOf(context).width * 1.0,
-                              height: 50.0,
-                              label: 'Depreciated',
-                              index: 5,
-                              usersColorsInts: currentUser
-                                      ?.chapterColorInts!
-                                      .toList() ??
-                                  <int>[],
-                              stateIndex: 5,
-                              icon: const Icon(
-                                FFIcons.kthumbsDown,
-                              ),
+                            label: 'Depreciated',
+                            index: 5,
+                            usersColorsInts:
+                                currentUser?.chapterColorInts!.toList() ??
+                                    <int>[],
+                            stateIndex: 5,
+                            icon: const Icon(
+                              FFIcons.kthumbsDown,
                             ),
                           ),
-                      /*  ),*/
+                        ),
+                        /*  ),*/
                         Align(
                           alignment: const AlignmentDirectional(0.0, 0.05),
                           child: Padding(
@@ -472,7 +475,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 0.0, 24.0, 0.0, 0.0),
                             child: FFButtonWidget(
                               onPressed: () async {
-                               /* await currentUserReference!.update(<Object, Object?>{
+                                /* await currentUserReference!.update(<Object, Object?>{
                                   ...createUsersRecordData(
                                     displayName: _model.textController.text,
                                   ),
@@ -481,15 +484,21 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                           FFAppState().chosenColors.toList()),
                                 });*/
 
-                                currentUser!.displayName = _model.textController.text;
+                                currentUser!.displayName =
+                                    _model.textController.text;
                                 currentUser!.chapterColorInts = functions
                                     .setCChosenColorsDatabaseFieldFromLocalState(
-                                    FFAppState().chosenColors.toList());
-                                print('(NG3)${currentUser!.chapterColorInts}++++${ _model.textController.text}');
-                                await updateDocument(collection: usersRef,
-                                document: currentUser!.reference,
-                                data: { 'chapterColorInts': currentUser!.chapterColorInts,
-                                'displayName': _model.textController.text},
+                                        FFAppState().chosenColors.toList());
+                                print(
+                                    '(NG3)${currentUser!.chapterColorInts}++++${_model.textController.text}');
+                                await updateDocument(
+                                  collection: usersRef,
+                                  document: currentUser!.reference,
+                                  data: {
+                                    'chapterColorInts':
+                                        currentUser!.chapterColorInts,
+                                    'displayName': _model.textController.text
+                                  },
                                 );
                                 context.pop();
                               },
@@ -499,8 +508,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                 height: 60.0,
                                 padding: const EdgeInsetsDirectional.fromSTEB(
                                     0.0, 0.0, 0.0, 0.0),
-                                iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 0.0, 0.0, 0.0),
+                                iconPadding:
+                                    const EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
                                 color: FlutterFlowTheme.of(context).primary,
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall

@@ -34,7 +34,7 @@ String result = 'XXX';
 appwrite.RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
 
-ScrollController? hyperbookDisplayscrollController;
+ScrollController hyperbookDisplayscrollController = ScrollController();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,6 +42,7 @@ void main() async {
       .setEndpoint("http://localhost/v1")
       .setProject("67cd5b6e000fe41c331e");
   appwrite.Account account = appwrite.Account(client!);
+  showLogoEtcOnMap = true;
   usePathUrlStrategy();
   // await initFirebase();
   initAppwrite();
@@ -230,33 +231,38 @@ class _NavBarPageState extends State<NavBarPage> {
     _currentPage = widget.page;
     //hyperbookDisplayscrollController = ScrollController();
   }
-
+  ScrollController tempScrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
-    /*M*/ print('(M1A)');
-
-    hyperbookDisplayscrollController!.addListener(() {
-      if (hyperbookDisplayscrollController!.hasClients) {
-        if (hyperbookDisplayscrollController!.position.userScrollDirection ==
-            ScrollDirection.reverse) {
-          if (isNavBarVisible)
-            setState(() {
-              isNavBarVisible = false;
-              /*M*/ print('(N4001)$isNavBarVisible up');
-            });
+    /*M*/ print('(M1A)${hyperbookDisplayscrollController}');
+    if(hyperbookDisplayscrollController != null) {
+      hyperbookDisplayscrollController!.addListener(() {
+        if (hyperbookDisplayscrollController!.hasClients) {
+          if (hyperbookDisplayscrollController!.position.userScrollDirection ==
+              ScrollDirection.reverse) {
+            if (isNavBarVisible)
+              setState(() {
+                isNavBarVisible = false;
+                /*M*/
+                print('(N4001)$isNavBarVisible up');
+              });
+          }
+          if (hyperbookDisplayscrollController!.position.userScrollDirection ==
+              ScrollDirection.forward) {
+            if (!isNavBarVisible)
+              setState(() {
+                isNavBarVisible = true;
+                /*M*/
+                print('(N4002) $isNavBarVisible down');
+              });
+          }
         }
-        if (hyperbookDisplayscrollController!.position.userScrollDirection ==
-            ScrollDirection.forward) {
-          if (!isNavBarVisible)
-            setState(() {
-              isNavBarVisible = true;
-              /*M*/ print('(N4002) $isNavBarVisible down');
-            });
-        }
-      }
-      /*M*/ print(
-          '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!.hasClients}&&&&${hyperbookDisplayscrollController!.position}');
-    });
+        /*M*/
+        print(
+            '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!
+                .hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+      });
+    }
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
@@ -277,7 +283,7 @@ class _NavBarPageState extends State<NavBarPage> {
         extendBody: true,
         bottomNavigationBar: ScrollToHide(
           hideDirection: Axis.vertical,
-          scrollController: hyperbookDisplayscrollController!,
+          scrollController: hyperbookDisplayscrollController,
           height: 60, // The initial height of the widget.
           duration: Duration(
               milliseconds: 300), // Duration of the hide/show animation.
