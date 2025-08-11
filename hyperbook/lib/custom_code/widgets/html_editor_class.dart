@@ -209,7 +209,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
                 width: 150,
-                child: insertFormField(newChapterTitleController,
+                child: insertFormField(linkTonewChapterTitleController,
                     'Title of new chapter', 'Enter title of new chapter')
                 /* textInputField(context, 'Title of new chapter', 'Unknown',
                   newChapterTitleController),*/
@@ -479,6 +479,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   TextEditingController linkExistingChapterController = TextEditingController();
   TextEditingController newChapterTitleController = TextEditingController();
   TextEditingController newBlurbController = TextEditingController();
+  TextEditingController linkTonewChapterTitleController = TextEditingController();
 
   Widget dropdownWidget() {
     List<DropdownMenuEntry<ChaptersRecord>> listOfEntries = [];
@@ -1277,7 +1278,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           ],
                           mediaUploadInterceptor:
                               (PlatformFile file, InsertFileType type) async {
-                            print('(MI1)');
+                            print('(MI1A)');
                             print(file.name); //filename
                             print(file.size); //size in bytes
                             print(file

@@ -13,6 +13,7 @@ import 'create_account_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
+import 'package:flutter_svg/flutter_svg.dart';
 
 export 'create_account_model.dart';
 
@@ -58,32 +59,56 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
           body: Container(
             width: MediaQuery.sizeOf(context).width * 1.0,
             height: MediaQuery.sizeOf(context).height * 1.0,
-            decoration: BoxDecoration(
-              color: const Color(0xFF262D34),
-              image: DecorationImage(
-                fit: BoxFit.cover,
-                image: Image.asset(
-                  'assets/images/forum.jpg',
-                ).image,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: <Color>[Color(0xFF368BF4), Color(0xFF5B00FF)],
+                stops: <double>[0.0, 1.0],
+                begin: AlignmentDirectional(0.0, -1.0),
+                end: AlignmentDirectional(0, 1.0),
               ),
             ),
             child: Align(
               alignment: const AlignmentDirectional(0.0, 1.0),
               child: Column(
                 children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                        24.0, 70.0, 0.0, 0.0),
-                    child: Row(
-                      children: <Widget>[
-                        Image.asset(
-                          'assets/images/LifeLogo1.png',
-                          width: 210.0,
-                          height: 50.0,
-                          fit: BoxFit.fitHeight,
+                  Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                            24.0, 70.0, 0.0, 0.0),
+                        child: Row(
+                          children: <Widget>[
+                        SvgPicture.asset(
+                        'assets/images/hyperbooklogosvg10.svg',
+                          width: 100,
+                          height: 100,
                         ),
-                      ],
-                    ),
+
+                          ],
+                        ),
+                      ),
+
+                      Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: FittedBox(
+                              fit: BoxFit.contain,
+                              child: Text(
+                                  'Hyperbook App',
+                                  overflow: TextOverflow.fade,
+                                  //   style: FlutterFlowTheme.of(context)
+                                  //      .headlineMedium,),
+                                  style: TextStyle(
+                                    fontSize:MediaQuery.sizeOf(context).width < 1000 ?
+                                    (MediaQuery.sizeOf(context).width <
+                                        500
+                                        ? 25
+                                        : 50) : 100,
+                                  )
+                              )
+                          ))
+
+
+                    ],
                   ),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(

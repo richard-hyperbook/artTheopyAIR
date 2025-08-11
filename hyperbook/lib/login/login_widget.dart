@@ -100,15 +100,18 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     fit: BoxFit.contain,
                                     child: Text(
                                       'Hyperbook App',
+                                      overflow: TextOverflow.fade,
                                       //   style: FlutterFlowTheme.of(context)
                                       //      .headlineMedium,),
                                       style: TextStyle(
-                                          fontSize:
-                                              MediaQuery.sizeOf(context).width <
+                                          fontSize:MediaQuery.sizeOf(context).width < 1000 ?
+                                          (MediaQuery.sizeOf(context).width <
                                                       500
                                                   ? 25
-                                                  : 100),
-                                    )))
+                                                  : 50) : 100,
+                                      )
+                                    )
+                                    ))
                           ])),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -132,7 +135,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 children: <Widget>[
                                   Expanded(
                                     child: AutoSizeText(
-                                      'Welcome Back',
+                                      'Login or Create Account',
                                       style: FlutterFlowTheme.of(context)
                                           .displaySmall,
                                     ),
@@ -374,6 +377,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             'aaaaaaaa';
                                       }
                                       models.User? appwriteUser;
+                                      print('(MM30)${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                       try {
                                         user = await appwriteLogin(
                                           context,

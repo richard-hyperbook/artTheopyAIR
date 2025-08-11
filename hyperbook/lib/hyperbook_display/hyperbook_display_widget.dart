@@ -22,7 +22,7 @@ import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
 export 'hyperbook_display_model.dart';
 import 'dart:math';
 import 'package:hyperbook/appwrite_interface.dart';
-import 'package:appwrite/appwrite.dart' as appwrite;
+// import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
 import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 
@@ -127,7 +127,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     return foundExisitingHyperbookTitle;
   }
 
-  models.File? chosenHyperbookFile;
+  BackupFileDetail? chosenFileDetail;
 
   Future<void> restoreHyperbookBackup({
     models.File? chosenHyperbookFile,
@@ -151,12 +151,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       hyperbookMap = cachedHyperbookMap["hyperbook"] as Map<String, dynamic>;
       print('(NW14)${hyperbookMap}');
       hyperbook = HyperbooksRecord.fromJson(hyperbookMap);
-      print('(NW15A)${hyperbook.title}');
-      if (hyperbookTitleExists(hyperbook.title!)) {
-        return;
-      }
 
-      await createHyperbook(
+      print('(NW15A)${hyperbook.title}');
+      // if (hyperbookTitleExists(hyperbook.title!)) {
+      //   return;
+      // }
+
+      /*await createHyperbook(
           moderator: hyperbook!.moderator,
           title: hyperbook.title,
           blurb: hyperbook.blurb,
@@ -166,6 +167,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           id: hyperbook.reference!.path!,
           createdTime: hyperbook.createdTime,
           modifiedTime: hyperbook.modifiedTime);
+      */
+      await updateDocument(
+          collection: hyperbooksRef,
+          document: hyperbook.reference,
+          data: {'startChapter': hyperbook.startChapter!.path});
       print('(NW15B)${hyperbook.title}');
       List<dynamic> connectedUsersListJSON =
           cachedHyperbookMap["connectedUserList"] as List<dynamic>;
@@ -174,7 +180,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
         ConnectedUsersRecord connectedUser = ConnectedUsersRecord.fromJson(
             connectedUsersListJSON[i] as Map<String, dynamic>);
         print('(NW16B)${i}++++${connectedUser}');
-        if(connectedUser.nodeSize == null){
+        if (connectedUser.nodeSize == null) {
           connectedUser.nodeSize = kDefaultNodeSize;
         }
         await createConnectedUser(
@@ -212,74 +218,53 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     //createDocument(collection: hyperbooksRef, data: hyperbookMap);
   }
 
-
   void gotoEditHyperbook(HyperbooksRecord listViewHyperbooksRecord) async {
     FFAppState().update(() {
-      FFAppState()
-          .currentHyperbook =
-          listViewHyperbooksRecord
-              .reference;
+      FFAppState().currentHyperbook = listViewHyperbooksRecord.reference;
     });
     //%print(
     //    '(N62)$listViewHyperbooksRecord');
     await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-    hyperbook:
-    listViewHyperbooksRecord!
-        .reference,
-    user: currentUser);
+        hyperbook: listViewHyperbooksRecord!.reference, user: currentUser);
     context.pushNamed(
       'hyperbook_edit',
-      queryParameters:
-      <String, String?>{
-        'hyperbook':
-        serializeParam(
-          listViewHyperbooksRecord
-              .reference,
-          ParamType
-              .DocumentReference,
+      queryParameters: <String, String?>{
+        'hyperbook': serializeParam(
+          listViewHyperbooksRecord.reference,
+          ParamType.DocumentReference,
         ),
-        'hyperbookTitle':
-        serializeParam(
-          listViewHyperbooksRecord
-              .title,
+        'hyperbookTitle': serializeParam(
+          listViewHyperbooksRecord.title,
           ParamType.String,
         ),
-        'hyperbookBlurb':
-        serializeParam(
-          listViewHyperbooksRecord
-              .blurb,
+        'hyperbookBlurb': serializeParam(
+          listViewHyperbooksRecord.blurb,
           ParamType.String,
         ),
-        'nonMemberRole':
-        serializeParam(
-          listViewHyperbooksRecord
-              .nonMemberRole,
+        'nonMemberRole': serializeParam(
+          listViewHyperbooksRecord.nonMemberRole,
           ParamType.String,
         ),
-        'startChapter':
-        serializeParam(
-          listViewHyperbooksRecord
-              .startChapter,
-          ParamType
-              .DocumentReference,
+        'startChapter': serializeParam(
+          listViewHyperbooksRecord.startChapter,
+          ParamType.DocumentReference,
         ),
-        'moderator':
-        serializeParam(
-          listViewHyperbooksRecord
-              .moderator,
-          ParamType
-              .DocumentReference,
+        'moderator': serializeParam(
+          listViewHyperbooksRecord.moderator,
+          ParamType.DocumentReference,
         ),
       }.withoutNulls,
     );
   }
 
+  List<BackupFileDetail> backupFileDetailList = [];
+
   @override
   Widget build(BuildContext context) {
-    print('(XXDB)${hyperbookDisplayIsSubscribed}');
-    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-      print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-    }
+    // print('(XXDB)${hyperbookDisplayIsSubscribed}');
+    // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+    //   print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    // }
     // String s = jsonEncode(cachedHyperbookList.first.toJson());
     // print('(XY2)${s}');
     context.watch<FFAppState>();
@@ -291,8 +276,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       }
     }
 */
-    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-      print('(MS4)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+      print(
+          '(MS4)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     }
     String requestedRole = '';
     void showRoleRequestDialog(
@@ -373,8 +359,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     int infoCount = 0;
     _hyperbookListRequesting.clear();
     _iHaveRequests = false;
-    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-      print('(MS5)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+      print(
+          '(MS5)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     }
     return Title(
         title: 'hyperbook_display',
@@ -447,6 +434,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                   models.FileList? fileList =
                                       await listStorageFiles(
                                           bucketId: backupStorageRef.path);
+                                  List<HyperbooksRecord> hyperbookList =
+                                      await listHyperbookList(
+                                          justCurrentUserAsModerator: true);
+                                  print('(RB1)${hyperbookList.length}');
                                   final bool confirmDialogResponse =
                                       await showDialog<bool>(
                                             context: context,
@@ -454,23 +445,49 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                 alertDialogContext) {
                                               List<models.File> listOfFiles =
                                                   fileList!.files;
-                                              List<models.File>
+                                              print(
+                                                  '(RB2)${listOfFiles.length}');
+
+                                              List<BackupFileDetail>
                                                   filletedListOfFiles = [];
+
+
+                                              print(
+                                                  '(RB3)${filletedListOfFiles.length}');
+
                                               for (int i = 0;
                                                   i < listOfFiles.length;
                                                   i++) {
                                                 String filename =
                                                     listOfFiles[i].name;
+                                                print('(RB4)${filename}');
                                                 List<String> splitFilename =
-                                                    filename.split('_');
-                                                if (splitFilename.first ==
-                                                    currentUser!
-                                                        .reference!.path) {
-                                                  filletedListOfFiles
-                                                      .add(listOfFiles[i]);
+                                                    filename.split('-');
+                                                bool found = false;
+                                                print(
+                                                    '(RB5)${splitFilename.length}');
+
+                                                for (int j = 0;
+                                                    j < hyperbookList.length;
+                                                    j++) {
+                                                  print(
+                                                      '(RB6)${j}****${hyperbookList[j].reference!.path}');
+                                                  if (hyperbookList[j]
+                                                          .reference!
+                                                          .path ==
+                                                      splitFilename.first) {
+                                                    found = true;
+                                                    List<String> versionNumberSplit = splitFilename.last.split('.');
+                                                    int versionNumber = int.tryParse(versionNumberSplit.first) ?? 0;
+                                                    print(
+                                                        '(RB7)${splitFilename.first}****${hyperbookList[j].reference!.path}');
+                                                    filletedListOfFiles
+                                                        .add(BackupFileDetail(hyperbookList[j].title, versionNumber, DocumentReference(path: splitFilename.first), listOfFiles[i]));
+                                                    break;
+                                                  }
                                                 }
                                               }
-                                              chosenHyperbookFile =
+                                              chosenFileDetail =
                                                   filletedListOfFiles.first;
                                               return StatefulBuilder(builder:
                                                   (context,
@@ -479,37 +496,36 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                 return AlertDialog(
                                                   title: const Text(
                                                       'Restore hyperbook'),
-                                                  content: (fileList == null)
+                                                  content: (filletedListOfFiles
+                                                              .length <
+                                                          1)
                                                       ? Text(
                                                           'No hyperbook backups available')
                                                       : DropdownButton<
-                                                          models.File>(
+                                                          BackupFileDetail>(
                                                           key: ValueKey(widget),
                                                           value:
-                                                              chosenHyperbookFile,
+                                                              chosenFileDetail,
                                                           hint: const Text(
                                                               'Please select hyperbook backkup file'),
                                                           items: filletedListOfFiles.map<
                                                               DropdownMenuItem<
-                                                                  models
-                                                                  .File>>((models
-                                                              .File
+                                                                  BackupFileDetail>>((BackupFileDetail
                                                               item) {
                                                             return DropdownMenuItem<
-                                                                models.File>(
+                                                                BackupFileDetail>(
                                                               value: item,
-                                                              child: Text(
-                                                                  item.name),
+                                                              child: Text('${item.hyperbookName}, version: ${item.versionNumber.toString()}'),
                                                             );
                                                           }).toList(),
                                                           elevation: 2,
                                                           onChanged: (value) {
                                                             setState(() {
-                                                              chosenHyperbookFile =
+                                                              chosenFileDetail =
                                                                   value;
                                                             });
                                                             localSetState(() {
-                                                              chosenHyperbookFile =
+                                                              chosenFileDetail =
                                                                   value;
                                                             });
                                                           },
@@ -528,10 +544,42 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     ),
                                                     TextButton(
                                                       onPressed: () {
-                                                        restoreHyperbookBackup(
-                                                            chosenHyperbookFile:
-                                                                chosenHyperbookFile);
-                                                        print('(NW50)');
+                                                        String
+                                                            hyperbookname =
+                                                            chosenFileDetail!.hyperbookName!;
+
+                                        /*                List<String>
+                                                            hyperbookFilenameSpit =
+                                                            hyperbookFilename
+                                                                .split('-');
+                                                        DocumentReference
+                                                            hyperbook =
+                                                            DocumentReference(
+                                                                path:
+                                                                    hyperbookFilenameSpit
+                                                                        .first);*/
+                                                        print('(RB20)${chosenFileDetail!.file}@@@@${chosenFileDetail!.versionNumber}____${chosenFileDetail!.hyperbookName}~~~~${chosenFileDetail!.hyperbookReference!.path}');
+                                                        currentCachedHyperbookIndex =
+                                                            getCurrentCachedHyperbookIndex(
+                                                                hyperbook:
+                                                                chosenFileDetail!.hyperbookReference);
+                                                        if (cachedHyperbookList[
+                                                                    currentCachedHyperbookIndex!]
+                                                                .hyperbook!
+                                                                .startChapter!
+                                                                .path ==
+                                                            '') {
+                                                          restoreHyperbookBackup(
+                                                              chosenHyperbookFile:
+                                                                  chosenFileDetail!.file);
+                                                          print('(NW50)');
+                                                        } else {
+                                                          toast(
+                                                              context,
+                                                              'The current version of this hyperbook must be deleted before restoring backup',
+                                                              ToastKind
+                                                                  .warning);
+                                                        }
                                                         Navigator.pop(
                                                             alertDialogContext,
                                                             true);
@@ -744,6 +792,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       authorDisplayName:
                                           currentUser!.displayName,
                                     );
+                                    // currentCachedChapterList.add(_model.createdIntroductionChapter!);
                                     await createConnectedUser(
                                       user: currentUser!.reference,
                                       status: kRoleModerator,
@@ -787,6 +836,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     _model.createdHyperbook!.nonMemberRole =
                                         kRoleNone;
                                   }
+                                  hyperbookCacheValid = false;
+                                  await loadCachedHyperbookLists(
+                                      currentUser!.reference!);
                                   print(
                                       '(N5000)${_model.createdHyperbook!.nonMemberRole}');
                                   context.pushNamed(
@@ -966,46 +1018,32 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             ),
                                           ),
                                           child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: <Widget>[
-                                              Row(
+                                              SingleChildScrollView(
                                                 key: infoCount == 1
                                                     ? intro!.keys[2]
                                                     : UniqueKey(),
-                                                children: <Widget>[
-                                                  Text(
-                                                    'Title: ',
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium,
-                                                  ),
-                                                  Text(
-                                                    listViewHyperbooksRecord
-                                                        .title!,
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium,
-                                                  ),
-                                                ],
+                                                child: Text(
+                                                  'Title: ${listViewHyperbooksRecord.title!}',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium,
+                                                ),
                                               ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
+                                              SingleChildScrollView(
                                                 key: infoCount == 1
                                                     ? intro!.keys[3]
                                                     : UniqueKey(),
-                                                children: <Widget>[
-                                                  SingleChildScrollView(
-                                                    scrollDirection:
-                                                        Axis.horizontal,
-                                                    child: Text(
-                                                      'Blurb: ${listViewHyperbooksRecord.blurb}',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium,
-                                                    ),
-                                                  ),
-                                                ],
+                                                scrollDirection:
+                                                    Axis.horizontal,
+                                                child: Text(
+                                                  'Blurb: ${listViewHyperbooksRecord.blurb}',
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium,
+                                                ),
                                               ),
                                               Row(
                                                 key: infoCount == 1
@@ -1048,7 +1086,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     buttonSize: 40.0,
                                                     icon: kIconSettings,
                                                     onPressed: () async {
-                                                       gotoEditHyperbook(listViewHyperbooksRecord);
+                                                      gotoEditHyperbook(
+                                                          listViewHyperbooksRecord);
                                                     },
                                                   ) /*: Container()*/,
                                                   FlutterFlowIconButton(
@@ -1077,18 +1116,30 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 listViewHyperbooksRecord,
                                                                 false,
                                                                 false);*/
-                                                      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-                                                        print('(MS7)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                      for (int i = 0;
+                                                          i <
+                                                              currentCachedConnectedUsers
+                                                                  .length;
+                                                          i++) {
+                                                        print(
+                                                            '(MS7)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
                                                       }
                                                       await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord!
                                                                   .reference,
                                                           user: currentUser);
-                                                      int? index = await getCurrentConnectedUserIndexOrCreate(listViewHyperbooksRecord!
-                                                          .reference!);
-                                                      for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-                                                        print('(MS8)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                      int? index =
+                                                          await getCurrentConnectedUserIndexOrCreate(
+                                                              listViewHyperbooksRecord!
+                                                                  .reference!);
+                                                      for (int i = 0;
+                                                          i <
+                                                              currentCachedConnectedUsers
+                                                                  .length;
+                                                          i++) {
+                                                        print(
+                                                            '(MS8)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
                                                       }
                                                       context.pushNamed(
                                                         'map_display',
@@ -1149,8 +1200,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               listViewHyperbooksRecord!
                                                                   .reference,
                                                           user: currentUser);
-                                                      int? index = await getCurrentConnectedUserIndexOrCreate(listViewHyperbooksRecord!
-                                                          .reference!);
+                                                      int? index =
+                                                          await getCurrentConnectedUserIndexOrCreate(
+                                                              listViewHyperbooksRecord!
+                                                                  .reference!);
                                                       context.pushNamed(
                                                         'chapter_display',
                                                         queryParameters:
@@ -1213,7 +1266,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                             'Cancel'),
                                                                       ),
                                                                       TextButton(
-                                                                        onPressed: () =>  gotoEditHyperbook(listViewHyperbooksRecord),
+                                                                        onPressed:
+                                                                            () =>
+                                                                                gotoEditHyperbook(listViewHyperbooksRecord),
                                                                         child: const Text(
                                                                             'Create backup'),
                                                                       ),
@@ -1259,13 +1314,21 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               document: c);
                                                         }
 
-                                                        await deleteDocument(
+                                                        // await deleteDocument(
+                                                        //     collection:
+                                                        //         hyperbooksRef,
+                                                        //     document:
+                                                        //         listViewHyperbooksRecord
+                                                        //             .reference!);
+                                                        updateDocument(
                                                             collection:
                                                                 hyperbooksRef,
                                                             document:
                                                                 listViewHyperbooksRecord
-                                                                    .reference!);
-
+                                                                    .reference!,
+                                                            data: {
+                                                              'startChapter': ''
+                                                            });
                                                         toast(
                                                             context,
                                                             'Hyperbook deleted',
@@ -1325,7 +1388,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     },
                                                   ),
                                                   FlutterFlowIconButton(
-                                                    tooltipMessage: 'Click to request access to this hyperbook',
+                                                    tooltipMessage:
+                                                        'Click to request access to this hyperbook',
                                                     enabled:
                                                         (canUserRequestHyperbook(
                                                             currentUser!
@@ -1373,3 +1437,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
             )));
   }
 }
+
+class BackupFileDetail{
+  String? hyperbookName;
+  int? versionNumber;
+  DocumentReference hyperbookReference;
+  models.File? file;
+  BackupFileDetail(this.hyperbookName, this.versionNumber, this.hyperbookReference, this.file);
+}
+

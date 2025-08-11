@@ -94,74 +94,76 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
     return Title(
         title: 'chapter_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
-        child: Scaffold(
-          key: scaffoldKey,
-          backgroundColor: const Color(0xFFF5F5F5),
-          appBar: AppBar(
-            leading: BackButton(color: Colors.white),
-            backgroundColor: FlutterFlowTheme.of(context).primary,
-            title: Text(
-              'Chapters of ${widget.hyperbookTitle}',
-              style: FlutterFlowTheme.of(context).headlineMedium.override(
-                    fontFamily: 'Rubik',
-                    color: Colors.white,
-                    fontSize: 22.0,
+        child: SafeArea(
+          child: Scaffold(
+            key: scaffoldKey,
+            backgroundColor: const Color(0xFFF5F5F5),
+            appBar: AppBar(
+              leading: BackButton(color: Colors.white),
+              backgroundColor: FlutterFlowTheme.of(context).primary,
+              title: Text(
+                'Chapters of ${widget.hyperbookTitle}',
+                style: FlutterFlowTheme.of(context).headlineMedium.override(
+                      fontFamily: 'Rubik',
+                      color: Colors.white,
+                      fontSize: 22.0,
+                    ),
+              ),
+              actions: <Widget>[
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: FlutterFlowIconButton(
+                    key: intro!.keys[0],
+                    tooltipMessage: 'Go to hyperbook map',
+                    borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+                    borderRadius: 30,
+                    borderWidth: 1,
+                    buttonSize: 60,
+                    icon: kIconHyperbookMap,
+                    fillColor: kIconHyperbookMapWhite.color,
+                    hoverColor: kIconHyperbookMapWhite.color,
+                    onPressed: () async {
+                      context.pushNamed(
+                        'map_display',
+                        queryParameters: <String, String?>{
+                          'hyperbook': serializeParam(
+                            widget.hyperbook,
+                            ParamType.DocumentReference,
+                          ),
+                          'hyperbookTitle': serializeParam(
+                            widget.hyperbookTitle,
+                            ParamType.String,
+                          ),
+                        }.withoutNulls,
+                      );
+                    },
                   ),
-            ),
-            actions: <Widget>[
-              SizedBox(
-                width: 40,
-                height: 40,
-                child: FlutterFlowIconButton(
-                  key: intro!.keys[0],
-                  tooltipMessage: 'Go to hyperbook map',
-                  borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                  borderRadius: 30,
-                  borderWidth: 1,
-                  buttonSize: 60,
-                  icon: kIconHyperbookMap,
-                  fillColor: kIconHyperbookMapWhite.color,
-                  hoverColor: kIconHyperbookMapWhite.color,
-                  onPressed: () async {
-                    context.pushNamed(
-                      'map_display',
-                      queryParameters: <String, String?>{
-                        'hyperbook': serializeParam(
-                          widget.hyperbook,
-                          ParamType.DocumentReference,
-                        ),
-                        'hyperbookTitle': serializeParam(
-                          widget.hyperbookTitle,
-                          ParamType.String,
-                        ),
-                      }.withoutNulls,
-                    );
-                  },
                 ),
-              ),
-              InkWell(
-                onTap: () async {
-                  //%print('(XI5)${intro!.stepCount}');
-                  intro!.start(context);
-                },
-                child: kIconInfoStartWhite,
-              ),
-            ],
-            centerTitle: false,
-            elevation: 2.0,
-          ),
-          body: SafeArea(
-            child: Container(
-              width: MediaQuery.sizeOf(context).width * 1.0,
-              height: MediaQuery.sizeOf(context).height * 0.95,
+                InkWell(
+                  onTap: () async {
+                    //%print('(XI5)${intro!.stepCount}');
+                    intro!.start(context);
+                  },
+                  child: kIconInfoStartWhite,
+                ),
+              ],
+              centerTitle: false,
+              elevation: 2.0,
+            ),
+            body: Container(
+
+                width: MediaQuery.sizeOf(context).width * 1.0,
+              height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(
-                color: FlutterFlowTheme.of(context).secondaryBackground,
+                color: Colors.amber,//FlutterFlowTheme.of(context).secondaryBackground,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
 
-                  Expanded(
+                  Flexible(
+                    flex: 1,
                     child: ListView.builder(
                        physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,

@@ -7,12 +7,12 @@ void chapterSubscribe(Function setStateCallback) {
   final realtime = appwrite.Realtime(client!);
   final String chapterItemPrefix =
       'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
-  List<String> subscriptionStringList = [];
+  chapterSubscriptionStringList.clear();
   for (ChaptersRecord c in currentCachedChapterList) {
-    subscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
+    chapterSubscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
   }
-  print('(SSC1)${subscriptionStringList}');
-  chapterChapterSubscription = realtime.subscribe(subscriptionStringList);
+  print('(SSC1)${chapterSubscriptionStringList}');
+  chapterChapterSubscription = realtime.subscribe(chapterSubscriptionStringList);
   print(
       '(SSC2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
   /////////////////////////////////////////////
@@ -78,12 +78,12 @@ void readReferenceSubscribe(Function setStateCallback, String caller) {
   final realtime = appwrite.Realtime(client!);
   final String readReferenceItemPrefix =
       'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
-  List<String> subscriptionStringList = [];
+  readReferenceSubscriptionStringList.clear();
   for (ReadReferencesRecord c in currentCachedReadReferenceList) {
-    subscriptionStringList.add(readReferenceItemPrefix + c.reference!.path!);
+    readReferenceSubscriptionStringList.add(readReferenceItemPrefix + c.reference!.path!);
   }
-  print('(SSR1)${subscriptionStringList}');
-  chapterReadReferenceSubscription = realtime.subscribe(subscriptionStringList);
+  print('(SSR1)${readReferenceSubscriptionStringList}');
+  chapterReadReferenceSubscription = realtime.subscribe(readReferenceSubscriptionStringList);
   print(
       '(SSR2)${chapterReadReferenceSubscription!.channels}^^^^${chapterReadReferenceSubscription!.toString()}');
   /////////////////////////////////////////////

@@ -63,7 +63,10 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 
 const endpoint = 'https://intelvid.co.uk/v1';
 const project = '68872b090005e77a3f5e';
-const devKey = 'c23c3aa177d6e9d01411f35c293991f632fd9f6b90689f03bfa0c9ac2581dc5472d4672c0c573acd1219c712f21fd112d9fd5fd9c4a661e08d5738ee484ec662f7e68995662f3054720c728395700090f6fb4d4f5d5710c0364e0472db6ed29c3f2d2fa4864b366b17e8c69e6c78ebc8b3852883b656747c63d0c44772d25b05';
+const devKey =
+    'c23c3aa177d6e9d01411f35c293991f632fd9f6b90689f03bfa0c9ac2581dc5472d4672c0c573acd1219c712f21fd112d9fd5fd9c4a661e08d5738ee484ec662f7e68995662f3054720c728395700090f6fb4d4f5d5710c0364e0472db6ed29c3f2d2fa4864b366b17e8c69e6c78ebc8b3852883b656747c63d0c44772d25b05';
+const imageFilenameHead = endpoint + '/storage/buckets';
+
 final DocumentReference databaseRef = DocumentReference(
   path: '67e0e91c002b78b7cd15',
 );
@@ -92,13 +95,13 @@ final DocumentReference imageStorageRef = DocumentReference(
   path: '680cd737001f208054fb',
 );
 
-
 //Appwrite cloud
 /*
 
 const endpoint = 'https://fra.cloud.appwrite.io/v1';
 const project = '67e0e82c002ec1de0dfd';
 const devKey = '9ae3760bd9c25e8bbb4bf3321863ec7a46ec8505bda6ec53f80c81f7436936d2439ebf488028861b07dab97328bc4d35a4a6f1188f722217a2b54cfcacb2f84b67eff4820e256ab5e3961f2f929c160969646c9f1a427bcc75448036eae98e71f072246f48702d862ad82dd823300f70dd4c857706b9edc099ef0189a3caa197');
+const imageFilenameHead = 'http's://fra.cloud.appwrite.io/v1/storage/buckets';
 
 DocumentReference databaseRef = DocumentReference(
   path: '67e0e91c002b78b7cd15',
@@ -133,6 +136,8 @@ RealtimeSubscription? hyperbookDisplaySubscription;
 RealtimeSubscription? hyperbookEditSubscription;
 RealtimeSubscription? chapterChapterSubscription;
 RealtimeSubscription? chapterReadReferenceSubscription;
+List<String> chapterSubscriptionStringList = [];
+List<String> readReferenceSubscriptionStringList = [];
 // RealtimeSubscription? drawMapPageChapterSubscription;
 // RealtimeSubscription? drawMapPageReadReferenceSubscription;
 
@@ -188,6 +193,8 @@ const kConectedUserXCoordPrefLabel = 'xCoord';
 const kConectedUserYCoordPrefLabel = 'yCoord';
 const kConectedUserReadStateIndexPrefLabel = 'readStateIndex';
 
+const double kMapNodeMoveMinChange = 2.0;
+
 bool showLogoEtcOnMap = true;
 
 DocumentReference? _currentHyperbook;
@@ -205,11 +212,12 @@ const kRoleContributor = 'Contributor';
 const kRoleEditor = 'Editor';
 const kRoleAuthor = 'Author';*/
 
-
-
 void initAppwrite() {
-  client = Client().setEndpoint(endpoint).setProject(project).setDevKey(devKey)
-       .setSelfSigned();
+  client = Client()
+      .setEndpoint(endpoint)
+      .setProject(project)
+      .setDevKey(devKey)
+      .setSelfSigned();
   account = Account(client!);
 }
 
@@ -440,12 +448,13 @@ Future<models.DocumentList> listDocuments({
   DocumentReference? collection,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N11A)${appwriteDatabases}////${collection}');
+  print('(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}');
+  print('(N11B)${databaseRef.path}////${collection!.path}');
   models.DocumentList docs = await appwriteDatabases!.listDocuments(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
   );
-  print('(N11A)${docs}');
+  print('(N11C)${docs}');
   return docs;
 }
 
@@ -455,11 +464,12 @@ Future<models.Document> getDocument({
 }) async {
   appwriteDatabases = Databases(client!);
   print(
-      '(N2011A)${appwriteDatabases!.client}////${collection!.path}++++${document!.path}');
+      '(N2011A)${databaseRef.path}<<<<${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.getDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
     documentId: document!.path!,
+    queries: [],
   );
   print('(N2011B)${doc.$id}');
   return doc;
@@ -471,14 +481,14 @@ Future<void> updateDocument({
   Map<String, dynamic>? data,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N2011C)${data}////${collection!.path}++++${document!.path}');
+  // print('(N2011C)${data}////${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.updateDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
     documentId: document!.path!,
     data: data,
   );
-  print('(N2021D)${document.path}');
+  // print('(N2021D)${document.path}');
   return;
 }
 
@@ -488,11 +498,16 @@ Future<void> deleteDocument({
 }) async {
   appwriteDatabases = Databases(client!);
   print('(ND4)${collection!.path}++++${document!.path}');
-  await appwriteDatabases!.deleteDocument(
-    databaseId: databaseRef.path!,
-    collectionId: collection!.path!,
-    documentId: document!.path!,
-  );
+  try {
+    await appwriteDatabases!.deleteDocument(
+      databaseId: databaseRef.path!,
+      collectionId: collection!.path!,
+      documentId: document!.path!,
+    );
+  }  on AppwriteException catch (e) {
+      print('(ND6)${e.message}&&&&${e.code}====${e.code}');
+
+  }
   print('(ND5)');
   return;
 }
@@ -518,10 +533,10 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
     print('(N8B)${e}');
   }
-  print('(N9A)${docs.documents.length}');
-  if(docs.documents.length > 0) {
-    print('(N9)${docs.documents.length}>>>>${docs.documents.first.$id}<<<<${docs.documents.first.data.entries}');
-  }
+  // print('(N9A)${docs.documents.length}');
+  // if(docs.documents.length > 0) {
+  //   print('(N9)${docs.documents.length}>>>>${docs.documents.first.$id}<<<<${docs.documents.first.data.entries}');
+  // }
   return docs;
 }
 
@@ -901,7 +916,6 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       }
     }
 
-
     ReadReferencesRecord createdR = await createReadReference(
       chapter: chapter!.reference,
       hyperbook: hyperbook,
@@ -911,7 +925,8 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       parent: user,
     );
 
-    print('(NQ3A)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
+    print(
+        '(NQ3A)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
     return createdR;
   }
 }
@@ -970,7 +985,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
     email: (doc.data['email']) as String,
     displayName: (doc.data['displayName']) as String,
     createdTime: DateTime.parse(doc.data['createdTime'] as String),
-    phoneNumber: ((doc.data['phoneNumber'])?? '') as String,
+    phoneNumber: ((doc.data['phoneNumber']) ?? '') as String,
     chapterColorInts: colorInts,
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),
@@ -1053,9 +1068,18 @@ Future<ReadReferencesRecord> getReadReference(
   return r;
 }
 
-Future<List<HyperbooksRecord>> listHyperbookList() async {
+Future<List<HyperbooksRecord>> listHyperbookList(
+    {bool justCurrentUserAsModerator = false}) async {
   print('(N12)${appwriteDatabases}');
-  models.DocumentList docs = await listDocuments(collection: hyperbooksRef);
+  models.DocumentList docs;
+  if (justCurrentUserAsModerator) {
+    docs = await listDocumentsWithOneQueryDocumentReference(
+        collection: hyperbooksRef,
+        attribute: 'moderator',
+        value: currentUser!.reference);
+  } else {
+    docs = await listDocuments(collection: hyperbooksRef);
+  }
   List<HyperbooksRecord> hh = [];
   for (models.Document d in docs.documents) {
     print('(N1)${d.$id}&&&&${d.data}');
@@ -1204,8 +1228,8 @@ Future<List<ChaptersRecord>> listChaptersList({
   );
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
-    print(
-        '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data['yCoord']}****${d.data['xCoord'].runtimeType}');
+    // print(
+    //     '(NA1)${d.data['xCoord']}====${d.data['xCoord'].runtimeType}++++${d.data['yCoord']}****${d.data['xCoord'].runtimeType}');
     double doubleXCoord = 0.0;
 
     bool isInt = d.data['xCoord'] is int;
@@ -1383,10 +1407,10 @@ Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex({
       chapter: c,
     ));
   }
-  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-    print(
-        '(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-  }
+  // for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+  //   print(
+  //       '(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+  // }
 }
 
 void invalidateHyperbookCache() async {
@@ -1454,12 +1478,15 @@ Future<UsersRecord?> appwriteLogin(
   } on AppwriteException catch (e) {
     print('(N91P)${e.type}****${e.message}');
     if (e.message!.startsWith('Creation of a session is prohibited')) {
+      print('(N91A)${email}****${password}');
+
       try {
         await appwriteLogout();
       } on AppwriteException catch (e) {
         print('(N91X)${e.type}****${e.message}');
         toast(context, 'Error on logging in', ToastKind.error);
       }
+      print('(N91B)${email}****${password}');
       loggedIn = false;
       try {
         await account!.createEmailPasswordSession(
@@ -1470,6 +1497,8 @@ Future<UsersRecord?> appwriteLogin(
         print('(N91Y)${e.type}****${e.message}');
         toast(context, 'Error on logging in', ToastKind.error);
       }
+      print('(N91C)${email}****${password}');
+
     }
   }
   final models.User user = await account!.get();
@@ -1553,11 +1582,15 @@ bool canUserSeeHyperbook(DocumentReference? user, HyperbooksRecord? hyperbook) {
   print('(N404A)${hyperbook!.title}####${user}&&&&${hyperbook!.nonMemberRole}');
   // HyperbookType hyperbookType = getHyperbookType(hyperbook!.type);
   if (currentUser!.reference == null) return false;
+
   // if (hyperbookType.hyperbookVisibleToAllPlusLoggedOut) return true;
   if (hyperbook == null) return false;
+
   print(
-      '(N404G)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
-  if (hyperbook.moderator!.path == currentUser!.reference!.path) return true;
+      '(N404G)${hyperbook.startChapter!.path}****${currentUser!.reference!.path}');
+  if (hyperbook.startChapter!.path == '')
+    return false; //hyperbook has been deleted
+  // if (hyperbook.moderator!.path == currentUser!.reference!.path) return true;
   String? role = hyperbook.nonMemberRole;
   print('(N404P)${role}');
   for (CachedHyperbook v in cachedHyperbookList) {
@@ -1755,10 +1788,10 @@ ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook) {
 
 int? getCurrentConnectedUserIndex(DocumentReference hyperbook) {
   setCachedConnectedUsersList(hyperbook);
-  print('(N3801A)${currentCachedConnectedUsers.length}');
+  // print('(N3801A)${currentCachedConnectedUsers.length}');
   for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-    print(
-        '(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
+    // print(
+    //     '(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
     if (currentCachedConnectedUsers[i].user!.path ==
         currentUser!.reference!.path) {
       return i;
@@ -1806,10 +1839,10 @@ void setCachedConnectedUsersList(DocumentReference hyperbook) {
         currentCachedConnectedUsers.add(v.connectedUserList[i]);
       }
       //currentCachedConnectedUsers = v.connectedUserList;
-      print('(N3210)${currentCachedConnectedUsers.length}');
+      // print('(N3210)${currentCachedConnectedUsers.length}');
       for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-        print(
-            '(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
+        // print(
+        //     '(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
       }
       break;
     }
@@ -1899,7 +1932,10 @@ ChaptersRecord? getChapterFromCache(DocumentReference cRef) {
 }
 
 int? getCurrentCachedHyperbookIndex({required DocumentReference hyperbook}) {
+  print('(GC1)${hyperbook}');
+  print('(GC2)${hyperbook!.path}>>>>${cachedHyperbookList.length}');
   for (int i = 0; i < cachedHyperbookList.length; i++) {
+    print('(GC3)${i}&&&&${cachedHyperbookList[i].hyperbook!.reference!.path}');
     if (cachedHyperbookList[i].hyperbook!.reference!.path == hyperbook.path) {
       return i;
     }
@@ -1950,6 +1986,21 @@ ReadReferencesRecord? getReadReferenceFromChapter({
   return null;
 }
 
+ReadReferencesRecord? getCachedReadReference({
+  required DocumentReference? readReference,
+}) {
+  print(
+      '(GRR100)${readReference!.path}>>>>${currentCachedReadReferenceList.length}');
+  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+    // print(
+    //     '(GRR11)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList[i].chapter!.path}@@@@${currentCachedReadReferenceList[i].parent!.path}');
+    if (currentCachedReadReferenceList[i].reference!.path == readReference.path)  {
+      return currentCachedReadReferenceList[i];
+    }
+  }
+  return null;
+}
+
 Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
   required DocumentReference? chapter,
   required DocumentReference? user,
@@ -1987,26 +2038,22 @@ void addConnectedUserToCachedHyperbookList({
 }
 
 Storage storage = Storage(client!);
-Future<void> createStorageFile(
+Future<void> createBackupStorageFile(
     {required HyperbooksRecord? hyperbook,
     required String? body,
     required int? versionNumber}) async {
-  final DateTime now = DateTime.now();
-  final DateFormat formatter = DateFormat('yyyyMMddkkmms');
-  final String formattedDate = formatter.format(now);
+  // final DateTime now = DateTime.now();
+  // final DateFormat formatter = DateFormat('yyyyMMddkkmms');
+  // final String formattedDate = formatter.format(now);
   print('(XY3)${hyperbook!.title!.length}&&&&${hyperbook!.title!}++++${body}');
-  final int titleLength = hyperbook.title!.length;
-  final int versionNumberLength = versionNumber!.toString().length;
-  final String limitedTitle = ((titleLength + versionNumberLength) < 10)
-      ? hyperbook.title!
-      : hyperbook.title!.substring(0, (9 - versionNumberLength));
-  final String expandedFilename = hyperbook.moderator!.path! +
-      '_' +
-      limitedTitle +
-      '-' +
-      versionNumber.toString() +
-      '.json';
-  print('(XY3)${titleLength}&&&&${versionNumberLength}++++${expandedFilename}');
+  // final int titleLength = hyperbook.title!.length;
+  // final int versionNumberLength = versionNumber!.toString().length;
+  // final String limitedTitle = ((titleLength + versionNumberLength) < 10)
+  //     ? hyperbook.title!
+  //     : hyperbook.title!.substring(0, (9 - versionNumberLength));
+  final String expandedFilename =
+      hyperbook.reference!.path! + '-' + versionNumber.toString() + '.json';
+  print('(XY3)${versionNumber}++++${expandedFilename}');
   models.File result = await storage.createFile(
     bucketId: backupStorageRef.path!,
     fileId: expandedFilename,
@@ -2045,16 +2092,15 @@ Future<String?> createStorageImageFile({
   var file =
       await storage.getFile(bucketId: imageStorageRef.path!, fileId: fileId);
   //String url = file.
-  print('(QE31)${file.toString()}');
+  print('(IS1)${file.toString()}++++${result.name}@@@@${file.name}~~~~');
 
-  const String head = 'https://fra.cloud.appwrite.io/v1/storage/buckets';
+  const String head = imageFilenameHead;
   final b_id = imageStorageRef.path!;
   final f_id = fileId;
   final p_id = project;
-  //https://fra.cloud.appwrite.io/v1/storage/buckets/B_ID/files/F_ID/preview?project=P_ID
   final String url =
       '${head}/${b_id}/files/${f_id}/preview?project=${p_id}&mode=admin';
-  print('(MI1)${url}');
+  print('(IS2)${head}££££${url}????');
 
   return url;
 }
@@ -2090,21 +2136,22 @@ Future<String?> readStorageFile(
   return s;
 }
 
-Future<models.FileList?> listStorageFiles({String? bucketId}) async {
+Future<models.FileList> listStorageFiles({String? bucketId}) async {
   print('(XY6)${bucketId}');
-  models.FileList? fileList;
+  models.FileList fileList = models.FileList(total: 0, files: []);
   try {
     fileList = await storage.listFiles(
       bucketId: bucketId!,
     );
     print('(XY7)${fileList.files.length}');
-    for (models.File file in fileList.files) {
-      String filename = file.name;
-      print('(XY8)${filename}');
+    if(fileList.files.length < 1) {
+      for (models.File file in fileList.files) {
+        String filename = file.name;
+        print('(XY8)${filename}');
+      }
     }
   } catch (e) {
     print('(XY9)${e.toString()}');
-    return null;
   }
   return fileList;
 }

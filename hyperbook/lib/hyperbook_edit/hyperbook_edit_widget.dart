@@ -21,7 +21,7 @@ import 'package:hyperbook/app_state.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:number_inc_dec/number_inc_dec.dart';
-
+import 'package:appwrite/models.dart' as models;
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
@@ -115,8 +115,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     roleController.text = _chosenRoleForNonMembers;
     print('(XXEI)${hyperbookDisplayIsSubscribed}');
     if (!hyperbookEditIsSubscribed) {
-      currentCachedHyperbookIndex =
-          getCurrentCachedHyperbookIndex(hyperbook: getCurrentHyperbook().reference!);
+      currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(
+          hyperbook: getCurrentHyperbook().reference!);
       hyperbookEditSubscribe(externalSetState);
       hyperbookEditIsSubscribed = true;
     }
@@ -398,8 +398,28 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   }
 
   backupHyperbook() async {
-    //await listStorageFiles(bucketId: databaseRef.path);
+    models.FileList? backupFileList =
+        await listStorageFiles(bucketId: backupStorageRef.path);
+    int maxVersion = 0;
+    for (models.File file in backupFileList!.files) {
+      String filename = file.name;
+      print('(BI1)${filename}&&&&');
+      String hyperbookRef = widget.hyperbook!.path!;
+      if (filename.contains(hyperbookRef)) {
+        int hyphenPos = filename.indexOf('-');
+        int dotPos = filename.indexOf('.');
+        String versionString = '';
 
+        if ((dotPos != -1) && (hyphenPos != -1)) {
+          versionString = filename.substring(hyphenPos + 1, dotPos);
+        }
+        int? version = int.tryParse(versionString) ?? 1;
+        print('(BI2)${dotPos}&&&&${hyphenPos}++++${versionString}!!!!${version}????${maxVersion}');
+        if (version > maxVersion){
+          maxVersion = version;
+        }
+      }
+    }
     await showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
@@ -411,7 +431,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 children: [
                   Text('Version number:'),
                   NumberInputPrefabbed.directionalButtons(
-                    initialValue: 1,
+                    initialValue: maxVersion + 1,
                     onChanged: (value) {
                       updateNumber(value.toInt());
                     },
@@ -447,7 +467,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     String hyperbookJson =
                         jsonEncode(hyperbookArchive.toJson());
                     print('(XY4)${hyperbookIndex}++++${hyperbookJson}');
-                    await createStorageFile(
+                    await createBackupStorageFile(
                       hyperbook: getCurrentHyperbook(),
                       body: hyperbookJson,
                       versionNumber:
@@ -1027,11 +1047,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                               return StatefulBuilder(
                                                                   builder: (context,
                                                                       setState) {
-                                                                    chosenRole = listViewConnectedUsersRecord.status!;
+                                                                chosenRole =
+                                                                    listViewConnectedUsersRecord
+                                                                        .status!;
                                                                 return AlertDialog(
                                                                   title: Text(
                                                                       'Change role of user?'),
-                                                                  content: insertRoleGrantDialog(),
+                                                                  content:
+                                                                      insertRoleGrantDialog(),
                                                                   actions: [
                                                                     TextButton(
                                                                       onPressed: () => Navigator.pop(

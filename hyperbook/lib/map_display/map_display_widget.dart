@@ -39,14 +39,14 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  void externalSetState(){
-    print('(MD1)${context}');
+  void externalSetState(){/*
+    print('(MD1)');
     if (context != null) {
       if (context.mounted) {
-        print('(MD2)${context}');
+        print('(MD2)');
         setState(() {});
       }
-    }
+    }*/
   }
   
   @override
@@ -103,10 +103,11 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     if (widget.hyperbook != functions.returnNull())
-                       SizedBox(
-                          width: MediaQuery.sizeOf(context).width * 1.0,
-                          height: MediaQuery.sizeOf(context).height * 0.95,
-                          child: DrawMap2(
+                       // SizedBox(
+                       //    width: MediaQuery.sizeOf(context).width * 1.0,
+                       //    height: MediaQuery.sizeOf(context).height * 0.95,
+                       //    child:
+                          DrawMap2(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: MediaQuery.sizeOf(context).height * 0.95,
                             user: currentUser!.reference,
@@ -128,7 +129,8 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
                             isIntroductionMap: false,
                             moderator: widget.moderator,
                           )*/,
-                        ),
+    //                    )
+
 
                     Container(
                       width: 100.0,
