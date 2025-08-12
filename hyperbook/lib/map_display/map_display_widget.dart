@@ -39,7 +39,8 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
-  void externalSetState(){/*
+  void externalSetState() {
+    /*
     print('(MD1)');
     if (context != null) {
       if (context.mounted) {
@@ -48,7 +49,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
       }
     }*/
   }
-  
+
   @override
   void initState() {
     super.initState();
@@ -62,13 +63,12 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
       drawMapPageChapterAppIsSubscribed = true;
       drawMapPageReadReferenceAppIsSubscribed = true;
     }
-    
   }
 
   @override
   void dispose() {
     _model.dispose();
-    if(drawMapPageChapterAppIsSubscribed){
+    if (drawMapPageChapterAppIsSubscribed) {
       chapterChapterSubscription!.close();
       chapterReadReferenceSubscription!.close();
       drawMapPageChapterAppIsSubscribed = false;
@@ -81,79 +81,95 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     print('(N1100)${widget.hyperbookTitle}');
-    for(int i = 0; i < currentCachedConnectedUsers.length; i++){
+
+    return DrawMap2(
+      width: MediaQuery
+          .sizeOf(context)
+          .width * 1.0,
+      height: MediaQuery
+          .sizeOf(context)
+          .height * 1.0,
+      user: currentUser!.reference,
+      hyperbook: widget.hyperbook!,
+      isIntroductionMap: false,
+      hyperbookTitle: widget.hyperbookTitle,
+
+    );
+  }
+}
+
+    /*for(int i = 0; i < currentCachedConnectedUsers.length; i++){
       print('(MS10)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     }
     return Title(
         title: 'map_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
-        child: /*Scaffold(
+        child: *//*Scaffold(
           key: scaffoldKey,
           backgroundColor: const Color(0xFFF5F5F5),
 
-          body:*/ SafeArea(
+          body:*//* SafeArea(
             child: Container(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    if (widget.hyperbook != functions.returnNull())
-                       // SizedBox(
-                       //    width: MediaQuery.sizeOf(context).width * 1.0,
-                       //    height: MediaQuery.sizeOf(context).height * 0.95,
-                       //    child:
-                          DrawMap2(
-                            width: MediaQuery.sizeOf(context).width * 1.0,
-                            height: MediaQuery.sizeOf(context).height * 0.95,
-                            user: currentUser!.reference,
-                            hyperbook: widget.hyperbook!,
-                            isIntroductionMap: false,
-                            hyperbookTitle: widget.hyperbookTitle,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  if (widget.hyperbook != functions.returnNull())
+                     // SizedBox(
+                     //    width: MediaQuery.sizeOf(context).width * 1.0,
+                     //    height: MediaQuery.sizeOf(context).height * 0.95,
+                     //    child:
+                        DrawMap2(
+                          width: MediaQuery.sizeOf(context).width * 1.0,
+                          height: MediaQuery.sizeOf(context).height * 0.95,
+                          user: currentUser!.reference,
+                          hyperbook: widget.hyperbook!,
+                          isIntroductionMap: false,
+                          hyperbookTitle: widget.hyperbookTitle,
 
-                          )/*custom_widgets.GetChapters(
-                            width: MediaQuery.sizeOf(context).width * 1.0,
-                            height: MediaQuery.sizeOf(context).height * 0.95,
-                            drawMapWhenComplete: true,
-                            hyperbook: widget.hyperbook,
-                            user: DocumentReference(path: loggedInUser!.$id), //currentUserReference,
-                            hyperbookTitle: widget.hyperbookTitle,
-                            editHtmlWhenComplete: false,
-                            body: ' ',
-                            chapter: FFAppState().currentChapter,
-                            chapterTitle: ' ',
-                            isIntroductionMap: false,
-                            moderator: widget.moderator,
-                          )*/,
-    //                    )
+                        )*//*custom_widgets.GetChapters(
+                          width: MediaQuery.sizeOf(context).width * 1.0,
+                          height: MediaQuery.sizeOf(context).height * 0.95,
+                          drawMapWhenComplete: true,
+                          hyperbook: widget.hyperbook,
+                          user: DocumentReference(path: loggedInUser!.$id), //currentUserReference,
+                          hyperbookTitle: widget.hyperbookTitle,
+                          editHtmlWhenComplete: false,
+                          body: ' ',
+                          chapter: FFAppState().currentChapter,
+                          chapterTitle: ' ',
+                          isIntroductionMap: false,
+                          moderator: widget.moderator,
+                        )*//*,
+                  //                    )
 
 
-                    Container(
-                      width: 100.0,
-                      height: 100.0,
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).secondaryBackground,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                            50.0, 50.0, 50.0, 50.0),
-                        child: SelectionArea(
-                            child: Text(
-                          'Please choose Hyperbook to display',
-                          style: FlutterFlowTheme.of(context).headlineMedium,
-                        )),
-                      ),
+                  Container(
+                    width: 100.0,
+                    height: 100.0,
+                    decoration: BoxDecoration(
+                      color: FlutterFlowTheme.of(context).secondaryBackground,
                     ),
-                  ],
-                ),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                          50.0, 50.0, 50.0, 50.0),
+                      child: SelectionArea(
+                          child: Text(
+                        'Please choose Hyperbook to display',
+                        style: FlutterFlowTheme.of(context).headlineMedium,
+                      )),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-    //    )
-    );
+    *///    )
+ /*   );
   }
 }
+*/

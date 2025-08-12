@@ -544,7 +544,7 @@ class _DrawMapState2 extends State<DrawMap2> {
         children: [
           Text('Set size of nodes in map  '),
           SizedBox(
-            width: 80,
+            width: 110,
             child: NumberInputPrefabbed.directionalButtons(
               initialValue:
                   currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
@@ -913,7 +913,7 @@ class _DrawMapState2 extends State<DrawMap2> {
       // body:
 
       Container(
-        color: Colors.lime,
+        // color: Colors.lime,
         width: MediaQuery.sizeOf(context).width,
         height: MediaQuery.sizeOf(context).height,
         child:
@@ -1550,7 +1550,7 @@ class _Item extends StatelessWidget {
 
     // print('(D23-0)$details££££${details.globalPosition}');
     final x = details.globalPosition.dx /*+ xOffset*/;
-    final y = details.globalPosition.dy - 100 /*+ yOffset*/;
+    final y = details.globalPosition.dy/* - 100 *//*+ yOffset*/;
     onDragStart!(x, y);
   }
 
@@ -1565,7 +1565,7 @@ class _Item extends StatelessWidget {
       chapterClicked = chapterReference;
       // animatedWithHeight = Text("");
       // heightWidthFlag = !heightWidthFlag;
-      /*  for (int i = 0; i < currentCachedChapterList.length; i++) {
+       for (int i = 0; i < currentCachedChapterList.length; i++) {
         ReadReferencesRecord? readReference = getReadReferenceFromChapter(
             chapter: currentCachedChapterList[i].reference,
             user: currentUser!.reference);
@@ -1590,7 +1590,7 @@ class _Item extends StatelessWidget {
               .readStateIndex = kVisitedIndex;
           break;
         }
-      }*/
+      }
       print('(DT1)${chapterClicked!.path}');
     });
   }
@@ -1800,8 +1800,8 @@ class _Item extends StatelessWidget {
     // double nodeSize = kDefaultNodeSize;
     return Positioned(
       // duration: kStandardDuration,
-      left: offset!.dx - nodeSize / 2 /*+ xOffset*/,
-      top: offset!.dy - nodeSize / 2 /*+ yOffset*/,
+      left: offset!.dx - _collapsedBoxWidth / 2 /*+ xOffset*/,
+      top: offset!.dy - _collapsedBoxHeight / 2 /*+ yOffset*/,
       child: GestureDetector(
         onPanStart: (details) {
           // print('(N1000)${details}');
@@ -1844,7 +1844,7 @@ class _Item extends StatelessWidget {
           duration: kStandardDuration,
           width: calculateBoxWidth(chapterReference!),
           height: calculateBoxHeight(chapterReference!),
-          // curve: Curves.fastOutSlowIn,
+          curve: Curves.fastOutSlowIn,
           // color: (chapterClicked!.path == chapterReference!.path) ? Colors.amber : Colors.grey,
           /*onEnd: () {
             print('(HW10)');
@@ -1852,34 +1852,32 @@ class _Item extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Expanded(
-                child: MouseRegion(
-                  cursor: SystemMouseCursors.precise,
-                  child: Container(
-                    // width: nodeSize,
-                    // height: nodeSize,
-                    decoration: BoxDecoration(
-                      color: Colors.white, //color,
-                      border: Border.all(color: color!, width: 5),
-                      borderRadius: BorderRadius.circular(borderRadius!),
-                    ),
-                    child: (chapterClicked.path == chapterReference!.path)
-                        ? FittedBox(
-                            fit: BoxFit.contain, //.scaleDown,
-                            //child: Container(
-                            // width: nodeSize! - 8.0,
-                            // height: nodeSize! - 8.0,
-                            child: nodeContents(context),
-                          )
-                        : Opacity(
-                            opacity: 0.5,
-                            child: Container(
-                              width: _collapsedBoxWidth,
-                              height: _collapsedBoxHeight,
-                              color: color,
-                            ),
-                          ),
+              MouseRegion(
+                cursor: SystemMouseCursors.precise,
+                child: Container(
+                  // width: nodeSize,
+                  // height: nodeSize,
+                  decoration: BoxDecoration(
+                    color: Colors.white, //color,
+                    border: Border.all(color: color!, width: 5),
+                    borderRadius: BorderRadius.circular(borderRadius!),
                   ),
+                  child: (chapterClicked.path == chapterReference!.path)
+                      ? FittedBox(
+                          fit: BoxFit.contain, //.scaleDown,
+                          //child: Container(
+                          // width: nodeSize! - 8.0,
+                          // height: nodeSize! - 8.0,
+                          child: nodeContents(context),
+                        )
+                      : Opacity(
+                          opacity: 0.5,
+                          child: Container(
+                            width: _collapsedBoxWidth - 10,
+                            height: _collapsedBoxHeight - 10,
+                            color: color,
+                          ),
+                        ),
                 ),
               ),
               Expanded(
@@ -1934,7 +1932,7 @@ class CurvedPainter extends CustomPainter {
         final Paint paint = Paint()
           ..color = Colors.black
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 4.0;
+          ..strokeWidth = 3.0;
         canvas.drawLine(const Offset(0.0, 0.0), const Offset(10.0, 5.0), paint);
         canvas.drawLine(
           const Offset(0.0, 0.0),
