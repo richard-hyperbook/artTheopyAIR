@@ -87,7 +87,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     _model = createModel(context, () => HyperbookDisplayModel());
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
-    hyperbookDisplayscrollController = ScrollController();
+    // hyperbookDisplayscrollController = ScrollController();
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
     if (!hyperbookDisplayIsSubscribed) {
       hyperbookDisplaySubscribe(externalSetState);
@@ -98,7 +98,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   @override
   void dispose() {
     _model.dispose();
-    hyperbookDisplayscrollController!.dispose();
+    // hyperbookDisplayscrollController!.dispose();
     print('(XXDD)${hyperbookDisplayIsSubscribed}');
     if (hyperbookDisplayIsSubscribed) {
       hyperbookDisplaySubscription!.close();
@@ -261,7 +261,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // print('(XXDB)${hyperbookDisplayIsSubscribed}');
+     print('(XXDB)${hyperbookDisplayIsSubscribed}');
     // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
     //   print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     // }
@@ -413,7 +413,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                   color: FlutterFlowTheme.of(context).secondaryBackground,
                 ),
                 child: SingleChildScrollView(
-                  controller: hyperbookDisplayscrollController,
+                  // controller: hyperbookDisplayscrollController,
                   physics: ScrollPhysics(),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

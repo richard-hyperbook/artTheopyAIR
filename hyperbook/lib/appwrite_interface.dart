@@ -481,7 +481,7 @@ Future<void> updateDocument({
   Map<String, dynamic>? data,
 }) async {
   appwriteDatabases = Databases(client!);
-  // print('(N2011C)${data}////${collection!.path}++++${document!.path}');
+  print('(N2011C)${data}////${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.updateDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
@@ -522,7 +522,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
   print(
     '(N7A)${attribute}&&&&${value!.path}////${databaseRef.path}ÅÅÅÅ${collection!.path}',
   );
-  print('(N7Z)${appwriteDatabases}>>>>${collection}<<<<${value}');
+  print('(N7ZA)${appwriteDatabases}>>>>${collection}<<<<${value}');
   try {
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
@@ -580,7 +580,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryString({
   print(
     '(N207A)${attribute}&&&&${value}////${databaseRef.path}ÅÅÅÅ${collection!.path}',
   );
-  print('(N7Z)${appwriteDatabases}>>>>${collection}<<<<${value}');
+  print('(N7ZB)${appwriteDatabases}>>>>${collection}<<<<${value}');
   try {
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
@@ -795,7 +795,7 @@ Future<ReadReferencesRecord> createReadReference({
   required DocumentReference? parent,
   String id = '',
 }) async {
-  print('(N110)');
+  print('(N110)${chapter!.path}____${parent!.path}');
   models.Document doc = await createDocument(
     collection: readReferencesRef,
     data: {
@@ -895,9 +895,9 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   ChaptersRecord? chapter,
 }) async {
   List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
-  // print('(NQ2)${rr.length}');
+   print('(NQ2)${rr.length}');
   if (rr.length < 1) {
-    // print('(NQ3)${rr.length}');
+    print('(NQ3A)${rr.length}');
 
     return await createReadReference(
       chapter: chapter!.reference,
@@ -908,14 +908,14 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       parent: user,
     );
   } else {
-    // print('(NQ20)${rr.length}');
+     print('(NQ20)${rr.length}^^^^${user!.path}');
     for (var r in rr) {
-      // print('(NQ20A)${r.chapter!.path}||||${chapter!.reference!.path}');
+      print('(NQ20A)${r.chapter!.path}||||${chapter!.reference!.path}');
       if (r.chapter!.path == chapter!.reference!.path) {
         return r;
       }
     }
-
+    print('(NQ3B)${chapter!.reference!.path}');
     ReadReferencesRecord createdR = await createReadReference(
       chapter: chapter!.reference,
       hyperbook: hyperbook,
@@ -926,7 +926,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
     );
 
     print(
-        '(NQ3A)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
+        '(NQ3C)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
     return createdR;
   }
 }

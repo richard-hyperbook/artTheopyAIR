@@ -1081,14 +1081,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   @override
   Widget build(BuildContext context) {
     print('(D1)');
-    setHtmlText('This is some text');
+    // setHtmlText('This is some text');
     FFAppState().currentChapter = widget.chapter;
     setCurrentCachedChapterIndex(chapter: widget.chapter!);
     titleController.text =
         currentCachedChapterList[currentCachedChapterIndex!].title!;
     //currentVisibleChapter = widget.chapter;
     print(
-        '(NE100)${currentCachedChapterList[currentCachedChapterIndex!].body}');
+        '(NE100)${widget.chapter!.path}||||${currentCachedChapterIndex};;;;${currentCachedChapterList[currentCachedChapterIndex!].title}????${currentCachedChapterList[currentCachedChapterIndex!].body}');
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),

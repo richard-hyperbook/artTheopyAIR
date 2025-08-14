@@ -473,6 +473,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       versionNumber:
                           int.tryParse(numberInputTextController.text) ?? 1,
                     );
+                    toast(context, 'Backup (Version: ${int.tryParse(numberInputTextController.text) ?? 1}) of ${getCurrentHyperbook().title} created', ToastKind.success);
                     context.pop();
                   },
                   child: const Text('Confirm'),

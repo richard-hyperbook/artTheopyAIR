@@ -33,7 +33,7 @@ class FFAppState extends ChangeNotifier {
 
   void update(VoidCallback callback) {
     callback();
-    notifyListeners();
+    // notifyListenersFilter();
   }
 
   late SharedPreferences prefs;
@@ -85,7 +85,7 @@ class FFAppState extends ChangeNotifier {
   String get currentChapterTitle => _currentChapterTitle;
   set currentChapterTitle(String value) {
     _currentChapterTitle = value;
-    notifyListeners();
+    //notifyListenersFilter();
   }
 
   String _currentBody = '';
@@ -932,7 +932,7 @@ const Map<String, Widget> kIconMap =
 };
 
 
-ScrollController? hyperbookDisplayscrollController;
+// ScrollController? hyperbookDisplayscrollController;
 
 enum HyperbookVisibiliy {
   visibleToAll,

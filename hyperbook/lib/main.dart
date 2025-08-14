@@ -34,7 +34,7 @@ String result = 'XXX';
 appwrite.RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
 
-ScrollController hyperbookDisplayscrollController = ScrollController();
+// ScrollController hyperbookDisplayscrollController = ScrollController();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -234,7 +234,7 @@ class _NavBarPageState extends State<NavBarPage> {
   ScrollController tempScrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
-    /*M*/ print('(M1A)${hyperbookDisplayscrollController}');
+    /*print('(M1A)${hyperbookDisplayscrollController}');
     if(hyperbookDisplayscrollController != null) {
       hyperbookDisplayscrollController!.addListener(() {
         if (hyperbookDisplayscrollController!.hasClients) {
@@ -243,7 +243,7 @@ class _NavBarPageState extends State<NavBarPage> {
             if (isNavBarVisible)
               setState(() {
                 isNavBarVisible = false;
-                /*M*/
+                *//*M*//*
                 print('(N4001)$isNavBarVisible up');
               });
           }
@@ -252,17 +252,17 @@ class _NavBarPageState extends State<NavBarPage> {
             if (!isNavBarVisible)
               setState(() {
                 isNavBarVisible = true;
-                /*M*/
+                *//*M*//*
                 print('(N4002) $isNavBarVisible down');
               });
           }
         }
-        /*M*/
-        print(
-            '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!
-                .hasClients}&&&&${hyperbookDisplayscrollController!.position}');
-      });
-    }
+    */    /*M*/
+        // print(
+        //     '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!
+        //         .hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+      // });
+    // }
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
       'introduction': const IntroductionWidget(),
       'login': const LoginWidget(),
@@ -281,13 +281,14 @@ class _NavBarPageState extends State<NavBarPage> {
                 .removeViewPadding(removeBottom: true),
             child: _currentPage ?? tabs[_currentPageName]!),
         extendBody: true,
-        bottomNavigationBar: ScrollToHide(
+        bottomNavigationBar:
+        /*ScrollToHide(
           hideDirection: Axis.vertical,
           scrollController: hyperbookDisplayscrollController,
           height: 60, // The initial height of the widget.
           duration: Duration(
               milliseconds: 300), // Duration of the hide/show animation.
-          child: FloatingNavbar(
+          child:*/ FloatingNavbar(
             width: isNavBarVisible ? double.infinity : 60,
             currentIndex: currentIndex,
             onTap: (int i) => setState(() {
@@ -319,7 +320,8 @@ class _NavBarPageState extends State<NavBarPage> {
               )
             ],
           ),
-        ));
+        // )
+    );
   }
 }
 /*

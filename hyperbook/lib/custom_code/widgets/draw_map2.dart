@@ -626,7 +626,7 @@ class _DrawMapState2 extends State<DrawMap2> {
                   if ((diffX > kMapNodeMoveMinChange) ||
                       (diffY >
                           kMapNodeMoveMinChange) /*|| (rr.readStateIndex != items![i].)*/) {
-                    print('(SM2)${i}++++${diffX}####${diffY}');
+                    print('(SM2A)${i}++++${diffX}####${diffY}____${rr.readStateIndex}');
                     await updateDocument(
                         collection: readReferencesRef,
                         document: rr.reference,
@@ -1583,15 +1583,21 @@ class _Item extends StatelessWidget {
               chapter: chapterClicked, user: currentUser!.reference);
           setCurrentCachedReadReferenceIndex(
               readReference: readReference!.reference!);
-          // print(
-          //   '(HW3B2)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
-          // );
+          updateDocument(
+              collection: readReferencesRef,
+              document: readReference.reference!,
+              data: {
+                'readStateIndex': kVisitedIndex,
+              });
+          print(
+            '(HW3B2)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
+          );
           currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
               .readStateIndex = kVisitedIndex;
           break;
         }
       }
-      print('(DT1)${chapterClicked!.path}');
+      print('(DT1B)${chapterClicked!.path}');
     });
   }
 
@@ -1626,6 +1632,7 @@ class _Item extends StatelessWidget {
   }
 
   void setCurrentReadReferenceReadStateIndex(int readStateIndex) {
+    print('(SM33)${readStateIndex}<<<<${getCurrentReadReferenceIndex()}>>>>${chapterClicked.path}');
     int? readReferenceIndex = getCurrentReadReferenceIndex();
     if (readReferenceIndex != null) {
       currentCachedReadReferenceList[readReferenceIndex].readStateIndex =
@@ -1633,6 +1640,12 @@ class _Item extends StatelessWidget {
       for (int i = 0; i < items!.length; i++) {
         if (items![i].chapter!.path == chapterClicked.path) {
           items![i].color = FFAppState().chosenColors[readStateIndex];
+          updateDocument(
+              collection: readReferencesRef,
+              document: readReference,
+              data: {
+                'readStateIndex': readStateIndex,
+              });
           globalSetState!(() {});
           break;
         }
@@ -1657,6 +1670,7 @@ class _Item extends StatelessWidget {
   }
 
   Widget nodeContents(BuildContext context) {
+    print('(CN1)${title}');
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -1814,7 +1828,7 @@ class _Item extends StatelessWidget {
           _enableTranslation = true;
         },
         onDoubleTap: () async {
-          // print('(DT1)${chapterClicked.path}++++${readReference}');
+          print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
           if (chapterClicked.path == chapterReference!.path) {
             showLogoEtcOnMap = false;
             await Navigator.push(
