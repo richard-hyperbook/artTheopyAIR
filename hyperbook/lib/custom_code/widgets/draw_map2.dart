@@ -1711,14 +1711,14 @@ class _Item extends StatelessWidget {
               FlutterFlowIconButton(
                   icon: kIconMinimize,
                   onPressed: () async {
-                    // print('HW50');
+                     print('HW50X');
                     chapterClicked = DocumentReference(path: '');
                     globalSetState!(() {});
                   }),
               FlutterFlowIconButton(
                   icon: kIconFitScreen,
                   onPressed: () async {
-                    // print('HW50');
+                     print('HW50Y');
                     await Navigator.push(
                         context,
                         MaterialPageRoute(
