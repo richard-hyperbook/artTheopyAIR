@@ -63,7 +63,7 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
             print('(HT4)${tutorialHyperbook!.title}');
-            return DrawMap2(
+            return DrawMap3(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 1.0,
               user: currentUser!.reference,

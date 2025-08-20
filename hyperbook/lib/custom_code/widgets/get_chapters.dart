@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'index.dart'; // Imports other custom widgets
 import 'permissions.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:hyperbook/custom_code/widgets/draw_map3.dart';
 
 // List<ChaptersRecord> chapterList1 = [];
 // List<ReadReferencesRecord> readReferenceList1 = [];
@@ -156,7 +157,7 @@ class _GetChaptersStateOLD extends State<GetChaptersOLD> {
             if (widget.drawMapWhenComplete!) {
               if (okToRead) {
                 print('(D200-1)${widget.hyperbook}');
-                return DrawMap2(
+                return DrawMap3(
                   width: MediaQuery.of(context).size.width,
                   height: widget.height,
                   user: widget.user,

@@ -30,6 +30,7 @@ GlobalKey _keyScreen = GlobalKey();
 // double _nodeSize = kDefaultNodeSize;
 bool _nodeSizeHasChanged = false;
 bool isDrawingMap = false;
+int? _itemNumberToGoForward;
 
 class Link {
   Link({this.start, this.end});
@@ -212,8 +213,10 @@ Also, you can double-click any chapter to read it.
 ];
 */
 
-class DrawMap2 extends StatefulWidget {
-  const DrawMap2({
+void Function(VoidCallback)? _pageSetState;
+
+class DrawMap3 extends StatefulWidget {
+  const DrawMap3({
     super.key,
     this.width,
     this.height,
@@ -231,7 +234,7 @@ class DrawMap2 extends StatefulWidget {
   final String? hyperbookTitle;
 
   @override
-  _DrawMapState2 createState() => _DrawMapState2();
+  _DrawMapState3 createState() => _DrawMapState3();
 }
 
 // List<ChaptersRecord> chapterDocs = [];
@@ -317,35 +320,15 @@ final List<Color> readStateColors = [
 double nodeSize = 40;
 DocumentReference chapterClicked = DocumentReference(path: '1');
 
-class _DrawMapState2 extends State<DrawMap2> {
+class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   bool areChaptersLoaded = false;
 
   TextEditingController numberInputTextController = TextEditingController();
   TextEditingController zoomTextController = TextEditingController();
   TextEditingController nodeSizeTextController = TextEditingController();
   HyperbooksRecord? thisHyperbook;
+  List<AnimationController> _controllers = [];
 
-  /*Future<void> restoreSharedPreferences() async {
-    globalSharedPrefs = await SharedPreferences.getInstance();
-
-    for (int i = 0; i < items!.length; i++) {
-      double? dx = globalSharedPrefs!.getDouble('x' + i.toString());
-      double? dy = globalSharedPrefs!.getDouble('y' + i.toString());
-      int? r = globalSharedPrefs!.getInt('r' + i.toString());
-      print('(GP1)$dx*$dy&$r');
-      if ((dx == null) || (dy == null) || (r == null)) {
-        return;
-      } else {
-        currentChapterList[i].xCoord = dx;
-        currentChapterList[i].yCoord = dy;
-        currentChapterList[i].readStateIndex = globalSharedPrefs!.getInt(
-          'r' + i.toString(),
-        );
-      }
-    }
-    chapterClicked.path = globalSharedPrefs!.getString('c');
-  }
-*/
   @override
   void initState() {
     super.initState();
@@ -353,22 +336,28 @@ class _DrawMapState2 extends State<DrawMap2> {
     thisHyperbook = getHyperbookRecordFromCache(hyperbook: widget.hyperbook);
 
     _enableTranslation = true;
-    items = <ItemModel>[
-      // ItemModel(offset: Offset(70, 100), text: 'text1A'),
-      //  ItemModel(offset: Offset(200, 100), text: 'text2A'),
-      //   ItemModel(offset: Offset(200, 230), text: 'text3'),
-    ];
+    items = <ItemModel>[];
     _previousDaysToHighlight = 0;
     //print('(NW1)${items!.length}');
 
     populateChapters();
     areChaptersLoaded = false;
-    /* for (int i = 0; i < currentChapterList.length; i++) {
-      currentChapterList[i].originalXCoord = currentChapterList[i].xCoord!;
-      currentChapterList[i].originalYCoord = currentChapterList[i].yCoord!;
-    }*/
-
     // print('(D1000)${items!.length}');
+    // for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+    //   _controllers.add(
+    //     AnimationController(duration: const Duration(seconds: 2), vsync: this),
+    //   );
+    // }
+    // print('(TJ1)${_controllers.length}');
+    _pageSetState = setState;
+  }
+
+  @override
+  void dispose() {
+    for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+      _controllers[i].dispose();
+    }
+    super.dispose();
   }
 
   void updateNumber(int value) {
@@ -547,7 +536,7 @@ class _DrawMapState2 extends State<DrawMap2> {
             width: 110,
             child: NumberInputPrefabbed.directionalButtons(
               initialValue:
-              currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
+                  currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
               onChanged: (value) {
                 currentCachedConnectedUsers[connectedUserIndex].nodeSize =
                     value.toDouble();
@@ -626,7 +615,8 @@ class _DrawMapState2 extends State<DrawMap2> {
                   if ((diffX > kMapNodeMoveMinChange) ||
                       (diffY >
                           kMapNodeMoveMinChange) /*|| (rr.readStateIndex != items![i].)*/) {
-                    print('(SM2A)${i}++++${diffX}####${diffY}____${rr.readStateIndex}');
+                    print(
+                        '(SM2A)${i}++++${diffX}####${diffY}____${rr.readStateIndex}');
                     await updateDocument(
                         collection: readReferencesRef,
                         document: rr.reference,
@@ -667,7 +657,7 @@ class _DrawMapState2 extends State<DrawMap2> {
           }
 
           int? connectedUserIndex =
-          getCurrentConnectedUserIndex(widget.hyperbook!);
+              getCurrentConnectedUserIndex(widget.hyperbook!);
           //  print('(N3900C)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
           DocumentReference connectedUser;
           if (currentCachedConnectedUsers[connectedUserIndex!] != null) {
@@ -676,10 +666,10 @@ class _DrawMapState2 extends State<DrawMap2> {
               await updateDocument(
                 collection: connectedUsersRef,
                 document:
-                currentCachedConnectedUsers[connectedUserIndex].reference,
+                    currentCachedConnectedUsers[connectedUserIndex].reference,
                 data: {
                   'nodeSize':
-                  currentCachedConnectedUsers[connectedUserIndex].nodeSize,
+                      currentCachedConnectedUsers[connectedUserIndex].nodeSize,
                 },
               );
             } else {
@@ -703,10 +693,10 @@ class _DrawMapState2 extends State<DrawMap2> {
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           color: FlutterFlowTheme.of(context).primary,
           textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-            fontFamily: 'Rubik',
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
           elevation: 0.0,
           borderSide: const BorderSide(
             color: Colors.transparent,
@@ -733,10 +723,10 @@ class _DrawMapState2 extends State<DrawMap2> {
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           color: FlutterFlowTheme.of(context).primary,
           textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-            fontFamily: 'Rubik',
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
           elevation: 0.0,
           borderSide: const BorderSide(
             color: Colors.transparent,
@@ -791,10 +781,10 @@ class _DrawMapState2 extends State<DrawMap2> {
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           color: FlutterFlowTheme.of(context).primary,
           textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-            fontFamily: 'Rubik',
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
           elevation: 0.0,
           borderSide: const BorderSide(
             color: Colors.transparent,
@@ -850,10 +840,10 @@ class _DrawMapState2 extends State<DrawMap2> {
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           color: FlutterFlowTheme.of(context).primary,
           textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-            fontFamily: 'Rubik',
-            color: Colors.white,
-            fontSize: 12.0,
-          ),
+                fontFamily: 'Rubik',
+                color: Colors.white,
+                fontSize: 12.0,
+              ),
           elevation: 0.0,
           borderSide: const BorderSide(
             color: Colors.transparent,
@@ -902,84 +892,83 @@ class _DrawMapState2 extends State<DrawMap2> {
             currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
       }*/
     }
-
+    _pageSetState = setState;
+    print('(1TQ1B)${_pageSetState}');
     _collapsedBoxWidth =
-    currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
     _collapsedBoxHeight =
-    currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
     print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
+
     return
-      // Scaffold(
-      // body:
+        // Scaffold(
+        // body:
 
-      Container(
-        // color: Colors.lime,
-        width: MediaQuery.sizeOf(context).width,
-        height: MediaQuery.sizeOf(context).height,
-        child:
-
-        Stack(
-
-          clipBehavior: Clip.none,
-          children: <Widget>[
-            showLogoEtcOnMap
-                ? Positioned(
-              left: 10,
-              top: 10,
-              child: (!_showMapControls)
-                  ? Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: SvgPicture.asset(
-                      'assets/images/hyperbooklogosvg10.svg',
-                      width: 60,
-                      height: 60,
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Hyperbook App',
-                          style: TextStyle(fontSize: 25)),
-                      Text(
-                          'Double-click "Introduction" to get started')
-                    ],
-                  ),
-                ],
-              )
-                  : Container(),
-            )
-                : Positioned(left:0, top: 0, child: Container()),
-            CustomPaint(
-              size: const Size(double.infinity, double.infinity),
-              painter: CurvedPainter(
+        Container(
+      // color: Colors.lime,
+      width: MediaQuery.sizeOf(context).width,
+      height: MediaQuery.sizeOf(context).height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          showLogoEtcOnMap
+              ? Positioned(
+                  left: 10,
+                  top: 10,
+                  child: (!_showMapControls)
+                      ? Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: SvgPicture.asset(
+                                'assets/images/hyperbooklogosvg10.svg',
+                                width: 60,
+                                height: 60,
+                              ),
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Hyperbook App',
+                                    style: TextStyle(fontSize: 25)),
+                                Text(
+                                    'Double-click "Introduction" to get started')
+                              ],
+                            ),
+                          ],
+                        )
+                      : Container(),
+                )
+              : Positioned(left: 0, top: 0, child: Container()),
+          CustomPaint(
+            size: const Size(double.infinity, double.infinity),
+            painter: CurvedPainter(
                 //  links: links,//links.map((item) => item.offset!).toList(),
-              ),
-            ),
-            ..._buildItems(),
-            expandedWidget,
-            Positioned(
-              left: -50,
-              top: 100,
-              child: insertZoomControl(setState),
-            ),
-            Positioned(
-                left: MediaQuery.sizeOf(context).width - 120,
-                top: 0,
-                child: insertMinimizeAllIconButton()),
-            Positioned(
-                left: MediaQuery.sizeOf(context).width - 160,
-                top: 0,
-                child: insertMapPreferencesIconButton()),
-            Positioned(
-              left: 0,
+                ),
+          ),
+          ..._buildItems(),
+          expandedWidget,
+          Positioned(
+            left: -50,
+            top: 100,
+            child: insertZoomControl(setState),
+          ),
+          Positioned(
+              left: MediaQuery.sizeOf(context).width - 120,
               top: 0,
-              child: insertArrowPad(setState),
-            ),
-          ],
-        ),
-      );
+              child: insertMinimizeAllIconButton()),
+          Positioned(
+              left: MediaQuery.sizeOf(context).width - 160,
+              top: 0,
+              child: insertMapPreferencesIconButton()),
+          Positioned(
+            left: 0,
+            top: 0,
+            child: insertArrowPad(setState),
+          ),
+        ],
+      ),
+    );
     //   )
     //)
     // );
@@ -1197,6 +1186,9 @@ class _DrawMapState2 extends State<DrawMap2> {
           onPressed: () async {
             // print('(D10-11A)');
             chapterClicked = DocumentReference(path: '');
+            for (int i = 0; i < items!.length; i++) {
+              items![i].animationController!.reverse();
+            }
             setState(() {});
           }),
     );
@@ -1275,7 +1267,7 @@ class _DrawMapState2 extends State<DrawMap2> {
           currentCachedChapterList[i].modifiedTime ?? DateTime.now();
       final String title = currentCachedChapterList[i].title!;
       final DocumentReference chapterRef =
-      currentCachedChapterList[i].reference!;
+          currentCachedChapterList[i].reference!;
       final String body = currentCachedChapterList[i].body!;
       Color color = Colors.grey;
       // final bool isStartChapter = currentCachedChapterList[i].isStartChapter!;
@@ -1289,25 +1281,25 @@ class _DrawMapState2 extends State<DrawMap2> {
       for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
         if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
           double? xCoord = globalSharedPrefs!.getDouble(
-              currentCachedReadReferenceList[j].reference!.path! +
-                  '.' +
-                  kConectedUserXCoordPrefLabel) ??
+                  currentCachedReadReferenceList[j].reference!.path! +
+                      '.' +
+                      kConectedUserXCoordPrefLabel) ??
               currentCachedReadReferenceList[j].xCoord;
           if (xCoord != null) {
             currentCachedReadReferenceList[j].xCoord = xCoord;
           }
           double? yCoord = globalSharedPrefs!.getDouble(
-              currentCachedReadReferenceList[j].reference!.path! +
-                  '.' +
-                  kConectedUserYCoordPrefLabel) ??
+                  currentCachedReadReferenceList[j].reference!.path! +
+                      '.' +
+                      kConectedUserYCoordPrefLabel) ??
               currentCachedReadReferenceList[j].yCoord;
           if (yCoord != null) {
             currentCachedReadReferenceList[j].yCoord = yCoord;
           }
           int? readStateIndex = globalSharedPrefs!.getInt(
-              currentCachedReadReferenceList[j].reference!.path! +
-                  '.' +
-                  kConectedUserReadStateIndexPrefLabel) ??
+                  currentCachedReadReferenceList[j].reference!.path! +
+                      '.' +
+                      kConectedUserReadStateIndexPrefLabel) ??
               currentCachedReadReferenceList[j].readStateIndex;
           if (readStateIndex != null) {
             currentCachedReadReferenceList[j].readStateIndex = readStateIndex;
@@ -1339,12 +1331,12 @@ class _DrawMapState2 extends State<DrawMap2> {
       // print('(PR3B)${thisHyperbook!.startChapter}');
       // print('(PR3C)${thisHyperbook!.startChapter!.path}');
       bool isStartChapter =
-      (thisHyperbook!.startChapter!.path == chapterRef.path);
+          (thisHyperbook!.startChapter!.path == chapterRef.path);
 
       int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
       // print('(PR4)${connectedUserIndex}@@@@${currentCachedConnectedUsers}');
       double actualNodeSize =
-      currentCachedConnectedUsers[connectedUserIndex!].nodeSize!;
+          currentCachedConnectedUsers[connectedUserIndex!].nodeSize!;
       // print('(PR5)${connectedUserIndex}____${actualNodeSize}');
 
       items!.add(ItemModel(
@@ -1360,8 +1352,12 @@ class _DrawMapState2 extends State<DrawMap2> {
         createdTime: createdTime,
         modifiedTime: modifiedTime,
         title: title,
-      ));
+        animationController: AnimationController(
+            duration: const Duration(seconds: 2), vsync: this),
+        itemNumber: i,
 
+      ));
+      print('(TQA70)${ items!.last.itemNumber}++++${items!.last.animationController}');
 /*      items!.add(
         ItemModel(
           offset: Offset(x, y),
@@ -1425,11 +1421,11 @@ class _DrawMapState2 extends State<DrawMap2> {
   }
 
   Function onDragStart(int index) => (double x, double y) {
-    // print('(D23-1)$x*$y?${Offset(x, y)}');
-    setState(() {
-      items![index] = items![index].copyWithNewOffset(Offset(x, y));
-    });
-  };
+        // print('(D23-1)$x*$y?${Offset(x, y)}');
+        setState(() {
+          items![index] = items![index].copyWithNewOffset(Offset(x, y));
+        });
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -1441,14 +1437,12 @@ class _DrawMapState2 extends State<DrawMap2> {
 
   List<Widget> _buildItems() {
     final List<Widget> res = <Widget>[];
-    int expandedItemIndex = 0;
-    int itemCount = 0;
-    // print('(D21)${items!.length}');
-    items!.asMap().forEach((int ind, ItemModel item) {
-      // print('(D26)${item.title}#${item.offset}@');
+    void addToRes(int index) {
+      print('(TQ2)${index}');
+      ItemModel item = items![index];
       res.add(
         _Item(
-          onDragStart: onDragStart(ind),
+          onDragStart: onDragStart(index),
           offset: item.offset,
           title: item.title,
           chapterReference: item.chapter,
@@ -1458,7 +1452,8 @@ class _DrawMapState2 extends State<DrawMap2> {
           chapterState: item.chapterState,
           readReference: item.readReference,
           borderRadius: item.borderRadius,
-          chapterSymbol: null, //item.chapterSymbol,
+          chapterSymbol: null,
+          //item.chapterSymbol,
           hyperbookTitle: widget.hyperbookTitle,
           // chapter: item.
           chapterAuthor: item.chapterAuthor,
@@ -1467,26 +1462,57 @@ class _DrawMapState2 extends State<DrawMap2> {
           createdTime: item.createdTime,
           modifiedTime: item.modifiedTime,
           globalSetState: setState,
+          animationController: item.animationController,
+          itemNumber: index,
+
         ),
       );
+    }
+
+    int expandedItemIndex = 0;
+    int itemCount = 0;
+    expandedItemIndex = -1;
+    print('(TQ1A)${items!.length}');
+    // items!.asMap().forEach((int ind, ItemModel item) {
+    // print('(D26)${item.title}#${item.offset}@');
+    for (int i = 0; i < items!.length; i++) {
+      ItemModel item = items![i];
       if (item.chapter!.path == chapterClicked!.path) {
         expandedItemIndex = itemCount;
-      }
-    });
-    //%print('(D22)$res%$items');
-    /*
-    //List<Widget> builtItems = _buildItems();
-    int expandedItemIndex = 0;
-    for (int i = 0; i < res.length; i++) {
-      if (res[i].chapterReference!.path == chapterClicked!.path) {
-        expandedItemIndex = i;
-        break;
+      } else {
+        addToRes(i);
       }
     }
-    Widget tempItem = builtItems[expandedItemIndex];
-    builtItems[expandedItemIndex] = builtItems.last;
-    builtItems.last = tempItem;
-    */
+    if (expandedItemIndex != -1) {
+      addToRes(expandedItemIndex);
+    }
+    print('(TQ81)${_itemNumberToGoForward}');
+    if (_itemNumberToGoForward != null) {
+      print('(TQ82)${_itemNumberToGoForward}====${res.length}');
+      /*for (int i = 0; i < res.length; i++) {
+
+        Widget w = res[_itemNumberToGoForward!];
+        print('(TQ9C)${w}');
+        _Item r = w as _Item;
+        print('(TQ9D)${r}');
+        int? x = r.itemNumber;
+        print('(TQ(E)${x}');
+        if (x == _itemNumberToGoForward) {
+          a = r.animationController;
+          print('(TQ9F)${a}');
+          break;
+        }
+      }
+      if (a != null) {
+        a.forward();
+        print('(TQ9E)${_itemNumberToGoForward}');
+        _itemNumberToGoForward = null;
+      }*/
+      print('(TQ83)${items}');
+      print('(TQ84)${items![_itemNumberToGoForward!]}');
+      // items![_itemNumberToGoForward!].animationController!.forward();
+      print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
+    }
     return res;
   }
 }
@@ -1502,7 +1528,7 @@ bool aflag = false;
 // );
 
 class _Item extends StatelessWidget {
-  const _Item({
+   _Item({
     this.offset,
     this.onDragStart,
     this.title,
@@ -1522,6 +1548,9 @@ class _Item extends StatelessWidget {
     this.createdTime,
     this.modifiedTime,
     this.globalSetState,
+    this.animationController,
+    required this.itemNumber,
+
   });
 
   // final double? size = 40;
@@ -1544,13 +1573,16 @@ class _Item extends StatelessWidget {
   final DateTime? createdTime;
   final DateTime? modifiedTime;
   final Function? globalSetState;
+  final AnimationController? animationController;
+  final int? itemNumber;
+
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
     // print('(D23-0)$details££££${details.globalPosition}');
     final x = details.globalPosition.dx /*+ xOffset*/;
-    final y = details.globalPosition.dy/* - 100 *//*+ yOffset*/;
+    final y = details.globalPosition.dy /* - 100 */ /*+ yOffset*/;
     onDragStart!(x, y);
   }
 
@@ -1632,7 +1664,8 @@ class _Item extends StatelessWidget {
   }
 
   void setCurrentReadReferenceReadStateIndex(int readStateIndex) {
-    print('(SM33)${readStateIndex}<<<<${getCurrentReadReferenceIndex()}>>>>${chapterClicked.path}');
+    print(
+        '(SM33)${readStateIndex}<<<<${getCurrentReadReferenceIndex()}>>>>${chapterClicked.path}');
     int? readReferenceIndex = getCurrentReadReferenceIndex();
     if (readReferenceIndex != null) {
       currentCachedReadReferenceList[readReferenceIndex].readStateIndex =
@@ -1713,6 +1746,7 @@ class _Item extends StatelessWidget {
                   onPressed: () async {
                     print('HW50X');
                     chapterClicked = DocumentReference(path: '');
+                    items![itemNumber!].animationController!.reverse();
                     globalSetState!(() {});
                   }),
               FlutterFlowIconButton(
@@ -1769,18 +1803,18 @@ class _Item extends StatelessWidget {
                         (items![i].color ==
                             FFAppState().chosenColors[kNotVisitedIndex])) {
                       items![i].color =
-                      FFAppState().chosenColors[kVisitedIndex];
+                          FFAppState().chosenColors[kVisitedIndex];
                       ReadReferencesRecord? readReference =
-                      getReadReferenceFromChapter(
-                          chapter: chapterClicked,
-                          user: currentUser!.reference);
+                          getReadReferenceFromChapter(
+                              chapter: chapterClicked,
+                              user: currentUser!.reference);
                       setCurrentCachedReadReferenceIndex(
                           readReference: readReference!.reference!);
                       // print(
                       //   '(HW3B1)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
                       // );
                       currentCachedReadReferenceList[
-                      currentCachedReadReferenceIndex!]
+                              currentCachedReadReferenceIndex!]
                           .readStateIndex = kVisitedIndex;
                       // break;
                     }
@@ -1790,7 +1824,7 @@ class _Item extends StatelessWidget {
                         (items![i].color ==
                             FFAppState().chosenColors[kNotVisitedIndex])) {
                       items![i].color =
-                      FFAppState().chosenColors[kVisitedIndex];
+                          FFAppState().chosenColors[kVisitedIndex];
                       // print('(HW3C)${i}++++${targetRef}');
                       // break;
                     }
@@ -1808,14 +1842,36 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // print(
-    //     '(D27)${title}++++${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}||||${kCollapsedBoxWidth}');
+    print(
+        '(D27)${0}++++${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
-    return Positioned(
-      // duration: kStandardDuration,
-      left: offset!.dx - _collapsedBoxWidth / 2 /*+ xOffset*/,
-      top: offset!.dy - _collapsedBoxHeight / 2 /*+ yOffset*/,
+    const double smallLogo = 80;
+    const double bigLogo = 1000;
+    final Size biggest = Size(MediaQuery.sizeOf(context).width,
+        MediaQuery.sizeOf(context).height); //constraints.biggest;
+    return
+        // Positioned(
+        // duration: kStandardDuration,
+        // left: offset!.dx - _collapsedBoxWidth / 2 /*+ xOffset*/,
+        // top: offset!.dy - _collapsedBoxHeight / 2 /*+ yOffset*/,
+
+        PositionedTransition(
+      rect: RelativeRectTween(
+        begin: RelativeRect.fromSize(
+          Rect.fromLTWH(
+              offset!.dx - _collapsedBoxWidth / 2,
+              offset!.dy - _collapsedBoxHeight / 2,
+              _collapsedBoxWidth,
+              _collapsedBoxHeight),
+          biggest,
+        ),
+        end: RelativeRect.fromSize(
+          Rect.fromLTWH(100, 100, bigLogo, bigLogo),
+          biggest,
+        ),
+      ).animate(
+          CurvedAnimation(parent: animationController!, curve: Curves.easeIn)),
       child: GestureDetector(
         onPanStart: (details) {
           // print('(N1000)${details}');
@@ -1850,60 +1906,74 @@ class _Item extends StatelessWidget {
                 )).then((_) {
               //%print('(D1001)');
             });
+          } else {
+            chapterClicked = chapterReference!;
+            _itemNumberToGoForward = itemNumber;
+
+            print(
+                '(TQ10)${chapterReference!.path},,,,${_itemNumberToGoForward}');
+            print('(TQ201)');
+            // _pageSetState!(() {});
+            print('(TQA60)${animationController}');
+            animationController!.forward();
+
+            //globalSetState!(() {});
           }
           //globalSetState!((){  print('(DT2)${chapterClicked!.path}');});
-          animateHeightWidth(chapterReference!);
-        },
-        child: AnimatedContainer(
+          // animateHeightWidth(chapterReference!);
+          // },
+          /* child: AnimatedContainer(
           duration: kStandardDuration,
           width: calculateBoxWidth(chapterReference!),
           height: calculateBoxHeight(chapterReference!),
           curve: Curves.fastOutSlowIn,
           // color: (chapterClicked!.path == chapterReference!.path) ? Colors.amber : Colors.grey,
-          /*onEnd: () {
+          */ /*onEnd: () {
             print('(HW10)');
           },*/
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              MouseRegion(
-                cursor: SystemMouseCursors.precise,
-                child: Container(
-                  // width: nodeSize,
-                  // height: nodeSize,
-                  decoration: BoxDecoration(
-                    color: Colors.white, //color,
-                    border: Border.all(color: color!, width: 5),
-                    borderRadius: BorderRadius.circular(borderRadius!),
-                  ),
-                  child: (chapterClicked.path == chapterReference!.path)
-                      ? FittedBox(
-                    fit: BoxFit.contain, //.scaleDown,
-                    //child: Container(
-                    // width: nodeSize! - 8.0,
-                    // height: nodeSize! - 8.0,
-                    child: nodeContents(context),
-                  )
-                      : Opacity(
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            MouseRegion(
+              cursor: SystemMouseCursors.precise,
+              child: Container(
+                // width: nodeSize,
+                // height: nodeSize,
+                decoration: BoxDecoration(
+                  color: Colors.white, //color,
+                  border: Border.all(color: color!, width: 5),
+                  borderRadius: BorderRadius.circular(borderRadius!),
+                ),
+                child: //(chapterClicked.path == chapterReference!.path) ?
+                    FittedBox(
+                  fit: BoxFit.scaleDown,
+                  //child: Container(
+                  // width: nodeSize! - 8.0,
+                  // height: nodeSize! - 8.0,
+                  child: nodeContents(context),
+                )
+                /* : Opacity(
                     opacity: 0.5,
                     child: Container(
                       width: _collapsedBoxWidth - 10,
                       height: _collapsedBoxHeight - 10,
                       color: color,
-                    ),
-                  ),
-                ),
+                    )*/
+                ,
+                //  ),
               ),
-              Expanded(
-                  child: Text(
-                    title!,
-                    overflow: TextOverflow.visible,
-                    softWrap: false,
-                  )),
-            ],
-          ),
+            ),
+            Expanded(
+                child: Text(
+              title!,
+              overflow: TextOverflow.visible,
+              softWrap: false,
+            )),
+          ],
         ),
       ),
+      // ),
     );
   }
 }
@@ -1921,9 +1991,9 @@ class CurvedPainter extends CustomPainter {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
         final Offset o2 =
-        items![links[index].start!].offset! /*+ Offset(xOffset, yOffset)*/;
+            items![links[index].start!].offset! /*+ Offset(xOffset, yOffset)*/;
         final Offset o1 =
-        items![links[index].end!].offset! /*+ Offset(xOffset, yOffset*/;
+            items![links[index].end!].offset! /*+ Offset(xOffset, yOffset*/;
         // print('(D42)$o1*$o2&$index?$link');
         canvas.drawLine(
           o1,
@@ -1963,44 +2033,6 @@ class CurvedPainter extends CustomPainter {
   bool shouldRepaint(CurvedPainter oldDelegate) => true;
 }
 
-/*class ItemModel {
-  ItemModel({
-    this.offset,
-    this.title,
-    this.body,
-    this.color,
-    this.chapterState,
-    this.borderRadius,
-    this.chapterXCoord,
-    this.chapterYCoord,
-    required this.chapterReference,
-  });
-
-  final Offset? offset;
-  final String? title;
-  final String? body;
-  Color? color;
-  final int? chapterState;
-  final double? borderRadius;
-  final double? chapterXCoord;
-  final double? chapterYCoord;
-  final DocumentReference? chapterReference;
-
-  ItemModel copyWithNewOffset(Offset offset) {
-    return ItemModel(
-      offset: offset,
-      title: title,
-      body: body,
-      color: color,
-      chapterState: chapterState,
-      borderRadius: borderRadius,
-      chapterXCoord: chapterXCoord,
-      chapterYCoord: chapterYCoord,
-      chapterReference: chapterReference,
-    );
-  }
-}*/
-
 class ItemModel {
   ItemModel({
     this.offset,
@@ -2018,6 +2050,9 @@ class ItemModel {
     this.createdTime,
     this.modifiedTime,
     this.title,
+    this.animationController,
+    required this.itemNumber,
+
   });
 
   final Offset? offset;
@@ -2035,6 +2070,9 @@ class ItemModel {
   final DateTime? createdTime;
   final DateTime? modifiedTime;
   final String? title;
+  final AnimationController? animationController;
+  final int? itemNumber;
+
 
   ItemModel copyWithNewOffset(Offset offset) {
     return ItemModel(
@@ -2053,6 +2091,9 @@ class ItemModel {
       createdTime: createdTime,
       modifiedTime: modifiedTime,
       title: title,
+      animationController: animationController,
+      itemNumber: itemNumber,
+
     );
   }
 }
