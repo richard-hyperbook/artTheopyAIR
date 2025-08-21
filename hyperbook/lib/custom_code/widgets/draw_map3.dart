@@ -38,13 +38,7 @@ class Link {
   final int? end;
 }
 
-List<Link> links = <Link>[
-  // Link(start: 0, end: 1),
-  // Link(start: 0, end: 2),
-  // Link(start: 0, end: 3),
-  // Link(start: 1, end: 2),
-  // Link(start: 1, end: 3),
-];
+List<Link> links = <Link>[];
 
 bool _enableTranslation = false;
 bool _showMapControls = false;
@@ -342,13 +336,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
     populateChapters();
     areChaptersLoaded = false;
-    // print('(D1000)${items!.length}');
-    // for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
-    //   _controllers.add(
-    //     AnimationController(duration: const Duration(seconds: 2), vsync: this),
-    //   );
-    // }
-    // print('(TJ1)${_controllers.length}');
     _pageSetState = setState;
   }
 
@@ -868,13 +855,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     //   return Center(child: Text('Hyperbook map not available'));
     // }
     List<Widget> bItems = _buildItems();
-    // Widget expandedWidget = bItems.first;
-    // for (int i = 0; i < items!.length; i++) {
-    //   if (items![i].chapter!.path == chapterClicked.path) {
-    //     expandedWidget = bItems[i];
-    //   }
-    // }
-    //populateChapters();
     setCachedConnectedUsersList(widget.hyperbook!);
     int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
     // print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
@@ -893,24 +873,20 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       }*/
     }
     _pageSetState = setState;
-    print('(1TQ1B)${_pageSetState}');
+    print(
+        '(1TQ1B)${_pageSetState}&&&&${currentCachedConnectedUsers[connectedUserIndex].nodeSize!}');
     _collapsedBoxWidth =
         currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
     _collapsedBoxHeight =
-        currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize! + kHeightMapTitle;
     print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
 
     List<Widget> bbItems = _buildItems();
-    for(int i = 0; i < bbItems.length; i++){
+    for (int i = 0; i < bbItems.length; i++) {
       print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
     }
 
-    return
-        // Scaffold(
-        // body:
-
-        Container(
-      // color: Colors.lime,
+    return Container(
       width: MediaQuery.sizeOf(context).width,
       height: MediaQuery.sizeOf(context).height,
       child: Stack(
@@ -951,12 +927,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 //  links: links,//links.map((item) => item.offset!).toList(),
                 ),
           ),
-         ...bbItems,
-         //  bbItems[0],
-         //  bbItems[1],
-         //  bbItems[2],
-
-          // expandedWidget,
+          ...bbItems,
           Positioned(
             left: -50,
             top: 100,
@@ -1151,11 +1122,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
                                 ],
                               ),*/
-                              // insertNodeSizeControl(),
                               insertShowMapControls(setState),
                               insertNodeSizeControl(),
                               insertRecentHighlightControl(),
-
                               Column(
                                 children: [
                                   Row(
@@ -1203,71 +1172,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     );
   }
 
-/*
-  Widget insertButtonBoxIcon(){
-    return SizedBox(
-      width: 40,
-      height: 40,
-      child: FlutterFlowIconButton(
-          tooltipMessage: 'Map preferences',
-          borderColor: Colors.black,
-          borderRadius: 30,
-          borderWidth: 1,
-          buttonSize: 60,
-          icon: kIconSettings,
-          onPressed: () async {
-            //%print('(D10-1)');
-            showDialog<String>(
-              context: context,
-              builder: (context) {
-                return StatefulBuilder(
-                    builder: (context, setState) {
-                      return AlertDialog(
-                        title: Text('Map preferences'),
-                        content: SingleChildScrollView(
-                          child: insertButtonBox(),
-                        ),
-                      );
-                    });
-              },
-            );
-          }),
-    );
-  }
-
-*/
-
   void populateChapters() {
-    // List<ChaptersRecord> chapterList =
-    //     await queryChaptersRecordOnce(parent: parent);
-    // List<ReadReferencesRecord> readReferenceList = [];
-    //     await queryReadReferencesRecordOnce(parent: widget.user);
-
-    //+//%print('(C87-0)$chapterList');
-    //+//%print('(C87-1)$readReferenceList');
     areChaptersLoaded = true;
     items!.clear();
     for (int i = 0; i < currentCachedChapterList.length; i++) {
       final ChaptersRecord chapter = currentCachedChapterList[i];
-
-/*
-      final List<Color> defaultColors = <Color>[
-        Colors.grey,
-        Colors.lime,
-        Colors.lightBlue,
-        Colors.blue,
-        Colors.amber,
-        Colors.blueGrey,
-      ];
-*/
-
-/*      double x = currentChapterList[i].xCoord!;
-      double y = currentChapterList[i].yCoord!;
-      final String title = currentChapterList[i].title!;
-      final String body = currentChapterList[i].body!;
-      Color color = Colors.amber;
-      int state = 0;*/
-
       double x = currentCachedChapterList[i].xCoord!;
       double y = currentCachedChapterList[i].yCoord!;
       DateTime createdTime =
@@ -1286,7 +1195,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       DocumentReference? readReference;
       // print(
       //     '(D69-40)${currentCachedReadReferenceList.length}****${currentCachedChapterList!.length}');
-
       for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
         if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
           double? xCoord = globalSharedPrefs!.getDouble(
@@ -1364,20 +1272,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         animationController: AnimationController(
             duration: const Duration(seconds: 2), vsync: this),
         itemNumber: i,
-
       ));
-      print('(TQA70)${ items!.last.itemNumber}++++${items!.last.animationController}');
-/*      items!.add(
-        ItemModel(
-          offset: Offset(x, y),
-          title: title,
-          body: body,
-          color: readStateColors[currentChapterList[i].readStateIndex!],
-          chapterState: state,
-          borderRadius: 0,
-          chapterReference: currentChapterList[i].reference,
-        ),
-      );*/
+      print(
+          '(TQA70)${items!.last.itemNumber}++++${items!.last.animationController}');
     }
 
     //%print('(D43-1)${links.length}');
@@ -1473,7 +1370,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           globalSetState: setState,
           animationController: item.animationController,
           itemNumber: index,
-
         ),
       );
     }
@@ -1481,13 +1377,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     int expandedItemIndex = 0;
     int itemCount = 0;
     expandedItemIndex = -1;
-    print('(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
+    print(
+        '(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
     // items!.asMap().forEach((int ind, ItemModel item) {
     // print('(D26)${item.title}#${item.offset}@');
     // List<ItemModel> itemsRev = items!.reversed.toList();
     // for (int i = 0; i < items!.length; i++) {
-      for (int i = 0; i < items!.length;  i++) {
-        ItemModel item = items![i];
+    for (int i = 0; i < items!.length; i++) {
+      ItemModel item = items![i];
       if (item.chapter!.path == chapterClicked!.path) {
         expandedItemIndex = i;
       } else {
@@ -1500,7 +1397,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       print('(TQ84B)${expandedItemIndex}++++${(res.last as _Item).title}');
     }
     print('(TQ81)${_itemNumberToGoForward}');
-    for(int i = 0; i < res.length; i++){
+    for (int i = 0; i < res.length; i++) {
       print('(TQ85)${i}----${(res[i] as _Item).title}');
     }
     if (_itemNumberToGoForward != null) {
@@ -1525,7 +1422,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         _itemNumberToGoForward = null;
       }*/
       print('(TQ83)${items}');
-     // print('(TQ84)${items![_itemNumberToGoForward!]}');
+      // print('(TQ84)${items![_itemNumberToGoForward!]}');
       // items![_itemNumberToGoForward!].animationController!.forward();
       // print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
     }
@@ -1539,12 +1436,8 @@ bool heartbeatFlag = false;
 bool translateFlag = false;
 bool aflag = false;
 
-// var animatedWithHeight = Text(
-//   "My Height and width will start animating upon click",
-// );
-
 class _Item extends StatelessWidget {
-   _Item({
+  _Item({
     this.offset,
     this.onDragStart,
     this.title,
@@ -1566,7 +1459,6 @@ class _Item extends StatelessWidget {
     this.globalSetState,
     this.animationController,
     required this.itemNumber,
-
   });
 
   // final double? size = 40;
@@ -1591,7 +1483,6 @@ class _Item extends StatelessWidget {
   final Function? globalSetState;
   final AnimationController? animationController;
   final int? itemNumber;
-
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -1845,8 +1736,36 @@ class _Item extends StatelessWidget {
                       // break;
                     }
                   }
-                  globalSetState!(() {});
+                  // globalSetState!(() {});
+
+
                 }
+                items![itemNumber!].animationController!.reverse().then((dynamic value2){
+
+                  print('(OH1)${value}');
+                  String correctedValue = value.replaceAll('#', '/');
+                  //  var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
+                  print('(OH2)$correctedValue');
+                  int chapterIndex = -1;
+                  if ((currentCachedChapterList != null) &&
+                      (currentCachedChapterList.isNotEmpty)) {
+                    for (int i = 0; i < currentCachedChapterList.length; i++) {
+                      print(
+                          '(OH3)${i}^${currentCachedChapterList![i].reference!.path}*');
+                      if (value == ('#${currentCachedChapterList[i].reference!.path}')) {
+                        chapterIndex = i;
+                        break;
+                      }
+                    }
+                  }
+                  DocumentReference chapter = currentCachedChapterList[chapterIndex].reference!;
+                  print('(OH4)${chapter!.path}');
+                  chapterClicked = chapter;
+                  int? index = getCurrentReadReferenceIndex();
+                  print('(OH5)${chapterIndex}++++${index}');
+                  items![index!].animationController!.forward();
+
+                });
                 return true;
               },
             ),
@@ -1859,25 +1778,19 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print(
-        '(D27)${0}++++${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+        '(D27)${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
     const double smallLogo = 80;
     const double bigLogo = 1000;
     final Size biggest = Size(MediaQuery.sizeOf(context).width,
         MediaQuery.sizeOf(context).height); //constraints.biggest;
-    return
-        // Positioned(
-        // duration: kStandardDuration,
-        // left: offset!.dx - _collapsedBoxWidth / 2 /*+ xOffset*/,
-        // top: offset!.dy - _collapsedBoxHeight / 2 /*+ yOffset*/,
-
-        PositionedTransition(
+    return PositionedTransition(
       rect: RelativeRectTween(
         begin: RelativeRect.fromSize(
           Rect.fromLTWH(
               offset!.dx - _collapsedBoxWidth / 2,
-              offset!.dy - _collapsedBoxHeight / 2,
+              offset!.dy - kHeightMapTitle + (_collapsedBoxHeight / 2),
               _collapsedBoxWidth,
               _collapsedBoxHeight),
           biggest,
@@ -1902,7 +1815,7 @@ class _Item extends StatelessWidget {
         onTap: () async {
           chapterClicked = chapterReference!;
           _itemNumberToGoForward = itemNumber;
-          _pageSetState!((){});
+          _pageSetState!(() {});
         },
         onDoubleTap: () async {
           print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
@@ -1940,49 +1853,24 @@ class _Item extends StatelessWidget {
 
             //globalSetState!(() {});
           }
-          //globalSetState!((){  print('(DT2)${chapterClicked!.path}');});
-          // animateHeightWidth(chapterReference!);
-          // },
-          /* child: AnimatedContainer(
-          duration: kStandardDuration,
-          width: calculateBoxWidth(chapterReference!),
-          height: calculateBoxHeight(chapterReference!),
-          curve: Curves.fastOutSlowIn,
-          // color: (chapterClicked!.path == chapterReference!.path) ? Colors.amber : Colors.grey,
-          */ /*onEnd: () {
-            print('(HW10)');
-          },*/
         },
-        child: Column(
+        child: //Container(width: 50, height: 50, color: Colors.amber)
+
+            Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            MouseRegion(
-              cursor: SystemMouseCursors.precise,
-              child: Container(
-                // width: nodeSize,
-                // height: nodeSize,
-                decoration: BoxDecoration(
-                  color: Colors.white, //color,
-                  border: Border.all(color: color!, width: 5),
-                  borderRadius: BorderRadius.circular(borderRadius!),
+            Flexible(
+              child: MouseRegion(
+                cursor: SystemMouseCursors.precise,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white, //color,
+                    border: Border.all(color: color!, width: 5),
+                    borderRadius: BorderRadius.circular(borderRadius!),
+                  ),
+                  child: FittedBox(
+                      fit: BoxFit.fitHeight, child: nodeContents(context)),
                 ),
-                child: //(chapterClicked.path == chapterReference!.path) ?
-                    FittedBox(
-                  fit: BoxFit.scaleDown,
-                  //child: Container(
-                  // width: nodeSize! - 8.0,
-                  // height: nodeSize! - 8.0,
-                  child: nodeContents(context),
-                )
-                /* : Opacity(
-                    opacity: 0.5,
-                    child: Container(
-                      width: _collapsedBoxWidth - 10,
-                      height: _collapsedBoxHeight - 10,
-                      color: color,
-                    )*/
-                ,
-                //  ),
               ),
             ),
             Expanded(
@@ -2000,11 +1888,6 @@ class _Item extends StatelessWidget {
 }
 
 class CurvedPainter extends CustomPainter {
-  // CurvedPainter({this.offsets});
-  // final List<Offset>? offsets;
-  //  CurvedPainter({));
-  // final List<Link>? links;
-
   @override
   void paint(Canvas canvas, Size size) {
     // print('(XH14A)$links%');
@@ -2073,7 +1956,6 @@ class ItemModel {
     this.title,
     this.animationController,
     required this.itemNumber,
-
   });
 
   final Offset? offset;
@@ -2094,7 +1976,6 @@ class ItemModel {
   final AnimationController? animationController;
   final int? itemNumber;
 
-
   ItemModel copyWithNewOffset(Offset offset) {
     return ItemModel(
       offset: offset,
@@ -2114,7 +1995,6 @@ class ItemModel {
       title: title,
       animationController: animationController,
       itemNumber: itemNumber,
-
     );
   }
 }

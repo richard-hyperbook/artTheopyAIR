@@ -159,6 +159,7 @@ const String kStorageFilenameStartString = '/*';
 const String kStorageFilenameEndString = '*/';
 
 const double kChickletHeight = 40;
+const double kHeightMapTitle = 50;
 
 Random random = Random();
 Client? client;
