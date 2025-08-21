@@ -855,7 +855,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Widget makeScreen() {
-    // print('(RA1A)${0}');
+    print('(RA1A)${0}');
     // for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
     // print(
     //     '(MS3)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
@@ -868,12 +868,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     //   return Center(child: Text('Hyperbook map not available'));
     // }
     List<Widget> bItems = _buildItems();
-    Widget expandedWidget = bItems.first;
-    for (int i = 0; i < items!.length; i++) {
-      if (items![i].chapter!.path == chapterClicked.path) {
-        expandedWidget = bItems[i];
-      }
-    }
+    // Widget expandedWidget = bItems.first;
+    // for (int i = 0; i < items!.length; i++) {
+    //   if (items![i].chapter!.path == chapterClicked.path) {
+    //     expandedWidget = bItems[i];
+    //   }
+    // }
     //populateChapters();
     setCachedConnectedUsersList(widget.hyperbook!);
     int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
@@ -899,6 +899,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _collapsedBoxHeight =
         currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
     print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
+
+    List<Widget> bbItems = _buildItems();
+    for(int i = 0; i < bbItems.length; i++){
+      print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
+    }
 
     return
         // Scaffold(
@@ -946,8 +951,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 //  links: links,//links.map((item) => item.offset!).toList(),
                 ),
           ),
-          ..._buildItems(),
-          expandedWidget,
+         ...bbItems,
+         //  bbItems[0],
+         //  bbItems[1],
+         //  bbItems[2],
+
+          // expandedWidget,
           Positioned(
             left: -50,
             top: 100,
@@ -1438,7 +1447,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   List<Widget> _buildItems() {
     final List<Widget> res = <Widget>[];
     void addToRes(int index) {
-      print('(TQ2)${index}');
+      print('(TQ2)${index}++++${items![index].title}');
       ItemModel item = items![index];
       res.add(
         _Item(
@@ -1472,21 +1481,28 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     int expandedItemIndex = 0;
     int itemCount = 0;
     expandedItemIndex = -1;
-    print('(TQ1A)${items!.length}');
+    print('(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
     // items!.asMap().forEach((int ind, ItemModel item) {
     // print('(D26)${item.title}#${item.offset}@');
-    for (int i = 0; i < items!.length; i++) {
-      ItemModel item = items![i];
+    // List<ItemModel> itemsRev = items!.reversed.toList();
+    // for (int i = 0; i < items!.length; i++) {
+      for (int i = 0; i < items!.length;  i++) {
+        ItemModel item = items![i];
       if (item.chapter!.path == chapterClicked!.path) {
-        expandedItemIndex = itemCount;
+        expandedItemIndex = i;
       } else {
         addToRes(i);
+        print('(TQ84A)${i}++++${(res.last as _Item).title}');
       }
     }
     if (expandedItemIndex != -1) {
       addToRes(expandedItemIndex);
+      print('(TQ84B)${expandedItemIndex}++++${(res.last as _Item).title}');
     }
     print('(TQ81)${_itemNumberToGoForward}');
+    for(int i = 0; i < res.length; i++){
+      print('(TQ85)${i}----${(res[i] as _Item).title}');
+    }
     if (_itemNumberToGoForward != null) {
       print('(TQ82)${_itemNumberToGoForward}====${res.length}');
       /*for (int i = 0; i < res.length; i++) {
@@ -1509,9 +1525,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         _itemNumberToGoForward = null;
       }*/
       print('(TQ83)${items}');
-      print('(TQ84)${items![_itemNumberToGoForward!]}');
+     // print('(TQ84)${items![_itemNumberToGoForward!]}');
       // items![_itemNumberToGoForward!].animationController!.forward();
-      print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
+      // print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
     }
     return res;
   }
@@ -1867,7 +1883,7 @@ class _Item extends StatelessWidget {
           biggest,
         ),
         end: RelativeRect.fromSize(
-          Rect.fromLTWH(100, 100, bigLogo, bigLogo),
+          Rect.fromLTWH(30, 30, bigLogo, bigLogo),
           biggest,
         ),
       ).animate(
@@ -1882,6 +1898,11 @@ class _Item extends StatelessWidget {
           // print('(N1001)${details}%${_transformationController.value}');
           _handleDrag(details);
           _enableTranslation = true;
+        },
+        onTap: () async {
+          chapterClicked = chapterReference!;
+          _itemNumberToGoForward = itemNumber;
+          _pageSetState!((){});
         },
         onDoubleTap: () async {
           print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
@@ -1913,7 +1934,7 @@ class _Item extends StatelessWidget {
             print(
                 '(TQ10)${chapterReference!.path},,,,${_itemNumberToGoForward}');
             print('(TQ201)');
-            // _pageSetState!(() {});
+            _pageSetState!(() {});
             print('(TQA60)${animationController}');
             animationController!.forward();
 
