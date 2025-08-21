@@ -19,6 +19,7 @@ class FFAppState extends ChangeNotifier {
     return _instance;
   }
 
+
   FFAppState._internal();
   static final FFAppState _instance = FFAppState._internal();
 
