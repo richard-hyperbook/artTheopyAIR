@@ -281,6 +281,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           '(MS4)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     }
     String requestedRole = '';
+
     void showRoleRequestDialog(
         HyperbooksRecord listViewHyperbooksRecord, String currentRole) async {
       requestedRole = currentRole;

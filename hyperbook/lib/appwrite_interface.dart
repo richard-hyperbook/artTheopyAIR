@@ -161,6 +161,10 @@ const String kStorageFilenameEndString = '*/';
 const double kChickletHeight = 40;
 const double kHeightMapTitle = 50;
 
+const double kMapPreferenceButtonWidth = 100;
+const double kNodeButtonWidth = 40;
+const double kMapNodeBorderWidth = 5;
+
 Random random = Random();
 Client? client;
 Databases? appwriteDatabases;
@@ -195,6 +199,7 @@ const kConectedUserYCoordPrefLabel = 'yCoord';
 const kConectedUserReadStateIndexPrefLabel = 'readStateIndex';
 
 const double kMapNodeMoveMinChange = 2.0;
+const int kLimitDatabaseListDocuments = 1000;
 
 bool showLogoEtcOnMap = true;
 
@@ -447,15 +452,35 @@ Future<models.Document> createDocument(
 
 Future<models.DocumentList> listDocuments({
   DocumentReference? collection,
+  String? orderByAttribute,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}');
+  print('(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}((((${orderByAttribute}');
   print('(N11B)${databaseRef.path}////${collection!.path}');
-  models.DocumentList docs = await appwriteDatabases!.listDocuments(
-    databaseId: databaseRef.path!,
-    collectionId: collection!.path!,
-  );
-  print('(N11C)${docs}');
+  models.DocumentList? docs;
+  if(orderByAttribute == null) {
+    docs = await appwriteDatabases!.listDocuments(
+      databaseId: databaseRef.path!,
+      collectionId: collection.path!,
+      queries: [
+        Query.limit(kLimitDatabaseListDocuments),
+      ],
+    );
+    print('(N11C)${docs}');
+  } else {
+    docs = await appwriteDatabases!.listDocuments(
+      databaseId: databaseRef.path!,
+      collectionId: collection.path!,
+      queries: [
+        Query.limit(kLimitDatabaseListDocuments),
+        Query.orderAsc(orderByAttribute),
+      ],
+    );
+    print('(N11E)${docs}');
+
+  }
+  print('(N11F)${docs}');
+  print('(N11G)${docs!.documents.length}');
   return docs;
 }
 
@@ -505,9 +530,8 @@ Future<void> deleteDocument({
       collectionId: collection!.path!,
       documentId: document!.path!,
     );
-  }  on AppwriteException catch (e) {
-      print('(ND6)${e.message}&&&&${e.code}====${e.code}');
-
+  } on AppwriteException catch (e) {
+    print('(ND6)${e.message}&&&&${e.code}====${e.code}');
   }
   print('(ND5)');
   return;
@@ -517,6 +541,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
   DocumentReference? collection,
   String attribute = '',
   DocumentReference? value,
+  String? orderByAttribute,
 }) async {
   appwriteDatabases = Databases(client!);
   models.DocumentList docs = models.DocumentList(total: 0, documents: []);
@@ -525,11 +550,26 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
   );
   print('(N7ZA)${appwriteDatabases}>>>>${collection}<<<<${value}');
   try {
-    docs = await appwriteDatabases!.listDocuments(
-      databaseId: databaseRef.path!,
-      collectionId: collection!.path!,
-      queries: [Query.equal(attribute, value!.path)],
-    );
+    if (orderByAttribute == null){
+      docs = await appwriteDatabases!.listDocuments(
+        databaseId: databaseRef.path!,
+        collectionId: collection!.path!,
+        queries: [
+          Query.equal(attribute, value!.path),
+          Query.limit(kLimitDatabaseListDocuments),
+        ],
+      );
+  } else {
+      docs = await appwriteDatabases!.listDocuments(
+        databaseId: databaseRef.path!,
+        collectionId: collection!.path!,
+        queries: [
+          Query.equal(attribute, value!.path),
+          Query.limit(kLimitDatabaseListDocuments),
+          Query.orderAsc(orderByAttribute),
+        ],
+      );
+  }
   } /*on AppwriteException */ catch (e) {
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
     print('(N8B)${e}');
@@ -560,7 +600,8 @@ Future<models.DocumentList> listDocumentsWithTwoQueryDocumentReferences({
       collectionId: collection!.path!,
       queries: [
         Query.equal(attribute1, value1!.path),
-        Query.equal(attribute2, value2!.path)
+        Query.equal(attribute2, value2!.path),
+        Query.limit(kLimitDatabaseListDocuments),
       ],
     );
   } /*on AppwriteException */ catch (e) {
@@ -586,7 +627,10 @@ Future<models.DocumentList> listDocumentsWithOneQueryString({
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
       collectionId: collection.path!,
-      queries: [Query.equal(attribute, value!)],
+      queries: [
+        Query.equal(attribute, value!),
+        Query.limit(kLimitDatabaseListDocuments)
+      ],
     );
   } /*on AppwriteException */ catch (e) {
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
@@ -895,8 +939,9 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   DocumentReference? hyperbook,
   ChaptersRecord? chapter,
 }) async {
-  List<ReadReferencesRecord> rr = await listReadReferencsList(parent: user);
-   print('(NQ2)${rr.length}');
+  List<ReadReferencesRecord> rr =
+      await listReadReferencsList(parent: user, hyperbook: hyperbook);
+  print('(NQ2)${rr.length}');
   if (rr.length < 1) {
     print('(NQ3A)${rr.length}');
 
@@ -909,7 +954,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       parent: user,
     );
   } else {
-     print('(NQ20)${rr.length}^^^^${user!.path}');
+    print('(NQ20)${rr.length}^^^^${user!.path}');
     for (var r in rr) {
       print('(NQ20A)${r.chapter!.path}||||${chapter!.reference!.path}');
       if (r.chapter!.path == chapter!.reference!.path) {
@@ -1024,8 +1069,8 @@ Future<ChaptersRecord> getChapter({DocumentReference? document}) async {
     author: DocumentReference(path: (d.data['author'] as String?)),
     xCoord: doubleXCoord,
     yCoord: doubleYCoord,
-    createdTime: DateTime.parse(d.data['createdTime'] as String),
-    modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+    createdTime: DateTime.parse(d.$createdAt),
+    modifiedTime:  DateTime.parse(d.$updatedAt),
     parent: DocumentReference(path: (d.data['parent'] as String?)),
     authorDisplayName: (d.data['authorDisplayName'] as String?),
   );
@@ -1071,15 +1116,16 @@ Future<ReadReferencesRecord> getReadReference(
 
 Future<List<HyperbooksRecord>> listHyperbookList(
     {bool justCurrentUserAsModerator = false}) async {
-  print('(N12)${appwriteDatabases}');
+  print('(N12)${justCurrentUserAsModerator}');
   models.DocumentList docs;
   if (justCurrentUserAsModerator) {
     docs = await listDocumentsWithOneQueryDocumentReference(
         collection: hyperbooksRef,
         attribute: 'moderator',
-        value: currentUser!.reference);
+        value: currentUser!.reference,
+       orderByAttribute: 'title');
   } else {
-    docs = await listDocuments(collection: hyperbooksRef);
+    docs = await listDocuments(collection: hyperbooksRef, orderByAttribute: 'title');
   }
   List<HyperbooksRecord> hh = [];
   for (models.Document d in docs.documents) {
@@ -1092,8 +1138,8 @@ Future<List<HyperbooksRecord>> listHyperbookList(
         startChapter:
             DocumentReference(path: (d.data['startChapter'] as String?)),
         nonMemberRole: (d.data['nonMemberRole'] as String?),
-        createdTime: DateTime.parse(d.data['createdTime'] as String),
-        modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+        createdTime: DateTime.parse(d.$createdAt),
+        modifiedTime: DateTime.parse(d.$updatedAt),
         moderatorDisplayName: (d.data['moderatorDisplayName'] as String?));
     hh.add(h);
   }
@@ -1113,8 +1159,8 @@ Future<HyperbooksRecord> getHyperbook({DocumentReference? document}) async {
       startChapter:
           DocumentReference(path: (d.data['startChapter'] as String?)),
       nonMemberRole: (d.data['nonMemberRole'] as String?),
-      createdTime: DateTime.parse(d.data['createdTime'] as String),
-      modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+      createdTime: DateTime.parse(d.$createdAt),
+      modifiedTime: DateTime.parse(d.$updatedAt),
       moderatorDisplayName: (d.data['moderatorDisplayName'] as String?));
   print('(N5005)${h}');
   return h;
@@ -1226,6 +1272,7 @@ Future<List<ChaptersRecord>> listChaptersList({
     collection: chaptersRef,
     attribute: 'parent',
     value: parent,
+    orderByAttribute: 'title'
   );
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
@@ -1249,7 +1296,7 @@ Future<List<ChaptersRecord>> listChaptersList({
       doubleYCoord = d.data['yCoord'] as double;
     }
     print(
-        '(NZ1)${d.data['yCoord'].runtimeType}&&&&${d.data['yCoord'] is int}££££${isInt}');
+        '(NZ1)${d.$updatedAt}&&&&${d.data['title']}££££${DateTime.parse(d.$updatedAt)}');
     ChaptersRecord c = ChaptersRecord(
       reference: DocumentReference(path: d.$id),
       title: (d.data['title'] as String?),
@@ -1257,8 +1304,8 @@ Future<List<ChaptersRecord>> listChaptersList({
       author: DocumentReference(path: (d.data['author'] as String?)),
       xCoord: doubleXCoord,
       yCoord: doubleYCoord,
-      createdTime: DateTime.parse(d.data['createdTime'] as String),
-      modifiedTime: DateTime.parse(d.data['modifiedTime'] as String),
+      createdTime: DateTime.parse(d.$createdAt),
+      modifiedTime: DateTime.parse(d.$updatedAt),
       parent: DocumentReference(path: (d.data['parent'] as String?)),
       authorDisplayName: (d.data['authorDisplayName'] as String?),
     );
@@ -1268,13 +1315,16 @@ Future<List<ChaptersRecord>> listChaptersList({
 }
 
 Future<List<ReadReferencesRecord>> listReadReferencsList({
-  DocumentReference? parent,
+  required DocumentReference? parent,
+  required DocumentReference? hyperbook,
 }) async {
   print('(N706)${parent!.path}');
-  models.DocumentList? docs = await listDocumentsWithOneQueryDocumentReference(
+  models.DocumentList? docs = await listDocumentsWithTwoQueryDocumentReferences(
     collection: readReferencesRef,
-    attribute: 'parent',
-    value: parent,
+    attribute1: 'parent',
+    value1: parent,
+    attribute2: 'hyperbook',
+    value2: hyperbook,
   );
   if (docs == null) {
     print('(NQ6A)');
@@ -1499,7 +1549,6 @@ Future<UsersRecord?> appwriteLogin(
         toast(context, 'Error on logging in', ToastKind.error);
       }
       print('(N91C)${email}****${password}');
-
     }
   }
   final models.User user = await account!.get();
@@ -1995,7 +2044,8 @@ ReadReferencesRecord? getCachedReadReference({
   for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
     // print(
     //     '(GRR11)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList[i].chapter!.path}@@@@${currentCachedReadReferenceList[i].parent!.path}');
-    if (currentCachedReadReferenceList[i].reference!.path == readReference.path)  {
+    if (currentCachedReadReferenceList[i].reference!.path ==
+        readReference.path) {
       return currentCachedReadReferenceList[i];
     }
   }
@@ -2145,7 +2195,7 @@ Future<models.FileList> listStorageFiles({String? bucketId}) async {
       bucketId: bucketId!,
     );
     print('(XY7)${fileList.files.length}');
-    if(fileList.files.length < 1) {
+    if (fileList.files.length < 1) {
       for (models.File file in fileList.files) {
         String filename = file.name;
         print('(XY8)${filename}');

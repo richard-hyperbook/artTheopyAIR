@@ -137,7 +137,7 @@ bool filterByModerator = false;
 const String before = ' <a href="#';
 const String middle =
     '" target="_blank"style="background-color:black;color:white;padding:2px;border:2px solid grey;border-radius:5px">';
-const String after = '</a> ';
+const String after = '</a>&nbsp;';
 Map<DocumentReference, int> introductionReadStateIndex = <DocumentReference, int>{};
 List<ConnectedUsersRecord> connectedUsersList = <ConnectedUsersRecord>[];
 ConnectedUsersRecord? currentConnectedUsersRecord;

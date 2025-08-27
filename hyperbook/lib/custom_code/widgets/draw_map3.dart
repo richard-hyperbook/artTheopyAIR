@@ -23,6 +23,7 @@ import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hyperbook/custom_code/widgets/appwrite_realtime_subscribe.dart';
+import 'package:dotted_border/dotted_border.dart';
 
 ///import 'package:gap/gap.dart';
 
@@ -300,7 +301,7 @@ const double kMinBoxHeight = 200.0;
 const double kButtonBoxWidth = 160;
 const double kButtonBoxHeight = kButtonHeight * 6;
 
-const kStandardDuration = Duration(milliseconds: 2000);
+const kStandardDuration = Duration(milliseconds: 500);
 
 final List<Color> readStateColors = [
   Color.lerp(Colors.grey, Colors.white, 0.9)!,
@@ -477,35 +478,56 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     }
   }
 
-  Widget insertRecentHighlightControl() {
+  Widget insertRecentIdentifyControl() {
     return Container(
       width: 400,
       height: 60,
       child: Row(
         children: [
-          Text('Indicate changes more recent than '),
-          Container(
-            width: 70,
-            child: NumberInputPrefabbed.directionalButtons(
-              initialValue: _previousDaysToHighlight,
-              onChanged: (value) {
-                updateNumber(value.toInt());
-              },
-              onIncrement: (value) {
-                updateNumber(value.toInt());
-              },
-              onDecrement: (value) {
-                updateNumber(value.toInt());
-              },
-              isInt: true,
-              scaleHeight: 0.8,
-              controller: numberInputTextController,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Changes more  '),
+              Text('recent than '),
+            ],
           ),
+          SizedBox(
+              width: 90,
+              height: 60,
+              child: Container(
+                width: 100,
+                child: Tooltip(
+                  message: 'Set number of days past to identify',
+                  child: NumberInputPrefabbed.directionalButtons(
+                    initialValue: _previousDaysToHighlight,
+                    onChanged: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    onIncrement: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    onDecrement: (value) {
+                      updateNumber(value.toInt());
+                    },
+                    isInt: true,
+                    scaleHeight: 0.8,
+                    controller: numberInputTextController,
+                  ),
+                ),
+              )),
           Text(' days'),
         ],
       ),
     );
+  }
+
+  void setNodeSize(int intNodeSize) {
+    setCachedConnectedUsersList(widget.hyperbook!);
+    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    currentCachedConnectedUsers[connectedUserIndex!].nodeSize =
+        intNodeSize.toDouble();
+    nodeSize = intNodeSize.toDouble();
+    _nodeSizeHasChanged = true;
   }
 
   Widget insertNodeSizeControl() {
@@ -518,30 +540,21 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       height: 60,
       child: Row(
         children: [
-          Text('Set size of nodes in map  '),
+          Text('Size of nodes  '),
           SizedBox(
-            width: 110,
+            width: 90,
             child: NumberInputPrefabbed.directionalButtons(
               initialValue:
                   currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
               onChanged: (value) {
-                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
-                    value.toDouble();
-                nodeSize = value.toDouble();
-                _nodeSizeHasChanged = true;
+                setNodeSize(value.toInt());
               },
               onIncrement: (value) {
-                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
-                    value.toDouble();
-                nodeSize = value.toDouble();
-                _nodeSizeHasChanged = true;
+                setNodeSize(value.toInt());
               },
               onDecrement: (value) {
                 print('(N3910)${value}');
-                currentCachedConnectedUsers[connectedUserIndex].nodeSize =
-                    value.toDouble();
-                nodeSize = value.toDouble();
-                _nodeSizeHasChanged = true;
+                setNodeSize(value.toInt());
               },
               isInt: true,
               // scaleHeight: 0.8,
@@ -549,7 +562,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               controller: nodeSizeTextController,
             ),
           ),
-          Text(' pixels'),
         ],
       ),
     );
@@ -557,7 +569,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Widget insertMapSaveButton() {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4.0),
       child: FFButtonWidget(
         tooltipMessage: 'Click to save the current layout of the map',
         onPressed: () async {
@@ -674,7 +686,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         },
         text: 'Save',
         options: FFButtonOptions(
-          width: 120.0,
+          width: kMapPreferenceButtonWidth,
           height: 40.0,
           padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
@@ -696,7 +708,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Widget insertMapCancelButton() {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4.0),
       child: FFButtonWidget(
         onPressed: () async {
           setState(() {});
@@ -704,7 +716,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         },
         text: 'Cancel',
         options: FFButtonOptions(
-          width: 120.0,
+          width: kMapPreferenceButtonWidth,
           height: 40.0,
           padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
@@ -746,7 +758,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Widget insertResetMap(Function localSetState) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4.0),
       child: FFButtonWidget(
         onPressed: () async {
           for (int i = 0; i < items!.length; i++) {
@@ -762,7 +774,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         },
         text: 'Reset map',
         options: FFButtonOptions(
-          width: 120.0,
+          width: kMapPreferenceButtonWidth,
           height: 40.0,
           padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
@@ -784,7 +796,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Widget insertAllInScreen() {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4.0),
       child: FFButtonWidget(
         text: 'All on screen',
         onPressed: () async {
@@ -821,7 +833,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           context.pop();
         },
         options: FFButtonOptions(
-          width: 120.0,
+          width: kMapPreferenceButtonWidth,
           height: 40.0,
           padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
           iconPadding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
@@ -878,7 +890,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _collapsedBoxWidth =
         currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
     _collapsedBoxHeight =
-        currentCachedConnectedUsers[connectedUserIndex].nodeSize! + kHeightMapTitle;
+        currentCachedConnectedUsers[connectedUserIndex].nodeSize! +
+            kHeightMapTitle;
     print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
 
     List<Widget> bbItems = _buildItems();
@@ -934,12 +947,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             child: insertZoomControl(setState),
           ),
           Positioned(
-              left: MediaQuery.sizeOf(context).width - 120,
-              top: 0,
+              left: MediaQuery.sizeOf(context).width - 60,
+              top: MediaQuery.sizeOf(context).height - 120,
               child: insertMinimizeAllIconButton()),
           Positioned(
-              left: MediaQuery.sizeOf(context).width - 160,
-              top: 0,
+              left: MediaQuery.sizeOf(context).width - 100,
+              top: MediaQuery.sizeOf(context).height - 120,
               child: insertMapPreferencesIconButton()),
           Positioned(
             left: 0,
@@ -949,9 +962,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         ],
       ),
     );
-    //   )
-    //)
-    // );
   }
 
   Widget insertButtonBox() {
@@ -965,91 +975,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         runSpacing: 10,
         spacing: 10,
         children: [
-          /*FFButtonWidget(
-            text: 'Re-centre',
-            onPressed: () {
-              int expandedIndex = 0;
-              double expandedX = 0.0;
-              double expandedY = 0.0;
-              for (int i = 0; i < items!.length; i++) {
-                if (items![i].chapter!.path ==
-                    chapterClicked!.path) {
-                  expandedIndex = i;
-                  expandedX = items![i].offset!.dx;
-                  expandedY = items![i].offset!.dy;
-                  break;
-                }
-              }
-              setState(() {
-                for (int i = 0; i < items!.length; i++) {
-                  currentCachedChapterList[i].xCoord =
-                      currentCachedChapterList[i].xCoord! - expandedX + 100;
-                  currentCachedChapterList[i].yCoord =
-                      currentCachedChapterList[i].yCoord! - expandedY + 100;
-                  items![i] = items![i].copyWithNewOffset(
-                    Offset(
-                      currentCachedChapterList[i].xCoord!,
-                      currentCachedChapterList[i].yCoord!,
-                    ),
-                  );
-                }
-              });
-            },
-            options: kButtonOptions,
-          ),*/
-          /* FFButtonWidget(
-            text: 'Reset',
-            onPressed: () {
-              setState(() {
-                for (int i = 0; i < items!.length; i++) {
-                  chapterClicked = currentChapterList[0].reference!;
-                  currentChapterList[i].xCoord =
-                      currentChapterList[i].originalXCoord;
-                  currentChapterList[i].yCoord =
-                      currentChapterList[i].originalYCoord;
-                  items![i] = items![i].copyWithNewOffset(
-                    Offset(
-                      currentChapterList[i].originalXCoord,
-                      currentChapterList[i].originalYCoord,
-                    ),
-                  );
-                }
-                populateChapters();
-              });
-            },
-            options: kButtonOptions,
-          ),*/
-          /* FFButtonWidget(
-            text: 'Save',
-            onPressed: () async {
-              globalSharedPrefs = await SharedPreferences.getInstance();
-              for (int i = 0; i < items!.length; i++) {
-                globalSharedPrefs!.setDouble(
-                  'x' + i.toString(),
-                  items![i].offset!.dx,
-                );
-                globalSharedPrefs!.setDouble(
-                  'y' + i.toString(),
-                  items![i].offset!.dy,
-                );
-                globalSharedPrefs!.setInt(
-                  'r' + i.toString(),
-                  currentChapterList[i].readStateIndex!,
-                );
-              }
-              globalSharedPrefs!.setString('c', chapterClicked.path!);
-            },
-            options: kButtonOptions,
-          ),*/
-          /*FFButtonWidget(
-            text: 'Restore',
-            onPressed: () async {
-              populateChapters();
-              await restoreSharedPreferences();
-              setState(() {});
-            },
-            options: kButtonOptions,
-          ),*/
           FFButtonWidget(
             text: 'All on screen',
             onPressed: () async {
@@ -1124,7 +1049,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                               ),*/
                               insertShowMapControls(setState),
                               insertNodeSizeControl(),
-                              insertRecentHighlightControl(),
+                              insertRecentIdentifyControl(),
                               Column(
                                 children: [
                                   Row(
@@ -1167,6 +1092,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             for (int i = 0; i < items!.length; i++) {
               items![i].animationController!.reverse();
             }
+            chapterClicked = DocumentReference(path: '');
             setState(() {});
           }),
     );
@@ -1270,7 +1196,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         modifiedTime: modifiedTime,
         title: title,
         animationController: AnimationController(
-            duration: const Duration(seconds: 2), vsync: this),
+            duration: const Duration(milliseconds: 1000), vsync: this),
         itemNumber: i,
       ));
       print(
@@ -1328,15 +1254,17 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Function onDragStart(int index) => (double x, double y) {
         // print('(D23-1)$x*$y?${Offset(x, y)}');
-        setState(() {
-          items![index] = items![index].copyWithNewOffset(Offset(x, y));
-        });
+        if((chapterClicked == null) || (chapterClicked.path == null) || (chapterClicked.path!.length < 10)) {
+          setState(() {
+            items![index] = items![index].copyWithNewOffset(Offset(x, y));
+          });
+        }
       };
 
   @override
   Widget build(BuildContext context) {
     //populateChapters();
-    // print('NN91Build draw_map');
+    print('NN91Build draw_map');
 
     return makeScreen();
   }
@@ -1493,7 +1421,7 @@ class _Item extends StatelessWidget {
     onDragStart!(x, y);
   }
 
-  bool highlightChapter(DateTime modifiedTime) {
+  bool identifyRecentlightChapter(DateTime modifiedTime) {
     int days = DateTime.now().difference(modifiedTime).inDays;
     // print('(N2110)${days}####${DateTime.now()}&&&&${modifiedTime}');
     return (days < _previousDaysToHighlight);
@@ -1616,70 +1544,93 @@ class _Item extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
+          Column(
             children: [
-              Text(
-                title!,
-                overflow: TextOverflow
-                    .fade, /*style: Theme.of(context).textTheme.subhead*/
+              (kPhonewWidthThreashold > MediaQuery.sizeOf(context).width)
+                  ? Text(
+                      title!,
+                      overflow: TextOverflow
+                          .fade, /*style: Theme.of(context).textTheme.subhead*/
+                    )
+                  : Container(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  (kPhonewWidthThreashold <= MediaQuery.sizeOf(context).width)
+                      ? Text(
+                          title!,
+                          overflow: TextOverflow
+                              .fade, /*style: Theme.of(context).textTheme.subhead*/
+                        )
+                      : Container(),
+                  SizedBox(width: 20),
+                  FlutterFlowIconButton(
+                      buttonSize: kNodeButtonWidth,
+                      icon: kIconPariallyRead,
+                      onPressed: () {
+                        // print('HW40');
+                        setCurrentReadReferenceReadStateIndex(
+                            kPartiallyReadIndex);
+                      }),
+                  FlutterFlowIconButton(
+                    buttonSize: kNodeButtonWidth,
+                    icon: kIconFullyRead,
+                    onPressed: () {
+                      setCurrentReadReferenceReadStateIndex(kFullyReadIndex);
+                    },
+                  ),
+                  FlutterFlowIconButton(
+                    buttonSize: kNodeButtonWidth,
+                    icon: kIconHighlighted,
+                    onPressed: () {
+                      setCurrentReadReferenceReadStateIndex(kHighlightedIndex);
+                    },
+                  ),
+                  FlutterFlowIconButton(
+                    buttonSize: kNodeButtonWidth,
+                    icon: kIconDepreciated,
+                    onPressed: () {
+                      setCurrentReadReferenceReadStateIndex(kDepredciatedIndex);
+                    },
+                  ),
+                  FlutterFlowIconButton(
+                      buttonSize: kNodeButtonWidth,
+                      icon: kIconMinimize,
+                      onPressed: () async {
+                        print('HW50X');
+                        chapterClicked = DocumentReference(path: '');
+                        items![itemNumber!].animationController!.reverse();
+                        globalSetState!(() {});
+                      }),
+                  FlutterFlowIconButton(
+                      buttonSize: kNodeButtonWidth,
+                      icon: kIconFitScreen,
+                      onPressed: () async {
+                        print('HW50Y');
+                        await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (BuildContext context) =>
+                                  ChapterReadWidget(
+                                chapterReference: chapterReference,
+                                title: title,
+                                body: body,
+                                hyperbook: hyperbook,
+                                chapterState: chapterState,
+                                readReference: readReference,
+                                chosenColors:
+                                    FFAppState().chosenColors.toList(),
+                                hyperbookTitle: hyperbookTitle,
+                                chapterAuthor: chapterAuthor,
+                                chapterXCoord: chapterXCoord,
+                                chapterYCoord: chapterYCoord,
+                              ),
+                            )).then((_) {
+                          //%print('(D1001)');
+                        });
+                      }),
+                ],
               ),
-              SizedBox(width: 60),
-              FlutterFlowIconButton(
-                  icon: kIconPariallyRead,
-                  onPressed: () {
-                    // print('HW40');
-                    setCurrentReadReferenceReadStateIndex(kPartiallyReadIndex);
-                  }),
-              FlutterFlowIconButton(
-                icon: kIconFullyRead,
-                onPressed: () {
-                  setCurrentReadReferenceReadStateIndex(kFullyReadIndex);
-                },
-              ),
-              FlutterFlowIconButton(
-                icon: kIconHighlighted,
-                onPressed: () {
-                  setCurrentReadReferenceReadStateIndex(kHighlightedIndex);
-                },
-              ),
-              FlutterFlowIconButton(
-                icon: kIconDepreciated,
-                onPressed: () {
-                  setCurrentReadReferenceReadStateIndex(kDepredciatedIndex);
-                },
-              ),
-              FlutterFlowIconButton(
-                  icon: kIconMinimize,
-                  onPressed: () async {
-                    print('HW50X');
-                    chapterClicked = DocumentReference(path: '');
-                    items![itemNumber!].animationController!.reverse();
-                    globalSetState!(() {});
-                  }),
-              FlutterFlowIconButton(
-                  icon: kIconFitScreen,
-                  onPressed: () async {
-                    print('HW50Y');
-                    await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (BuildContext context) => ChapterReadWidget(
-                            chapterReference: chapterReference,
-                            title: title,
-                            body: body,
-                            hyperbook: hyperbook,
-                            chapterState: chapterState,
-                            readReference: readReference,
-                            chosenColors: FFAppState().chosenColors.toList(),
-                            hyperbookTitle: hyperbookTitle,
-                            chapterAuthor: chapterAuthor,
-                            chapterXCoord: chapterXCoord,
-                            chapterYCoord: chapterYCoord,
-                          ),
-                        )).then((_) {
-                      //%print('(D1001)');
-                    });
-                  }),
             ],
           ),
           Container(
@@ -1736,12 +1687,12 @@ class _Item extends StatelessWidget {
                       // break;
                     }
                   }
-                  // globalSetState!(() {});
-
-
+                  globalSetState!(() {});
                 }
-                items![itemNumber!].animationController!.reverse().then((dynamic value2){
-
+                items![itemNumber!]
+                    .animationController!
+                    .reverse()
+                    .then((dynamic value2) {
                   print('(OH1)${value}');
                   String correctedValue = value.replaceAll('#', '/');
                   //  var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
@@ -1752,19 +1703,20 @@ class _Item extends StatelessWidget {
                     for (int i = 0; i < currentCachedChapterList.length; i++) {
                       print(
                           '(OH3)${i}^${currentCachedChapterList![i].reference!.path}*');
-                      if (value == ('#${currentCachedChapterList[i].reference!.path}')) {
+                      if (value ==
+                          ('#${currentCachedChapterList[i].reference!.path}')) {
                         chapterIndex = i;
                         break;
                       }
                     }
                   }
-                  DocumentReference chapter = currentCachedChapterList[chapterIndex].reference!;
+                  DocumentReference chapter =
+                      currentCachedChapterList[chapterIndex].reference!;
                   print('(OH4)${chapter!.path}');
                   chapterClicked = chapter;
                   int? index = getCurrentReadReferenceIndex();
                   print('(OH5)${chapterIndex}++++${index}');
                   items![index!].animationController!.forward();
-
                 });
                 return true;
               },
@@ -1785,12 +1737,13 @@ class _Item extends StatelessWidget {
     const double bigLogo = 1000;
     final Size biggest = Size(MediaQuery.sizeOf(context).width,
         MediaQuery.sizeOf(context).height); //constraints.biggest;
+
     return PositionedTransition(
       rect: RelativeRectTween(
         begin: RelativeRect.fromSize(
           Rect.fromLTWH(
               offset!.dx - _collapsedBoxWidth / 2,
-              offset!.dy - kHeightMapTitle + (_collapsedBoxHeight / 2),
+              offset!.dy /*+ kHeightMapTitle*/ /*+ (_collapsedBoxHeight / 2)*/,
               _collapsedBoxWidth,
               _collapsedBoxHeight),
           biggest,
@@ -1817,10 +1770,12 @@ class _Item extends StatelessWidget {
           _itemNumberToGoForward = itemNumber;
           _pageSetState!(() {});
         },
-        onDoubleTap: () async {
+        onLongPress:  () async {
+        // onDoubleTap: () async {
           print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
           if (chapterClicked.path == chapterReference!.path) {
             showLogoEtcOnMap = false;
+            print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
             await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -1862,14 +1817,24 @@ class _Item extends StatelessWidget {
             Flexible(
               child: MouseRegion(
                 cursor: SystemMouseCursors.precise,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white, //color,
-                    border: Border.all(color: color!, width: 5),
-                    borderRadius: BorderRadius.circular(borderRadius!),
+                child: DottedBorder(
+                  options: RectDottedBorderOptions(
+                    dashPattern: identifyRecentlightChapter(modifiedTime!)
+                        ? [10, 5]
+                        : [1, 0],
+                    padding: EdgeInsets.all(2),
+                    color: color!,
+                    strokeWidth: kMapNodeBorderWidth,
                   ),
-                  child: FittedBox(
-                      fit: BoxFit.fitHeight, child: nodeContents(context)),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white, //color,
+                      // border: Border.all(color: color!, width: 5),
+                      // borderRadius: BorderRadius.circular(borderRadius!),
+                    ),
+                    child: FittedBox(
+                        fit: BoxFit.fitHeight, child: nodeContents(context)),
+                  ),
                 ),
               ),
             ),
@@ -1904,7 +1869,7 @@ class CurvedPainter extends CustomPainter {
           o2,
           Paint()
             ..color = Colors.black
-            ..strokeWidth = 2,
+            ..strokeWidth = 1,
         );
         final double x1 = o1.dx;
         final double y1 = o1.dy;
@@ -1920,7 +1885,7 @@ class CurvedPainter extends CustomPainter {
         final Paint paint = Paint()
           ..color = Colors.black
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 3.0;
+          ..strokeWidth = 1.0;
         canvas.drawLine(const Offset(0.0, 0.0), const Offset(10.0, 5.0), paint);
         canvas.drawLine(
           const Offset(0.0, 0.0),

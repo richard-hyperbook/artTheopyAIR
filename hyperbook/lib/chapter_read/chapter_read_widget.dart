@@ -346,6 +346,7 @@ if(chapterReadPageChapterAppIsSubscribed){
     // if (currentCachedHyperbook == null){
     //   setCachedHyperbookAndChapterList(widget.hyperbook!);
     // }
+    print('(NR0)${currentCachedChapterIndex}');
     print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
     return Title(
         title: 'chapterRead',

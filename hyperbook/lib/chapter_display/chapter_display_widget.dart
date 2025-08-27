@@ -156,7 +156,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                 width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(
-                color: Colors.amber,//FlutterFlowTheme.of(context).secondaryBackground,
+                color: FlutterFlowTheme.of(context).secondaryBackground,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

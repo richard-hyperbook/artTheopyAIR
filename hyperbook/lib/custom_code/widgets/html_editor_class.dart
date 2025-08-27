@@ -124,6 +124,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // quillController = QuillEditorController();
     hasChanged = false;
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+
   }
 
   Future<void> getOutput() async {
@@ -235,7 +236,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     modifiedTime: DateTime.now(),
                   );*/
                   chapterToLinkTo = await createChapter(
-                    title: newChapterTitleController.text,
+                    title: linkNewChapterController.text,
                     body: '',
                     author: currentUser!.reference,
                     xCoord: random_data.randomDouble(
@@ -1078,8 +1079,136 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }*/
 
   // QuillEditorController quillController = QuillEditorController();
+
   @override
   Widget build(BuildContext context) {
+
+    AppBar appBar = AppBar(
+      leading: BackButton(
+          color: Colors.white,
+          onPressed: () async {
+            if (hasChanged) {
+              print('(PH2)');
+              bool? confirmDialogResponse = await showDialog<bool>(
+                  context: context,
+                  builder: (BuildContext alertDialogContext) {
+                    return StatefulBuilder(
+                        builder: (context, setState) {
+                          return PointerInterceptor(
+                              child: AlertDialog(
+                                  title: Text('Save modified text?'),
+                                  content: Text(''),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, false),
+                                      child: const Text('Cancel'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(
+                                          alertDialogContext, true),
+                                      child: const Text('Confirm'),
+                                    ),
+                                  ]));
+                        });
+                  });
+              if (confirmDialogResponse!) {
+                print('(PH3)');
+                await saveText();
+              }
+              Navigator.pop(context, true);
+            }
+            Navigator.pop(context, true);
+          }),
+      backgroundColor: FlutterFlowTheme.of(context).primary,
+      title: Text(
+        'Edit Chapter: ' +
+            currentCachedChapterList[currentCachedChapterIndex!]
+                .title!,
+        style: FlutterFlowTheme.of(context).headlineMedium.override(
+          fontFamily: 'Rubik',
+          color: Colors.white,
+          fontSize: 22.0,
+        ),
+      ),
+      actions: <Widget>[
+        IconButton(
+            icon: Icon(Icons.refresh, color: Colors.amber),
+            onPressed: () {
+              if (kIsWeb) {
+                hTMLController.reloadWeb();
+              } else {
+                hTMLController.editorController!.reload();
+              }
+            }),
+        FlutterFlowIconButton(
+          key: intro!.keys[0],
+          tooltipMessage: 'Click to see list of chapters',
+          borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+          borderRadius: kAbbBarButtonSize / 2.0,
+          borderWidth: 1,
+          buttonSize: kAbbBarButtonSize,
+          //icon: kIconHyperbookMapWhite,
+          icon: kIconListWhite,
+          onPressed: () async {
+            context.pushNamed(
+              'chapter_display',
+              queryParameters: <String, String?>{
+                'hyperbook': serializeParam(
+                  widget.hyperbook,
+                  ParamType.DocumentReference,
+                ),
+                'hyperbookTitle': serializeParam(
+                  widget.hyperbookTitle,
+                  ParamType.String,
+                ),
+              }.withoutNulls,
+            );
+          },
+        ),
+        FlutterFlowIconButton(
+          key: intro!.keys[1],
+          tooltipMessage: 'Click to see hyperbook map',
+          borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+          borderRadius: kAbbBarButtonSize / 2.0,
+          borderWidth: 1,
+          buttonSize: kAbbBarButtonSize,
+          icon: kIconHyperbookMapWhite,
+          onPressed: () async {
+            //%print('(N1101)${widget.hyperbookTitle}');
+            context.pushNamed(
+              'map_display',
+              queryParameters: <String, String?>{
+                'hyperbook': serializeParam(
+                  widget.hyperbook,
+                  ParamType.DocumentReference,
+                ),
+                'hyperbookTitle': serializeParam(
+                  widget.hyperbookTitle,
+                  ParamType.String,
+                ),
+              }.withoutNulls,
+            );
+          },
+        ),
+        insertSettingsButton(currentCachedChapterList[currentCachedChapterIndex!]
+            .title!),
+        // insertImageEditorButton(),
+        insertSaveButton(),
+        InkWell(
+          onTap: () async {
+            //  //%print('(XI5)${intro!.stepCount}');
+            intro!.start(context);
+          },
+          child: kIconInfoStartWhite,
+        ),
+      ],
+      centerTitle: false,
+      elevation: 2.0,
+    );
+
+
+
     print('(D1)');
     // setHtmlText('This is some text');
     FFAppState().currentChapter = widget.chapter;
@@ -1106,129 +1235,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                 ),
                 backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
-                appBar: AppBar(
-                  leading: BackButton(
-                      color: Colors.white,
-                      onPressed: () async {
-                        if (hasChanged) {
-                          print('(PH2)');
-                          bool? confirmDialogResponse = await showDialog<bool>(
-                              context: context,
-                              builder: (BuildContext alertDialogContext) {
-                                return StatefulBuilder(
-                                    builder: (context, setState) {
-                                  return PointerInterceptor(
-                                      child: AlertDialog(
-                                          title: Text('Save modified text?'),
-                                          content: Text(''),
-                                          actions: [
-                                        TextButton(
-                                          onPressed: () => Navigator.pop(
-                                              alertDialogContext, false),
-                                          child: const Text('Cancel'),
-                                        ),
-                                        TextButton(
-                                          onPressed: () => Navigator.pop(
-                                              alertDialogContext, true),
-                                          child: const Text('Confirm'),
-                                        ),
-                                      ]));
-                                });
-                              });
-                          if (confirmDialogResponse!) {
-                            print('(PH3)');
-                            await saveText();
-                          }
-                          Navigator.pop(context, true);
-                        }
-                        Navigator.pop(context, true);
-                      }),
-                  backgroundColor: FlutterFlowTheme.of(context).primary,
-                  title: Text(
-                    'Edit Chapter: ' +
-                        currentCachedChapterList[currentCachedChapterIndex!]
-                            .title!,
-                    style: FlutterFlowTheme.of(context).headlineMedium.override(
-                          fontFamily: 'Rubik',
-                          color: Colors.white,
-                          fontSize: 22.0,
-                        ),
-                  ),
-                  actions: <Widget>[
-                    IconButton(
-                        icon: Icon(Icons.refresh, color: Colors.amber),
-                        onPressed: () {
-                          if (kIsWeb) {
-                            hTMLController.reloadWeb();
-                          } else {
-                            hTMLController.editorController!.reload();
-                          }
-                        }),
-                    FlutterFlowIconButton(
-                      key: intro!.keys[0],
-                      tooltipMessage: 'Click to see list of chapters',
-                      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                      borderRadius: kAbbBarButtonSize / 2.0,
-                      borderWidth: 1,
-                      buttonSize: kAbbBarButtonSize,
-                      //icon: kIconHyperbookMapWhite,
-                      icon: kIconListWhite,
-                      onPressed: () async {
-                        context.pushNamed(
-                          'chapter_display',
-                          queryParameters: <String, String?>{
-                            'hyperbook': serializeParam(
-                              widget.hyperbook,
-                              ParamType.DocumentReference,
-                            ),
-                            'hyperbookTitle': serializeParam(
-                              widget.hyperbookTitle,
-                              ParamType.String,
-                            ),
-                          }.withoutNulls,
-                        );
-                      },
-                    ),
-                    FlutterFlowIconButton(
-                      key: intro!.keys[1],
-                      tooltipMessage: 'Click to see hyperbook map',
-                      borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-                      borderRadius: kAbbBarButtonSize / 2.0,
-                      borderWidth: 1,
-                      buttonSize: kAbbBarButtonSize,
-                      icon: kIconHyperbookMapWhite,
-                      onPressed: () async {
-                        //%print('(N1101)${widget.hyperbookTitle}');
-                        context.pushNamed(
-                          'map_display',
-                          queryParameters: <String, String?>{
-                            'hyperbook': serializeParam(
-                              widget.hyperbook,
-                              ParamType.DocumentReference,
-                            ),
-                            'hyperbookTitle': serializeParam(
-                              widget.hyperbookTitle,
-                              ParamType.String,
-                            ),
-                          }.withoutNulls,
-                        );
-                      },
-                    ),
-                    insertSettingsButton(currentCachedChapterList[currentCachedChapterIndex!]
-                        .title!),
-                    insertImageEditorButton(),
-                    insertSaveButton(),
-                    InkWell(
-                      onTap: () async {
-                        //  //%print('(XI5)${intro!.stepCount}');
-                        intro!.start(context);
-                      },
-                      child: kIconInfoStartWhite,
-                    ),
-                  ],
-                  centerTitle: false,
-                  elevation: 2.0,
-                ),
+                appBar: appBar,
                 body:
                     /*GestureDetector(
                   onTap: () {
@@ -1249,12 +1256,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           initialText: currentCachedChapterList[
                                   currentCachedChapterIndex!]
                               .body,
-                          // autoAdjustHeight: true,
+                          autoAdjustHeight: true,
                           spellCheck: true,
                         ),
                         htmlToolbarOptions: HtmlToolbarOptions(
                           toolbarPosition: ToolbarPosition.aboveEditor,
-                          toolbarType: ToolbarType.nativeExpandable,
+                          toolbarType: ToolbarType.nativeGrid,
                           defaultToolbarButtons: [
                             StyleButtons(style: true),
                             FontSettingButtons(
@@ -1303,7 +1310,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             return false;
                           },
                         ),
-                        // otherOptions: OtherOptions(height: 550),
+                        otherOptions: OtherOptions(height: MediaQuery.of(context).size.height - appBar.preferredSize.height),
                         callbacks: Callbacks(
                           onBeforeCommand: (String? currentHtml) {
                             //%print('html before change is $currentHtml');
