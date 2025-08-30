@@ -55,7 +55,7 @@ dependencies:
   flutter_colorpicker: ^1.0.3
   flutter_plugin_android_lifecycle: ^2.0.23
   flutter_spinkit: ^5.2.1
-  flutter_widget_from_html: 0.16.1
+  flutter_widget_from_html: 0.17.0
   fluttericon: ^2.0.0
   font_awesome_flutter: ^10.8.0
   from_css_color: 2.0.0
@@ -189,6 +189,7 @@ flutter:
     - assets/lottie_animations/
     - assets/rive_animations/
     - assets/pdfs/
+#    - assets/html/
 
 
   fonts:
@@ -208,6 +209,9 @@ flutter:
       fonts:
         - asset: assets/fonts/Roboto.ttf
     - family: 'material-icons'
+      fonts:
+        - asset: assets/fonts/MaterialIcons-Regular.ttf
+    - family: 'MaterialIcons'
       fonts:
         - asset: assets/fonts/MaterialIcons-Regular.ttf
 

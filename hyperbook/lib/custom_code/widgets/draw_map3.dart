@@ -313,7 +313,7 @@ final List<Color> readStateColors = [
 ];
 
 double nodeSize = 40;
-DocumentReference chapterClicked = DocumentReference(path: '1');
+DocumentReference chapterClicked = DocumentReference(path: '');
 
 class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   bool areChaptersLoaded = false;
@@ -338,6 +338,21 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     populateChapters();
     areChaptersLoaded = false;
     _pageSetState = setState;
+
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) {
+      print('(AB1)${chapterClicked.path}');
+      if(chapterClicked.path != ''){
+        for (int i = 0; i < items!.length; i++) {
+          if (items![i].chapter!.path == chapterClicked.path) {
+            print('(AB2)${chapterClicked.path}____${i}++++${items![i].title}');
+            items![i].animationController!.forward();
+            break;
+          }
+        }
+      }
+    });
+
   }
 
   @override
@@ -933,7 +948,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                         )
                       : Container(),
                 )
-              : Positioned(left: 0, top: 0, child: Container()),
+              : Positioned(left: 0, top: 0, child: Text(widget.hyperbookTitle!,  style: TextStyle(fontSize: 25))),
           CustomPaint(
             size: const Size(double.infinity, double.infinity),
             painter: CurvedPainter(
@@ -1253,7 +1268,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Function onDragStart(int index) => (double x, double y) {
-        // print('(D23-1)$x*$y?${Offset(x, y)}');
+         print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
         if((chapterClicked == null) || (chapterClicked.path == null) || (chapterClicked.path!.length < 10)) {
           setState(() {
             items![index] = items![index].copyWithNewOffset(Offset(x, y));
@@ -1267,6 +1282,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     print('NN91Build draw_map');
 
     return makeScreen();
+
   }
 
   List<Widget> _buildItems() {
@@ -1730,7 +1746,7 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print(
-        '(D27)${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+        '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
     const double smallLogo = 80;

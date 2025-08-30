@@ -82,17 +82,19 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   void initState() {
-    print('(XXDI)${hyperbookDisplayIsSubscribed}');
+    print('(XXDI-1)${hyperbookDisplayIsSubscribed}');
     super.initState();
     _model = createModel(context, () => HyperbookDisplayModel());
     enteredHyperbookTitleController = TextEditingController();
     enteredHyperbookTitleController.text = '';
     // hyperbookDisplayscrollController = ScrollController();
-    WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
+    // WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
     if (!hyperbookDisplayIsSubscribed) {
+      print('(XXDI-2)${hyperbookDisplayIsSubscribed}');
       hyperbookDisplaySubscribe(externalSetState);
       hyperbookDisplayIsSubscribed = true;
     }
+    print('(XXDI-3)${hyperbookDisplayIsSubscribed}');
   }
 
   @override
@@ -261,12 +263,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-     print('(XXDB)${hyperbookDisplayIsSubscribed}');
+     print('(XXDB)${cachedHyperbookList.length}');
     // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
     //   print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     // }
     // String s = jsonEncode(cachedHyperbookList.first.toJson());
     // print('(XY2)${s}');
+    context.watch<FFAppState>();
     context.watch<FFAppState>();
     // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
@@ -942,7 +945,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
                               print(
                                   '(N231)${ifUserCanSeeHyperbook}@@@@${cachedHyperbookList[listViewIndex].hyperbook!.title}%%%${cachedHyperbookList.length}£££${listViewIndex}');
-                              print('(XY1)${s}');
+                              print('(XY1)${cachedHyperbookList.length}++++${s}');
                               bool iHaveConnectedUser = false;
                               String? currentRole =
                                   listViewHyperbooksRecord.nonMemberRole;

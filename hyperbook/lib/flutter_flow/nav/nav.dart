@@ -351,7 +351,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
           path: 'hyperbookDisplay',
           builder: (context, params) {
             print('(N810)${params.isEmpty}');
-            return params.isEmpty
+            return true/*params.isEmpty*/
               ? NavBarPage(initialPage: 'hyperbook_display')
           //    : HyperbookDisplayWidget(),
             : GetHyperbooks();}

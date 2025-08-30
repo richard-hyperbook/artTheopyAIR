@@ -124,7 +124,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // quillController = QuillEditorController();
     hasChanged = false;
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
-
   }
 
   Future<void> getOutput() async {
@@ -135,9 +134,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     FFAppState().currentChapter = widget.chapter;
     FFAppState().currentBody = await hTMLController.getText();
     FFAppState().currentChapterTitle = titleController.text;
-    currentCachedChapterList[
-    currentCachedChapterIndex!]
-        .body = FFAppState().currentBody;
+    currentCachedChapterList[currentCachedChapterIndex!].body =
+        FFAppState().currentBody;
     /*final Map<String, dynamic> chaptersCreateData =
               createChaptersRecordData(
             title: FFAppState().currentChapterTitle,
@@ -350,8 +348,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
                 width: 150,
-                child: insertFormField(newChapterTitleController,
-                    'New title', currentChapterTitle,)
+                child: insertFormField(
+                  newChapterTitleController,
+                  'New title',
+                  currentChapterTitle,
+                )
                 // textInputField(context, 'New chapter title',
                 //     FFAppState().currentChapterTitle, newChapterTitleController),
                 ),
@@ -480,7 +481,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   TextEditingController linkExistingChapterController = TextEditingController();
   TextEditingController newChapterTitleController = TextEditingController();
   TextEditingController newBlurbController = TextEditingController();
-  TextEditingController linkTonewChapterTitleController = TextEditingController();
+  TextEditingController linkTonewChapterTitleController =
+      TextEditingController();
 
   Widget dropdownWidget() {
     List<DropdownMenuEntry<ChaptersRecord>> listOfEntries = [];
@@ -510,7 +512,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Widget insertImageList(String chapterBody, Function setState) {
-
     imageWidgetList.clear();
     for (int i = 0; i < imageHtmlList.length; i++) {
       print('(MI70)${i}++++${imageHtmlList[i].float}');
@@ -752,8 +753,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                   height: 3, thickness: 3, color: Colors.black),
                               insertChapterDropdown(),
 
-                               Divider(
-                                   height: 3, thickness: 3, color: Colors.black),
+                              Divider(
+                                  height: 3, thickness: 3, color: Colors.black),
                               // insertImageList(chapterBody),
                               insertNewChapter(),
                               Divider(
@@ -879,16 +880,18 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                       }
                                       FloatEnum float = imageHtmlList[i].float;
                                       int floatPos = imageHtmlList[i].floatPos;
-                                      print('MI90${floatPos}++++${float}----${floatPos}');
-                                     /* if (floatPos != -1) {
+                                      print(
+                                          'MI90${floatPos}++++${float}----${floatPos}');
+                                      /* if (floatPos != -1) {
                                         String floatString = imageHtmlList[i]
                                             .htmlSegment!
                                             .substring(floatPos, floatPos + 5);
                                         FloatEnum oldFloatValue =
                                             FloatEnum.none;
                                      */
-                                      print('MI91${floatPos}----${imageHtmlList[i].htmlSegment}');
-                                     /*   switch (floatString) {
+                                      print(
+                                          'MI91${floatPos}----${imageHtmlList[i].htmlSegment}');
+                                      /*   switch (floatString) {
                                           case ' none':
                                           case '     ':
                                             oldFloatValue = FloatEnum.none;
@@ -904,33 +907,29 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                             break;
                                         }
                                      */
-                                        // if (oldFloatValue !=
-                                        //     imageHtmlList[i].float) {
-                                          String newFloatString = ' none';
-                                          switch (float) {
-                                            case FloatEnum.none:
-                                              newFloatString = ' none';
-                                              break;
-                                            case FloatEnum.left:
-                                              newFloatString = ' left';
-                                              break;
-                                            case FloatEnum.right:
-                                              newFloatString = 'right';
-                                              break;
-                                          }
-                                          imageHtmlList[i].htmlSegment =
-                                              imageHtmlList[i]
-                                                  .htmlSegment!
-                                                  .replaceRange(
-                                                      imageHtmlList[i]
-                                                              .floatPos +
-                                                          6,
-                                                      imageHtmlList[i]
-                                                              .floatPos +
-                                                          11,
-                                                      newFloatString);
-                                          changed = true;
-
+                                      // if (oldFloatValue !=
+                                      //     imageHtmlList[i].float) {
+                                      String newFloatString = ' none';
+                                      switch (float) {
+                                        case FloatEnum.none:
+                                          newFloatString = ' none';
+                                          break;
+                                        case FloatEnum.left:
+                                          newFloatString = ' left';
+                                          break;
+                                        case FloatEnum.right:
+                                          newFloatString = 'right';
+                                          break;
+                                      }
+                                      imageHtmlList[i].htmlSegment =
+                                          imageHtmlList[i]
+                                              .htmlSegment!
+                                              .replaceRange(
+                                                  imageHtmlList[i].floatPos + 6,
+                                                  imageHtmlList[i].floatPos +
+                                                      11,
+                                                  newFloatString);
+                                      changed = true;
 
                                       print(
                                           '(MI80)${float}++++${floatPos}&&&&${imageHtmlList[i].htmlSegment}');
@@ -1064,7 +1063,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       imageHtmlList.last.imageWidthTextEditingController.text = widthString;
       imageHtmlList.last.imageHeightTextEditingController.text = heightString;
       print('(MI99A)${floatPos}++++${floatString}^^^^${float}');
-
     }
     for (var x in imageHtmlList)
       print(
@@ -1080,9 +1078,130 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   // QuillEditorController quillController = QuillEditorController();
 
+  late HtmlToolbarOptions smallScreenHtmlToolbarOptions = HtmlToolbarOptions(
+    toolbarPosition: ToolbarPosition.aboveEditor,
+    toolbarType: ToolbarType.nativeScrollable,
+    defaultToolbarButtons: [
+      StyleButtons(style: true),
+      FontSettingButtons(
+        fontName: false,
+        fontSize: true,
+        fontSizeUnit: false,
+      ),
+      ColorButtons(foregroundColor: true, highlightColor: true),
+      ListButtons(
+        ul: false,
+        ol: false,
+        listStyles: false,
+      ),
+      ParagraphButtons(
+        caseConverter: false,
+        alignCenter: false,
+        alignJustify: false,
+        alignLeft: false,
+        alignRight: false,
+        increaseIndent: false,
+        decreaseIndent: false,
+        textDirection: false,
+        lineHeight: false,
+      ),
+      InsertButtons(
+        picture: true,
+        hr: false,
+        table: false,
+        link: false,
+        audio: false,
+        video: false,
+        otherFile: false,
+      ),
+      OtherButtons(
+        codeview: false,
+        undo: false,
+        redo: false,
+        help: false,
+        fullscreen: false,
+      ),
+    ],
+    mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
+      print('(MI1A)');
+      print(file.name); //filename
+      print(file.size); //size in bytes
+      print(file.extension); //file extension (eg jpeg or mp4)
+      setCurrentCachedChapterIndex(chapter: widget.chapter!);
+      DocumentReference chapter =
+          currentCachedChapterList[currentCachedChapterIndex!].reference!;
+      String? url = await createStorageImageFile(
+          chapter: chapter,
+          user: currentUser!.reference,
+          path: '',
+          name: file.name,
+          bytes: file.bytes!);
+      print('(MI2)${url}');
+      final String imageHTML =
+          '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+      hTMLController.insertHtml(imageHTML);
+      print('(MI3)${imageHTML}');
+      return false;
+    },
+  );
+
+  late HtmlToolbarOptions largeScreenHtmlToolbarOptions =
+      HtmlToolbarOptions(
+    toolbarPosition: ToolbarPosition.aboveEditor,
+    toolbarType: ToolbarType.nativeGrid,
+    defaultToolbarButtons: [
+      StyleButtons(style: true),
+      FontSettingButtons(
+        fontName: true,
+        fontSize: true,
+        fontSizeUnit: false,
+      ),
+      ColorButtons(foregroundColor: true, highlightColor: true),
+      ListButtons(
+        ul: true,
+        ol: true,
+        listStyles: false,
+      ),
+      ParagraphButtons(
+        caseConverter: false,
+      ),
+      InsertButtons(
+        table: false,
+        link: false,
+        audio: false,
+        video: false,
+        otherFile: false,
+      ),
+      OtherButtons(
+        help: false,
+        fullscreen: false,
+      )
+    ],
+        mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
+          print('(MI1A)');
+          print(file.name); //filename
+          print(file.size); //size in bytes
+          print(file.extension); //file extension (eg jpeg or mp4)
+          setCurrentCachedChapterIndex(chapter: widget.chapter!);
+          DocumentReference chapter =
+          currentCachedChapterList[currentCachedChapterIndex!].reference!;
+          String? url = await createStorageImageFile(
+              chapter: chapter,
+              user: currentUser!.reference,
+              path: '',
+              name: file.name,
+              bytes: file.bytes!);
+          print('(MI2)${url}');
+          final String imageHTML =
+              '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+          hTMLController.insertHtml(imageHTML);
+          print('(MI3)${imageHTML}');
+          return false;
+        },
+  );
+
   @override
   Widget build(BuildContext context) {
-
     AppBar appBar = AppBar(
       leading: BackButton(
           color: Colors.white,
@@ -1092,25 +1211,24 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               bool? confirmDialogResponse = await showDialog<bool>(
                   context: context,
                   builder: (BuildContext alertDialogContext) {
-                    return StatefulBuilder(
-                        builder: (context, setState) {
-                          return PointerInterceptor(
-                              child: AlertDialog(
-                                  title: Text('Save modified text?'),
-                                  content: Text(''),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(
-                                          alertDialogContext, false),
-                                      child: const Text('Cancel'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(
-                                          alertDialogContext, true),
-                                      child: const Text('Confirm'),
-                                    ),
-                                  ]));
-                        });
+                    return StatefulBuilder(builder: (context, setState) {
+                      return PointerInterceptor(
+                          child: AlertDialog(
+                              title: Text('Save modified text?'),
+                              content: Text(''),
+                              actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, false),
+                              child: const Text('Cancel'),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, true),
+                              child: const Text('Confirm'),
+                            ),
+                          ]));
+                    });
                   });
               if (confirmDialogResponse!) {
                 print('(PH3)');
@@ -1123,17 +1241,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       backgroundColor: FlutterFlowTheme.of(context).primary,
       title: Text(
         'Edit Chapter: ' +
-            currentCachedChapterList[currentCachedChapterIndex!]
-                .title!,
+            currentCachedChapterList[currentCachedChapterIndex!].title!,
         style: FlutterFlowTheme.of(context).headlineMedium.override(
-          fontFamily: 'Rubik',
-          color: Colors.white,
-          fontSize: 22.0,
-        ),
+              fontFamily: 'Rubik',
+              color: Colors.white,
+              fontSize: 22.0,
+            ),
       ),
       actions: <Widget>[
         IconButton(
-            icon: Icon(Icons.refresh, color: Colors.amber),
+            icon: Icon(Icons.refresh, color: Colors.white),
             onPressed: () {
               if (kIsWeb) {
                 hTMLController.reloadWeb();
@@ -1191,8 +1308,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             );
           },
         ),
-        insertSettingsButton(currentCachedChapterList[currentCachedChapterIndex!]
-            .title!),
+        insertSettingsButton(
+            currentCachedChapterList[currentCachedChapterIndex!].title!),
         // insertImageEditorButton(),
         insertSaveButton(),
         InkWell(
@@ -1207,8 +1324,6 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       elevation: 2.0,
     );
 
-
-
     print('(D1)');
     // setHtmlText('This is some text');
     FFAppState().currentChapter = widget.chapter;
@@ -1216,8 +1331,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     titleController.text =
         currentCachedChapterList[currentCachedChapterIndex!].title!;
     //currentVisibleChapter = widget.chapter;
+    double screenWidth = MediaQuery.sizeOf(context).width;
+        // WidgetsBinding
+        // .instance.platformDispatcher.views.first.physicalSize.width;
     print(
-        '(NE100)${widget.chapter!.path}||||${currentCachedChapterIndex};;;;${currentCachedChapterList[currentCachedChapterIndex!].title}????${currentCachedChapterList[currentCachedChapterIndex!].body}');
+        '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${currentCachedChapterList[currentCachedChapterIndex!].title}????${currentCachedChapterList[currentCachedChapterIndex!].body}');
+
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -1226,14 +1345,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 FocusScope.of(context).requestFocus(_model.unfocusNode),
             child: Scaffold(
                 //  key: scaffoldKey,
-                floatingActionButton: FloatingActionButton(
-                  onPressed: () {
-                    hTMLController.toggleCodeView();
-                  },
-                  child: Text(r'<\>',
-                      style:
-                          TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                ),
+                // floatingActionButton: FloatingActionButton(
+                //   onPressed: () {
+                //     print('(FAB1)');
+                //     hTMLController.toggleCodeView();
+                //   },
+                //   child: Text(r'<\>',
+                //       style:
+                //           TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                // ),
                 backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
                 appBar: appBar,
                 body:
@@ -1258,59 +1378,49 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               .body,
                           autoAdjustHeight: true,
                           spellCheck: true,
+                          // filePath: "assets/summernote.html",
                         ),
-                        htmlToolbarOptions: HtmlToolbarOptions(
+                        htmlToolbarOptions:
+                            (screenWidth < kPhonewWidthThreashold)
+                                ? smallScreenHtmlToolbarOptions
+                                : largeScreenHtmlToolbarOptions,
+
+                        /* HtmlToolbarOptions(
                           toolbarPosition: ToolbarPosition.aboveEditor,
                           toolbarType: ToolbarType.nativeGrid,
                           defaultToolbarButtons: [
                             StyleButtons(style: true),
                             FontSettingButtons(
-                                fontName: true,
-                                fontSize: true,
-                                fontSizeUnit: true),
+                              fontName: true,
+                              fontSize: true,
+                              fontSizeUnit: false,
+                            ),
                             ColorButtons(
                                 foregroundColor: true, highlightColor: true),
                             ListButtons(
                               ul: true,
                               ol: true,
-                              listStyles: true,
+                              listStyles: false,
                             ),
-                            ParagraphButtons(),
+                            ParagraphButtons(
+                              caseConverter: false,
+                            ),
                             InsertButtons(
+                              table: false,
                               link: false,
                               audio: false,
                               video: false,
                               otherFile: false,
                             ),
-                          ],
-                          mediaUploadInterceptor:
-                              (PlatformFile file, InsertFileType type) async {
-                            print('(MI1A)');
-                            print(file.name); //filename
-                            print(file.size); //size in bytes
-                            print(file
-                                .extension); //file extension (eg jpeg or mp4)
-                            setCurrentCachedChapterIndex(
-                                chapter: widget.chapter!);
-                            DocumentReference chapter =
-                                currentCachedChapterList[
-                                        currentCachedChapterIndex!]
-                                    .reference!;
-                            String? url = await createStorageImageFile(
-                                chapter: chapter,
-                                user: currentUser!.reference,
-                                path: '',
-                                name: file.name,
-                                bytes: file.bytes!);
-                            print('(MI2)${url}');
-                            final String imageHTML =
-                                '<img style="width:    px;height:    px;float:     ;/*${file.name}*/" src="${url}">';
-                            hTMLController.insertHtml(imageHTML);
-                            print('(MI3)${imageHTML}');
-                            return false;
-                          },
-                        ),
-                        otherOptions: OtherOptions(height: MediaQuery.of(context).size.height - appBar.preferredSize.height),
+                            OtherButtons(
+                              help: false,
+                              fullscreen: false,
+                            )
+                          ],*/
+
+                        otherOptions: OtherOptions(
+                            height: MediaQuery.of(context).size.height -
+                                appBar.preferredSize.height),
                         callbacks: Callbacks(
                           onBeforeCommand: (String? currentHtml) {
                             //%print('html before change is $currentHtml');
