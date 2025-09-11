@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 
+// import '../custom_code/widgets/draw_map3.dart';
 import '../custom_code/widgets/permissions.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
@@ -319,9 +320,10 @@ if(chapterReadPageChapterAppIsSubscribed){
   @override
   Widget build(BuildContext context) {
 
-    context.watch<FFAppState>();
+     context.watch<FFAppState>();
+     chapterClicked = widget.chapterReference!;
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
-    print('(NN90Build chapter_read)${widget.readReference}');
+    print('(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
         user: currentUser!.reference);
     print('(NN20)${widget.chosenColors}');
@@ -508,15 +510,18 @@ if(chapterReadPageChapterAppIsSubscribed){
                       ),
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: Text(
-                          'Chapter: ${widget.title!}',
-                          overflow: TextOverflow.visible,
-                          style: FlutterFlowTheme.of(context)
-                              .headlineMedium
-                              .override(
-                                fontFamily: 'Rubik',
-                                color: FlutterFlowTheme.of(context).primaryText,
-                              ),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            'Chapter: ${widget.title!}',
+                            overflow: TextOverflow.visible,
+                            style: FlutterFlowTheme.of(context)
+                                .headlineMedium
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: FlutterFlowTheme.of(context).primaryText,
+                                ),
+                          ),
                         ),
                       ),
                     ),

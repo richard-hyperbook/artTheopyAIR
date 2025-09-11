@@ -3,7 +3,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/appwrite.dart';
 
-void chapterSubscribe(Function setStateCallback) {
+Future<void> chapterSubscribe(Function setStateCallback) async {
   final realtime = appwrite.Realtime(client!);
   final String chapterItemPrefix =
       'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
@@ -12,7 +12,7 @@ void chapterSubscribe(Function setStateCallback) {
     chapterSubscriptionStringList.add(chapterItemPrefix + c.reference!.path!);
   }
   print('(SSC1)${chapterSubscriptionStringList}');
-  chapterChapterSubscription = realtime.subscribe(chapterSubscriptionStringList);
+  chapterChapterSubscription = await realtime.subscribe(chapterSubscriptionStringList);
   print(
       '(SSC2)${chapterChapterSubscription!.channels}^^^^${chapterChapterSubscription!.toString()}');
   /////////////////////////////////////////////
@@ -133,9 +133,9 @@ void readReferenceSubscribe(Function setStateCallback, String caller) {
       default:
         print('(SSR199)${payloadOp}');
     }
-    if (!isDrawingMap) {
+    // if (!isDrawingMap) {
       setStateCallback();
-    }
+    // }
   });
 }
 

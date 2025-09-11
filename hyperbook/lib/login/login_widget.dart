@@ -329,27 +329,29 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     },
                                     text: 'Forgot Password?',
                                     options: FFButtonOptions(
-                                      width: 120.0,
-                                      height: 40.0,
+                                      width: 130.0,
+                                      height: 50.0,
                                       padding:
-                                          const EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
-                                          const EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
-                                      color: FlutterFlowTheme.of(context).white,
+                                      const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 0.0),
+                                      color:
+                                      FlutterFlowTheme.of(context).primary,
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
-                                            fontFamily: 'Rubik',
-                                            color: const Color(0xFF090F13),
-                                            fontSize: 12.0,
-                                          ),
-                                      elevation: 0.0,
+                                        fontFamily: 'Rubik',
+                                        color: Colors.white,
+                                        fontSize: 18.0,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      elevation: 2.0,
                                       borderSide: const BorderSide(
                                         color: Colors.transparent,
                                       ),
-                                      borderRadius: BorderRadius.circular(12.0),
+                                      borderRadius: BorderRadius.circular(8.0),
                                     ),
                                   ),
                                   FFButtonWidget(
@@ -377,7 +379,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             'aaaaaaaa';
                                       }
                                       models.User? appwriteUser;
-                                      print('(MM30)${_model.emailAddressController.text}++++${_model.passwordController.text}');
+                                      print('(N91-A)${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                       try {
                                         user = await appwriteLogin(
                                           context,
@@ -386,12 +388,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         );
                                       } on AppwriteException catch (e) {
                                         print(
-                                            '(N91X)${e.type}****${e.message}');
+                                            '(N91-B)${e.type}****${e.message}');
+                                     //   toast(context, 'Login failure: ${e.message}', ToastKind.error);
                                       }
-                                      print('(N230-3A)${loggedInUser}');
+                                      // currentUser =
+                                      // await getUser(document: user!.reference);
+                                      print('(N91-C)${loggedInUser}%%%%${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                       // print('(N230-3B)${loggedInUser!.email}');
-                                      print('(N50A)${user}');
-                                      print('(N50B)${user!.displayName}');
+                                      print('(N91-D)${user!.reference!.path}');
+                                      print('(N91-E)${user!.displayName}****${currentUser!.displayName}');
 
                                       /*         await actions.setupUserOnLogin(
                                         context,
@@ -411,9 +416,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       // await setCurrentReadReferences();
                                       print(
                                           '(N230-7)${cachedHyperbookList.length}');
-                                      context.goNamedAuth('hyperbook_display',
-                                          /*true*/ context.mounted);
-                                      // print('(N230-8)${currentReadReferences.length}');
+                                      context.pushNamed('hyperbook_display',
+                                          /*true*//* context.mounted*/);
+                                      //print('(N230-8)${currentReadReferences.length}');
                                     },
                                     text: 'Login',
                                     options: FFButtonOptions(

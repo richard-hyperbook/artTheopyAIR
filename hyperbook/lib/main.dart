@@ -27,17 +27,28 @@ import 'app_state.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
 import 'appwrite_interface.dart';
+import 'dart:html';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 appwrite.Client? client;
 appwrite.Databases? databases;
 String result = 'XXX';
 appwrite.RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
+String? loadingParameter;
 
 // ScrollController hyperbookDisplayscrollController = ScrollController();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) {
+    List<String> locationSplit = window.location.toString().split('?');
+    if(locationSplit.length >= 2) {
+      loadingParameter = locationSplit[1];
+    }
+    print('(IN1)${window.location}++++${loadingParameter}');
+  }
+  // debugPrintRebuildDirtyWidgets = true;
   client = appwrite.Client()
       .setEndpoint("http://localhost/v1")
       .setProject("67cd5b6e000fe41c331e");
@@ -103,6 +114,7 @@ class _MyAppState extends State<MyApp> {
   //     authenticatedUserStream.listen((_) {});
   // final StreamSubscription<Future<Map<String, dynamic>>> fcmTokenSub =
   //     fcmTokenUserStream.listen((_) {});
+/*
 
   Future<void> login(String email, String password) async {
     await widget.account!
@@ -117,6 +129,7 @@ class _MyAppState extends State<MyApp> {
       currentUserEmail = currentUser!.email!;
     });
   }
+*/
 
 /*
   Future<void> register(String email, String password, String name) async {
@@ -150,6 +163,8 @@ class _MyAppState extends State<MyApp> {
     // jwtTokenStream.listen((_) {});
     /*M*/ print('(M54)');
     // SharedPreferences.setMockInitialValues({});
+
+
     Future.delayed(
       const Duration(seconds: 1),
       () {

@@ -75,6 +75,10 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //   Expanded(child:
         child: // HtmlContentViewer(htmlContent:  widget.body!),
 
+
+
+
+
             HtmlWidget(
       //widget.body!,
       chapter!.body!,

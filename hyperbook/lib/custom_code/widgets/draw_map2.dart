@@ -315,7 +315,7 @@ final List<Color> readStateColors = [
 ];
 
 double nodeSize = 40;
-DocumentReference chapterClicked = DocumentReference(path: '');
+
 
 class _DrawMapState2 extends State<DrawMap2> {
   bool areChaptersLoaded = false;

@@ -180,6 +180,8 @@ bool chapterReadPageReadReferenceAppIsSubscribed = false;
 bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
 bool isDrawingMap = false;
+DocumentReference chapterClicked = DocumentReference(path: '');
+bool resetPasswordCommandRecived = false;
 
 const int kUserLevelNotLoggedIn = 0;
 const int kUserLevelFree = 1;
@@ -455,10 +457,11 @@ Future<models.DocumentList> listDocuments({
   String? orderByAttribute,
 }) async {
   appwriteDatabases = Databases(client!);
-  print('(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}((((${orderByAttribute}');
+  print(
+      '(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}((((${orderByAttribute}');
   print('(N11B)${databaseRef.path}////${collection!.path}');
   models.DocumentList? docs;
-  if(orderByAttribute == null) {
+  if (orderByAttribute == null) {
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
       collectionId: collection.path!,
@@ -477,7 +480,6 @@ Future<models.DocumentList> listDocuments({
       ],
     );
     print('(N11E)${docs}');
-
   }
   print('(N11F)${docs}');
   print('(N11G)${docs!.documents.length}');
@@ -550,7 +552,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
   );
   print('(N7ZA)${appwriteDatabases}>>>>${collection}<<<<${value}');
   try {
-    if (orderByAttribute == null){
+    if (orderByAttribute == null) {
       docs = await appwriteDatabases!.listDocuments(
         databaseId: databaseRef.path!,
         collectionId: collection!.path!,
@@ -559,7 +561,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
           Query.limit(kLimitDatabaseListDocuments),
         ],
       );
-  } else {
+    } else {
       docs = await appwriteDatabases!.listDocuments(
         databaseId: databaseRef.path!,
         collectionId: collection!.path!,
@@ -569,7 +571,7 @@ Future<models.DocumentList> listDocumentsWithOneQueryDocumentReference({
           Query.orderAsc(orderByAttribute),
         ],
       );
-  }
+    }
   } /*on AppwriteException */ catch (e) {
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
     print('(N8B)${e}');
@@ -1019,7 +1021,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
   models.Document doc =
       await getDocument(collection: usersRef, document: document);
   print(
-      '(M1)${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+      '(M1)${doc.data}&&&&${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
   List<int> colorInts = [];
   List<dynamic> dyn = doc.data['chapterColorInts'] as List<dynamic>;
   for (var x in dyn) {
@@ -1070,7 +1072,7 @@ Future<ChaptersRecord> getChapter({DocumentReference? document}) async {
     xCoord: doubleXCoord,
     yCoord: doubleYCoord,
     createdTime: DateTime.parse(d.$createdAt),
-    modifiedTime:  DateTime.parse(d.$updatedAt),
+    modifiedTime: DateTime.parse(d.$updatedAt),
     parent: DocumentReference(path: (d.data['parent'] as String?)),
     authorDisplayName: (d.data['authorDisplayName'] as String?),
   );
@@ -1123,9 +1125,10 @@ Future<List<HyperbooksRecord>> listHyperbookList(
         collection: hyperbooksRef,
         attribute: 'moderator',
         value: currentUser!.reference,
-       orderByAttribute: 'title');
+        orderByAttribute: 'title');
   } else {
-    docs = await listDocuments(collection: hyperbooksRef, orderByAttribute: 'title');
+    docs = await listDocuments(
+        collection: hyperbooksRef, orderByAttribute: 'title');
   }
   List<HyperbooksRecord> hh = [];
   for (models.Document d in docs.documents) {
@@ -1269,11 +1272,10 @@ Future<List<ChaptersRecord>> listChaptersList({
 }) async {
   print('(N106)${parent}¤¤¤¤${chaptersRef}');
   models.DocumentList docs = await listDocumentsWithOneQueryDocumentReference(
-    collection: chaptersRef,
-    attribute: 'parent',
-    value: parent,
-    orderByAttribute: 'title'
-  );
+      collection: chaptersRef,
+      attribute: 'parent',
+      value: parent,
+      orderByAttribute: 'title');
   List<ChaptersRecord> cc = [];
   for (models.Document d in docs.documents) {
     // print(
@@ -1521,41 +1523,60 @@ Future<void> setUserPrefs({
 
 Future<UsersRecord?> appwriteLogin(
     BuildContext context, String email, String password) async {
+  models.User? user;
+  models.Session? session;
+  print('(N91A)${email}****${password}');
   try {
-    await account!.createEmailPasswordSession(
+      session = await account!.createEmailPasswordSession(
       email: email,
       password: password,
     );
   } on AppwriteException catch (e) {
-    print('(N91P)${e.type}****${e.message}');
+    print('(N91B)${e.type}****${e.message}');
     if (e.message!.startsWith('Creation of a session is prohibited')) {
-      print('(N91A)${email}****${password}');
+      print('(N91C)${email}****${password}');
 
       try {
         await appwriteLogout();
       } on AppwriteException catch (e) {
-        print('(N91X)${e.type}****${e.message}');
-        toast(context, 'Error on logging in', ToastKind.error);
+        print('(N91D)${e.type}****${e.message}');
+        toast(context, 'Error on logging in 1', ToastKind.error);
       }
-      print('(N91B)${email}****${password}');
+      print('(N91E)${email}****${password}');
       loggedIn = false;
       try {
-        await account!.createEmailPasswordSession(
+        session = await account!.createEmailPasswordSession(
           email: email,
           password: password,
         );
       } on AppwriteException catch (e) {
-        print('(N91Y)${e.type}****${e.message}');
-        toast(context, 'Error on logging in', ToastKind.error);
+        print('(N91F)${e.type}****${e.message}');
+        toast(context, 'Error on logging in 2', ToastKind.error);
       }
-      print('(N91C)${email}****${password}');
     }
   }
-  final models.User user = await account!.get();
+
+  try {
+    user = await account!.get();
+  } on AppwriteException catch (e) {
+    print('(N91F)${e.type}****${e.message}');
+    toast(context, 'Error on logging in 3', ToastKind.error);
+  }
+
+  if(user == null){
+    toast(context, 'Error on logging in 4', ToastKind.error);
+  }
+
+  print('(N91G)${user}');
+  print('(N91H)${user!.name}++++${user!.$id}');
 
   //setState(() {
   loggedInUser = user;
+
   currentUser = await getUser(document: DocumentReference(path: user.$id));
+  print('(N91I)${currentUser}');
+  print('(N91J)${currentUser!.reference!.path}');
+
   if (currentUser != null) {
     if (currentUser!.chapterColorInts != null) {
       FFAppState().chosenColors.clear();
@@ -1565,7 +1586,7 @@ Future<UsersRecord?> appwriteLogin(
     }
   }
   print(
-      '(N57)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
+      '(N91K)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   return currentUser;
@@ -1799,7 +1820,7 @@ bool canUserDeleteChapter(
     required DocumentReference? chapterAuthor,
     required double? chapterXCoord,
     required double? chapterYCoord}) {
-  //+//%print('(N408)${user}');
+  print('(N408)${user}++++${chapter}');
   if (user == null) return false;
   if (visibleHyperbook!.hyperbook!.moderator!.path == user.path) return true;
   if (chapterAuthor!.path == user.path) return true;
@@ -1995,6 +2016,8 @@ int? getCurrentCachedHyperbookIndex({required DocumentReference hyperbook}) {
 
 void setCurrentCachedChapterIndex({required DocumentReference chapter}) {
   for (int i = 0; i < currentCachedChapterList.length; i++) {
+    print(
+        '(NC17XB)${currentCachedChapterList.length}####${i}....${currentCachedChapterList[i].reference!.path}____${chapter.path}');
     if (currentCachedChapterList[i].reference!.path == chapter.path) {
       currentCachedChapterIndex = i;
       return;

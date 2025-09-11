@@ -43,6 +43,8 @@ List<Link> links = <Link>[];
 
 bool _enableTranslation = false;
 bool _showMapControls = false;
+double screenWidth = 1000;
+
 
 // @JsonSerializable()
 /*
@@ -248,7 +250,7 @@ const int kUserLevelPro = 2;
 const int kUserLevelSupervisor = 99;
 
 const double kAbbBarButtonSize = 40;
-const double kArrowPadSize = 100;
+const double kArrowPadSize = 80;
 const double mapShiftIncrement = 15.0;
 const double kDefaultNodeSize = 40.0;
 
@@ -445,7 +447,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   Widget insertZoomControl(Function externalSetState) {
     if (_showMapControls) {
-      final centerX = MediaQuery.sizeOf(context).width * 0.5;
+      final centerX = screenWidth * 0.5;
       final centerY = MediaQuery.sizeOf(context).height * 0.5;
 
       actionZoomChange(int value) {
@@ -453,7 +455,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         if (value < 0) {
           changeMulipyer = 1.0 / zoomChangeMultiplyer;
         }
-        // print('(AP20)$changeMulipyer}');
+        print('(AP20)${value}++++$changeMulipyer}');
         for (int i = 0; i < items!.length; i++) {
           items![i] = items![i].copyWithNewOffset(
             Offset(
@@ -475,9 +477,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             child: NumberInputPrefabbed.directionalButtons(
               initialValue: 0,
               onIncrement: (value) {
+                print('(AP21inc)');
                 actionZoomChange(1);
               },
               onDecrement: (value) {
+                print('(AP21Adec');
                 actionZoomChange(-1);
               },
               isInt: true,
@@ -821,10 +825,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 Offset(kScreenPadding, items![i].offset!.dy),
               );
             }
-            if (items![i].offset!.dx > MediaQuery.sizeOf(context).width) {
+            if (items![i].offset!.dx > screenWidth) {
               items![i] = items![i].copyWithNewOffset(
                 Offset(
-                  MediaQuery.sizeOf(context).width - kScreenPadding,
+                  screenWidth - kScreenPadding,
                   items![i].offset!.dy,
                 ),
               );
@@ -915,7 +919,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     }
 
     return Container(
-      width: MediaQuery.sizeOf(context).width,
+      width: screenWidth,
       height: MediaQuery.sizeOf(context).height,
       child: Stack(
         clipBehavior: Clip.none,
@@ -962,11 +966,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             child: insertZoomControl(setState),
           ),
           Positioned(
-              left: MediaQuery.sizeOf(context).width - 60,
+              left: screenWidth - 60,
               top: MediaQuery.sizeOf(context).height - 120,
               child: insertMinimizeAllIconButton()),
           Positioned(
-              left: MediaQuery.sizeOf(context).width - 100,
+              left: screenWidth - 100,
               top: MediaQuery.sizeOf(context).height - 120,
               child: insertMapPreferencesIconButton()),
           Positioned(
@@ -999,10 +1003,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                     Offset(0, items![i].offset!.dy),
                   );
                 }
-                if (items![i].offset!.dx > MediaQuery.sizeOf(context).width) {
+                if (items![i].offset!.dx > screenWidth) {
                   items![i] = items![i].copyWithNewOffset(
                     Offset(
-                      MediaQuery.sizeOf(context).width - kScreenPadding,
+                      screenWidth - kScreenPadding,
                       items![i].offset!.dy,
                     ),
                   );
@@ -1280,7 +1284,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     //populateChapters();
     print('NN91Build draw_map');
-
+    screenWidth = MediaQuery.sizeOf(context).width;
     return makeScreen();
 
   }
@@ -1432,18 +1436,20 @@ class _Item extends StatelessWidget {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
     // print('(D23-0)$details££££${details.globalPosition}');
+    print('(CN6)${title}');
     final x = details.globalPosition.dx /*+ xOffset*/;
     final y = details.globalPosition.dy /* - 100 */ /*+ yOffset*/;
     onDragStart!(x, y);
   }
 
   bool identifyRecentlightChapter(DateTime modifiedTime) {
+    print('(CN5)${title}');
     int days = DateTime.now().difference(modifiedTime).inDays;
     // print('(N2110)${days}####${DateTime.now()}&&&&${modifiedTime}');
     return (days < _previousDaysToHighlight);
   }
 
-  void animateHeightWidth(DocumentReference chapterReference) {
+/*  void animateHeightWidth(DocumentReference chapterReference) {
     globalSetState!(() {
       chapterClicked = chapterReference;
       // animatedWithHeight = Text("");
@@ -1482,9 +1488,10 @@ class _Item extends StatelessWidget {
       }
       print('(DT1B)${chapterClicked!.path}');
     });
-  }
+  }*/
 
   double widthOfBox(int textLength) {
+    print('(CN4)${title}');
     double doubleTextLength = textLength.toDouble();
     double factor = sqrt(doubleTextLength) * kBoxSizeWidthFactor;
     if (factor < kMinBoxWidth) {
@@ -1494,6 +1501,7 @@ class _Item extends StatelessWidget {
   }
 
   double heightOfBox(int textLength) {
+    print('(CN3)${title}');
     double doubleTextLength = textLength.toDouble();
     double factor = sqrt(doubleTextLength) * kBoxSizeHeightFactor;
     if (factor < kMinBoxHeight) {
@@ -1503,6 +1511,7 @@ class _Item extends StatelessWidget {
   }
 
   int? getCurrentReadReferenceIndex() {
+    print('(CN2)${title}');
     for (int i = 0; i < currentCachedChapterList.length; i++) {
       if (chapterClicked.path == currentCachedChapterList[i].reference!.path) {
         ReadReferencesRecord? readReference = getReadReferenceFromChapter(
@@ -1562,7 +1571,7 @@ class _Item extends StatelessWidget {
         children: <Widget>[
           Column(
             children: [
-              (kPhonewWidthThreashold > MediaQuery.sizeOf(context).width)
+              (kPhonewWidthThreashold > screenWidth)
                   ? Text(
                       title!,
                       overflow: TextOverflow
@@ -1572,7 +1581,7 @@ class _Item extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  (kPhonewWidthThreashold <= MediaQuery.sizeOf(context).width)
+                  (kPhonewWidthThreashold <= screenWidth)
                       ? Text(
                           title!,
                           overflow: TextOverflow
@@ -1581,6 +1590,7 @@ class _Item extends StatelessWidget {
                       : Container(),
                   SizedBox(width: 20),
                   FlutterFlowIconButton(
+                      tooltipMessage: 'Partially read',
                       buttonSize: kNodeButtonWidth,
                       icon: kIconPariallyRead,
                       onPressed: () {
@@ -1589,6 +1599,7 @@ class _Item extends StatelessWidget {
                             kPartiallyReadIndex);
                       }),
                   FlutterFlowIconButton(
+                    tooltipMessage: 'Fully read',
                     buttonSize: kNodeButtonWidth,
                     icon: kIconFullyRead,
                     onPressed: () {
@@ -1596,6 +1607,7 @@ class _Item extends StatelessWidget {
                     },
                   ),
                   FlutterFlowIconButton(
+                    tooltipMessage: 'Highlighted',
                     buttonSize: kNodeButtonWidth,
                     icon: kIconHighlighted,
                     onPressed: () {
@@ -1603,6 +1615,7 @@ class _Item extends StatelessWidget {
                     },
                   ),
                   FlutterFlowIconButton(
+                    tooltipMessage: 'Depreciated',
                     buttonSize: kNodeButtonWidth,
                     icon: kIconDepreciated,
                     onPressed: () {
@@ -1610,6 +1623,7 @@ class _Item extends StatelessWidget {
                     },
                   ),
                   FlutterFlowIconButton(
+                      tooltipMessage: 'Minimise chapter node',
                       buttonSize: kNodeButtonWidth,
                       icon: kIconMinimize,
                       onPressed: () async {
@@ -1619,6 +1633,7 @@ class _Item extends StatelessWidget {
                         globalSetState!(() {});
                       }),
                   FlutterFlowIconButton(
+                      tooltipMessage: 'Make chapter full screen',
                       buttonSize: kNodeButtonWidth,
                       icon: kIconFitScreen,
                       onPressed: () async {
@@ -1746,12 +1761,13 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print(
-        '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+       // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+    '(D27)${chapterClicked.path}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
     const double smallLogo = 80;
     const double bigLogo = 1000;
-    final Size biggest = Size(MediaQuery.sizeOf(context).width,
+    final Size biggest = Size(screenWidth,
         MediaQuery.sizeOf(context).height); //constraints.biggest;
 
     return PositionedTransition(
@@ -1770,97 +1786,100 @@ class _Item extends StatelessWidget {
         ),
       ).animate(
           CurvedAnimation(parent: animationController!, curve: Curves.easeIn)),
-      child: GestureDetector(
-        onPanStart: (details) {
-          // print('(N1000)${details}');
-          _enableTranslation = false;
-          _handleDrag(details);
-        },
-        onPanUpdate: (details) {
-          // print('(N1001)${details}%${_transformationController.value}');
-          _handleDrag(details);
-          _enableTranslation = true;
-        },
-        onTap: () async {
-          chapterClicked = chapterReference!;
-          _itemNumberToGoForward = itemNumber;
-          _pageSetState!(() {});
-        },
-        onLongPress:  () async {
-        // onDoubleTap: () async {
-          print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
-          if (chapterClicked.path == chapterReference!.path) {
-            showLogoEtcOnMap = false;
-            print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
-            await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (BuildContext context) => ChapterReadWidget(
-                    chapterReference: chapterReference,
-                    title: title,
-                    body: body,
-                    hyperbook: hyperbook,
-                    chapterState: chapterState,
-                    readReference: readReference,
-                    chosenColors: FFAppState().chosenColors.toList(),
-                    hyperbookTitle: hyperbookTitle,
-                    chapterAuthor: chapterAuthor,
-                    chapterXCoord: chapterXCoord,
-                    chapterYCoord: chapterYCoord,
-                  ),
-                )).then((_) {
-              //%print('(D1001)');
-            });
-          } else {
+      child: Tooltip(
+        message: 'Chapter: ${title}',
+        child: GestureDetector(
+          onPanStart: (details) {
+            // print('(N1000)${details}');
+            _enableTranslation = false;
+            _handleDrag(details);
+          },
+          onPanUpdate: (details) {
+            // print('(N1001)${details}%${_transformationController.value}');
+            _handleDrag(details);
+            _enableTranslation = true;
+          },
+          onTap: () async {
             chapterClicked = chapterReference!;
             _itemNumberToGoForward = itemNumber;
-
-            print(
-                '(TQ10)${chapterReference!.path},,,,${_itemNumberToGoForward}');
-            print('(TQ201)');
             _pageSetState!(() {});
-            print('(TQA60)${animationController}');
-            animationController!.forward();
-
-            //globalSetState!(() {});
-          }
-        },
-        child: //Container(width: 50, height: 50, color: Colors.amber)
-
-            Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Flexible(
-              child: MouseRegion(
-                cursor: SystemMouseCursors.precise,
-                child: DottedBorder(
-                  options: RectDottedBorderOptions(
-                    dashPattern: identifyRecentlightChapter(modifiedTime!)
-                        ? [10, 5]
-                        : [1, 0],
-                    padding: EdgeInsets.all(2),
-                    color: color!,
-                    strokeWidth: kMapNodeBorderWidth,
-                  ),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white, //color,
-                      // border: Border.all(color: color!, width: 5),
-                      // borderRadius: BorderRadius.circular(borderRadius!),
+          },
+          onLongPress:  () async {
+          // onDoubleTap: () async {
+            print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
+            if (chapterClicked.path == chapterReference!.path) {
+              showLogoEtcOnMap = false;
+              print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
+              await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (BuildContext context) => ChapterReadWidget(
+                      chapterReference: chapterReference,
+                      title: title,
+                      body: body,
+                      hyperbook: hyperbook,
+                      chapterState: chapterState,
+                      readReference: readReference,
+                      chosenColors: FFAppState().chosenColors.toList(),
+                      hyperbookTitle: hyperbookTitle,
+                      chapterAuthor: chapterAuthor,
+                      chapterXCoord: chapterXCoord,
+                      chapterYCoord: chapterYCoord,
                     ),
-                    child: FittedBox(
-                        fit: BoxFit.fitHeight, child: nodeContents(context)),
+                  )).then((_) {
+                //%print('(D1001)');
+              });
+            } else {
+              chapterClicked = chapterReference!;
+              _itemNumberToGoForward = itemNumber;
+
+              print(
+                  '(TQ10)${chapterReference!.path},,,,${_itemNumberToGoForward}');
+              print('(TQ201)');
+              _pageSetState!(() {});
+              print('(TQA60)${animationController}');
+              animationController!.forward();
+
+              //globalSetState!(() {});
+            }
+          },
+          child: //Container(width: 50, height: 50, color: Colors.amber)
+
+              Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Flexible(
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.precise,
+                  child: DottedBorder(
+                    options: RectDottedBorderOptions(
+                      dashPattern: identifyRecentlightChapter(modifiedTime!)
+                          ? [10, 5]
+                          : [1, 0],
+                      padding: EdgeInsets.all(2),
+                      color: color!,
+                      strokeWidth: kMapNodeBorderWidth,
+                    ),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white, //color,
+                        // border: Border.all(color: color!, width: 5),
+                        // borderRadius: BorderRadius.circular(borderRadius!),
+                      ),
+                      child: FittedBox(
+                          fit: BoxFit.fitHeight, child: nodeContents(context)),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Expanded(
-                child: Text(
-              title!,
-              overflow: TextOverflow.visible,
-              softWrap: false,
-            )),
-          ],
+              Expanded(
+                  child: Text(
+                title!,
+                overflow: TextOverflow.visible,
+                softWrap: false,
+              )),
+            ],
+          ),
         ),
       ),
       // ),

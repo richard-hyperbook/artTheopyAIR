@@ -75,6 +75,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   void dispose() {
     _model.dispose();
+    chapterUnsubscribe();
+    chapterReadPageChapterAppIsSubscribed = false;
+    print('(DC1)');
 
     super.dispose();
   }
@@ -90,6 +93,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     setCachedHyperbookAndChapterList(widget.hyperbook!);
+    if (!chapterReadPageChapterAppIsSubscribed) {
+      chapterSubscribe(externalSetState);
+      chapterReadPageChapterAppIsSubscribed = true;
+    }
     print('(NC1)${currentCachedChapterList.length}');
     return Title(
         title: 'chapter_display',
@@ -448,10 +455,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     .reference!);
                                             print(
                                                 '(CD1)${chapterReadPageChapterAppIsSubscribed};;;;${listViewChaptersRecord.reference!.path}');
-                                            if (!chapterReadPageChapterAppIsSubscribed) {
-                                              chapterSubscribe(externalSetState);
-                                            }
-
+                                            print('(CD1A)${listViewChaptersRecord.title}');
                                             await deleteDocument(
                                                 collection: chaptersRef,
                                                 document: listViewChaptersRecord

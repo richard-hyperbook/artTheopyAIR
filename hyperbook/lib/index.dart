@@ -19,3 +19,4 @@ export '/register_page/register_page_widget.dart' show RegisterPageWidget;
 export '/settings/settings_widget.dart' show SettingsWidget;
 export '/tutorial/tutorial_widget.dart' show TutorialWidget;
 export '/verify_phone/verify_phone_widget.dart' show VerifyPhoneWidget;
+export '/reset_password/reset_password_widget.dart' show ResetPasswordWidget;
