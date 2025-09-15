@@ -97,7 +97,7 @@ class AppStateNotifier extends ChangeNotifier {
 GoRouter createRouter(AppStateNotifier appStateNotifier) {
   const String resetPasswordRoute = '/resetPassword';
   String initialRoute = '/';
-  if ((loadingParameter != null) && (loadingParameter!.contains('reset'))) {
+  if (isIncomingResetPassword) {
     initialRoute = resetPasswordRoute;
     resetPasswordCommandRecived = true;
   }

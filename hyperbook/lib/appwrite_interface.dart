@@ -204,6 +204,7 @@ const double kMapNodeMoveMinChange = 2.0;
 const int kLimitDatabaseListDocuments = 1000;
 
 bool showLogoEtcOnMap = true;
+bool isIncomingResetPassword = false;
 
 DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -520,6 +521,36 @@ Future<void> updateDocument({
   return;
 }
 
+Future<void> updateConnectedUserRole({
+required DocumentReference hyperbook,
+required DocumentReference user,
+required String newRole,
+String displayName = '',
+}) async {
+  models.DocumentList connectedReferenceList =
+  await listDocumentsWithTwoQueryDocumentReferences(
+    collection: connectedUsersRef,
+    attribute1: 'user',
+    value1: user,
+    attribute2: 'parent',
+    value2: hyperbook,
+  );
+  if (connectedReferenceList.documents.isEmpty){
+    createConnectedUser(user: user,
+        status: newRole,
+        displayName: displayName,
+        requesting: '',
+        parent: hyperbook,
+        nodeSize: kDefaultNodeSize);
+    return;
+  } else {
+    if(connectedReferenceList.documents.first.data['user'].path == ''){
+      //this means that the user has been granted access before becoming hyperbook app user
+
+    }
+  }
+}
+
 Future<void> deleteDocument({
   required DocumentReference? collection,
   required DocumentReference? document,
@@ -683,6 +714,9 @@ Future<HyperbooksRecord> createHyperbook({
   return h;
 }
 
+
+
+
 HyperbooksRecord fromDatabaseHyperbookMap({
   Map<String, dynamic>? docMap,
 }) {
@@ -699,6 +733,8 @@ HyperbooksRecord fromDatabaseHyperbookMap({
   );
   return h;
 }
+
+
 
 ConnectedUsersRecord fromDatabaseConnectedUserMap(
     {Map<String, dynamic>? docMap}) {

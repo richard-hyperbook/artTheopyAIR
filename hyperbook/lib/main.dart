@@ -27,8 +27,9 @@ import 'app_state.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
 import 'appwrite_interface.dart';
-import 'dart:html';
+// import 'dart:html';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'conditional.dart';
 
 appwrite.Client? client;
 appwrite.Databases? databases;
@@ -37,17 +38,13 @@ appwrite.RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
 String? loadingParameter;
 
+
 // ScrollController hyperbookDisplayscrollController = ScrollController();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kIsWeb) {
-    List<String> locationSplit = window.location.toString().split('?');
-    if(locationSplit.length >= 2) {
-      loadingParameter = locationSplit[1];
-    }
-    print('(IN1)${window.location}++++${loadingParameter}');
-  }
+  // setIsIncomingResetPassword();
+
   // debugPrintRebuildDirtyWidgets = true;
   client = appwrite.Client()
       .setEndpoint("http://localhost/v1")

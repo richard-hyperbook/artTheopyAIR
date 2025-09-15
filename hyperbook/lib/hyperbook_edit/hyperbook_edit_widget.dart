@@ -22,6 +22,8 @@ import 'package:hyperbook/appwrite_interface.dart';
 import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:number_inc_dec/number_inc_dec.dart';
 import 'package:appwrite/models.dart' as models;
+import 'package:hyperbook/custom_code/widgets/email_sender.dart';
+
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
@@ -257,8 +259,23 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       if (userList.isEmpty) {
         setState(() {
           //%print('(N2012)${currentHyperbook!.reference}');
+
+        sendemail(
+            emailType: EmailType.inviteUser,
+            userDisplayName: currentUser!.displayName!,
+            userEmail: currentUser!.email!,
+            hyperbookName: widget.hyperbookTitle!,
+            inviteeEmail: _enteredEmail);
+        createConnectedUser(
+            user: DocumentReference(path:''),
+            status: chosenRole,
+            displayName: _enteredEmail,
+            requesting: '',
+            parent: widget.hyperbook,
+            nodeSize: kDefaultNodeSize);
+        print('(SE20)${_enteredEmail}++++${widget.hyperbookTitle!}');
           toast(
-              context, 'Email address not in user database', ToastKind.warning);
+              context, 'Email sent to invite new user', ToastKind.success);
         });
       } else {
         //%print(
@@ -448,6 +465,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 ],
               ),
               actions: [
+
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
                   child: const Text('Cancel'),
@@ -884,6 +902,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           ),
                         ),
                       ),
+                      TextButton(
+                        onPressed: (){
+                          sendemail(
+                              emailType: EmailType.roleRequest,
+                              userDisplayName: currentUser!.displayName!,
+                              userEmail: currentUserEmail,
+                              hyperbookName: widget.hyperbookTitle!,
+                              inviteeEmail: 'scafflife73@gmail.com',
+                              inviteeDisplayName: 'Fred Bloggs',
+                              newRole: 'Editor');
+                        },
+                        child: const Text('Email'),
+                      ),
                     ],
                   ),
                 ),
@@ -983,7 +1014,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     TextButton(
                                                                       onPressed:
                                                                           () async {
-                                                                        await updateDocument(
+
+                                                                        await
+                                                                        updateDocument(
                                                                             collection:
                                                                                 connectedUsersRef,
                                                                             document:

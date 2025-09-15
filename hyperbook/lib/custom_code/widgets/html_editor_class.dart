@@ -1138,7 +1138,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           bytes: file.bytes!);
       print('(MI2)${url}');
       final String imageHTML =
-          '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+  //        '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+      '<img style="width: 50%; border: 2px solid; box-shadow: black 5px 5px 8px, grey 10px 10px 8px, grey 15px 15px 8px; margin: 20px 10px 20px 20px; padding: 0px;;/*${file.name}*/" src="${url}">';
       hTMLController.insertHtml(imageHTML);
       print('(MI3)${imageHTML}');
       return false;
