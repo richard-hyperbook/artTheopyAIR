@@ -14,6 +14,7 @@ import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import 'edit_profile_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:appwrite/models.dart' as models;
 
 export 'edit_profile_model.dart';
 
@@ -500,6 +501,24 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                     'displayName': _model.textController.text
                                   },
                                 );
+                                models.DocumentList connctedUserList =
+                                await listDocumentsWithOneQueryString(
+                                  collection: connectedUsersRef,
+                                  attribute: 'displayName',
+                                  value: currentUser!.email,
+                                );
+                                print('(SE30)${currentUser!.email}%%%%${connctedUserList.documents.length}');
+                                if (connctedUserList.documents.isNotEmpty){
+                                  for(models.Document c in connctedUserList.documents){
+                                    await updateDocument(
+                                      collection:  connectedUsersRef,
+                                      document:  DocumentReference(path: c.$id),
+                                      data: {'displayName' : _model.textController.text},
+                                    );
+                                    print('(CU1)${c.$id}');
+                                  }
+                                }
+
                                 context.pop();
                               },
                               text: 'Save Changes',

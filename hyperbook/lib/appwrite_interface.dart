@@ -665,11 +665,11 @@ Future<models.DocumentList> listDocumentsWithOneQueryString({
         Query.limit(kLimitDatabaseListDocuments)
       ],
     );
-  } /*on AppwriteException */ catch (e) {
+  } on AppwriteException  catch (e) {
     //  print('(N8A)${e.message}&&&&${e.code}====${e.code}');
     print('(N208B)${e}');
   }
-  print('(N2009)${appwriteDatabases}>>>>${collection}<<<<${value}');
+  print('(N2009)${appwriteDatabases!.client.endPoint}>>>>${collection.path}<<<<${value}');
   return docs!;
 }
 
@@ -2252,6 +2252,9 @@ Future<models.FileList> listStorageFiles({String? bucketId}) async {
   try {
     fileList = await storage.listFiles(
       bucketId: bucketId!,
+        queries: [
+          Query.limit(1000),
+        ]
     );
     print('(XY7)${fileList.files.length}');
     if (fileList.files.length < 1) {

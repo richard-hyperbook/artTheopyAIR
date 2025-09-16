@@ -98,20 +98,21 @@ class _LoginWidgetState extends State<LoginWidget> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: FittedBox(
                                     fit: BoxFit.contain,
-                                    child: Text(
-                                      'Hyperbook App',
-                                      overflow: TextOverflow.fade,
-                                      //   style: FlutterFlowTheme.of(context)
-                                      //      .headlineMedium,),
-                                      style: TextStyle(
-                                          fontSize:MediaQuery.sizeOf(context).width < 1000 ?
-                                          (MediaQuery.sizeOf(context).width <
-                                                      500
-                                                  ? 25
-                                                  : 50) : 100,
-                                      )
-                                    )
-                                    ))
+                                    child: Text('Hyperbook App',
+                                        overflow: TextOverflow.fade,
+                                        //   style: FlutterFlowTheme.of(context)
+                                        //      .headlineMedium,),
+                                        style: TextStyle(
+                                          fontSize:
+                                              MediaQuery.sizeOf(context).width <
+                                                      1000
+                                                  ? (MediaQuery.sizeOf(context)
+                                                              .width <
+                                                          500
+                                                      ? 25
+                                                      : 50)
+                                                  : 100,
+                                        ))))
                           ])),
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -332,21 +333,21 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       width: 130.0,
                                       height: 50.0,
                                       padding:
-                                      const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
                                       iconPadding:
-                                      const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
                                       color:
-                                      FlutterFlowTheme.of(context).primary,
+                                          FlutterFlowTheme.of(context).primary,
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
-                                        fontFamily: 'Rubik',
-                                        color: Colors.white,
-                                        fontSize: 18.0,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                            fontFamily: 'Rubik',
+                                            color: Colors.white,
+                                            fontSize: 18.0,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                       elevation: 2.0,
                                       borderSide: const BorderSide(
                                         color: Colors.transparent,
@@ -367,19 +368,32 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       // );
                                       String e =
                                           _model.emailAddressController.text;
-                                      if (e.length < 2) {
-                                        if (e.length < 1) {
+
+                                      if ((e.length == 2) && (e[0] == '#')) {
+                                        if (e[1] == 'r') {
                                           _model.emailAddressController.text =
-                                              'a@a.com';
+                                              'richard@hyperbook.co.uk';
                                         } else {
-                                          _model.emailAddressController.text =
-                                              '${e}@${e}.com';
+                                          if (e[1] == 's') {
+                                            _model.emailAddressController.text =
+                                                'scafflife73@gmail.com';
+                                          } else {
+                                            if (e[1] == 'd') {
+                                              _model.emailAddressController
+                                                      .text =
+                                                  'richard.dennis.spencer@gmail.com';
+                                            } else {
+                                              _model.emailAddressController
+                                                  .text = '${e}@${e}.com';
+                                            }
+                                          }
                                         }
                                         _model.passwordController.text =
                                             'aaaaaaaa';
                                       }
                                       models.User? appwriteUser;
-                                      print('(N91-A)${_model.emailAddressController.text}++++${_model.passwordController.text}');
+                                      print(
+                                          '(N91-A)${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                       try {
                                         user = await appwriteLogin(
                                           context,
@@ -389,14 +403,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       } on AppwriteException catch (e) {
                                         print(
                                             '(N91-B)${e.type}****${e.message}');
-                                     //   toast(context, 'Login failure: ${e.message}', ToastKind.error);
+                                        //   toast(context, 'Login failure: ${e.message}', ToastKind.error);
                                       }
                                       // currentUser =
                                       // await getUser(document: user!.reference);
-                                      print('(N91-C)${loggedInUser}%%%%${_model.emailAddressController.text}++++${_model.passwordController.text}');
+                                      print(
+                                          '(N91-C)${loggedInUser}%%%%${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                       // print('(N230-3B)${loggedInUser!.email}');
                                       print('(N91-D)${user!.reference!.path}');
-                                      print('(N91-E)${user!.displayName}****${currentUser!.displayName}');
+                                      print(
+                                          '(N91-E)${user!.displayName}****${currentUser!.displayName}');
 
                                       /*         await actions.setupUserOnLogin(
                                         context,
@@ -414,10 +430,37 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               path: loggedInUser!
                                                   .$id) /*, fromCache: false*/);
                                       // await setCurrentReadReferences();
-                                      print(
-                                          '(N230-7)${cachedHyperbookList.length}');
-                                      context.pushNamed('hyperbook_display',
-                                          /*true*//* context.mounted*/);
+                                      print('(N230-7)${currentUser!.email}****${DocumentReference(path: '')}////');
+                                      models.DocumentList connctedUserList =
+                                      await listDocumentsWithOneQueryString(
+                                        collection: connectedUsersRef,
+                                        attribute: 'displayName',
+                                        value: currentUser!.email,
+                                      );
+                                      print('(N230-7B)${cachedHyperbookList.length}&&&&${connctedUserList.documents}');
+
+
+                              /*        models.DocumentList connctedUserList =
+                                          await listDocumentsWithOneQueryString(
+                                        collection: connectedUsersRef,
+                                        attribute: 'status',
+                                        value:'Editor',
+                                                // _model.emailAddressController.text,
+                                        // attribute2: 'user',
+                                        // value2: DocumentReference(path: ''),
+                                      );*/
+                                      if (connctedUserList.documents.isNotEmpty){
+                                       await updateDocument(
+                                          collection:  connectedUsersRef,
+                                          document:  DocumentReference(path:connctedUserList.documents.first.$id),
+                                          data: {'user' : user!.reference!.path},
+                                        );
+                                        print('(N230-7A)');
+                                      }
+
+                                      context.pushNamed(
+                                        'hyperbook_display', /*true*/ /* context.mounted*/
+                                      );
                                       //print('(N230-8)${currentReadReferences.length}');
                                     },
                                     text: 'Login',
@@ -448,7 +491,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     ),
                                   ),
 
-/*
+                                  /*
                                   FFButtonWidget(
                                     onPressed: () async {
 
@@ -481,7 +524,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     ),
                                   ),
 
-*/
+                            */
                                 ],
                               ),
                             ),
@@ -537,8 +580,6 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   0.0, 0.0, 0.0, 12.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
-
-
                                   /*        GoRouter.of(context).prepareAuthEvent();
                                   // final BaseAuthUser? user = await authManager
                                   // .signInAnonymously(context);
@@ -566,13 +607,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     await loadCachedHyperbookLists(
                                         DocumentReference(
                                             path:
-                                                'Guest') *//*, fromCache: false*//*);
+                                                'Guest') */ /*, fromCache: false*/ /*);
                                     // await setCurrentReadReferences();
 
                                     print(
                                         '(CA5)${guestUser.clientName}++++${cachedHyperbookList.length}');
                                   }
-                          */        context.goNamedAuth(
+                          */
+                                  context.goNamedAuth(
                                       'hyperbook_display', context.mounted);
                                 },
                                 text: 'Continue as Guest',

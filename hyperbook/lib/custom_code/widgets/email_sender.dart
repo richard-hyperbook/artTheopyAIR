@@ -3,73 +3,58 @@ import 'dart:convert';
 
 enum EmailType { inviteUser, roleRequest, roleGrant }
 
-Future<void> sendemail(
+Future<void> sendEmail(
     {required EmailType emailType,
-    required String userDisplayName,
-    required String userEmail,
+    required String senderDisplayName,
+    required String senderEmail,
     required String hyperbookName,
-    required String inviteeEmail,
-    String inviteeDisplayName = '',
+    required String receiverEmail,
+    String receiverDisplayName = '',
     String newRole = 'Unknown'}) async {
-  /* final bodyJson = '''{
-      "sender":{
-      "name": "${userDisplayName}",
-      "email":"${userEmail}"
-      },
-      "to":[
-      {
-      "email":"${inviteeEmail}",
-      "name":"fred"
-      }
-      ],
-      "subject":"Invitation to access my Hyperbook",
-      "htmlContent":
-      }
-      ''';
-*/
+
   final bodyJsonInviteUser = '''{ 
       "sender":{
-      "name": "${userDisplayName}",
-      "email":"${userEmail}"
+      "name": "Hyperbook App",
+      "email":"no_reply@hyperbook.co.uk"
       },
       "to":[
       {
-      "email":"${inviteeEmail}",
+      "email":"${receiverEmail}",
       "name":"_"
       }
       ],
       "subject":"Invitation to access my Hyperbook",
-      "htmlContent":"<html><head></head><body><p>Hello,</p> This is an invitation to join my Hyperbook community. Click on this link: <a href='hyperbook.org'>hyperbook</a>. Enter your email address (${inviteeEmail} and a password, click on <b>Login</b>. Click on <b>Tutorial</b> at the bottom of the sceen and follow the instructions. When you are ready, click on <b>Hyperbooks</b> and you will see a list including my hyperbook ${hyperbookName}.</p><br>${userDisplayName}</body></html>"
+      "htmlContent":"<html><head></head><body><p>Hello,</p> This is an invitation to join my Hyperbook community. Click on this link: <a href='hyperbook.co.uk'>hyperbook</a>. Enter your email address (${receiverEmail}) and a password, click on <b>Login</b>. Click on <b>Tutorial</b> at the bottom of the sceen and follow the instructions. When you are ready, click on <b>Hyperbooks</b> and you will see a list including my hyperbook ${hyperbookName}.</p><br>${senderDisplayName}</body></html>"
       }
       ''';
   final bodyJsonRoleRequest = '''{ 
       "sender":{
-      "name": "${userDisplayName}",
-      "email":"${userEmail}"
+      "name": "Hyperbook App",
+      "email":"no_reply@hyperbook.co.uk"
       },
       "to":[
       {
-      "email":"${inviteeEmail}",
-      "name":"${inviteeDisplayName}"
+      "email":"${receiverEmail}",
+      "name":"${receiverDisplayName}"
       }
       ],
       "subject":"Request for a change of role in hyperbook ${hyperbookName}",
-      "htmlContent":"<html><head></head><body><p>Hello,</p> ${userDisplayName} (${userEmail}) has requested that their role in hyperbook <b><i>${hyperbookName}</i></b> be changed to <b><i>${newRole}</i></b>.  Open the Hyperbook App, login and find <b><i>${hyperbookName}</i></b> in the list of hyperbooks.  Click on the settings icon and find this request. Click on that and decide whether to grant the request.</body></html>"
+      "htmlContent":"<html><head></head><body><p>Hello ${receiverDisplayName},</p> ${senderDisplayName} (${senderEmail}) has requested that their role in hyperbook <b><i>${hyperbookName}</i></b> be changed to <b><i>${newRole}</i></b>.  Open the Hyperbook App, login and find <b><i>${hyperbookName}</i></b> in the list of hyperbooks.  Click on the settings icon and find this request. Click on that and decide whether to grant the request.</body></html>"
       }
       ''';
   final bodyJsonRoleGrant = '''{ 
       "sender":{
-      "name": "${userDisplayName}",
-      "email":"${userEmail}"
+      "name": "Hyperbook App",
+      "email":"no_reply@hyperbook.co.uk"
       },
       "to":[
       {
-      "email":"${inviteeEmail}",
-      "name":"${inviteeDisplayName}"
+      "email":"${receiverEmail}",
+      "name":"${receiverDisplayName}"
       }
       ],
       "subject":"Your request for new role in hyperbook ${hyperbookName} has been granted",
-      "htmlContent":"<html><head></head><body><p>Hello ${inviteeDisplayName},</p> ${userDisplayName} (${userEmail}) has responded to your request for a change of role in hyperbook ${hyperbookName} to ${newRole}.  Open the Hyperbook App, login and find ${hyperbookName} in the list of hyperbooks.  You will find that you now can access ${hyperbookName} according to your new Role.</body></html>"
+      "htmlContent":"<html><head></head><body><p>Hello ${receiverDisplayName},</p> ${senderDisplayName} (${senderEmail}) has responded to your request for a change of role in hyperbook ${hyperbookName} to ${newRole}.  Open the Hyperbook App, login and find ${hyperbookName} in the list of hyperbooks.  You will find that you now can access ${hyperbookName} according to your new Role.</body></html>"
       }
       ''';
   String bodyJson = '';
@@ -86,7 +71,7 @@ Future<void> sendemail(
   }
 
   //"<html><head></head><body>XXX/body></html>"
-  print('(SE1)${userEmail}****${inviteeEmail}');
+  print('(SE1)${senderEmail}****${receiverEmail}££££${receiverDisplayName}||||${newRole}');
 
   Response response = await post(
     Uri.parse('https://api.brevo.com/v3/smtp/email'),
@@ -100,5 +85,5 @@ Future<void> sendemail(
     body: bodyJson,
   );
   print(
-      '(SE2)${response.body}****${response.statusCode}&&&&${response.request}');
+      '(SE2)${response.body}****${response.statusCode}&&&&${response.request}@@@@${bodyJson}');
 }

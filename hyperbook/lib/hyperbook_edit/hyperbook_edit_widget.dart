@@ -59,6 +59,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   String emailAddress = '';
   TextEditingController roleController = TextEditingController();
   TextEditingController numberInputTextController = TextEditingController();
+  String chosenRole = kRoleNone;
 
   Intro? intro;
   _HyperbookEditWidgetState() {
@@ -162,94 +163,126 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   Future<void> handleAddUserToThisHyperbook() async {
     bool confirmDialogResponse = await showDialog<bool>(
-          context: context,
-          builder: (BuildContext alertDialogContext) {
-            return AlertDialog(
-              title: const Text('Invite user'),
-              content: Container(
-                height: 220,
-                child: Column(
-                  children: [
-                    TextFormField(
-                      // key: intro!.keys[0],
-                      onChanged: (text) {
-                        //%print('(N2020)${text}');
-                        _enteredEmail = text;
-                      },
-                      controller: _model.emailController,
-                      decoration: InputDecoration(
-                        labelText: 'Email address of user',
-                        labelStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
+            context: context,
+            builder: (BuildContext alertDialogContext) {
+              return StatefulBuilder(
+                builder: (context, StateSetter localSetState) {
+                  return AlertDialog(
+                    title: const Text('Invite user'),
+                    content: Container(
+                      height: 220,
+                      child: Column(
+                        children: [
+                          TextFormField(
+                            // key: intro!.keys[0],
+                            onChanged: (text) {
+                              //%print('(N2020)${text}');
+                              _enteredEmail = text;
+                            },
+                            controller: _model.emailController,
+                            decoration: InputDecoration(
+                              labelText: 'Email address of user',
+                              labelStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Rubik',
+                                    color: const Color(0xFF95A1AC),
+                                  ),
+                              hintText: 'Enter email address',
+                              hintStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Rubik',
+                                    color: const Color(0xFF95A1AC),
+                                  ),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0xFFDBE2E7),
+                                  width: 2.0,
                                 ),
-                        hintText: 'Enter email address',
-                        hintStyle:
-                            FlutterFlowTheme.of(context).bodyMedium.override(
-                                  fontFamily: 'Rubik',
-                                  color: const Color(0xFF95A1AC),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
                                 ),
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(
-                            color: Color(0xFFDBE2E7),
-                            width: 2.0,
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderSide: const BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 2.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              filled: true,
+                              fillColor: FlutterFlowTheme.of(context).white,
+                              contentPadding:
+                                  const EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 24.0, 0.0, 24.0),
+                            ),
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  fontFamily: 'Rubik',
+                                  color: const Color(0xFF2B343A),
+                                ),
+                            validator: _model.titleControllerValidator
+                                .asValidator(context),
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(
-                            color: Color(0x00000000),
-                            width: 2.0,
+                          Text('Select new role for user:'),
+                          DropdownButton<String>(
+                            key: ValueKey(widget),
+                            value: chosenRole,
+                            hint: const Text('Please select hyperbook role'),
+                            items: kRoleList
+                                .map<DropdownMenuItem<String>>((String item) {
+                              return DropdownMenuItem<String>(
+                                value: item,
+                                child: Text(
+                                  item,
+                                ),
+                              );
+                            }).toList(),
+                            elevation: 2,
+                            onChanged: (String? value) {
+                              localSetState(() {
+                                chosenRole = value!;
+                              });
+
+                              //%print('(N4402)$chosenRole');
+                            },
+                            isExpanded: true,
+                            focusColor: Colors.transparent,
                           ),
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                        errorBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(
-                            color: Color(0x00000000),
-                            width: 2.0,
-                          ),
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                        focusedErrorBorder: OutlineInputBorder(
-                          borderSide: const BorderSide(
-                            color: Color(0x00000000),
-                            width: 2.0,
-                          ),
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                        filled: true,
-                        fillColor: FlutterFlowTheme.of(context).white,
-                        contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                            16.0, 24.0, 0.0, 24.0),
+                        ],
                       ),
-                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Rubik',
-                            color: const Color(0xFF2B343A),
-                          ),
-                      validator:
-                          _model.titleControllerValidator.asValidator(context),
                     ),
-                    Text('Select new role for user:'),
-                    insertRoleGrantDialog(),
-                  ],
-                ),
-              ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.pop(alertDialogContext, false),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(alertDialogContext, true);
-                  },
-                  child: const Text('Confirm'),
-                ),
-              ],
-            );
-          },
-        ) ??
+                    actions: <Widget>[
+                      TextButton(
+                        onPressed: () =>
+                            Navigator.pop(alertDialogContext, false),
+                        child: const Text('Cancel'),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(alertDialogContext, true);
+                        },
+                        child: const Text('Confirm'),
+                      ),
+                    ],
+                  );
+                },
+              );
+            }) ??
         false;
     //%print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
     if (confirmDialogResponse) {
@@ -260,22 +293,21 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         setState(() {
           //%print('(N2012)${currentHyperbook!.reference}');
 
-        sendemail(
-            emailType: EmailType.inviteUser,
-            userDisplayName: currentUser!.displayName!,
-            userEmail: currentUser!.email!,
-            hyperbookName: widget.hyperbookTitle!,
-            inviteeEmail: _enteredEmail);
-        createConnectedUser(
-            user: DocumentReference(path:''),
-            status: chosenRole,
-            displayName: _enteredEmail,
-            requesting: '',
-            parent: widget.hyperbook,
-            nodeSize: kDefaultNodeSize);
-        print('(SE20)${_enteredEmail}++++${widget.hyperbookTitle!}');
-          toast(
-              context, 'Email sent to invite new user', ToastKind.success);
+          sendEmail(
+              emailType: EmailType.inviteUser,
+              senderDisplayName: currentUser!.displayName!,
+              senderEmail: currentUser!.email!,
+              hyperbookName: widget.hyperbookTitle!,
+              receiverEmail: _enteredEmail);
+          createConnectedUser(
+              user: DocumentReference(path: ''),
+              status: chosenRole,
+              displayName: _enteredEmail,
+              requesting: '',
+              parent: widget.hyperbook,
+              nodeSize: kDefaultNodeSize);
+          print('(SE20)${_enteredEmail}++++${widget.hyperbookTitle!}');
+          toast(context, 'Email sent to invite new user', ToastKind.success);
         });
       } else {
         //%print(
@@ -320,12 +352,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       displayName: currentUserDisplayName,
     );*/
   }
+/*
 
-  String chosenRole = kRoleNone;
   Widget insertRoleGrantDialog() {
     // chosenRole = currentRole;
     //%print('(N4400)${chosenRole}');
-    return DropdownButton<String>(
+    return */ /*DropdownButton<String>(
       key: ValueKey(widget),
       value: chosenRole,
       hint: const Text('Please select hyperbook role'),
@@ -347,8 +379,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       },
       isExpanded: true,
       focusColor: Colors.transparent,
-    );
-  }
+    );*/
+  /* }*/
 
   Widget insertRoleGrantDialogForNonMembersOLD() {
     // chosenRole = currentRole;
@@ -431,8 +463,9 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           versionString = filename.substring(hyphenPos + 1, dotPos);
         }
         int? version = int.tryParse(versionString) ?? 1;
-        print('(BI2)${dotPos}&&&&${hyphenPos}++++${versionString}!!!!${version}????${maxVersion}');
-        if (version > maxVersion){
+        print(
+            '(BI2)${dotPos}&&&&${hyphenPos}++++${versionString}!!!!${version}????${maxVersion}');
+        if (version > maxVersion) {
           maxVersion = version;
         }
       }
@@ -465,7 +498,6 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 ],
               ),
               actions: [
-
                 TextButton(
                   onPressed: () => Navigator.pop(context, false),
                   child: const Text('Cancel'),
@@ -491,7 +523,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       versionNumber:
                           int.tryParse(numberInputTextController.text) ?? 1,
                     );
-                    toast(context, 'Backup (Version: ${int.tryParse(numberInputTextController.text) ?? 1}) of ${getCurrentHyperbook().title} created', ToastKind.success);
+                    toast(
+                        context,
+                        'Backup (Version: ${int.tryParse(numberInputTextController.text) ?? 1}) of ${getCurrentHyperbook().title} created',
+                        ToastKind.success);
                     context.pop();
                   },
                   child: const Text('Confirm'),
@@ -903,14 +938,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         ),
                       ),
                       TextButton(
-                        onPressed: (){
-                          sendemail(
-                              emailType: EmailType.roleRequest,
-                              userDisplayName: currentUser!.displayName!,
-                              userEmail: currentUserEmail,
+                        onPressed: () async {
+                          await sendEmail(
+                              emailType: EmailType.inviteUser,
+                              senderDisplayName: currentUser!.displayName!,
+                              senderEmail: 'no_reply@hyperbook.co.uk',
                               hyperbookName: widget.hyperbookTitle!,
-                              inviteeEmail: 'scafflife73@gmail.com',
-                              inviteeDisplayName: 'Fred Bloggs',
+                              receiverEmail: 'scafflife73@gmail.com',
+                              receiverDisplayName: 'Fred Bloggs',
                               newRole: 'Editor');
                         },
                         child: const Text('Email'),
@@ -1014,9 +1049,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     TextButton(
                                                                       onPressed:
                                                                           () async {
-
-                                                                        await
-                                                                        updateDocument(
+                                                                        await updateDocument(
                                                                             collection:
                                                                                 connectedUsersRef,
                                                                             document:
@@ -1025,8 +1058,20 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                               'requesting': '',
                                                                               'status': requesting,
                                                                             });
+                                                                        UsersRecord
+                                                                            user =
+                                                                            await getUser(document: listViewConnectedUsersRecord.user!);
                                                                         await setCachedHyperbookAndChapterList(
                                                                             widget.hyperbook!);
+                                                                        sendEmail(
+                                                                            emailType:
+                                                                                EmailType.roleGrant,
+                                                                            senderDisplayName: currentUser!.displayName!,
+                                                                            senderEmail: currentUser!.email!,
+                                                                            hyperbookName: widget.hyperbookTitle!,
+                                                                            receiverEmail: user.email!,
+                                                                            receiverDisplayName: user.displayName!,
+                                                                            newRole: requesting);
                                                                         toast(
                                                                             context,
                                                                             'Role of ${listViewConnectedUsersRecord.displayName} updated to ${requesting} for ${_model.titleController.text}',
@@ -1074,68 +1119,89 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                   final bool
                                                       confirmDialogResponse =
                                                       await showDialog<bool>(
-                                                            context: context,
-                                                            builder:
-                                                                (BuildContext
-                                                                    context) {
-                                                              return StatefulBuilder(
+                                                              context: context,
+                                                              builder:
+                                                                  (BuildContext
+                                                                      context) {
+                                                                return StatefulBuilder(
                                                                   builder: (context,
                                                                       setState) {
-                                                                chosenRole =
-                                                                    listViewConnectedUsersRecord
-                                                                        .status!;
-                                                                return AlertDialog(
-                                                                  title: Text(
-                                                                      'Change role of user?'),
-                                                                  content:
-                                                                      insertRoleGrantDialog(),
-                                                                  actions: [
-                                                                    TextButton(
-                                                                      onPressed: () => Navigator.pop(
-                                                                          context,
-                                                                          false),
-                                                                      child: const Text(
-                                                                          'Cancel'),
-                                                                    ),
-                                                                    TextButton(
-                                                                      onPressed:
-                                                                          () async {
-                                                                        await updateDocument(
-                                                                            collection:
-                                                                                connectedUsersRef,
-                                                                            document:
-                                                                                listViewConnectedUsersRecord.reference,
-                                                                            data: {
-                                                                              'requesting': '',
-                                                                              'status': chosenRole,
+                                                                    chosenRole =
+                                                                        listViewConnectedUsersRecord
+                                                                            .status!;
+                                                                    return StatefulBuilder(builder:
+                                                                        (context,
+                                                                            StateSetter
+                                                                                localSetState) {
+                                                                      return AlertDialog(
+                                                                        title: Text(
+                                                                            'Change role of user?'),
+                                                                        content:
+                                                                            DropdownButton<String>(
+                                                                          key: ValueKey(
+                                                                              widget),
+                                                                          value:
+                                                                              chosenRole,
+                                                                          hint:
+                                                                              const Text('Please select hyperbook role'),
+                                                                          items:
+                                                                              kRoleList.map<DropdownMenuItem<String>>((String item) {
+                                                                            return DropdownMenuItem<String>(
+                                                                              value: item,
+                                                                              child: Text(
+                                                                                item,
+                                                                              ),
+                                                                            );
+                                                                          }).toList(),
+                                                                          elevation:
+                                                                              2,
+                                                                          onChanged:
+                                                                              (String? value) {
+                                                                            setState(() {
+                                                                              chosenRole = value!;
                                                                             });
-                                                                        await setCachedHyperbookAndChapterList(
-                                                                            widget.hyperbook!);
-                                                                        toast(
-                                                                            context,
-                                                                            'Role of ${listViewConnectedUsersRecord.displayName} updated to ${chosenRole} for ${_model.titleController.text}',
-                                                                            ToastKind.success);
 
-                                                                        //%print(
-                                                                        //     '(N3600A)${requesting}####${getCurrentHyperbook().reference}');
-                                                                        setState(
-                                                                            () {
-                                                                          currentCachedConnectedUsers[listViewIndex].status =
-                                                                              chosenRole;
-                                                                          currentCachedConnectedUsers[listViewIndex].requesting =
-                                                                              '';
-                                                                        });
-                                                                        context
-                                                                            .pop();
-                                                                      },
-                                                                      child: const Text(
-                                                                          'Confirm'),
-                                                                    ),
-                                                                  ],
+                                                                            //%print('(N4402)$chosenRole');
+                                                                          },
+                                                                          isExpanded:
+                                                                              true,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                        ),
+                                                                        actions: [
+                                                                          TextButton(
+                                                                            onPressed: () =>
+                                                                                Navigator.pop(context, false),
+                                                                            child:
+                                                                                const Text('Cancel'),
+                                                                          ),
+                                                                          TextButton(
+                                                                            onPressed:
+                                                                                () async {
+                                                                              await updateDocument(collection: connectedUsersRef, document: listViewConnectedUsersRecord.reference, data: {
+                                                                                'requesting': '',
+                                                                                'status': chosenRole,
+                                                                              });
+                                                                              await setCachedHyperbookAndChapterList(widget.hyperbook!);
+                                                                              toast(context, 'Role of ${listViewConnectedUsersRecord.displayName} updated to ${chosenRole} for ${_model.titleController.text}', ToastKind.success);
+
+                                                                              //%print(
+                                                                              //     '(N3600A)${requesting}####${getCurrentHyperbook().reference}');
+                                                                              localSetState(() {
+                                                                                currentCachedConnectedUsers[listViewIndex].status = chosenRole;
+                                                                                currentCachedConnectedUsers[listViewIndex].requesting = '';
+                                                                              });
+                                                                              context.pop();
+                                                                            },
+                                                                            child:
+                                                                                const Text('Confirm'),
+                                                                          ),
+                                                                        ],
+                                                                      );
+                                                                    });
+                                                                  },
                                                                 );
-                                                              });
-                                                            },
-                                                          ) ??
+                                                              }) ??
                                                           false;
                                                   if (confirmDialogResponse) {
                                                     //%print('(N3901)${0}');
