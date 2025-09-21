@@ -30,6 +30,7 @@ import 'appwrite_interface.dart';
 // import 'dart:html';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'conditional.dart';
+import 'app_state.dart';
 
 appwrite.Client? client;
 appwrite.Databases? databases;
@@ -37,7 +38,6 @@ String result = 'XXX';
 appwrite.RealtimeSubscription? subscription;
 List<Map<String, dynamic>> items = [];
 String? loadingParameter;
-
 
 // ScrollController hyperbookDisplayscrollController = ScrollController();
 
@@ -72,15 +72,21 @@ void main() async {
   }
 
   await FlutterFlowTheme.initialize();
+  print('(SU8)${globalSharedPrefs}');
 
   final FFAppState appState = FFAppState(); // Initialize FFAppState
   // await appState.initializePersistedState();
 
+  // await initializePersistedState();
+  print('(SU6)${globalSharedPrefs}');
   runApp(ChangeNotifierProvider(
     create: (BuildContext context) => appState,
     child: MyApp(),
   ));
 }
+
+
+
 
 class MyApp extends StatefulWidget {
   MyApp({super.key});
@@ -161,7 +167,6 @@ class _MyAppState extends State<MyApp> {
     /*M*/ print('(M54)');
     // SharedPreferences.setMockInitialValues({});
 
-
     Future.delayed(
       const Duration(seconds: 1),
       () {
@@ -173,6 +178,7 @@ class _MyAppState extends State<MyApp> {
     );
     print('(M57)');
     setupTutorialUser(context);
+
   }
 
   @override
@@ -243,6 +249,7 @@ class _NavBarPageState extends State<NavBarPage> {
     _currentPage = widget.page;
     //hyperbookDisplayscrollController = ScrollController();
   }
+
   ScrollController tempScrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
@@ -255,7 +262,7 @@ class _NavBarPageState extends State<NavBarPage> {
             if (isNavBarVisible)
               setState(() {
                 isNavBarVisible = false;
-                *//*M*//*
+                */ /*M*/ /*
                 print('(N4001)$isNavBarVisible up');
               });
           }
@@ -264,19 +271,43 @@ class _NavBarPageState extends State<NavBarPage> {
             if (!isNavBarVisible)
               setState(() {
                 isNavBarVisible = true;
-                *//*M*//*
+                */ /*M*/ /*
                 print('(N4002) $isNavBarVisible down');
               });
           }
         }
-    */    /*M*/
-        // print(
-        //     '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!
-        //         .hasClients}&&&&${hyperbookDisplayscrollController!.position}');
-      // });
+    */ /*M*/
+    // print(
+    //     '(N4000)${isNavBarVisible}????${hyperbookDisplayscrollController!
+    //         .hasClients}&&&&${hyperbookDisplayscrollController!.position}');
+    // });
     // }
+    /*DocumentReference? hyperbook;
+    String hyperbookTitle = '';
+    DocumentReference? moderator;
+    DocumentReference? startChapter;
+    print('(SU11)${cachedHyperbookList.length}');
+    for (int i = 0; i < cachedHyperbookList.length; i++) {
+      print('(SU12)${cachedHyperbookList[i].hyperbook!.title}');
+      if (cachedHyperbookList[i].hyperbook!.title == 'Hyperbook Tutorial') {
+        hyperbook = cachedHyperbookList[i].hyperbook!.reference!;
+        hyperbookTitle = cachedHyperbookList[i].hyperbook!.title!;
+        moderator = cachedHyperbookList[i].hyperbook!.moderator;
+        startChapter = cachedHyperbookList[i].hyperbook!.startChapter;
+        print('(SU13)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+        break;
+      }
+    }*/
+
+
+
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
-      'introduction': const IntroductionWidget(),
+      'introduction':  MapDisplayWidget(
+        hyperbook: tutorialHyperbook,
+        hyperbookTitle: tutorialHyperbookTitle,
+        moderator: tutorialModerator,
+        startChapter: tutorialStartChapter,
+      ), //const IntroductionWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),
       'hyperbook_display':
@@ -287,52 +318,50 @@ class _NavBarPageState extends State<NavBarPage> {
     final MediaQueryData queryData = MediaQuery.of(context);
     /*M*/ print('(M2)');
     return Scaffold(
-        body: MediaQuery(
-            data: queryData
-                .removeViewInsets(removeBottom: true)
-                .removeViewPadding(removeBottom: true),
-            child: _currentPage ?? tabs[_currentPageName]!),
-        extendBody: true,
-        bottomNavigationBar:
-        /*ScrollToHide(
+      body: MediaQuery(
+          data: queryData
+              .removeViewInsets(removeBottom: true)
+              .removeViewPadding(removeBottom: true),
+          child: _currentPage ?? tabs[_currentPageName]!),
+      extendBody: true,
+      bottomNavigationBar:
+          /*ScrollToHide(
           hideDirection: Axis.vertical,
           scrollController: hyperbookDisplayscrollController,
           height: 60, // The initial height of the widget.
           duration: Duration(
               milliseconds: 300), // Duration of the hide/show animation.
-          child:*/ FloatingNavbar(
-            width: isNavBarVisible ? double.infinity : 60,
-            currentIndex: currentIndex,
-            onTap: (int i) => setState(() {
-              _currentPage = null;
-              _currentPageName = tabs.keys.toList()[i];
-            }),
-            backgroundColor: FlutterFlowTheme.of(context).secondary,
-            selectedItemColor: FlutterFlowTheme.of(context).warning,
-            unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
-            selectedBackgroundColor: const Color(0x00000000),
-            margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-            padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-            items: <FloatingNavbarItem>[
-              FloatingNavbarItem(
-                icon: Icons.school,
-                title: 'Tutorial',
-              ),
-              FloatingNavbarItem(
-                icon: Icons.login,
-                title: 'Login'
-              ),
-              FloatingNavbarItem(
-                icon:Icons.person,
-                  title: 'Profile',
-              ),
-              FloatingNavbarItem(
-                icon: Icons.folder_copy,
-                  title: 'Hyperbooks',
-              )
-            ],
+          child:*/
+          FloatingNavbar(
+        width: isNavBarVisible ? double.infinity : 60,
+        currentIndex: currentIndex,
+        onTap: (int i) => setState(() {
+          _currentPage = null;
+          _currentPageName = tabs.keys.toList()[i];
+        }),
+        backgroundColor: FlutterFlowTheme.of(context).secondary,
+        selectedItemColor: FlutterFlowTheme.of(context).warning,
+        unselectedItemColor: FlutterFlowTheme.of(context).iconGray,
+        selectedBackgroundColor: const Color(0x00000000),
+        margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+        items: <FloatingNavbarItem>[
+          FloatingNavbarItem(
+            icon: Icons.school,
+            title: 'Tutorial',
           ),
-        // )
+          FloatingNavbarItem(icon: Icons.login, title: 'Login'),
+          FloatingNavbarItem(
+            icon: Icons.person,
+            title: 'Profile',
+          ),
+          FloatingNavbarItem(
+            icon: Icons.folder_copy,
+            title: 'Hyperbooks',
+          )
+        ],
+      ),
+      // )
     );
   }
 }

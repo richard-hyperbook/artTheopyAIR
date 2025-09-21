@@ -79,9 +79,31 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
+    chapterHasBeenEdited = true;
     context.watch<FFAppState>();
-    print('(N1100)${widget.hyperbookTitle}');
+    print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
+    print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
+    DocumentReference? hyperbook = widget.hyperbook;
+    String hyperbookTitle = '';
+    if(widget.hyperbookTitle != null){
+      hyperbookTitle = widget.hyperbookTitle!;
+    }
+    if (widget.hyperbook == null){
+      print('(SU1)${cachedHyperbookList.length}');
+      for(int i = 0; i < cachedHyperbookList.length; i++){
+        print('(SU2)${cachedHyperbookList[i].hyperbook!.title}');
+        if (cachedHyperbookList[i].hyperbook!.title == 'Hyperbook Tutorial'){
+          hyperbook = cachedHyperbookList[i].hyperbook!.reference!;
+          hyperbookTitle =  cachedHyperbookList[i].hyperbook!.title!;
 
+          print('(SU3)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+          break;
+        }
+      }
+    }
+    setCachedHyperbookAndChapterListNotAsync(hyperbook!);
+    print('(SU4)${currentUser}++++${hyperbook}****${hyperbookTitle}');
+    print('(SU5)${currentUser!.reference!.path}<<<<${hyperbook!.path}');
     return DrawMap3(
       width: MediaQuery
           .sizeOf(context)
@@ -90,9 +112,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
           .sizeOf(context)
           .height * 1.0,
       user: currentUser!.reference,
-      hyperbook: widget.hyperbook!,
+      hyperbook: hyperbook,
       isIntroductionMap: false,
-      hyperbookTitle: widget.hyperbookTitle,
+      hyperbookTitle: hyperbookTitle,
 
     );
   }

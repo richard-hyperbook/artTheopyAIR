@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:hyperbook/app_state.dart';
 
 const String kThemeModeKey = '__theme_mode__';
-SharedPreferences? globalSharedPrefs;
+// SharedPreferences? globalSharedPrefs;
 
 abstract class FlutterFlowTheme {
   static Future initialize() async =>
       globalSharedPrefs = await SharedPreferences.getInstance();
+
   static ThemeMode get themeMode {
     final bool? darkMode = globalSharedPrefs?.getBool(kThemeModeKey);
     return darkMode == null

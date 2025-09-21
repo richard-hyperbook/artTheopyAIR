@@ -46,7 +46,7 @@ Future<void> chapterSubscribe(Function setStateCallback) async {
       case 'update':
         print('(SSC17A)${currentCachedChapterIndex}}');
         print(
-            '(SSC17AA)${currentCachedChapterList.length}****${currentCachedChapterList[currentCachedChapterIndex!]}');
+            '(SSC17AA)${currentCachedChapterList.length}****${currentCachedChapterIndex}>>>>${data.payload}');
         currentCachedChapterList[currentCachedChapterIndex!] =
             fromDatabaseChapterMap(docMap: data.payload);
         break;
@@ -60,9 +60,10 @@ Future<void> chapterSubscribe(Function setStateCallback) async {
       default:
         print('(SSC199)${payloadOp}');
     }
-    if (!isDrawingMap) {
+    print('(SSC60)${isDrawingMap}');
+    // if (!isDrawingMap) {
       setStateCallback();
-    }
+    // }
   });
 }
 

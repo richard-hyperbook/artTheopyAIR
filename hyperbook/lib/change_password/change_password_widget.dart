@@ -32,7 +32,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
     _model = createModel(context, () => ChangePasswordModel());
 
     _model.emailAddressController ??=
-        TextEditingController(text: ''/*currentUserEmail*/);
+        TextEditingController(text: '' /*currentUserEmail*/);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -210,13 +210,16 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                                   url:
                                       'https://tin.syi.mybluehost.me/hyperbook?reset')
                               .then((ok) {
-                                toast(context, 'Reset password email sent', ToastKind.success);
+                            toast(context, 'Reset password email sent',
+                                ToastKind.success);
                             print(
                                 '(SMTP1)${ok.userId}++++${ok.$id}===${ok.$createdAt}****${ok.phrase}^^^^${ok.secret}');
                           }).onError((e, t) {
-                            toast(context, 'Email not sent: ${e}', ToastKind.error);
+                            toast(context, 'Email not sent: ${e}',
+                                ToastKind.error);
                             print('(SMTP2)${e}++++${t}');
                           });
+                          context.pop();
                         },
                         text: 'Send Reset Link',
                         options: FFButtonOptions(

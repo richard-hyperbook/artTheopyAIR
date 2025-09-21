@@ -45,7 +45,6 @@ bool _enableTranslation = false;
 bool _showMapControls = false;
 double screenWidth = 1000;
 
-
 // @JsonSerializable()
 /*
 class DocumentReference {
@@ -236,7 +235,7 @@ class DrawMap3 extends StatefulWidget {
 
 // List<ChaptersRecord> chapterDocs = [];
 
-SharedPreferences? globalSharedPrefs;
+//SharedPreferences? globalSharedPrefs;
 List<ItemModel>? items;
 TransformationController _transformationController = TransformationController();
 TextEditingController _numberInputTextController = TextEditingController();
@@ -335,16 +334,15 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _enableTranslation = true;
     items = <ItemModel>[];
     _previousDaysToHighlight = 0;
-    //print('(NW1)${items!.length}');
+    print('(NW1)${items!.length}');
 
     populateChapters();
     areChaptersLoaded = false;
     _pageSetState = setState;
 
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       print('(AB1)${chapterClicked.path}');
-      if(chapterClicked.path != ''){
+      if (chapterClicked.path != '') {
         for (int i = 0; i < items!.length; i++) {
           if (items![i].chapter!.path == chapterClicked.path) {
             print('(AB2)${chapterClicked.path}____${i}++++${items![i].title}');
@@ -354,15 +352,18 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         }
       }
     });
-
   }
 
   @override
   void dispose() {
     for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
-      _controllers[i].dispose();
+      if (i < _controllers.length) {
+        _controllers[i].dispose();
+      }
     }
+    print('(SU90)${currentCachedReadReferenceList.length}');
     super.dispose();
+    chapterClicked = DocumentReference(path: '');
   }
 
   void updateNumber(int value) {
@@ -563,6 +564,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           SizedBox(
             width: 90,
             child: NumberInputPrefabbed.directionalButtons(
+              fractionDigits: 0,
               initialValue:
                   currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
               onChanged: (value) {
@@ -613,17 +615,17 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           // await readReferenceUnsubscribe();
           // await chapterUnsubscribe();
           DocumentReference? moderator = thisHyperbook!.moderator;
-
+          print('(MM3)${items!.length}&&&&${items![0].offset!.dx}>>>>${currentCachedReadReferenceList.length}');
           for (int i = 0; i < items!.length; i++) {
             items![i] = items![i].copyWithNewOffset(Offset(
                 items![i].offset!.dx /*+ xOffset*/,
                 items![i].offset!.dy /*+ yOffset*/));
             for (ReadReferencesRecord rr in currentCachedReadReferenceList) {
-              // print(
-              //     '(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
+               print(
+                   '(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
               if (rr.chapter!.path == items![i].chapter!.path) {
                 print(
-                    '(N299B)${rr.reference!.path}%%%%%%${items![i].chapterState}****${rr.readStateIndex}');
+                    '(N299B)${currentUser!.userLevel}!!!!${rr.reference!.path}%%%%%%${items![i].chapterState}****${rr.readStateIndex}');
                 if (currentUser!.userLevel != kUserLevelNotLoggedIn) {
                   double? oldX = rr.xCoord;
                   double diffX = (items![i].offset!.dx - oldX!).abs();
@@ -665,9 +667,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                           '.' +
                           kConectedUserReadStateIndexPrefLabel,
                       items![i].chapterState!);
-                  // print('(N300A)${i}');
+                   print('(N300A)${i}++++${items![i].chapterState!}');
                 }
-                // print('(N300B)${rr}');
+                 print('(N300B)${rr}');
               }
 
               // print('(N30X)${widget.user}++++${moderator}');
@@ -952,7 +954,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                         )
                       : Container(),
                 )
-              : Positioned(left: 0, top: 0, child: Text(widget.hyperbookTitle!,  style: TextStyle(fontSize: 25))),
+              : Positioned(
+                  left: 0,
+                  top: 0,
+                  child: Text(widget.hyperbookTitle!,
+                      style: TextStyle(fontSize: 25))),
           CustomPaint(
             size: const Size(double.infinity, double.infinity),
             painter: CurvedPainter(
@@ -1055,17 +1061,15 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 return StatefulBuilder(builder: (context, setState) {
                   return AlertDialog(
                       title: Text('Map preferences'),
+                      titleTextStyle:
+                          TextStyle(fontSize: 15, color: Colors.black),
+                      contentPadding: EdgeInsets.all(10),
+                      titlePadding: EdgeInsets.all(15),
                       content: SingleChildScrollView(
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              /*Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-
-                                ],
-                              ),*/
                               insertShowMapControls(setState),
                               insertNodeSizeControl(),
                               insertRecentIdentifyControl(),
@@ -1142,6 +1146,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       //     '(D69-40)${currentCachedReadReferenceList.length}****${currentCachedChapterList!.length}');
       for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
         if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
+          print('(SU7)${globalSharedPrefs}');
           double? xCoord = globalSharedPrefs!.getDouble(
                   currentCachedReadReferenceList[j].reference!.path! +
                       '.' +
@@ -1163,6 +1168,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                       '.' +
                       kConectedUserReadStateIndexPrefLabel) ??
               currentCachedReadReferenceList[j].readStateIndex;
+          print('(SU60)${j}>>>>${currentCachedReadReferenceList[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
           if (readStateIndex != null) {
             currentCachedReadReferenceList[j].readStateIndex = readStateIndex;
           }
@@ -1184,8 +1190,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             FFAppState().chosenColors = List.from(readStateColors);
           }
           color = FFAppState().chosenColors[state];
-          // print(
-          //     '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
+
+          print(
+               '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
           break;
         }
       }
@@ -1272,8 +1279,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Function onDragStart(int index) => (double x, double y) {
-         print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
-        if((chapterClicked == null) || (chapterClicked.path == null) || (chapterClicked.path!.length < 10)) {
+        print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
+        if ((chapterClicked == null) ||
+            (chapterClicked.path == null) ||
+            (chapterClicked.path!.length < 10)) {
           setState(() {
             items![index] = items![index].copyWithNewOffset(Offset(x, y));
           });
@@ -1282,11 +1291,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    //populateChapters();
+    print('(SU20)${chapterHasBeenEdited}****${widget.hyperbook!.path}');
+    if (chapterHasBeenEdited) {
+      populateChapters();
+      chapterHasBeenEdited = false;
+    }
     print('NN91Build draw_map');
     screenWidth = MediaQuery.sizeOf(context).width;
     return makeScreen();
-
   }
 
   List<Widget> _buildItems() {
@@ -1761,14 +1773,14 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print(
-       // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
-    '(D27)${chapterClicked.path}');
+        // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+        '(D27A)${chapterClicked.path}----${color}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
     const double smallLogo = 80;
     const double bigLogo = 1000;
-    final Size biggest = Size(screenWidth,
-        MediaQuery.sizeOf(context).height); //constraints.biggest;
+    final Size biggest = Size(
+        screenWidth, MediaQuery.sizeOf(context).height); //constraints.biggest;
 
     return PositionedTransition(
       rect: RelativeRectTween(
@@ -1804,12 +1816,12 @@ class _Item extends StatelessWidget {
             _itemNumberToGoForward = itemNumber;
             _pageSetState!(() {});
           },
-          onLongPress:  () async {
-          // onDoubleTap: () async {
-            print('(DT1A)${chapterClicked.path}++++${readReference!.path}');
+          onDoubleTap: () async {
+            // onDoubleTap: () async {
+            print('(DT1A)${chapterClicked.path}++++${readReference}');
             if (chapterClicked.path == chapterReference!.path) {
               showLogoEtcOnMap = false;
-              print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
+              // print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
               await Navigator.push(
                   context,
                   MaterialPageRoute(

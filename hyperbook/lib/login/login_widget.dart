@@ -88,10 +88,31 @@ class _LoginWidgetState extends State<LoginWidget> {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: SvgPicture.asset(
-                                'assets/images/hyperbooklogosvg10.svg',
-                                width: 100,
-                                height: 100,
+                              child: GestureDetector(
+                                onTap: () async {
+                                  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                      hyperbook: tutorialHyperbook,
+                                      user: currentUser);
+                                  toast(context, 'Please wait while Hyperbook Tutorial loads', ToastKind.success);
+                                  context.pushNamed(
+                                    'map_display',
+                                    queryParameters: <String, String?>{
+                                      'hyperbook': serializeParam(
+                                        tutorialHyperbook,
+                                        ParamType.DocumentReference,
+                                      ),
+                                      'hyperbookTitle': serializeParam(
+                                        tutorialHyperbookTitle,
+                                        ParamType.String,
+                                      ),
+                                    }.withoutNulls,
+                                  );
+                                },
+                                child: SvgPicture.asset(
+                                  'assets/images/hyperbooklogosvg10.svg',
+                                  width: 100,
+                                  height: 100,
+                                ),
                               ),
                             ),
                             Padding(
@@ -109,9 +130,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   ? (MediaQuery.sizeOf(context)
                                                               .width <
                                                           500
-                                                      ? 25
-                                                      : 50)
-                                                  : 100,
+                                                      ? 20
+                                                      : 30)
+                                                  : 55,
                                         ))))
                           ])),
                   Padding(
@@ -384,7 +405,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   'richard.dennis.spencer@gmail.com';
                                             } else {
                                               _model.emailAddressController
-                                                  .text = '${e}@${e}.com';
+                                                  .text = '${e[1]}@${e[1]}.com';
                                             }
                                           }
                                         }
@@ -430,17 +451,18 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               path: loggedInUser!
                                                   .$id) /*, fromCache: false*/);
                                       // await setCurrentReadReferences();
-                                      print('(N230-7)${currentUser!.email}****${DocumentReference(path: '')}////');
+                                      print(
+                                          '(N230-7)${currentUser!.email}****${DocumentReference(path: '')}////');
                                       models.DocumentList connctedUserList =
-                                      await listDocumentsWithOneQueryString(
+                                          await listDocumentsWithOneQueryString(
                                         collection: connectedUsersRef,
                                         attribute: 'displayName',
                                         value: currentUser!.email,
                                       );
-                                      print('(N230-7B)${cachedHyperbookList.length}&&&&${connctedUserList.documents}');
+                                      print(
+                                          '(N230-7B)${cachedHyperbookList.length}&&&&${connctedUserList.documents}');
 
-
-                              /*        models.DocumentList connctedUserList =
+                                      /*        models.DocumentList connctedUserList =
                                           await listDocumentsWithOneQueryString(
                                         collection: connectedUsersRef,
                                         attribute: 'status',
@@ -449,11 +471,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         // attribute2: 'user',
                                         // value2: DocumentReference(path: ''),
                                       );*/
-                                      if (connctedUserList.documents.isNotEmpty){
-                                       await updateDocument(
-                                          collection:  connectedUsersRef,
-                                          document:  DocumentReference(path:connctedUserList.documents.first.$id),
-                                          data: {'user' : user!.reference!.path},
+                                      if (connctedUserList
+                                          .documents.isNotEmpty) {
+                                        await updateDocument(
+                                          collection: connectedUsersRef,
+                                          document: DocumentReference(
+                                              path: connctedUserList
+                                                  .documents.first.$id),
+                                          data: {'user': user!.reference!.path},
                                         );
                                         print('(N230-7A)');
                                       }
@@ -649,7 +674,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                             Align(
                               alignment: const AlignmentDirectional(0.95, 0.0),
                               child: Text(
-                                versionNumber.toString(),
+                                '\u00a92025 Hyperbook Ltd.    ${versionNumber.toString()}',
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(

@@ -160,6 +160,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           'title': FFAppState().currentChapterTitle,
         });
     hasChanged = false;
+    chapterHasBeenEdited = true;
     toast(
         context,
         'Chapter "${FFAppState().currentChapterTitle}" of hyperbook "${widget.hyperbookTitle}" saved',
@@ -1235,7 +1236,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 print('(PH3)');
                 await saveText();
               }
-              Navigator.pop(context, true);
+              //Navigator.pop(context, true);
             }
             Navigator.pop(context, true);
           }),

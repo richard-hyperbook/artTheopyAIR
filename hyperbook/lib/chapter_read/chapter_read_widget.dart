@@ -326,7 +326,7 @@ if(chapterReadPageChapterAppIsSubscribed){
     print('(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
         user: currentUser!.reference);
-    print('(NN20)${widget.chosenColors}');
+    // print('(NN20)${widget.chosenColors}');
     int chapterState = readReference!.readStateIndex!;
     print('(NN20A)${readReference.readStateIndex!}');
 
@@ -359,7 +359,13 @@ if(chapterReadPageChapterAppIsSubscribed){
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
-              leading: BackButton(color: Colors.white),
+              leading: BackButton(color: Colors.white,
+              onPressed:(){
+                setState(() {
+                });
+                print('(RE1)');
+                Navigator.pop(context, true);
+              }),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               // automaticallyImplyLeading: false,
               title: AutoSizeText(

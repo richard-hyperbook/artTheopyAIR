@@ -352,7 +352,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /*AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -372,7 +373,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /*AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -392,7 +394,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /* AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -412,7 +415,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /* AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -432,7 +436,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /*AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -452,7 +457,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         /*AuthUserStreamWidget(
                           builder: (BuildContext context) =>*/
                         SizedBox(
-                          width: MediaQuery.sizeOf(context).width * kStateSelectorWidthFactor,
+                          width: MediaQuery.sizeOf(context).width *
+                              kStateSelectorWidthFactor,
                           height: 50.0,
                           child: custom_widgets.MyColorPicker(
                             width: MediaQuery.sizeOf(context).width * 1.0,
@@ -492,33 +498,51 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                         FFAppState().chosenColors.toList());
                                 print(
                                     '(NG3)${currentUser!.chapterColorInts}++++${_model.textController.text}');
-                                await updateDocument(
-                                  collection: usersRef,
-                                  document: currentUser!.reference,
-                                  data: {
-                                    'chapterColorInts':
-                                        currentUser!.chapterColorInts,
-                                    'displayName': _model.textController.text
-                                  },
-                                );
-                                models.DocumentList connctedUserList =
-                                await listDocumentsWithOneQueryString(
-                                  collection: connectedUsersRef,
-                                  attribute: 'displayName',
-                                  value: currentUser!.email,
-                                );
-                                print('(SE30)${currentUser!.email}%%%%${connctedUserList.documents.length}');
-                                if (connctedUserList.documents.isNotEmpty){
-                                  for(models.Document c in connctedUserList.documents){
-                                    await updateDocument(
-                                      collection:  connectedUsersRef,
-                                      document:  DocumentReference(path: c.$id),
-                                      data: {'displayName' : _model.textController.text},
-                                    );
-                                    print('(CU1)${c.$id}');
+                                if (currentUser!.userLevel ==
+                                    kUserLevelNotLoggedIn) {
+                                  String colorString = '';
+                                  for(int i = 0; i < currentUser!.chapterColorInts!.length; i++){
+                                    colorString = colorString + currentUser!.chapterColorInts![i].toString() + ',';
+                                  }
+                                  globalSharedPrefs.setString(
+                                      currentUser!.reference!.path! +
+                                          '.' +
+                                          kConectedUserColors, colorString);
+                                  print('(SU70)${colorString}');
+                                } else {
+                                  await updateDocument(
+                                    collection: usersRef,
+                                    document: currentUser!.reference,
+                                    data: {
+                                      'chapterColorInts':
+                                          currentUser!.chapterColorInts,
+                                      'displayName': _model.textController.text
+                                    },
+                                  );
+                                  models.DocumentList connctedUserList =
+                                      await listDocumentsWithOneQueryString(
+                                    collection: connectedUsersRef,
+                                    attribute: 'displayName',
+                                    value: currentUser!.email,
+                                  );
+                                  print(
+                                      '(SE30)${currentUser!.email}%%%%${connctedUserList.documents.length}');
+                                  if (connctedUserList.documents.isNotEmpty) {
+                                    for (models.Document c
+                                        in connctedUserList.documents) {
+                                      await updateDocument(
+                                        collection: connectedUsersRef,
+                                        document:
+                                            DocumentReference(path: c.$id),
+                                        data: {
+                                          'displayName':
+                                              _model.textController.text
+                                        },
+                                      );
+                                      print('(CU1)${c.$id}');
+                                    }
                                   }
                                 }
-
                                 context.pop();
                               },
                               text: 'Save Changes',

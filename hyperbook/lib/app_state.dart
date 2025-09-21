@@ -12,7 +12,20 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 123;
+final int versionNumber = 124;
+
+late SharedPreferences globalSharedPrefs;
+DocumentReference? _introductionHyperbook;
+
+Future initializePersistedState() async {
+  globalSharedPrefs = await SharedPreferences.getInstance();
+  _safeInit(() {
+    _introductionHyperbook =
+        DocumentReference(path: globalSharedPrefs.getString('ff_introductionHyperbook')/*?.ref ??
+              _introductionHyperbook*/);
+  });
+}
+
 
 class FFAppState extends ChangeNotifier {
   factory FFAppState() {
@@ -23,21 +36,13 @@ class FFAppState extends ChangeNotifier {
   FFAppState._internal();
   static final FFAppState _instance = FFAppState._internal();
 
-  Future initializePersistedState() async {
-    prefs = await SharedPreferences.getInstance();
-    _safeInit(() {
-      _introductionHyperbook =
-          DocumentReference(path: prefs.getString('ff_introductionHyperbook')/*?.ref ??
-              _introductionHyperbook*/);
-    });
-  }
 
   void update(VoidCallback callback) {
     callback();
     // notifyListenersFilter();
   }
 
-  late SharedPreferences prefs;
+ // late SharedPreferences globalSharedPrefs;
 
   DocumentReference? _currentHyperbook;
   DocumentReference? get currentHyperbook => _currentHyperbook;
@@ -222,13 +227,13 @@ class FFAppState extends ChangeNotifier {
     _filterByModerator = value;
   }
 
-  DocumentReference? _introductionHyperbook;
+
   DocumentReference? get introductionHyperbook => _introductionHyperbook;
   set introductionHyperbook(DocumentReference? value) {
     _introductionHyperbook = value;
     value != null
-        ? prefs.setString('ff_introductionHyperbook', value.path!)
-        : prefs.remove('ff_introductionHyperbook');
+        ? globalSharedPrefs.setString('ff_introductionHyperbook', value.path!)
+        : globalSharedPrefs.remove('ff_introductionHyperbook');
   }
 
   bool _canReadCurrentHyperbook = false;

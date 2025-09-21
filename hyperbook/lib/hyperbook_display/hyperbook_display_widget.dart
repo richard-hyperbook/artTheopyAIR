@@ -26,6 +26,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 // import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
 import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];
@@ -362,7 +363,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             senderEmail: currentUser!.email!,
                             hyperbookName: listViewHyperbooksRecord.title!,
                             receiverEmail: moderator.email!,
-                            receiverDisplayName:  moderator.displayName!,
+                            receiverDisplayName: moderator.displayName!,
                             newRole: requestedRole);
                         toast(context, 'Request send to hyperbook moderator',
                             ToastKind.success);
@@ -413,6 +414,38 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                         ),
                       )
                     : Container(),
+
+
+
+                GestureDetector(
+                  onTap: () async {
+                    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                        hyperbook: tutorialHyperbook,
+                        user: currentUser);
+                    toast(context, 'Please wait while Hyperbook Tutorial loads', ToastKind.success);
+                    context.pushNamed(
+                      'map_display',
+                      queryParameters: <String, String?>{
+                        'hyperbook': serializeParam(
+                          tutorialHyperbook,
+                          ParamType.DocumentReference,
+                        ),
+                        'hyperbookTitle': serializeParam(
+                          tutorialHyperbookTitle,
+                          ParamType.String,
+                        ),
+                      }.withoutNulls,
+                    );
+                  },
+                  child: SvgPicture.asset(
+                    'assets/images/hyperbooklogosvg10.svg',
+                    width: 40,
+                    height: 40,
+                  ),
+                ),
+
+
+
                 InkWell(
                   onTap: () async {
                     intro!.start(context);
@@ -954,6 +987,56 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 ),
                               ),
                             ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: FFButtonWidget(
+                                text: 'check',
+                                onPressed: () async {
+                                  models.DocumentList rrList =
+                                      await listDocuments(
+                                    collection: readReferencesRef,
+                                  );
+                                  cpList.clear();
+                                  for (int i = 0;
+                                      i < rrList.documents.length;
+                                      i++) {
+                                    findAndIncrementCP(
+                                      rrList.documents[i].data['chapter']
+                                          as String,
+                                      rrList.documents[i].data['parent']
+                                          as String,
+                                    );
+                                  }
+                                  listCP();
+                                },
+                                options: FFButtonOptions(
+
+                                  //width: 200.0,
+                                  height: 30.0,
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                      10.0, 0.0, 10.0, 0.0),
+                                  iconPadding:
+                                  const EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  color: FlutterFlowTheme.of(context).primary,
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .override(
+                                    fontFamily: 'Rubik',
+                                    color: Colors.white,
+                                    fontSize: 12.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  elevation: 2.0,
+                                  borderSide: const BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+
+
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -1484,4 +1567,34 @@ class BackupFileDetail {
   models.File? file;
   BackupFileDetail(this.hyperbookName, this.versionNumber,
       this.hyperbookReference, this.file);
+}
+
+List<CP> cpList = [];
+
+class CP {
+  String chapterPath = '';
+  String parentPath = '';
+  int count = 0;
+  CP(this.chapterPath, this.parentPath, this.count);
+}
+
+void findAndIncrementCP(String hyperbook, String parent) {
+  for (int i = 0; i < cpList.length; i++) {
+    if ((hyperbook == cpList[i].chapterPath) &&
+        (parent == cpList[i].parentPath)) {
+      cpList[i].count++;
+      return;
+    }
+  }
+  cpList.add(CP(hyperbook, parent, 1));
+}
+
+void listCP() {
+  print('(CP1)${cpList.length}');
+  for (int i = 0; i < cpList.length; i++) {
+    if (cpList[i].count > 1) {
+      print(
+          '(CP2)${cpList[i].count}>>>>${cpList[i].chapterPath}<<<<<${cpList[i].parentPath}');
+    }
+  }
 }
