@@ -18,6 +18,8 @@ class FlutterFlowIconButton extends StatefulWidget {
     this.showLoadingIndicator = false,
     this.tooltipMessage,
     this.enabled = true,
+    this.caption,
+    this.colorIfEnabled,
   });
 
   final Widget icon;
@@ -34,6 +36,8 @@ class FlutterFlowIconButton extends StatefulWidget {
   final Function()? onPressed;
   final String? tooltipMessage;
   final bool enabled;
+  final String? caption;
+  final Color? colorIfEnabled;
 
   @override
   State<FlutterFlowIconButton> createState() => _FlutterFlowIconButtonState();
@@ -76,6 +80,43 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
       iconSize = icon.size;
       iconColor = icon.color;
     }
+  }
+
+  Widget smartIconButton(ButtonStyle style) {
+    return IconButton(
+//disabledColor: Colors.red,
+      icon: (widget.showLoadingIndicator && loading)
+          ? SizedBox(
+              width: iconSize,
+              height: iconSize,
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  iconColor ?? Colors.white,
+                ),
+              ),
+            )
+          : effectiveIcon,
+      onPressed: widget.enabled
+          ? widget.onPressed == null
+              ? null
+              : () async {
+                  print('(NN10)${loading}++++${widget.tooltipMessage}');
+                  if (loading) {
+                    return;
+                  }
+                  setState(() => loading = true);
+                  try {
+                    await widget.onPressed!();
+                  } finally {
+                    if (mounted) {
+                      setState(() => loading = false);
+                    }
+                  }
+                }
+          : null,
+      splashRadius: widget.buttonSize,
+      style: style,
+    );
   }
 
   @override
@@ -122,46 +163,39 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
       ),
     );
 
-    return Tooltip(message: widget.tooltipMessage ?? '???',
+    return Tooltip(
+      message: widget.tooltipMessage ?? '???',
       child: SizedBox(
-        width: widget.buttonSize,
+        width: (widget.caption == null) ? widget.buttonSize : 95,
         height: widget.buttonSize,
         child: Theme(
           data: Theme.of(context).copyWith(),
           child: IgnorePointer(
             ignoring: widget.showLoadingIndicator && loading,
-            child: IconButton(
-              //disabledColor: Colors.red,
-              icon: (widget.showLoadingIndicator && loading)
-                  ? SizedBox(
-                      width: iconSize,
-                      height: iconSize,
-                      child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          iconColor ?? Colors.white,
-                        ),
-                      ),
-                    )
-                  : effectiveIcon,
-              onPressed: widget.enabled ? widget.onPressed == null
-                  ? null
-                  : () async {
-                print('(NN10)${loading}++++${widget.tooltipMessage}');
-                      if (loading) {
-                        return;
-                      }
-                      setState(() => loading = true);
-                      try {
-                        await widget.onPressed!();
-                      } finally {
-                        if (mounted) {
-                          setState(() => loading = false);
-                        }
-                      }
-                    } : null,
-              splashRadius: widget.buttonSize,
-              style: style,
-            ),
+            child: (widget.caption == null)
+                ? smartIconButton(style)
+                : Container(
+                    width: 100,
+                    height: 30,
+                    decoration: BoxDecoration(
+                        border: Border.all(
+                            width: 1,
+                            color: widget.enabled ? Colors.black : Colors.grey),
+                        color: ((widget.colorIfEnabled != null) &&
+                                (widget.enabled))
+                            ? widget.colorIfEnabled
+                            : Colors.transparent),
+                    child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          smartIconButton(style),
+                          Text(widget.caption!,
+                              style: TextStyle(
+                                  fontSize: 10,
+                                  color: widget.enabled
+                                      ? Colors.black
+                                      : Colors.grey))
+                        ])),
           ),
         ),
       ),

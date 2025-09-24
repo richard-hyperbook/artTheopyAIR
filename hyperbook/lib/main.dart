@@ -307,6 +307,7 @@ class _NavBarPageState extends State<NavBarPage> {
         hyperbookTitle: tutorialHyperbookTitle,
         moderator: tutorialModerator,
         startChapter: tutorialStartChapter,
+        hyperbookBlurb: tutorialHyperbookBlurb,
       ), //const IntroductionWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),

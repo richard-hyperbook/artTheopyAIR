@@ -17,8 +17,6 @@ export 'package:go_router/go_router.dart';
 
 export 'serialization_util.dart';
 
-
-
 class PushNotificationsHandler extends StatefulWidget {
   const PushNotificationsHandler({super.key, required this.child});
 
@@ -180,6 +178,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                   as DocumentReference?,
               authorDisplayName: params.getParam(
                   'authorDisplayName', ParamType.String) as String?,
+              hyperbookBlurb: params.getParam(
+                  'hyperbookBlurb', ParamType.String) as String?,
             ),
           ),
           FFRoute(
@@ -205,6 +205,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                     ParamType.DocumentReference,
                     false,
                     ['users']) as DocumentReference?,
+                hyperbookBlurb: params.getParam(
+                    'hyperbookBlurb', ParamType.String) as String?,
               ),
             ),
           ),
@@ -272,6 +274,8 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                   ParamType.DocumentReference,
                   false,
                   ['users', 'readReferences']) as DocumentReference?,
+              hyperbookBlurb:
+                  params.getParam('hyperbookBlurb', ParamType.String) as String,
               //  chapter: params.getParam(
               //      'chapter',
               //      ParamType.ChaptersRecord,

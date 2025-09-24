@@ -24,7 +24,9 @@ import 'dart:typed_data';
 import '../custom_code/widgets/toast.dart';
 import 'flutter_flow/flutter_flow_theme.dart';
 import '/custom_code/actions/index.dart' as actions;
+import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/random_data_util.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 
 part 'appwrite_interface.g.dart';
 
@@ -164,6 +166,7 @@ const double kHeightMapTitle = 50;
 const double kMapPreferenceButtonWidth = 100;
 const double kNodeButtonWidth = 40;
 const double kMapNodeBorderWidth = 5;
+const int kMaxBlurbLengthOnMap = 50;
 
 Random random = Random();
 Client? client;
@@ -1436,6 +1439,7 @@ Future<List<UsersRecord>> listUsersListWithEmail({
 
 DocumentReference? tutorialHyperbook;
 String tutorialHyperbookTitle = '';
+String tutorialHyperbookBlurb = '';
 DocumentReference? tutorialModerator;
 DocumentReference? tutorialStartChapter;
 void setupTutorial() {
@@ -1447,6 +1451,7 @@ void setupTutorial() {
       tutorialHyperbookTitle = cachedHyperbookList[i].hyperbook!.title!;
       tutorialModerator = cachedHyperbookList[i].hyperbook!.moderator;
       tutorialStartChapter = cachedHyperbookList[i].hyperbook!.startChapter;
+      tutorialHyperbookBlurb = cachedHyperbookList[i].hyperbook!.blurb!;
       print('(SU13)${cachedHyperbookList[i].hyperbook!.reference!.path}');
       break;
     }
@@ -2385,4 +2390,46 @@ setupTutorialUser(BuildContext context) async {
   // );
   print(
       '(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
+}
+
+
+Widget insertOutstandingRequestsButton(BuildContext context) {
+  bool iHaveRequests = false;
+  List<DocumentReference> hyperbookListRequesting = [];
+  for (CachedHyperbook v in cachedHyperbookList) {
+    print('(RO2)${v.hyperbook!.title}');
+    print('(RO3)${v.connectedUserList!.length}////${v.connectedUserList}');
+    for (ConnectedUsersRecord c in v.connectedUserList!) {
+      print('(RO4)${c.status}%%%${c.requesting}¤¤¤¤${c}');
+      if ((c.requesting != '') && (v.hyperbook!.moderator!.path == currentUser!.reference!.path)) {
+        iHaveRequests = true;
+        hyperbookListRequesting.add(v.hyperbook!.reference!);
+        break;
+      }
+    }
+  }
+  if (!iHaveRequests) {
+    return Container();
+  } else {
+    return SizedBox(
+      width: 40,
+      height: 40,
+      child: FlutterFlowIconButton(
+        enabled: true,
+        fillColor: Colors.yellow,
+        tooltipMessage: 'Requests outstanding',
+        borderColor: Colors.black,
+        borderRadius: 30,
+        borderWidth: 1,
+        buttonSize: 60,
+        icon: kIconRequestsOutstanding,
+        onPressed: () {
+
+            context.goNamedAuth(
+                'hyperbook_display', context.mounted);
+
+        },
+      ),
+    );
+  }
 }

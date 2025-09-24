@@ -1,3 +1,4 @@
+/*
 // Automatic FlutterFlow imports
 import 'dart:math';
 
@@ -78,10 +79,12 @@ class _DrawMapState extends State<DrawMap> {
           onPressed: () async {
             //%print('(D10-1)');
             for (int i = 0; i < items!.length; i++) {
-              /*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
+              */
+/*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
                 xCoord: items![i].offset!.dx,
                 yCoord: items![i].offset!.dy,
-              );*/
+              );*//*
+
               //%print(
                //   '(D10-2)$i@${items![i].text}%${items![i].chapterReference}?$chaptersUpdateData');
               //£await items![i].chapterReference!.update(chaptersUpdateData);
@@ -163,7 +166,9 @@ class _DrawMapState extends State<DrawMap> {
         color: color,
         chapterState: state,
         readReference: readReference,
-        borderRadius: /*£isStartChapter ? 20 :*/ 0,
+        borderRadius: */
+/*£isStartChapter ? 20 :*//*
+ 0,
 
       ));
     }
@@ -427,3 +432,4 @@ class ItemModel {
         chapterSymbol: chapterSymbol);
   }
 }
+*/

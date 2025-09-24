@@ -21,6 +21,7 @@ class MapDisplayWidget extends StatefulWidget {
     this.hyperbookTitle,
     this.moderator,
     this.startChapter,
+    required this.hyperbookBlurb,
 
   });
 
@@ -28,7 +29,7 @@ class MapDisplayWidget extends StatefulWidget {
   final String? hyperbookTitle;
   final DocumentReference? moderator;
   final DocumentReference? startChapter;
-
+  final String? hyperbookBlurb;
 
   @override
   _MapDisplayWidgetState createState() => _MapDisplayWidgetState();
@@ -88,6 +89,10 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
     if(widget.hyperbookTitle != null){
       hyperbookTitle = widget.hyperbookTitle!;
     }
+    String hyperbookBlurb = '';
+    if(widget.hyperbookBlurb != null){
+      hyperbookBlurb = widget.hyperbookBlurb!;
+    }
     if (widget.hyperbook == null){
       print('(SU1)${cachedHyperbookList.length}');
       for(int i = 0; i < cachedHyperbookList.length; i++){
@@ -115,6 +120,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
       hyperbook: hyperbook,
       isIntroductionMap: false,
       hyperbookTitle: hyperbookTitle,
+      hyperbookBlurb: hyperbookBlurb,
 
     );
   }

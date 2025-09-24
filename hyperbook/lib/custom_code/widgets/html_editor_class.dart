@@ -48,6 +48,8 @@ class HtmlEditorClass extends StatefulWidget {
     this.hyperbook,
     this.hyperbookTitle,
     this.authorDisplayName,
+    required this.hyperbookBlurb,
+
   });
 
   final double? width;
@@ -58,6 +60,7 @@ class HtmlEditorClass extends StatefulWidget {
   final DocumentReference? hyperbook;
   final String? hyperbookTitle;
   final String? authorDisplayName;
+  final String? hyperbookBlurb;
 
   @override
   _HtmlEditorClassState createState() => _HtmlEditorClassState();
@@ -1109,7 +1112,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       InsertButtons(
         picture: true,
         hr: false,
-        table: false,
+        table: true,
         link: false,
         audio: false,
         video: false,
@@ -1168,7 +1171,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         caseConverter: false,
       ),
       InsertButtons(
-        table: false,
+        table: true,
         link: false,
         audio: false,
         video: false,
@@ -1281,6 +1284,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   widget.hyperbookTitle,
                   ParamType.String,
                 ),
+                'hyperbookBlurb': serializeParam(
+                  widget.hyperbookBlurb,
+                  ParamType.String,
+                ),
               }.withoutNulls,
             );
           },
@@ -1304,6 +1311,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 ),
                 'hyperbookTitle': serializeParam(
                   widget.hyperbookTitle,
+                  ParamType.String,
+                ),
+                'hyperbookBlurb': serializeParam(
+                  widget.hyperbookBlurb,
                   ParamType.String,
                 ),
               }.withoutNulls,

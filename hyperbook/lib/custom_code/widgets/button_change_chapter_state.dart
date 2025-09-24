@@ -310,6 +310,7 @@ Future<void> changeChapterState({
           chapterAuthor: chapterRec.author,
           chapterXCoord: chapterRec.xCoord,
           chapterYCoord: chapterRec.yCoord,
+          hyperbookBlurb: hyperbookRec.blurb,
         ),
       ),
     );

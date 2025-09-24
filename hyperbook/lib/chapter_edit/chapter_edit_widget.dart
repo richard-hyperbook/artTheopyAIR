@@ -27,6 +27,7 @@ class ChapterEditWidget extends StatefulWidget {
     this.user,
     this.hyperbookTitle,
     this.authorDisplayName,
+    required this.hyperbookBlurb,
   });
 
   final DocumentReference? chapter;
@@ -36,6 +37,7 @@ class ChapterEditWidget extends StatefulWidget {
   final DocumentReference? user;
   final String? hyperbookTitle;
   final String? authorDisplayName;
+  final String? hyperbookBlurb;
 
   @override
   _ChapterEditWidgetState createState() => _ChapterEditWidgetState();
@@ -82,6 +84,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
         title: currentCachedChapterList[currentCachedChapterIndex ?? 0].title,
         body: currentCachedChapterList[currentCachedChapterIndex ?? 0].body,
         authorDisplayName: widget.authorDisplayName,
+         hyperbookBlurb: widget.hyperbookBlurb,
       )
 
       /*custom_widgets.GetChapters(

@@ -29,6 +29,7 @@ class GetChaptersOLD extends StatefulWidget {
     // this.approvedHyperbookReads,
     // this.approvedHyperbookCollaborates,
     this.moderator,
+    required this.hyperbookBlurb,
   });
 
   final double? width;
@@ -45,6 +46,7 @@ class GetChaptersOLD extends StatefulWidget {
   // final List<DocumentReference>? approvedHyperbookReads;
   // final List<DocumentReference>? approvedHyperbookCollaborates;
   final DocumentReference? moderator;
+  final String? hyperbookBlurb;
 
   @override
   _GetChaptersStateOLD createState() => _GetChaptersStateOLD();
@@ -164,6 +166,7 @@ class _GetChaptersStateOLD extends State<GetChaptersOLD> {
                   hyperbook: widget.hyperbook,
                   hyperbookTitle: widget.hyperbookTitle,
                   isIntroductionMap: widget.isIntroductionMap,
+                  hyperbookBlurb: widget.hyperbookBlurb,
                 );
               } else {
                 return const Center(child: Text('Access denied'));
@@ -178,6 +181,8 @@ class _GetChaptersStateOLD extends State<GetChaptersOLD> {
                   body: widget.body,
                   hyperbook: widget.hyperbook,
                   hyperbookTitle: widget.hyperbookTitle,
+                  hyperbookBlurb: widget.hyperbookBlurb,
+
                 );
               }
               //%print('(D502-3)${widget.hyperbook}@${widget.hyperbookTitle}');

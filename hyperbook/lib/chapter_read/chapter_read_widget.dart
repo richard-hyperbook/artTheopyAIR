@@ -38,6 +38,7 @@ class ChapterReadWidget extends StatefulWidget {
     this.chapterAuthor,
     this.chapterXCoord,
     this.chapterYCoord,
+    required this.hyperbookBlurb,
   });
 
   final DocumentReference? chapterReference;
@@ -52,6 +53,7 @@ class ChapterReadWidget extends StatefulWidget {
   final DocumentReference? chapterAuthor;
   final double? chapterXCoord;
   final double? chapterYCoord;
+  final String? hyperbookBlurb;
 
   @override
   _ChapterReadWidgetState createState() => _ChapterReadWidgetState();
@@ -326,7 +328,7 @@ if(chapterReadPageChapterAppIsSubscribed){
     print('(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
         user: currentUser!.reference);
-    // print('(NN20)${widget.chosenColors}');
+    print('(NN20)${currentCachedChapterIndex}@@@@${readReference}');
     int chapterState = readReference!.readStateIndex!;
     print('(NN20A)${readReference.readStateIndex!}');
 
@@ -380,6 +382,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                     ),
               ),
               actions: <Widget>[
+
               SizedBox(
               key: intro!.keys[0],
               width: kAbbBarButtonSize,
@@ -408,6 +411,10 @@ if(chapterReadPageChapterAppIsSubscribed){
                           ),
                           'hyperbookTitle': serializeParam(
                             widget.hyperbookTitle,
+                            ParamType.String,
+                          ),
+                          'hyperbookBlurb': serializeParam(
+                            widget.hyperbookBlurb,
                             ParamType.String,
                           ),
                         }.withoutNulls,
@@ -470,6 +477,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                 ),*/
                 stateChangeButtons(),
                 SizedBox(width: 15),
+                insertOutstandingRequestsButton(context),
                 canUserCommentChapter(
                         user: currentUser!.reference,
                         cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
@@ -490,9 +498,12 @@ if(chapterReadPageChapterAppIsSubscribed){
                           chapter: widget.chapterReference,
                           hyperbookTitle: widget.hyperbookTitle,
                           icon: kIconPostCommentWhite,
+                          hyperbookBlurb: widget.hyperbookBlurb,
+
                         ),
                       )
                     : Container(),
+
                 InkWell(
                   onTap: () async {
                     //  //%print('(XI5)${intro!.stepCount}');
@@ -500,6 +511,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                   },
                   child: kIconInfoStartWhite,
                 ),
+
               ],
               centerTitle: false,
               elevation: 2.0,

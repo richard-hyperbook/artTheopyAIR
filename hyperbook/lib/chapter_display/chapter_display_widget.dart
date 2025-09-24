@@ -117,6 +117,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                     ),
               ),
               actions: <Widget>[
+                insertOutstandingRequestsButton(context),
                 SizedBox(
                   width: 40,
                   height: 40,

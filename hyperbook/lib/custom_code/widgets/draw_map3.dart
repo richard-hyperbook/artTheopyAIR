@@ -219,7 +219,8 @@ class DrawMap3 extends StatefulWidget {
     this.user,
     this.hyperbook,
     this.isIntroductionMap,
-    this.hyperbookTitle,
+    required this.hyperbookTitle,
+    required this.hyperbookBlurb,
   });
 
   final double? width;
@@ -228,6 +229,7 @@ class DrawMap3 extends StatefulWidget {
   final DocumentReference? hyperbook;
   final bool? isIntroductionMap;
   final String? hyperbookTitle;
+  final String? hyperbookBlurb;
 
   @override
   _DrawMapState3 createState() => _DrawMapState3();
@@ -615,14 +617,15 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           // await readReferenceUnsubscribe();
           // await chapterUnsubscribe();
           DocumentReference? moderator = thisHyperbook!.moderator;
-          print('(MM3)${items!.length}&&&&${items![0].offset!.dx}>>>>${currentCachedReadReferenceList.length}');
+          print(
+              '(MM3)${items!.length}&&&&${items![0].offset!.dx}>>>>${currentCachedReadReferenceList.length}');
           for (int i = 0; i < items!.length; i++) {
             items![i] = items![i].copyWithNewOffset(Offset(
                 items![i].offset!.dx /*+ xOffset*/,
                 items![i].offset!.dy /*+ yOffset*/));
             for (ReadReferencesRecord rr in currentCachedReadReferenceList) {
-               print(
-                   '(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
+              print(
+                  '(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
               if (rr.chapter!.path == items![i].chapter!.path) {
                 print(
                     '(N299B)${currentUser!.userLevel}!!!!${rr.reference!.path}%%%%%%${items![i].chapterState}****${rr.readStateIndex}');
@@ -667,9 +670,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                           '.' +
                           kConectedUserReadStateIndexPrefLabel,
                       items![i].chapterState!);
-                   print('(N300A)${i}++++${items![i].chapterState!}');
+                  print('(N300A)${i}++++${items![i].chapterState!}');
                 }
-                 print('(N300B)${rr}');
+                print('(N300B)${rr}');
               }
 
               // print('(N30X)${widget.user}++++${moderator}');
@@ -919,14 +922,20 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     for (int i = 0; i < bbItems.length; i++) {
       print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
     }
-
+    String hyperbookBlurb = '';
+    if(widget.hyperbookBlurb != null){
+      hyperbookBlurb = widget.hyperbookBlurb!;
+      if (widget.hyperbookBlurb!.length > kMaxBlurbLengthOnMap) {
+        hyperbookBlurb = widget.hyperbookBlurb!.substring(0, kMaxBlurbLengthOnMap) + '...';
+      }
+    }
     return Container(
       width: screenWidth,
       height: MediaQuery.sizeOf(context).height,
       child: Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
-          showLogoEtcOnMap
+/*          showLogoEtcOnMap
               ? Positioned(
                   left: 10,
                   top: 10,
@@ -953,12 +962,21 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                           ],
                         )
                       : Container(),
-                )
-              : Positioned(
-                  left: 0,
-                  top: 0,
-                  child: Text(widget.hyperbookTitle!,
-                      style: TextStyle(fontSize: 25))),
+                ) : */
+          Positioned(
+              left: 30,
+              top: 0,
+              child: Container(
+                color: Colors.lime,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(widget.hyperbookTitle!, style: TextStyle(fontSize: 25)),
+                    Text(hyperbookBlurb),
+                  ],
+                ),
+              )),
           CustomPaint(
             size: const Size(double.infinity, double.infinity),
             painter: CurvedPainter(
@@ -979,6 +997,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               left: screenWidth - 100,
               top: MediaQuery.sizeOf(context).height - 120,
               child: insertMapPreferencesIconButton()),
+          Positioned(
+              left: screenWidth - 140,
+              top: MediaQuery.sizeOf(context).height - 120,
+              child: insertOutstandingRequestsButton(context)),
           Positioned(
             left: 0,
             top: 0,
@@ -1168,7 +1190,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                       '.' +
                       kConectedUserReadStateIndexPrefLabel) ??
               currentCachedReadReferenceList[j].readStateIndex;
-          print('(SU60)${j}>>>>${currentCachedReadReferenceList[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
+          print(
+              '(SU60)${j}>>>>${currentCachedReadReferenceList[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
           if (readStateIndex != null) {
             currentCachedReadReferenceList[j].readStateIndex = readStateIndex;
           }
@@ -1192,7 +1215,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           color = FFAppState().chosenColors[state];
 
           print(
-               '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
+              '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
           break;
         }
       }
@@ -1330,6 +1353,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           globalSetState: setState,
           animationController: item.animationController,
           itemNumber: index,
+          hyperbookBlurb: widget.hyperbookBlurb,
         ),
       );
     }
@@ -1419,6 +1443,8 @@ class _Item extends StatelessWidget {
     this.globalSetState,
     this.animationController,
     required this.itemNumber,
+    required this.hyperbookBlurb,
+
   });
 
   // final double? size = 40;
@@ -1443,6 +1469,8 @@ class _Item extends StatelessWidget {
   final Function? globalSetState;
   final AnimationController? animationController;
   final int? itemNumber;
+  final String? hyperbookBlurb;
+
 
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
@@ -1667,6 +1695,7 @@ class _Item extends StatelessWidget {
                                 chapterAuthor: chapterAuthor,
                                 chapterXCoord: chapterXCoord,
                                 chapterYCoord: chapterYCoord,
+                                    hyperbookBlurb: hyperbookBlurb,
                               ),
                             )).then((_) {
                           //%print('(D1001)');
@@ -1837,6 +1866,8 @@ class _Item extends StatelessWidget {
                       chapterAuthor: chapterAuthor,
                       chapterXCoord: chapterXCoord,
                       chapterYCoord: chapterYCoord,
+                      hyperbookBlurb: hyperbookBlurb,
+
                     ),
                   )).then((_) {
                 //%print('(D1001)');

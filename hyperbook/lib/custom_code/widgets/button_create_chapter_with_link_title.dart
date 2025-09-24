@@ -24,6 +24,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
     this.icon,
     this.tooltipMessage,
     this.hyperbookTitle,
+    required this.hyperbookBlurb,
   });
 
   final double? width;
@@ -34,6 +35,7 @@ class ButtonCreateChapterWithLinkTitle extends StatefulWidget {
   final Widget? icon;
   final String? tooltipMessage;
   final String? hyperbookTitle;
+  final String? hyperbookBlurb;
 
   @override
   _ButtonCreateChapterWithLinkTitleState createState() =>
@@ -243,6 +245,7 @@ class _ButtonCreateChapterWithLinkTitleState
                               hyperbookTitle: widget.hyperbookTitle,
                               user: currentUser!.reference,
                                 authorDisplayName: currentUser!.displayName,
+                              hyperbookBlurb: widget.hyperbookBlurb,
                             ),
                           ),
                         );

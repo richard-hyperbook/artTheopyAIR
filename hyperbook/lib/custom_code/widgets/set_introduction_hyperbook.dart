@@ -70,6 +70,7 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
               hyperbook: tutorialHyperbook!.reference,
               isIntroductionMap: true,
               hyperbookTitle: 'Hyperbook Tutorial',
+              hyperbookBlurb: "Double-click 'Introduction' to get started",
 
               /*GetChapters(
                   width: MediaQuery.of(context).size.width,
