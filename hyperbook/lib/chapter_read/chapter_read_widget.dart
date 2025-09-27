@@ -370,7 +370,7 @@ if(chapterReadPageChapterAppIsSubscribed){
               }),
               backgroundColor: FlutterFlowTheme.of(context).primary,
               // automaticallyImplyLeading: false,
-              title: AutoSizeText(
+              /*title: AutoSizeText(
                 'Hyperbook: ${widget.hyperbookTitle}'.maybeHandleOverflow(
                   maxChars: 45,
                   replacement: '…',
@@ -379,8 +379,35 @@ if(chapterReadPageChapterAppIsSubscribed){
                       fontFamily: 'Rubik',
                       color: Colors.white,
                       fontSize: 22.0,
-                    ),
-              ),
+                    ),*/
+
+
+                title: RichText(
+                  text: TextSpan(
+                      style: FlutterFlowTheme.of(context).headlineMedium.override(
+                          fontFamily: 'Rubik',
+                          color: Colors.white,
+                          fontSize: 22.0),
+                      children: [
+                        // TextSpan(text: 'Hyperbook: '),
+                        TextSpan(
+                          text: widget.hyperbookTitle,
+                          style: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .override(
+                            fontFamily: 'Rubik',
+                            color: Colors.white,
+                            fontSize: 22.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
+                      ]),
+                ),
+
+
+
+
+
               actions: <Widget>[
 
               SizedBox(
@@ -530,7 +557,7 @@ if(chapterReadPageChapterAppIsSubscribed){
                         scrollDirection: Axis.horizontal,
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
-                          child: Text(
+                          child: /*Text(
                             'Chapter: ${widget.title!}',
                             overflow: TextOverflow.visible,
                             style: FlutterFlowTheme.of(context)
@@ -539,7 +566,30 @@ if(chapterReadPageChapterAppIsSubscribed){
                                   fontFamily: 'Rubik',
                                   color: FlutterFlowTheme.of(context).primaryText,
                                 ),
+                          ),*/
+
+                          RichText(
+                            text: TextSpan(
+                                style: FlutterFlowTheme.of(context).headlineMedium.override(
+                                    fontFamily: 'Rubik',
+                                    color: FlutterFlowTheme.of(context).primaryText,
+                                    fontSize: 22.0),
+                                children: [
+                                  // TextSpan(text: 'Chapter: '),
+                                  TextSpan(
+                                    text: widget.hyperbookTitle,
+                                    style: FlutterFlowTheme.of(context)
+                                        .headlineMedium
+                                        .override(
+                                      fontFamily: 'Rubik',
+                                      color: FlutterFlowTheme.of(context).primaryText,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  )
+                                ]),
                           ),
+
+
                         ),
                       ),
                     ),

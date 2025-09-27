@@ -108,13 +108,26 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
             appBar: AppBar(
               leading: BackButton(color: Colors.white),
               backgroundColor: FlutterFlowTheme.of(context).primary,
-              title: Text(
-                'Chapters of ${widget.hyperbookTitle}',
-                style: FlutterFlowTheme.of(context).headlineMedium.override(
-                      fontFamily: 'Rubik',
-                      color: Colors.white,
-                      fontSize: 22.0,
-                    ),
+              title: RichText(
+                text: TextSpan(
+                    style: FlutterFlowTheme.of(context).headlineMedium.override(
+                        fontFamily: 'Rubik',
+                        color: Colors.white,
+                        fontSize: 22.0),
+                    children: [
+                      TextSpan(text: 'Chapters of '),
+                      TextSpan(
+                        text: widget.hyperbookTitle,
+                        style: FlutterFlowTheme.of(context)
+                            .headlineMedium
+                            .override(
+                              fontFamily: 'Rubik',
+                              color: Colors.white,
+                              fontSize: 22.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      )
+                    ]),
               ),
               actions: <Widget>[
                 insertOutstandingRequestsButton(context),
@@ -160,8 +173,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               elevation: 2.0,
             ),
             body: Container(
-
-                width: MediaQuery.sizeOf(context).width * 1.0,
+              width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 0.9,
               decoration: BoxDecoration(
                 color: FlutterFlowTheme.of(context).secondaryBackground,
@@ -169,11 +181,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-
                   Flexible(
                     flex: 1,
                     child: ListView.builder(
-                       physics: const AlwaysScrollableScrollPhysics(),
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       itemCount: currentCachedChapterList.length,
@@ -206,7 +217,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: 80.0,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.all(Radius.circular(5)),
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(5)),
                               color: FlutterFlowTheme.of(context)
                                   .secondaryBackground,
                               boxShadow: [
@@ -235,11 +247,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium,
                                       ),
-                                      Text(
-                                        listViewChaptersRecord.title!,
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium,
-                                      ),
+                                      Text(listViewChaptersRecord.title!,
+                                          // style: FlutterFlowTheme.of(context)
+                                          //     .bodyMedium,
+                                          style: TextStyle(
+                                              fontStyle: FontStyle.italic)),
                                     ],
                                   ),
                                 ),
@@ -277,8 +289,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             user: currentUser!.reference,
                                             cachedHyperbook: cachedHyperbookList[
                                                 currentCachedHyperbookIndex!],
-                                            chapter:
-                                                listViewChaptersRecord.reference,
+                                            chapter: listViewChaptersRecord
+                                                .reference,
                                             chapterAuthor:
                                                 listViewChaptersRecord.author,
                                             chapterXCoord:
@@ -309,7 +321,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             //  '(N1104)${widget.hyperbookTitle}');
                                             context.pushNamed(
                                               'chapterEdit',
-                                              queryParameters: <String, String?>{
+                                              queryParameters:
+                                                  <String, String?>{
                                                 'chapter': serializeParam(
                                                   listViewChaptersRecord
                                                       .reference,
@@ -323,7 +336,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                   listViewChaptersRecord.body,
                                                   ParamType.String,
                                                 ),
-                                                'hyperbookTitle': serializeParam(
+                                                'hyperbookTitle':
+                                                    serializeParam(
                                                   widget.hyperbookTitle,
                                                   ParamType.String,
                                                 ),
@@ -352,14 +366,14 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             : UniqueKey(),
                                         width: 40.0,
                                         height: 40.0,
-                                        child:
-                                            custom_widgets.IconButtonChapterRead(
+                                        child: custom_widgets
+                                            .IconButtonChapterRead(
                                           enabled: (canUserReadChapter(
                                             user: currentUser!.reference,
                                             cachedHyperbook: cachedHyperbookList[
                                                 currentCachedHyperbookIndex!],
-                                            chapter:
-                                                listViewChaptersRecord.reference,
+                                            chapter: listViewChaptersRecord
+                                                .reference,
                                             chapterAuthor:
                                                 listViewChaptersRecord.author,
                                             chapterXCoord:
@@ -389,8 +403,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           user: currentUser!.reference,
                                           visibleHyperbook: cachedHyperbookList[
                                               currentCachedHyperbookIndex!],
-                                          chapter:
-                                              listViewChaptersRecord!.reference!,
+                                          chapter: listViewChaptersRecord!
+                                              .reference!,
                                           chapterAuthor:
                                               listViewChaptersRecord.author,
                                           chapterXCoord:
@@ -412,7 +426,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                       currentCachedHyperbookIndex!]
                                                   .hyperbook!
                                                   .startChapter ==
-                                              listViewChaptersRecord.reference) {
+                                              listViewChaptersRecord
+                                                  .reference) {
                                             toast(
                                                 context!,
                                                 'Deleting start chapter not allowed',
@@ -427,7 +442,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                       return AlertDialog(
                                                         title: const Text(
                                                             'Delete chapter?'),
-                                                        content: const Text(' '),
+                                                        content:
+                                                            const Text(' '),
                                                         actions: <Widget>[
                                                           TextButton(
                                                             onPressed: () =>
@@ -456,7 +472,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     .reference!);
                                             print(
                                                 '(CD1)${chapterReadPageChapterAppIsSubscribed};;;;${listViewChaptersRecord.reference!.path}');
-                                            print('(CD1A)${listViewChaptersRecord.title}');
+                                            print(
+                                                '(CD1A)${listViewChaptersRecord.title}');
                                             await deleteDocument(
                                                 collection: chaptersRef,
                                                 document: listViewChaptersRecord

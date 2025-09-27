@@ -17,6 +17,8 @@ import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+
 
 export 'login_model.dart';
 
@@ -80,8 +82,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: <Widget>[
                       Padding(
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(24.0, 30.0, 0.0, 0.0),
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            24.0, 30.0, 0.0, 0.0),
                         child: Row(children: []),
                       ),
                       SizedBox(
@@ -90,13 +92,36 @@ class _LoginWidgetState extends State<LoginWidget> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: FittedBox(
+                                        fit: BoxFit.contain,
+                                        child: Text('Hyperbook App',
+                                            overflow: TextOverflow.fade,
+                                            //   style: FlutterFlowTheme.of(context)
+                                            //      .headlineMedium,),
+                                            style: TextStyle(
+                                              fontSize: MediaQuery.sizeOf(
+                                                              context)
+                                                          .width <
+                                                      1000
+                                                  ? (MediaQuery.sizeOf(context)
+                                                              .width <
+                                                          500
+                                                      ? 20
+                                                      : 30)
+                                                  : 55,
+                                            )))),
+                                Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: GestureDetector(
                                     onTap: () async {
                                       await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                           hyperbook: tutorialHyperbook,
                                           user: currentUser);
-                                      toast(context, 'Please wait while Hyperbook Tutorial loads', ToastKind.success);
+                                      toast(
+                                          context,
+                                          'Please wait while Hyperbook Tutorial loads',
+                                          ToastKind.success);
                                       context.pushNamed(
                                         'map_display',
                                         queryParameters: <String, String?>{
@@ -122,25 +147,31 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     ),
                                   ),
                                 ),
+
+
                                 Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: FittedBox(
                                         fit: BoxFit.contain,
-                                        child: Text('Hyperbook App',
+                                        child: Text('\u2B05Click the\n\u2B05Hyperbook App\n\u2B05to learn about\n\u2B05hyperbooks.',
                                             overflow: TextOverflow.fade,
                                             //   style: FlutterFlowTheme.of(context)
                                             //      .headlineMedium,),
                                             style: TextStyle(
-                                              fontSize:
-                                                  MediaQuery.sizeOf(context).width <
-                                                          1000
-                                                      ? (MediaQuery.sizeOf(context)
-                                                                  .width <
-                                                              500
-                                                          ? 20
-                                                          : 30)
-                                                      : 55,
-                                            ))))
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: MediaQuery.sizeOf(
+                                                  context)
+                                                  .width <
+                                                  1000
+                                                  ? (MediaQuery.sizeOf(context)
+                                                  .width <
+                                                  500
+                                                  ? 12
+                                                  : 12)
+                                                  : 20,
+                                            )))),
+
+
                               ])),
                       Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
@@ -180,21 +211,27 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     children: <Widget>[
                                       Expanded(
                                         child: TextFormField(
-                                          controller: _model.emailAddressController,
+                                          controller:
+                                              _model.emailAddressController,
                                           decoration: InputDecoration(
                                             labelText: 'Email Address',
-                                            labelStyle: FlutterFlowTheme.of(context)
+                                            labelStyle: FlutterFlowTheme.of(
+                                                    context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
-                                                  color: const Color(0xFF95A1AC),
+                                                  color:
+                                                      const Color(0xFF95A1AC),
                                                 ),
-                                            hintText: 'Enter your email here...',
-                                            hintStyle: FlutterFlowTheme.of(context)
+                                            hintText:
+                                                'Enter your email here...',
+                                            hintStyle: FlutterFlowTheme.of(
+                                                    context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
-                                                  color: const Color(0xFF95A1AC),
+                                                  color:
+                                                      const Color(0xFF95A1AC),
                                                 ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: const BorderSide(
@@ -220,7 +257,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               borderRadius:
                                                   BorderRadius.circular(8.0),
                                             ),
-                                            focusedErrorBorder: OutlineInputBorder(
+                                            focusedErrorBorder:
+                                                OutlineInputBorder(
                                               borderSide: const BorderSide(
                                                 color: Color(0x00000000),
                                                 width: 2.0,
@@ -230,7 +268,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             ),
                                             filled: true,
                                             fillColor:
-                                                FlutterFlowTheme.of(context).white,
+                                                FlutterFlowTheme.of(context)
+                                                    .white,
                                             contentPadding:
                                                 const EdgeInsetsDirectional
                                                     .fromSTEB(
@@ -259,21 +298,27 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       Expanded(
                                         child: TextFormField(
                                           controller: _model.passwordController,
-                                          obscureText: !_model.passwordVisibility,
+                                          obscureText:
+                                              !_model.passwordVisibility,
                                           decoration: InputDecoration(
                                             labelText: 'Password',
-                                            labelStyle: FlutterFlowTheme.of(context)
+                                            labelStyle: FlutterFlowTheme.of(
+                                                    context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
-                                                  color: const Color(0xFF95A1AC),
+                                                  color:
+                                                      const Color(0xFF95A1AC),
                                                 ),
-                                            hintText: 'Enter your password here...',
-                                            hintStyle: FlutterFlowTheme.of(context)
+                                            hintText:
+                                                'Enter your password here...',
+                                            hintStyle: FlutterFlowTheme.of(
+                                                    context)
                                                 .bodyMedium
                                                 .override(
                                                   fontFamily: 'Rubik',
-                                                  color: const Color(0xFF95A1AC),
+                                                  color:
+                                                      const Color(0xFF95A1AC),
                                                 ),
                                             enabledBorder: OutlineInputBorder(
                                               borderSide: const BorderSide(
@@ -299,7 +344,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               borderRadius:
                                                   BorderRadius.circular(8.0),
                                             ),
-                                            focusedErrorBorder: OutlineInputBorder(
+                                            focusedErrorBorder:
+                                                OutlineInputBorder(
                                               borderSide: const BorderSide(
                                                 color: Color(0x00000000),
                                                 width: 2.0,
@@ -309,22 +355,25 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             ),
                                             filled: true,
                                             fillColor:
-                                                FlutterFlowTheme.of(context).white,
+                                                FlutterFlowTheme.of(context)
+                                                    .white,
                                             contentPadding:
                                                 const EdgeInsetsDirectional
                                                     .fromSTEB(
                                                     16.0, 24.0, 0.0, 24.0),
                                             suffixIcon: InkWell(
                                               onTap: () => setState(
-                                                () => _model.passwordVisibility =
+                                                () => _model
+                                                        .passwordVisibility =
                                                     !_model.passwordVisibility,
                                               ),
-                                              focusNode:
-                                                  FocusNode(skipTraversal: true),
+                                              focusNode: FocusNode(
+                                                  skipTraversal: true),
                                               child: Icon(
                                                 _model.passwordVisibility
                                                     ? Icons.visibility_outlined
-                                                    : Icons.visibility_off_outlined,
+                                                    : Icons
+                                                        .visibility_off_outlined,
                                                 color: const Color(0xFF95A1AC),
                                                 size: 22.0,
                                               ),
@@ -352,7 +401,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         MainAxisAlignment.spaceBetween,
                                     children: <Widget>[
                                       FFButtonWidget(
-                                        tooltipMessage: 'Click to change password',
+                                        tooltipMessage:
+                                            'Click to change password',
                                         onPressed: () async {
                                           context.pushNamed('changePassword');
                                         },
@@ -360,33 +410,35 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         options: FFButtonOptions(
                                           width: 130.0,
                                           height: 50.0,
-                                          padding:
-                                              const EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
+                                          padding: const EdgeInsetsDirectional
+                                              .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                           iconPadding:
-                                              const EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
-                                          color:
-                                              FlutterFlowTheme.of(context).primary,
-                                          textStyle: FlutterFlowTheme.of(context)
-                                              .titleSmall
-                                              .override(
-                                                fontFamily: 'Rubik',
-                                                color: Colors.white,
-                                                fontSize: 18.0,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              const EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                          color: FlutterFlowTheme.of(context)
+                                              .primary,
+                                          textStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .override(
+                                                    fontFamily: 'Rubik',
+                                                    color: Colors.white,
+                                                    fontSize: 18.0,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                           elevation: 2.0,
                                           borderSide: const BorderSide(
                                             color: Colors.transparent,
                                           ),
-                                          borderRadius: BorderRadius.circular(8.0),
+                                          borderRadius:
+                                              BorderRadius.circular(8.0),
                                         ),
                                       ),
                                       FFButtonWidget(
                                         onPressed: () async {
                                           // print('(N230-1)${currentReadReferences.length}');
-                                          GoRouter.of(context).prepareAuthEvent();
+                                          GoRouter.of(context)
+                                              .prepareAuthEvent();
                                           // print('(N230-2)${currentReadReferences.length}');
                                           // BaseAuthUser? user =
                                           //     await authManager.signInWithEmail(
@@ -394,16 +446,19 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           //   _model.emailAddressController.text,
                                           //   _model.passwordController.text,
                                           // );
-                                          String e =
-                                              _model.emailAddressController.text;
+                                          String e = _model
+                                              .emailAddressController.text;
 
-                                          if ((e.length == 2) && (e[0] == '#')) {
+                                          if ((e.length == 2) &&
+                                              (e[0] == '#')) {
                                             if (e[1] == 'r') {
-                                              _model.emailAddressController.text =
+                                              _model.emailAddressController
+                                                      .text =
                                                   'richard@hyperbook.co.uk';
                                             } else {
                                               if (e[1] == 's') {
-                                                _model.emailAddressController.text =
+                                                _model.emailAddressController
+                                                        .text =
                                                     'scafflife73@gmail.com';
                                               } else {
                                                 if (e[1] == 'd') {
@@ -412,7 +467,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                       'richard.dennis.spencer@gmail.com';
                                                 } else {
                                                   _model.emailAddressController
-                                                      .text = '${e[1]}@${e[1]}.com';
+                                                          .text =
+                                                      '${e[1]}@${e[1]}.com';
                                                 }
                                               }
                                             }
@@ -425,7 +481,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           try {
                                             user = await appwriteLogin(
                                               context,
-                                              _model.emailAddressController.text,
+                                              _model
+                                                  .emailAddressController.text,
                                               _model.passwordController.text,
                                             );
                                           } on AppwriteException catch (e) {
@@ -438,7 +495,8 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           print(
                                               '(N91-C)${loggedInUser}%%%%${_model.emailAddressController.text}++++${_model.passwordController.text}');
                                           // print('(N230-3B)${loggedInUser!.email}');
-                                          print('(N91-D)${user!.reference!.path}');
+                                          print(
+                                              '(N91-D)${user!.reference!.path}');
                                           print(
                                               '(N91-E)${user!.displayName}****${currentUser!.displayName}');
 
@@ -485,7 +543,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               document: DocumentReference(
                                                   path: connctedUserList
                                                       .documents.first.$id),
-                                              data: {'user': user!.reference!.path},
+                                              data: {
+                                                'user': user!.reference!.path
+                                              },
                                             );
                                             print('(N230-7A)');
                                           }
@@ -499,27 +559,28 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         options: FFButtonOptions(
                                           width: 130.0,
                                           height: 50.0,
-                                          padding:
-                                              const EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
+                                          padding: const EdgeInsetsDirectional
+                                              .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                           iconPadding:
-                                              const EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 0.0),
-                                          color:
-                                              FlutterFlowTheme.of(context).primary,
-                                          textStyle: FlutterFlowTheme.of(context)
-                                              .titleSmall
-                                              .override(
-                                                fontFamily: 'Rubik',
-                                                color: Colors.white,
-                                                fontSize: 18.0,
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                                              const EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                          color: FlutterFlowTheme.of(context)
+                                              .primary,
+                                          textStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .override(
+                                                    fontFamily: 'Rubik',
+                                                    color: Colors.white,
+                                                    fontSize: 18.0,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                           elevation: 2.0,
                                           borderSide: const BorderSide(
                                             color: Colors.transparent,
                                           ),
-                                          borderRadius: BorderRadius.circular(8.0),
+                                          borderRadius:
+                                              BorderRadius.circular(8.0),
                                         ),
                                       ),
 
@@ -567,119 +628,162 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   endIndent: 20.0,
                                   color: Color(0xFFDBE2E7),
                                 ),
-                                Padding(
-                                  padding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 12.0, 0.0, 12.0),
-                                  child: FFButtonWidget(
-                                    onPressed: () async {
-                                      context.pushNamed(
-                                        'createAccount',
-                                        // extra: <String, dynamic>{
-                                        //   kTransitionInfoKey: const TransitionInfo(
-                                        //     hasTransition: true,
-                                        //     duration: Duration(milliseconds: 250),
-                                        //   ),
-                                        // },
-                                      );
-                                    },
-                                    text: 'Create Account',
-                                    options: FFButtonOptions(
-                                      width: 170.0,
-                                      height: 40.0,
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Padding(
                                       padding: const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
-                                      iconPadding:
-                                          const EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
-                                      color: FlutterFlowTheme.of(context).white,
-                                      textStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .override(
-                                            fontFamily: 'Rubik',
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
+                                          0.0, 12.0, 0.0, 12.0),
+                                      child: FFButtonWidget(
+                                        onPressed: () async {
+                                          context.pushNamed(
+                                            'createAccount',
+                                            // extra: <String, dynamic>{
+                                            //   kTransitionInfoKey: const TransitionInfo(
+                                            //     hasTransition: true,
+                                            //     duration: Duration(milliseconds: 250),
+                                            //   ),
+                                            // },
+                                          );
+                                        },
+                                        text: 'Create Account',
+                                        options: FFButtonOptions(
+                                          width: 170.0,
+                                          height: 40.0,
+                                          padding:
+                                              const EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          iconPadding:
+                                              const EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          color: FlutterFlowTheme.of(context).white,
+                                          textStyle: FlutterFlowTheme.of(context)
+                                              .titleSmall
+                                              .override(
+                                                fontFamily: 'Rubik',
+                                                color: FlutterFlowTheme.of(context)
+                                                    .primary,
+                                              ),
+                                          elevation: 0.0,
+                                          borderSide: const BorderSide(
+                                            color: Colors.transparent,
                                           ),
-                                      elevation: 0.0,
-                                      borderSide: const BorderSide(
-                                        color: Colors.transparent,
+                                          borderRadius: BorderRadius.circular(12.0),
+                                        ),
                                       ),
-                                      borderRadius: BorderRadius.circular(12.0),
                                     ),
-                                  ),
+                                  ],
                                 ),
-                                Padding(
-                                  padding: const EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 0.0, 0.0, 12.0),
-                                  child: FFButtonWidget(
-                                    onPressed: () async {
-                                      /*        GoRouter.of(context).prepareAuthEvent();
-                                      // final BaseAuthUser? user = await authManager
-                                      // .signInAnonymously(context);
-                                      print('(CA1)${loggedInUser}');
-                                      try {
-                                        await appwriteLogout();
-                                      } on AppwriteException catch (e) {
-                                        print('(CA1E)${e}');
-                                      }
-                                      print('(CA2)${loggedInUser}');
-                                      final guestUser =
-                                          await account!.createAnonymousSession();
-                                      loggedInUser = await account!.get();
-                                      print('(CA3)${guestUser}****${loggedInUser}');
-                                      toast(context, 'Please create account',
-                                          ToastKind.warning);
-                                      if (guestUser == null) {
-                                        return;
-                                      } else {
-                                        print(
-                                            '(CA4)${guestUser.clientName}%%%%${guestUser.clientType}');
-                                        loggedIn = true;
-                                        hyperbookCacheValid = false;
-                                        coonectedUsersCacheValid = false;
-                                        await loadCachedHyperbookLists(
-                                            DocumentReference(
-                                                path:
-                                                    'Guest') */ /*, fromCache: false*/ /*);
-                                        // await setCurrentReadReferences();
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
 
-                                        print(
-                                            '(CA5)${guestUser.clientName}++++${cachedHyperbookList.length}');
-                                      }
-                              */
-                                      context.goNamedAuth(
-                                          'hyperbook_display', context.mounted);
-                                    },
-                                    text: 'Continue as Guest',
-                                    icon: const Icon(
-                                      Icons.person_outline,
-                                      size: 15.0,
-                                    ),
-                                    options: FFButtonOptions(
-                                      width: 220.0,
-                                      height: 40.0,
-                                      padding: const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
-                                      iconPadding:
-                                          const EdgeInsetsDirectional.fromSTEB(
-                                              0.0, 0.0, 0.0, 0.0),
-                                      color: FlutterFlowTheme.of(context).white,
-                                      textStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .override(
-                                            fontFamily: 'Rubik',
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
-                                          ),
-                                      elevation: 0.0,
-                                      borderSide: const BorderSide(
-                                        color: Colors.transparent,
+
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: SizedBox(
+                                        width: 40,
+                                        height: 40,
+                                        child: FlutterFlowIconButton(
+                                          enabled: true,
+                                          fillColor: Colors.white,
+                                          tooltipMessage: 'Change profile',
+                                          borderColor: FlutterFlowTheme.of(context)
+                                            .primary,
+                                          borderRadius: 30,
+                                          borderWidth: 1,
+                                          buttonSize: 60,
+                                          icon: kIconProfile,
+                                          onPressed: () {
+
+                                            context.goNamedAuth(
+                                                'profilePage', context.mounted);
+
+                                          },
+                                        ),
                                       ),
-                                      borderRadius: BorderRadius.circular(12.0),
                                     ),
-                                  ),
+
+
+
+
+                                    Padding(
+                                      padding: const EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 0.0, 0.0, 12.0),
+                                      child: FFButtonWidget(
+                                        onPressed: () async {
+                                          /*        GoRouter.of(context).prepareAuthEvent();
+                                          // final BaseAuthUser? user = await authManager
+                                          // .signInAnonymously(context);
+                                          print('(CA1)${loggedInUser}');
+                                          try {
+                                            await appwriteLogout();
+                                          } on AppwriteException catch (e) {
+                                            print('(CA1E)${e}');
+                                          }
+                                          print('(CA2)${loggedInUser}');
+                                          final guestUser =
+                                              await account!.createAnonymousSession();
+                                          loggedInUser = await account!.get();
+                                          print('(CA3)${guestUser}****${loggedInUser}');
+                                          toast(context, 'Please create account',
+                                              ToastKind.warning);
+                                          if (guestUser == null) {
+                                            return;
+                                          } else {
+                                            print(
+                                                '(CA4)${guestUser.clientName}%%%%${guestUser.clientType}');
+                                            loggedIn = true;
+                                            hyperbookCacheValid = false;
+                                            coonectedUsersCacheValid = false;
+                                            await loadCachedHyperbookLists(
+                                                DocumentReference(
+                                                    path:
+                                                        'Guest') */ /*, fromCache: false*/ /*);
+                                            // await setCurrentReadReferences();
+
+                                            print(
+                                                '(CA5)${guestUser.clientName}++++${cachedHyperbookList.length}');
+                                          }
+                                                                  */
+                                          context.goNamedAuth(
+                                              'hyperbook_display', context.mounted);
+                                        },
+                                        text: 'Continue as Guest',
+                                        icon: const Icon(
+                                          Icons.person_outline,
+                                          size: 15.0,
+                                        ),
+                                        options: FFButtonOptions(
+                                          width: 220.0,
+                                          height: 40.0,
+                                          padding:
+                                              const EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          iconPadding:
+                                              const EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          color: FlutterFlowTheme.of(context).white,
+                                          textStyle: FlutterFlowTheme.of(context)
+                                              .titleSmall
+                                              .override(
+                                                fontFamily: 'Rubik',
+                                                color: FlutterFlowTheme.of(context)
+                                                    .primary,
+                                              ),
+                                          elevation: 0.0,
+                                          borderSide: const BorderSide(
+                                            color: Colors.transparent,
+                                          ),
+                                          borderRadius: BorderRadius.circular(12.0),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 Align(
-                                  alignment: const AlignmentDirectional(0.95, 0.0),
+                                  alignment:
+                                      const AlignmentDirectional(0.95, 0.0),
                                   child: Text(
                                     '\u00a92025 Hyperbook Ltd.    ${versionNumber.toString()}',
                                     style: FlutterFlowTheme.of(context)

@@ -417,6 +417,30 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                       )
                     : Container(),*/
                 insertOutstandingRequestsButton(context),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: FlutterFlowIconButton(
+                      enabled: true,
+                      fillColor: Colors.white,
+                      tooltipMessage: 'Login or create account',
+                      borderColor: FlutterFlowTheme.of(context)
+                          .primary,
+                      borderRadius: 30,
+                      borderWidth: 1,
+                      buttonSize: 60,
+                      icon: kIconLogin,
+                      onPressed: () {
+
+                        context.goNamedAuth(
+                            'login', context.mounted);
+
+                      },
+                    ),
+                  ),
+                ),
                 GestureDetector(
                   onTap: () async {
                     await loadCachedChaptersReadReferencesCachedHyperbookIndex(
@@ -725,6 +749,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           fontFamily: 'Rubik',
                                                           color: const Color(
                                                               0xFF95A1AC),
+
                                                         ),
                                                     hintText: 'Title',
                                                     hintStyle: FlutterFlowTheme
