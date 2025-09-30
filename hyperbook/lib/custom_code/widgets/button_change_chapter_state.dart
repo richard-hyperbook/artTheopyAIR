@@ -186,6 +186,8 @@ Future<void> changeChapterState({
   required bool ifReadNewChapter,
   required int? existingState,}
 ) async {
+
+
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
   print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter');
@@ -201,7 +203,7 @@ Future<void> changeChapterState({
           readReference.path! +
               '.' +
               kConectedUserReadStateIndexPrefLabel, finalState);
-      updateDocument(
+      await updateDocument(
           collection: readReferencesRef,
           document: readReference,
           data: {
@@ -210,7 +212,7 @@ Future<void> changeChapterState({
       );
     } else {
       print('(SC2)${finalState}****${existingState}');
-    updateDocument(
+    await updateDocument(
       collection: readReferencesRef,
       document: readReference,
       data: {

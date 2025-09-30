@@ -82,6 +82,7 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
     }
   }
 
+
   Widget smartIconButton(ButtonStyle style) {
     return IconButton(
 //disabledColor: Colors.red,
@@ -189,12 +190,32 @@ class _FlutterFlowIconButtonState extends State<FlutterFlowIconButton> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           smartIconButton(style),
-                          Text(widget.caption!,
-                              style: TextStyle(
-                                  fontSize: 10,
-                                  color: widget.enabled
-                                      ? Colors.black
-                                      : Colors.grey))
+                          GestureDetector(
+                            onTap: widget.enabled
+                                ? widget.onPressed == null
+                                ? null
+                                : () async {
+                              print('(NN11)${loading}++++${widget.tooltipMessage}');
+                              if (loading) {
+                                return;
+                              }
+                              setState(() => loading = true);
+                              try {
+                                await widget.onPressed!();
+                              } finally {
+                                if (mounted) {
+                                  setState(() => loading = false);
+                                }
+                              }
+                            }
+                                : null,
+                            child: Text(widget.caption!,
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    color: widget.enabled
+                                        ? Colors.black
+                                        : Colors.grey)),
+                          )
                         ])),
           ),
         ),

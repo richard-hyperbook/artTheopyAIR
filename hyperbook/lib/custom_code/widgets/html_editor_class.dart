@@ -36,6 +36,7 @@ import 'package:clipboard/clipboard.dart';
 // import 'package:platform_file/platform_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:chiclet/chiclet.dart';
+import '../../menu.dart';
 
 class HtmlEditorClass extends StatefulWidget {
   const HtmlEditorClass({
@@ -49,7 +50,6 @@ class HtmlEditorClass extends StatefulWidget {
     this.hyperbookTitle,
     this.authorDisplayName,
     required this.hyperbookBlurb,
-
   });
 
   final double? width;
@@ -729,6 +729,66 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 TextStyle(color: FlutterFlowTheme.of(context).primaryColor)));
   }
 
+  void showSettingsDialog(String currentChapterTitle) async {
+    String chapterBody = await hTMLController.getText();
+    showDialog<ChaptersRecord>(
+        context: context,
+        builder: (context) {
+          bool chapterCreateRequested = false;
+          //  return StatefulBuilder(builder: (context, setState) {
+          return PointerInterceptor(
+              child: AlertDialog(
+                  title: Row(
+                    children: [
+                      Text('Editor settings'),
+                      FlutterFlowIconButton(
+                        tooltipMessage: 'Exit',
+                        borderColor:
+                            FlutterFlowTheme.of(context).primaryBtnText,
+                        borderRadius: kAbbBarButtonSize / 2.0,
+                        borderWidth: 1,
+                        buttonSize: kAbbBarButtonSize,
+                        icon: kIconCancel,
+                        onPressed: () async {
+                          context.pop();
+                        },
+                      ),
+                    ],
+                  ),
+                  content: SingleChildScrollView(
+                    child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: <Widget>[
+                          insertChangeTitle(currentChapterTitle),
+                          Divider(height: 3, thickness: 3, color: Colors.black),
+                          insertChapterDropdown(),
+
+                          Divider(height: 3, thickness: 3, color: Colors.black),
+                          // insertImageList(chapterBody),
+                          insertNewChapter(),
+                          Divider(height: 3, thickness: 3, color: Colors.black),
+
+                          currentUser!.userLevel == kUserLevelSupervisor
+                              ? insertInsertIcon()
+                              : Container(),
+                          currentUser!.userLevel == kUserLevelSupervisor
+                              ? Divider(
+                                  height: 3, thickness: 3, color: Colors.black)
+                              : Container(),
+                          currentUser!.userLevel == kUserLevelSupervisor
+                              ? insertInsertRawHTMLFromCliboard()
+                              : Container(),
+                          currentUser!.userLevel == kUserLevelSupervisor
+                              ? Divider(
+                                  height: 3, thickness: 3, color: Colors.black)
+                              : Container(),
+                          insertCancel()
+                          //  insertImageButton(),
+                        ]),
+                  )));
+        });
+  }
+
   Widget insertSettingsButton(String currentChapterTitle) {
     return FlutterFlowIconButton(
       tooltipMessage: 'Chapter settings',
@@ -739,54 +799,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       icon: kIconSettingsWhite,
       onPressed: () async {
         //%print('(D10-1)');
-        String chapterBody = await hTMLController.getText();
-        showDialog<ChaptersRecord>(
-            context: context,
-            builder: (context) {
-              bool chapterCreateRequested = false;
-              //  return StatefulBuilder(builder: (context, setState) {
-              return PointerInterceptor(
-                  child: AlertDialog(
-                      title: Text('Editor settings'),
-                      content: SingleChildScrollView(
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: <Widget>[
-                              insertChangeTitle(currentChapterTitle),
-                              Divider(
-                                  height: 3, thickness: 3, color: Colors.black),
-                              insertChapterDropdown(),
-
-                              Divider(
-                                  height: 3, thickness: 3, color: Colors.black),
-                              // insertImageList(chapterBody),
-                              insertNewChapter(),
-                              Divider(
-                                  height: 3, thickness: 3, color: Colors.black),
-
-                              currentUser!.userLevel == kUserLevelSupervisor
-                                  ? insertInsertIcon()
-                                  : Container(),
-                              currentUser!.userLevel == kUserLevelSupervisor
-                                  ? Divider(
-                                      height: 3,
-                                      thickness: 3,
-                                      color: Colors.black)
-                                  : Container(),
-                              currentUser!.userLevel == kUserLevelSupervisor
-                                  ? insertInsertRawHTMLFromCliboard()
-                                  : Container(),
-                              currentUser!.userLevel == kUserLevelSupervisor
-                                  ? Divider(
-                                      height: 3,
-                                      thickness: 3,
-                                      color: Colors.black)
-                                  : Container(),
-                              insertCancel()
-                              //  insertImageButton(),
-                            ]),
-                      )));
-            });
+        showSettingsDialog(currentChapterTitle);
       },
     );
   }
@@ -1142,16 +1155,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           bytes: file.bytes!);
       print('(MI2)${url}');
       final String imageHTML =
-  //        '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
-      '<img style="width: 50%; border: 2px solid; box-shadow: black 5px 5px 8px, grey 10px 10px 8px, grey 15px 15px 8px; margin: 20px 10px 20px 20px; padding: 0px;;/*${file.name}*/" src="${url}">';
+          //        '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+          '<img style="width: 50%; border: 2px solid; box-shadow: black 5px 5px 8px, grey 10px 10px 8px, grey 15px 15px 8px; margin: 20px 10px 20px 20px; padding: 0px;;/*${file.name}*/" src="${url}">';
       hTMLController.insertHtml(imageHTML);
       print('(MI3)${imageHTML}');
       return false;
     },
   );
 
-  late HtmlToolbarOptions largeScreenHtmlToolbarOptions =
-      HtmlToolbarOptions(
+  late HtmlToolbarOptions largeScreenHtmlToolbarOptions = HtmlToolbarOptions(
     toolbarPosition: ToolbarPosition.aboveEditor,
     toolbarType: ToolbarType.nativeGrid,
     defaultToolbarButtons: [
@@ -1182,31 +1194,107 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         fullscreen: false,
       )
     ],
-        mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
-          print('(MI1A)');
-          print(file.name); //filename
-          print(file.size); //size in bytes
-          print(file.extension); //file extension (eg jpeg or mp4)
-          setCurrentCachedChapterIndex(chapter: widget.chapter!);
-          DocumentReference chapter =
+    mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
+      print('(MI1A)');
+      print(file.name); //filename
+      print(file.size); //size in bytes
+      print(file.extension); //file extension (eg jpeg or mp4)
+      setCurrentCachedChapterIndex(chapter: widget.chapter!);
+      DocumentReference chapter =
           currentCachedChapterList[currentCachedChapterIndex!].reference!;
-          String? url = await createStorageImageFile(
-              chapter: chapter,
-              user: currentUser!.reference,
-              path: '',
-              name: file.name,
-              bytes: file.bytes!);
-          print('(MI2)${url}');
-          final String imageHTML =
-              '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
-          hTMLController.insertHtml(imageHTML);
-          print('(MI3)${imageHTML}');
-          return false;
-        },
+      String? url = await createStorageImageFile(
+          chapter: chapter,
+          user: currentUser!.reference,
+          path: '',
+          name: file.name,
+          bytes: file.bytes!);
+      print('(MI2)${url}');
+      final String imageHTML =
+          '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
+      hTMLController.insertHtml(imageHTML);
+      print('(MI3)${imageHTML}');
+      return false;
+    },
   );
 
   @override
   Widget build(BuildContext context) {
+    MenuDetails chapterEditMenuDetails = MenuDetails(menuLabelList: [
+      'Login',
+      'Hyperbook list',
+      'Map',
+      'Edit settings',
+      'Chapter list',
+      'Save',
+    ], menuIconList: [
+      kIconLogin,
+      kIconHyperbooks,
+      kIconHyperbookMap,
+      kIconSettings,
+      kIconList,
+      kIconSave,
+    ], menuColorList: [
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+    ], menuTargets: [
+      (context) {
+        context.goNamedAuth('login', context.mounted);
+      },
+      (context) {
+        context.goNamedAuth('hyperbook_display', context.mounted);
+      },
+      (context) {
+        context.pushNamed(
+          'map_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbookBlurb': serializeParam(
+              widget.hyperbookBlurb,
+              ParamType.String,
+            ),
+          }.withoutNulls,
+        );
+      },
+      (context) {
+        showSettingsDialog(titleController.text);
+      },
+      (context) {
+          print('(PN1)');
+          context.pushNamed(
+            'chapter_display',
+            queryParameters: <String, String?>{
+              'hyperbook': serializeParam(
+                widget.hyperbook,
+                ParamType.DocumentReference,
+              ),
+              'hyperbookTitle': serializeParam(
+                widget.hyperbookTitle,
+                ParamType.String,
+              ),
+              'hyperbookBlurb': serializeParam(
+                widget.hyperbookBlurb,
+                ParamType.String,
+              ),
+            }.withoutNulls,
+          );
+      },
+    (context) async {
+      print('(PN2)');
+      await saveText();
+    }
+    ]);
+
     AppBar appBar = AppBar(
       leading: BackButton(
           color: Colors.white,
@@ -1245,16 +1333,17 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           }),
       backgroundColor: FlutterFlowTheme.of(context).primary,
       title: Text(
-        'Edit Chapter: ' +
+        'Edit: ' +
             currentCachedChapterList[currentCachedChapterIndex!].title!,
         style: FlutterFlowTheme.of(context).headlineMedium.override(
               fontFamily: 'Rubik',
               color: Colors.white,
               fontSize: 22.0,
+              fontStyle: FontStyle.italic,
             ),
       ),
       actions: <Widget>[
-        IconButton(
+      /*  IconButton(
             icon: Icon(Icons.refresh, color: Colors.white),
             onPressed: () {
               if (kIsWeb) {
@@ -1262,7 +1351,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               } else {
                 hTMLController.editorController!.reload();
               }
-            }),
+            }),*/
+/*
         FlutterFlowIconButton(
           key: intro!.keys[0],
           tooltipMessage: 'Click to see list of chapters',
@@ -1324,7 +1414,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         insertSettingsButton(
             currentCachedChapterList[currentCachedChapterIndex!].title!),
         // insertImageEditorButton(),
-        insertSaveButton(),
+*/
+        insertMenu(context, chapterEditMenuDetails, setState),
+       //insertSaveButton(),
         InkWell(
           onTap: () async {
             //  //%print('(XI5)${intro!.stepCount}');
@@ -1345,8 +1437,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         currentCachedChapterList[currentCachedChapterIndex!].title!;
     //currentVisibleChapter = widget.chapter;
     double screenWidth = MediaQuery.sizeOf(context).width;
-        // WidgetsBinding
-        // .instance.platformDispatcher.views.first.physicalSize.width;
+    // WidgetsBinding
+    // .instance.platformDispatcher.views.first.physicalSize.width;
     print(
         '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${currentCachedChapterList[currentCachedChapterIndex!].title}????${currentCachedChapterList[currentCachedChapterIndex!].body}');
 

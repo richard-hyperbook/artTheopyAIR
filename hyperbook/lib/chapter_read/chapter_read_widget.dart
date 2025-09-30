@@ -19,9 +19,9 @@ import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
 import '/custom_code/widgets/appwrite_realtime_subscribe.dart';
-
-
-
+import '../../menu.dart';
+import '../custom_code/widgets/toast.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -65,14 +65,15 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   Intro? intro;
 
-  void externalSetState(){
+  void externalSetState() {
     print('(R10X)chapter_read++++${context}');
     setState(() {});
   }
 
   _ChapterReadWidgetState() {
     print('(XI3A)');
-    double screenWidth = WidgetsBinding.instance.platformDispatcher.views.first.physicalSize.width;
+    double screenWidth = WidgetsBinding
+        .instance.platformDispatcher.views.first.physicalSize.width;
     print('(XI3AA)${screenWidth}++++${kPhonewWidthThreashold}');
     if (screenWidth < kPhonewWidthThreashold) {
       intro = Intro(
@@ -149,19 +150,17 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   void dispose() {
     _model.dispose();
-print('(R10D)${chapterReadPageChapterAppIsSubscribed}');
-if(chapterReadPageChapterAppIsSubscribed){
-  chapterChapterSubscription!.close();
-  chapterReadReferenceSubscription!.close();
-  chapterReadPageChapterAppIsSubscribed = false;
-  chapterReadPageReadReferenceAppIsSubscribed = false;
-}
+    print('(R10D)${chapterReadPageChapterAppIsSubscribed}');
+    if (chapterReadPageChapterAppIsSubscribed) {
+      chapterChapterSubscription!.close();
+      chapterReadReferenceSubscription!.close();
+      chapterReadPageChapterAppIsSubscribed = false;
+      chapterReadPageReadReferenceAppIsSubscribed = false;
+    }
     super.dispose();
   }
 
-  Widget insertStateChangeButtons({
-    bool onAppBar = false
-}) {
+  Widget insertStateChangeButtons({bool onAppBar = false}) {
     print('(ISCB1)${onAppBar}^^^^${widget.readReference}');
     return Container(
       width: 500,
@@ -284,36 +283,38 @@ if(chapterReadPageChapterAppIsSubscribed){
     );
   }
 
+  Future<void> showChapterStateChangeDialog() async {
+    await showDialog<bool>(
+      context: context,
+      builder: (BuildContext alertDialogContext) {
+        return AlertDialog(
+            title: const Text('Set state of chapter'),
+            content: insertStateChangeButtons(),
+            actions: <Widget>[
+              TextButton(
+                onPressed: () => Navigator.pop(alertDialogContext, false),
+                child: const Text('OK'),
+              ),
+            ]);
+      },
+    );
+  }
+
   Widget stateChangeButtons() {
     if (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold) {
       return SizedBox(
           width: 40,
           height: 40,
           child: FlutterFlowIconButton(
-              key: intro!.keys[3],
-              tooltipMessage: 'Change chapter state',
-              borderColor: FlutterFlowTheme.of(context).primaryBtnText,
-              borderRadius: kAbbBarButtonSize / 2.0,
-              borderWidth: 1,
-              buttonSize: kAbbBarButtonSize,
-              icon: kIconChooseChapterStateWhite,
-              onPressed: () async {
-                await showDialog<bool>(
-                  context: context,
-                  builder: (BuildContext alertDialogContext) {
-                    return AlertDialog(
-                        title: const Text('Set state of chapter'),
-                        content: insertStateChangeButtons(),
-                        actions: <Widget>[
-                          TextButton(
-                            onPressed: () =>
-                                Navigator.pop(alertDialogContext, false),
-                            child: const Text('OK'),
-                          ),
-                        ]);
-                  },
-                );
-              }));
+            key: intro!.keys[3],
+            tooltipMessage: 'Change chapter state',
+            borderColor: FlutterFlowTheme.of(context).primaryBtnText,
+            borderRadius: kAbbBarButtonSize / 2.0,
+            borderWidth: 1,
+            buttonSize: kAbbBarButtonSize,
+            icon: kIconChooseChapterStateWhite,
+            onPressed: showChapterStateChangeDialog,
+          ));
     } else {
       return insertStateChangeButtons(onAppBar: true);
     }
@@ -321,12 +322,13 @@ if(chapterReadPageChapterAppIsSubscribed){
 
   @override
   Widget build(BuildContext context) {
-
-     context.watch<FFAppState>();
-     chapterClicked = widget.chapterReference!;
+    context.watch<FFAppState>();
+    chapterClicked = widget.chapterReference!;
     setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
-    print('(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
-    ReadReferencesRecord? readReference = getReadReferenceFromChapter(chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
+    print(
+        '(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
+    ReadReferencesRecord? readReference = getReadReferenceFromChapter(
+        chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
         user: currentUser!.reference);
     print('(NN20)${currentCachedChapterIndex}@@@@${readReference}');
     int chapterState = readReference!.readStateIndex!;
@@ -335,7 +337,7 @@ if(chapterReadPageChapterAppIsSubscribed){
     if (chapterState == 0) {
       changeChapterState(
         context: context,
-        chapter: widget.chapterReference, 
+        chapter: widget.chapterReference,
         hyperbook: widget.hyperbook,
         readReference: widget.readReference,
         user: currentUser?.reference,
@@ -352,6 +354,141 @@ if(chapterReadPageChapterAppIsSubscribed){
     // }
     print('(NR0)${currentCachedChapterIndex}');
     print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
+
+    changeChapterStateInMenu(int newState) {
+      print('(ME3)${currentCachedReadReferenceIndex}');
+      changeChapterState(
+        context: context,
+        chapter: widget.chapterReference,
+        hyperbook: widget.hyperbook,
+        readReference: widget.readReference,
+        user: currentUser?.reference,
+        newState: newState,
+        ifExistNoChange: false,
+        ifReadNewChapter: false,
+        existingState: widget.chapterState,
+      );
+      setCurrentCachedReadReferenceIndex(
+          readReference: readReference.reference!);
+      print('(ME4)${currentCachedReadReferenceIndex}');
+      currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
+          .readStateIndex = newState;
+      print('(ME5)${currentCachedReadReferenceIndex}');
+    }
+
+    MenuDetails chapterReadMenuDetails = MenuDetails(menuLabelList: [
+      'Login',
+      'Hyperbook list',
+      'Map',
+      'Edit chapter',
+          //'Chapter state',
+          'Not visited',
+      'Visited',
+      'Partially read',
+      'Fully read',
+      'Highlighted',
+      'Depreciated',
+    ], menuIconList: [
+      kIconLogin,
+      kIconHyperbooks,
+      kIconHyperbookMap,
+      kIconEditChapter,
+      // kIconChooseChapterState,
+      kIconNotVisited,
+      kIconVisited,
+      kIconPariallyRead,
+      kIconFullyRead,
+      kIconHighlighted,
+      kIconDepreciated,
+    ], menuColorList: [
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      // kDefaultColor,
+      widget.chosenColors![kNotVisitedIndex],
+      widget.chosenColors![kVisitedIndex],
+      widget.chosenColors![kPartiallyReadIndex],
+      widget.chosenColors![kFullyReadIndex],
+      widget.chosenColors![kHighlightedIndex],
+      widget.chosenColors![kDepredciatedIndex],
+    ], menuTargets: [
+      (context) {
+        context.goNamedAuth('login', context.mounted);
+      },
+      (context) {
+        context.goNamedAuth('hyperbook_display', context.mounted);
+      },
+      (context) {
+        context.pushNamed(
+          'map_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbookBlurb': serializeParam(
+              widget.hyperbookBlurb,
+              ParamType.String,
+            ),
+          }.withoutNulls,
+        );
+      },
+      (context) {
+        context.pushNamed(
+          'chapterEdit',
+          queryParameters: <String, String?>{
+            'chapter': serializeParam(
+              widget.chapterReference,
+              ParamType.DocumentReference,
+            ),
+            'title': serializeParam(
+              widget.title,
+              ParamType.String,
+            ),
+            'body': serializeParam(
+              widget.body,
+              ParamType.String,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'user': serializeParam(
+              currentUser!.reference,
+              ParamType.DocumentReference,
+            ),
+          }.withoutNulls,
+        );
+      },
+      (context) async {
+        changeChapterStateInMenu(kNotVisitedIndex);
+      },
+      (context) async {
+        changeChapterStateInMenu(kVisitedIndex);
+      },
+      (context) async {
+        changeChapterStateInMenu(kPartiallyReadIndex);
+      },
+      (context) async {
+        changeChapterStateInMenu(kFullyReadIndex);
+      },
+      (context) async {
+        changeChapterStateInMenu(kHighlightedIndex);
+      },
+      (context) async {
+        changeChapterStateInMenu(kDepredciatedIndex);
+      },
+    ]);
+
     return Title(
         title: 'chapterRead',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -361,63 +498,45 @@ if(chapterReadPageChapterAppIsSubscribed){
             key: scaffoldKey,
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             appBar: AppBar(
-              leading: BackButton(color: Colors.white,
-              onPressed:(){
-                setState(() {
-                });
-                print('(RE1)');
-                Navigator.pop(context, true);
-              }),
+              leading: BackButton(
+                  color: Colors.white,
+                  onPressed: () {
+                    setState(() {});
+                    print('(RE1)');
+                    Navigator.pop(context, true);
+                  }),
               backgroundColor: FlutterFlowTheme.of(context).primary,
-              // automaticallyImplyLeading: false,
-              /*title: AutoSizeText(
-                'Hyperbook: ${widget.hyperbookTitle}'.maybeHandleOverflow(
-                  maxChars: 45,
-                  replacement: '…',
-                ),
-                style: FlutterFlowTheme.of(context).headlineMedium.override(
-                      fontFamily: 'Rubik',
-                      color: Colors.white,
-                      fontSize: 22.0,
-                    ),*/
-
-
-                title: RichText(
-                  text: TextSpan(
-                      style: FlutterFlowTheme.of(context).headlineMedium.override(
-                          fontFamily: 'Rubik',
-                          color: Colors.white,
-                          fontSize: 22.0),
-                      children: [
-                        // TextSpan(text: 'Hyperbook: '),
-                        TextSpan(
-                          text: widget.hyperbookTitle,
-                          style: FlutterFlowTheme.of(context)
-                              .headlineMedium
-                              .override(
-                            fontFamily: 'Rubik',
-                            color: Colors.white,
-                            fontSize: 22.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      ]),
-                ),
-
-
-
-
-
+              title: RichText(
+                text: TextSpan(
+                    style: FlutterFlowTheme.of(context).headlineMedium.override(
+                        fontFamily: 'Rubik',
+                        color: Colors.white,
+                        fontSize: 22.0),
+                    children: [
+                      // TextSpan(text: 'Hyperbook: '),
+                      TextSpan(
+                        text: widget.hyperbookTitle,
+                        style: FlutterFlowTheme.of(context)
+                            .headlineMedium
+                            .override(
+                              fontFamily: 'Rubik',
+                              color: Colors.white,
+                              fontSize: 22.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      )
+                    ]),
+              ),
               actions: <Widget>[
-
-              SizedBox(
-              key: intro!.keys[0],
-              width: kAbbBarButtonSize,
-              height: kAbbBarButtonSize,
-                child:Container(
-                color: widget.chosenColors![readReference.readStateIndex!],
-                )),
-              SizedBox(
+                SizedBox(
+                    key: intro!.keys[0],
+                    width: kAbbBarButtonSize,
+                    height: kAbbBarButtonSize,
+                    child: Container(
+                      color:
+                          widget.chosenColors![readReference.readStateIndex!],
+                    )),
+               /* SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
@@ -494,20 +613,21 @@ if(chapterReadPageChapterAppIsSubscribed){
                     },
                   ),
                 ),
-                /*Container(
+                *//*Container(
                   width: 130.0,
                   height: 100.0,
                   constraints: const BoxConstraints(
                     maxWidth: 20.0,
                   ),
                   decoration: const BoxDecoration(),
-                ),*/
+                ),*//*
                 stateChangeButtons(),
-                SizedBox(width: 15),
+                SizedBox(width: 15),*/
                 insertOutstandingRequestsButton(context),
                 canUserCommentChapter(
                         user: currentUser!.reference,
-                        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+                        cachedHyperbook:
+                            cachedHyperbookList[currentCachedHyperbookIndex!],
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
@@ -526,10 +646,42 @@ if(chapterReadPageChapterAppIsSubscribed){
                           hyperbookTitle: widget.hyperbookTitle,
                           icon: kIconPostCommentWhite,
                           hyperbookBlurb: widget.hyperbookBlurb,
-
                         ),
                       )
                     : Container(),
+                insertMenu(context, chapterReadMenuDetails, setState),
+
+                GestureDetector(
+                  onTap: () async {
+                    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                        hyperbook: tutorialHyperbook, user: currentUser);
+                    toast(context, 'Please wait while Hyperbook Tutorial loads',
+                        ToastKind.success);
+                    context.pushNamed(
+                      'map_display',
+                      queryParameters: <String, String?>{
+                        'hyperbook': serializeParam(
+                          tutorialHyperbook,
+                          ParamType.DocumentReference,
+                        ),
+                        'hyperbookTitle': serializeParam(
+                          tutorialHyperbookTitle,
+                          ParamType.String,
+                        ),
+                        'hyperbookBlurb': serializeParam(
+                          tutorialHyperbookBlurb,
+                          ParamType.String,
+                        ),
+                      }.withoutNulls,
+                    );
+                  },
+                  child: SvgPicture.asset(
+                    'assets/images/hyperbooklogosvg10.svg',
+                    width: 40,
+                    height: 40,
+                  ),
+                ),
+
 
                 InkWell(
                   onTap: () async {
@@ -538,7 +690,6 @@ if(chapterReadPageChapterAppIsSubscribed){
                   },
                   child: kIconInfoStartWhite,
                 ),
-
               ],
               centerTitle: false,
               elevation: 2.0,
@@ -568,28 +719,30 @@ if(chapterReadPageChapterAppIsSubscribed){
                                 ),
                           ),*/
 
-                          RichText(
+                              RichText(
                             text: TextSpan(
-                                style: FlutterFlowTheme.of(context).headlineMedium.override(
-                                    fontFamily: 'Rubik',
-                                    color: FlutterFlowTheme.of(context).primaryText,
-                                    fontSize: 22.0),
+                                style: FlutterFlowTheme.of(context)
+                                    .headlineMedium
+                                    .override(
+                                        fontFamily: 'Rubik',
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        fontSize: 22.0),
                                 children: [
                                   // TextSpan(text: 'Chapter: '),
                                   TextSpan(
-                                    text: widget.hyperbookTitle,
+                                    text: widget.title,
                                     style: FlutterFlowTheme.of(context)
                                         .headlineMedium
                                         .override(
-                                      fontFamily: 'Rubik',
-                                      color: FlutterFlowTheme.of(context).primaryText,
-                                      fontStyle: FontStyle.italic,
-                                    ),
+                                          fontFamily: 'Rubik',
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                          fontStyle: FontStyle.italic,
+                                        ),
                                   )
                                 ]),
                           ),
-
-
                         ),
                       ),
                     ),

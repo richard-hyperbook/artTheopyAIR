@@ -17,7 +17,9 @@ import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/app_state.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/custom_code/widgets/appwrite_realtime_subscribe.dart';
+import '../../menu.dart';
 export 'chapter_display_model.dart';
+
 
 class ChapterDisplayWidget extends StatefulWidget {
   const ChapterDisplayWidget({
@@ -98,6 +100,49 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
       chapterReadPageChapterAppIsSubscribed = true;
     }
     print('(NC1)${currentCachedChapterList.length}');
+
+    MenuDetails chapterDisplayMenuDetails = MenuDetails(menuLabelList: [
+      'Login',
+      'Hyperbook list',
+      'Map',
+      //'Chapter state',
+    ], menuIconList: [
+      kIconLogin,
+      kIconHyperbooks,
+      kIconHyperbookMap,
+      // kIconChooseChapterState,
+    ], menuColorList: [
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+    ], menuTargets: [
+          (context) {
+        context.goNamedAuth('login', context.mounted);
+      },
+          (context) {
+        context.goNamedAuth('hyperbook_display', context.mounted);
+      },
+          (context) {
+        context.pushNamed(
+          'map_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbookBlurb': serializeParam(
+              '',
+              ParamType.String,
+            ),
+          }.withoutNulls,
+        );
+      },
+    ]);
+
     return Title(
         title: 'chapter_display',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -131,7 +176,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               ),
               actions: <Widget>[
                 insertOutstandingRequestsButton(context),
-                SizedBox(
+               /* SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
@@ -160,7 +205,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       );
                     },
                   ),
-                ),
+                ),*/
+                insertMenu(context, chapterDisplayMenuDetails, setState),
                 InkWell(
                   onTap: () async {
                     //%print('(XI5)${intro!.stepCount}');

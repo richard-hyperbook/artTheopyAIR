@@ -682,17 +682,25 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: SizedBox(
-                                        width: 40,
-                                        height: 40,
+                                        // width: 40,
+                                        // height: 40,
                                         child: FlutterFlowIconButton(
+                                          caption: 'Profile',
                                           enabled: true,
                                           fillColor: Colors.white,
                                           tooltipMessage: 'Change profile',
-                                          borderColor: FlutterFlowTheme.of(context)
-                                            .primary,
-                                          borderRadius: 30,
-                                          borderWidth: 1,
-                                          buttonSize: 60,
+                                          // borderColor: FlutterFlowTheme.of(context)
+                                          //   .primary,
+
+                                          borderColor:
+                                          Colors.transparent,
+                                          borderRadius: 0.0,
+                                          borderWidth: 1.0,
+                                          buttonSize: 40.0,
+
+                                          // borderRadius: 30,
+                                          // borderWidth: 1,
+                                          // buttonSize: 60,
                                           icon: kIconProfile,
                                           onPressed: () {
 

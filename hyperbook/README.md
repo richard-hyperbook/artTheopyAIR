@@ -8,14 +8,13 @@ TODO
 * Investigate monetization
 * add tooltips to Chapter Read, Hyperbook Display, etc.
 * Speed up saving map and other operations
-* Add banner when outstanding requests
-* Decide whether to add NavBar to more pages
-* Improve launch with direct to tutorial
-* Add diferent types of Hyperbooks to Tutorial
 * Regularise caching
 * Change Android launch icon
 * Get working on iOS
-* Chapter change of state needs to be saved in dB from Map
+* Changes on editing a chpter to be seen when returning to Chapter read
+
+
+* Hyperbook Tutorial chapters 3
 
 
 ENHANCEMENTS

@@ -324,15 +324,15 @@ class _NavBarPageState extends State<NavBarPage> {
               .removeViewInsets(removeBottom: true)
               .removeViewPadding(removeBottom: true),
           child: _currentPage ?? tabs[_currentPageName]!),
-      extendBody: true,
-      bottomNavigationBar:
-          /*ScrollToHide(
+      //extendBody: true,
+/*     bottomNavigationBar:
+          *//*ScrollToHide(
           hideDirection: Axis.vertical,
           scrollController: hyperbookDisplayscrollController,
           height: 60, // The initial height of the widget.
           duration: Duration(
               milliseconds: 300), // Duration of the hide/show animation.
-          child:*/
+          child:*//*
           FloatingNavbar(
         width: isNavBarVisible ? double.infinity : 60,
         currentIndex: currentIndex,
@@ -347,6 +347,7 @@ class _NavBarPageState extends State<NavBarPage> {
         margin: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
         padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
         items: <FloatingNavbarItem>[
+
           FloatingNavbarItem(
             icon: Icons.school,
             title: 'Tutorial',
@@ -360,8 +361,10 @@ class _NavBarPageState extends State<NavBarPage> {
             icon: Icons.folder_copy,
             title: 'Hyperbooks',
           )
+
+
         ],
-      ),
+      ),*/
       // )
     );
   }

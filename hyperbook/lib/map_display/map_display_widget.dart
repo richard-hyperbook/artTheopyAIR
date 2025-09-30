@@ -41,14 +41,14 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   void externalSetState() {
-    /*
+
     print('(MD1)');
     if (context != null) {
       if (context.mounted) {
         print('(MD2)');
         setState(() {});
       }
-    }*/
+    }
   }
 
   @override
