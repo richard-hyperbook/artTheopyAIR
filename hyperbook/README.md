@@ -12,6 +12,10 @@ TODO
 * Change Android launch icon
 * Get working on iOS
 * Changes on editing a chpter to be seen when returning to Chapter read
+* Inserting pictures - remove <p>
+* Add comment to edit menu
+* Make icon button with caption responsive on whole box
+
 
 
 * Hyperbook Tutorial chapters 3

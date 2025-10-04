@@ -64,7 +64,8 @@ String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
 class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
   @override
   Widget build(BuildContext context) {
-    ChaptersRecord? chapter = getChapterFromCache(widget.chapter!);
+    ChaptersRecord? chapter = getChapterFromCache(widget.chapter!, widget.hyperbook!);
+    print('(D998)${chapter!.body}');
     return SingleChildScrollView(
         // child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         //GetChapters(

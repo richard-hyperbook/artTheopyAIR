@@ -26,6 +26,7 @@ import 'package:dotted_border/dotted_border.dart';
 import '../../custom_code/widgets/toast.dart';
 import '../../menu.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 
 ///import 'package:gap/gap.dart';
 
@@ -892,7 +893,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     List<Widget> bItems = _buildItems();
     setCachedConnectedUsersList(widget.hyperbook!);
     int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    // print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
+    print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
     if (connectedUserIndex == null) {
       return Center(child: Text('Hyperbook map not available'));
     }
@@ -936,14 +937,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       'Map controls',
       'Login',
       'Hyperbook list',
-      'Map controls',
+      'Chapter list'
     ], menuIconList: [
       kIconMinimizeAll,
       kIconSave,
       kIconSettings,
       kIconLogin,
       kIconHyperbooks,
-      kIconSettings,
+      kIconList,
     ], menuColorList: [
       kDefaultColor,
       kDefaultColor,
@@ -968,123 +969,150 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         context.goNamedAuth('hyperbook_display', context.mounted);
       },
       (context) {
-        showMapSettings(context, setState);
-      }
+        int currentCachedHyperbookIndex =
+            getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!)!;
+        HyperbooksRecord currentHyperbooksRecord =
+            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;
+        context.pushNamed(
+          'chapter_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              currentHyperbooksRecord.title,
+              ParamType.String,
+            ),
+            'authorDisplayName': serializeParam(
+              currentHyperbooksRecord.moderatorDisplayName,
+              ParamType.String,
+            ),
+          }.withoutNulls,
+        );
+      },
     ]);
-    return Container(
-      width: screenWidth,
-      height: MediaQuery.sizeOf(context).height,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: <Widget>[
-/*          showLogoEtcOnMap
-              ? Positioned(
-                  left: 10,
-                  top: 10,
-                  child: (!_showMapControls)
-                      ? Row(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: SvgPicture.asset(
-                                'assets/images/hyperbooklogosvg10.svg',
-                                width: 60,
-                                height: 60,
+    return SafeArea(
+      child: Container(
+        width: screenWidth,
+        height: MediaQuery.sizeOf(context).height,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+      /*          showLogoEtcOnMap
+                ? Positioned(
+                    left: 10,
+                    top: 10,
+                    child: (!_showMapControls)
+                        ? Row(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: SvgPicture.asset(
+                                  'assets/images/hyperbooklogosvg10.svg',
+                                  width: 60,
+                                  height: 60,
+                                ),
                               ),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('Hyperbook App',
-                                    style: TextStyle(fontSize: 25)),
-                                Text(
-                                    'Double-click "Introduction" to get started')
-                              ],
-                            ),
-                          ],
-                        )
-                      : Container(),
-                ) : */
-          Positioned(
-              left: 15,
-              top: 3,
-              child: Container(
-                // color: Colors.lime,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(widget.hyperbookTitle!,
-                        style: TextStyle(
-                            fontSize: 25, fontWeight: FontWeight.bold)),
-                    Text(hyperbookBlurb!),
-                  ],
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Hyperbook App',
+                                      style: TextStyle(fontSize: 25)),
+                                  Text(
+                                      'Double-click "Introduction" to get started')
+                                ],
+                              ),
+                            ],
+                          )
+                        : Container(),
+                  ) : */
+            Positioned(
+                left: 15,
+                top: 3,
+                child: Container(
+                  // color: Colors.lime,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(widget.hyperbookTitle!,
+                          style: TextStyle(
+                              fontSize: 25, fontWeight: FontWeight.bold)),
+                      Text(''),
+                      Text(hyperbookBlurb!),
+                    ],
+                  ),
+                )),
+            CustomPaint(
+              size: const Size(double.infinity, double.infinity),
+              painter: CurvedPainter(
+                  //  links: links,//links.map((item) => item.offset!).toList(),
+                  ),
+            ),
+
+            Positioned(
+              left: screenWidth - 60,
+              top: 10,
+              child: GestureDetector(
+                onTap: () async {
+                  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                      hyperbook: tutorialHyperbook, user: currentUser);
+                  toast(context, 'Please wait while Hyperbook Tutorial loads',
+                      ToastKind.success);
+                  context.pushNamed(
+                    'map_display',
+                    queryParameters: <String, String?>{
+                      'hyperbook': serializeParam(
+                        tutorialHyperbook,
+                        ParamType.DocumentReference,
+                      ),
+                      'hyperbookTitle': serializeParam(
+                        tutorialHyperbookTitle,
+                        ParamType.String,
+                      ),
+                      'hyperbookBlurb': serializeParam(
+                        tutorialHyperbookBlurb,
+                        ParamType.String,
+                      ),
+                    }.withoutNulls,
+                  );
+                },
+                child: SvgPicture.asset(
+                  'assets/images/hyperbooklogosvg10.svg',
+                  width: 40,
+                  height: 40,
                 ),
-              )),
-          CustomPaint(
-            size: const Size(double.infinity, double.infinity),
-            painter: CurvedPainter(
-                //  links: links,//links.map((item) => item.offset!).toList(),
-                ),
-          ),
-          ...bbItems,
-          Positioned(
-            left: -50,
-            top: MediaQuery.sizeOf(context).height - 160,
-            child: insertZoomControl(setState),
-          ),
-          // Positioned(
-          //     left: screenWidth - 60,
-          //     top: 20,
-          //     child: insertMinimizeAllIconButton()),
-          Positioned(
-            left: screenWidth - 60,
-            top: 20,
-            child: GestureDetector(
-              onTap: () async {
-                await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-                    hyperbook: tutorialHyperbook, user: currentUser);
-                toast(context, 'Please wait while Hyperbook Tutorial loads',
-                    ToastKind.success);
-                context.pushNamed(
-                  'map_display',
-                  queryParameters: <String, String?>{
-                    'hyperbook': serializeParam(
-                      tutorialHyperbook,
-                      ParamType.DocumentReference,
-                    ),
-                    'hyperbookTitle': serializeParam(
-                      tutorialHyperbookTitle,
-                      ParamType.String,
-                    ),
-                    'hyperbookBlurb': serializeParam(
-                      tutorialHyperbookBlurb,
-                      ParamType.String,
-                    ),
-                  }.withoutNulls,
-                );
-              },
-              child: SvgPicture.asset(
-                'assets/images/hyperbooklogosvg10.svg',
-                width: 40,
-                height: 40,
               ),
             ),
-          ),
-          Positioned(
-              left: screenWidth - 100,
-              top: 20,
-              child: insertMenu(context, mapMenuDetails, setState)),
-          Positioned(
-              left: screenWidth - 140,
-              top: 20,
-              child: insertOutstandingRequestsButton(context)),
-          Positioned(
-            left: 0,
-            top: MediaQuery.sizeOf(context).height - 120,
-            child: insertArrowPad(setState),
-          ),
-        ],
+            Positioned(
+                left: screenWidth - 100,
+                top: 10,
+                child: insertMenu(context, mapMenuDetails, setState)),
+            Positioned(
+                left: screenWidth - 140,
+                top: 10,
+                child: insertOutstandingRequestsButton(context)),
+            Positioned(
+              left: 0,
+              top: MediaQuery.sizeOf(context).height - 120,
+              child: insertArrowPad(setState),
+            ),
+
+
+            ...bbItems,
+            Positioned(
+              left: -50,
+              top: MediaQuery.sizeOf(context).height - 160,
+              child: insertZoomControl(setState),
+            ),
+            // Positioned(
+            //     left: screenWidth - 60,
+            //     top: 20,
+            //     child: insertMinimizeAllIconButton()),
+
+          ],
+        ),
       ),
     );
   }
@@ -1241,6 +1269,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       final DocumentReference chapterRef =
           currentCachedChapterList[i].reference!;
       final String body = currentCachedChapterList[i].body!;
+      final DocumentReference author = currentCachedChapterList[i].author!;
       Color color = Colors.grey;
       // final bool isStartChapter = currentCachedChapterList[i].isStartChapter!;
       String chapterSymbol = ' ';
@@ -1327,6 +1356,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         createdTime: createdTime,
         modifiedTime: modifiedTime,
         title: title,
+        chapterAuthor: author,
         animationController: AnimationController(
             duration: const Duration(milliseconds: 1000), vsync: this),
         itemNumber: i,
@@ -1713,17 +1743,44 @@ class _Item extends StatelessWidget {
     print('(ME5)${newState}****${currentCachedReadReferenceIndex}');
   }
 
+  void minimizeAllChapter() {
+    // print('(D10-11A)');
+    chapterClicked = DocumentReference(path: '');
+    for (int i = 0; i < items!.length; i++) {
+      items![i].animationController!.reverse();
+    }
+    chapterClicked = DocumentReference(path: '');
+  }
+
   Widget nodeContents(BuildContext context) {
     // localColor = color;
-    print('(CN1)${title}');
+    print('(CN1)${title}****${chapter}');
+
+    bool userIsAbleToWriteChapter = canUserWriteChapter(
+      user: currentUser!.reference,
+      cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+      chapter: chapterReference,
+      chapterAuthor: chapterAuthor,
+      // chapterXCoord: chapter!.xCoord,
+      // chapterYCoord: chapter!.yCoord,
+    );
+
+    bool ableToComment = canUserCommentChapter(
+        user: currentUser!.reference,
+        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+        chapterAuthor: chapterAuthor,
+        chapter: chapterReference,
+        chapterXCoord: chapterXCoord,
+        chapterYCoord: chapterYCoord);
 
     MenuDetails chapterMapMenuDetails = MenuDetails(menuLabelList: [
       'Read full screen',
       'Login',
+      'Chapter list',
       'Hyperbook list',
-      // 'Map',
-      'Edit chapter',
-      //'Chapter state',
+      userIsAbleToWriteChapter ? 'Edit chapter' : '',
+      ableToComment ? 'Add comment' : '',
+      'Minimize all',
       'Not visited',
       'Visited',
       'Partially read',
@@ -1733,10 +1790,11 @@ class _Item extends StatelessWidget {
     ], menuIconList: [
       kIconFitScreen,
       kIconLogin,
+      kIconList,
       kIconHyperbooks,
-      // kIconHyperbookMap,
       kIconEditChapter,
-      // kIconChooseChapterState,
+      ableToComment ? kIconPostComment : kIconMinimize,
+      kIconMinimizeAll,
       kIconNotVisited,
       kIconVisited,
       kIconPariallyRead,
@@ -1747,9 +1805,10 @@ class _Item extends StatelessWidget {
       kDefaultColor,
       kDefaultColor,
       kDefaultColor,
-      // kDefaultColor,
       kDefaultColor,
-      // kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
       FFAppState().chosenColors[kNotVisitedIndex],
       FFAppState().chosenColors[kVisitedIndex],
       FFAppState().chosenColors[kPartiallyReadIndex],
@@ -1783,62 +1842,82 @@ class _Item extends StatelessWidget {
         context.goNamedAuth('login', context.mounted);
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
-      },
-      /*   (context) {
+        int currentCachedHyperbookIndex =
+            getCurrentCachedHyperbookIndex(hyperbook: hyperbook!)!;
+        HyperbooksRecord currentHyperbooksRecord =
+            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;
         context.pushNamed(
-          'map_display',
+          'chapter_display',
           queryParameters: <String, String?>{
-            'hyperbook': serializeParam(
-              widget.hyperbook,
-              ParamType.DocumentReference,
-            ),
-            'hyperbookTitle': serializeParam(
-              widget.hyperbookTitle,
-              ParamType.String,
-            ),
-            'hyperbookBlurb': serializeParam(
-              widget.hyperbookBlurb,
-              ParamType.String,
-            ),
-          }.withoutNulls,
-        );
-      },*/
-      (context) {
-        context.pushNamed(
-          'chapterEdit',
-          queryParameters: <String, String?>{
-            'chapter': serializeParam(
-              chapterReference,
-              ParamType.DocumentReference,
-            ),
-            'title': serializeParam(
-              title,
-              ParamType.String,
-            ),
-            'body': serializeParam(
-              body,
-              ParamType.String,
-            ),
-            'hyperbookTitle': serializeParam(
-              hyperbookTitle,
-              ParamType.String,
-            ),
             'hyperbook': serializeParam(
               hyperbook,
               ParamType.DocumentReference,
             ),
-            'user': serializeParam(
-              currentUser!.reference,
-              ParamType.DocumentReference,
+            'hyperbookTitle': serializeParam(
+              currentHyperbooksRecord.title,
+              ParamType.String,
+            ),
+            'authorDisplayName': serializeParam(
+              currentHyperbooksRecord.moderatorDisplayName,
+              ParamType.String,
             ),
           }.withoutNulls,
         );
       },
+      (context) {
+        context.goNamedAuth('hyperbook_display', context.mounted);
+      },
+      (context) {
+        if (userIsAbleToWriteChapter) {
+          context.pushNamed(
+            'chapterEdit',
+            queryParameters: <String, String?>{
+              'chapter': serializeParam(
+                chapterReference,
+                ParamType.DocumentReference,
+              ),
+              'title': serializeParam(
+                title,
+                ParamType.String,
+              ),
+              'body': serializeParam(
+                body,
+                ParamType.String,
+              ),
+              'hyperbookTitle': serializeParam(
+                hyperbookTitle,
+                ParamType.String,
+              ),
+              'hyperbook': serializeParam(
+                hyperbook,
+                ParamType.DocumentReference,
+              ),
+              'user': serializeParam(
+                currentUser!.reference,
+                ParamType.DocumentReference,
+              ),
+            }.withoutNulls,
+          );
+        }
+      },
+          (context) {
+        if (ableToComment) {
+          custom_widgets.showCommentDialog(
+            context,
+            hyperbook!,
+            chapterReference!,
+            body!,
+            globalSetState!,
+            hyperbookTitle!,
+            hyperbookBlurb!,
+          );
+        }
+      },
 
-      // (context) {
-      //   showChapterStateChangeDialog();
-      // },
+      (context) {
+        minimizeAllChapter();
+        globalSetState!(() {});
+      },
       (context) async {
         changeChapterStateInMenuMap(kNotVisitedIndex);
       },
@@ -1883,79 +1962,6 @@ class _Item extends StatelessWidget {
                             overflow: TextOverflow.fade,
                             style: TextStyle(fontStyle: FontStyle.italic))
                         : Container(),
-                    //SizedBox(width: 20),
-                    /* FlutterFlowIconButton(
-                        tooltipMessage: 'Partially read',
-                        buttonSize: kNodeButtonWidth,
-                        icon: kIconPariallyRead,
-                        onPressed: () {
-                          // print('HW40');
-                          setCurrentReadReferenceReadStateIndex(
-                              kPartiallyReadIndex);
-                        }),
-                    FlutterFlowIconButton(
-                      tooltipMessage: 'Fully read',
-                      buttonSize: kNodeButtonWidth,
-                      icon: kIconFullyRead,
-                      onPressed: () {
-                        setCurrentReadReferenceReadStateIndex(kFullyReadIndex);
-                      },
-                    ),
-                    FlutterFlowIconButton(
-                      tooltipMessage: 'Highlighted',
-                      buttonSize: kNodeButtonWidth,
-                      icon: kIconHighlighted,
-                      onPressed: () {
-                        setCurrentReadReferenceReadStateIndex(kHighlightedIndex);
-                      },
-                    ),
-                    FlutterFlowIconButton(
-                      tooltipMessage: 'Depreciated',
-                      buttonSize: kNodeButtonWidth,
-                      icon: kIconDepreciated,
-                      onPressed: () {
-                        setCurrentReadReferenceReadStateIndex(kDepredciatedIndex);
-                      },
-                    ),
-                    FlutterFlowIconButton(
-                        tooltipMessage: 'Minimise chapter node',
-                        buttonSize: kNodeButtonWidth,
-                        icon: kIconMinimize,
-                        onPressed: () async {
-                          print('HW50X');
-                          chapterClicked = DocumentReference(path: '');
-                          items![itemNumber!].animationController!.reverse();
-                          globalSetState!(() {});
-                        }),
-                    FlutterFlowIconButton(
-                        tooltipMessage: 'Make chapter full screen',
-                        buttonSize: kNodeButtonWidth,
-                        icon: kIconFitScreen,
-                        onPressed: () async {
-                          print('HW50Y');
-                          await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (BuildContext context) =>
-                                    ChapterReadWidget(
-                                  chapterReference: chapterReference,
-                                  title: title,
-                                  body: body,
-                                  hyperbook: hyperbook,
-                                  chapterState: chapterState,
-                                  readReference: readReference,
-                                  chosenColors:
-                                      FFAppState().chosenColors.toList(),
-                                  hyperbookTitle: hyperbookTitle,
-                                  chapterAuthor: chapterAuthor,
-                                  chapterXCoord: chapterXCoord,
-                                  chapterYCoord: chapterYCoord,
-                                  hyperbookBlurb: hyperbookBlurb,
-                                ),
-                              )).then((_) {
-                            //%print('(D1001)');
-                          });
-                        }),*/
                     SizedBox(width: 30),
                     insertMenu(context, chapterMapMenuDetails, globalSetState!),
                   ],
@@ -2171,11 +2177,9 @@ class _Item extends StatelessWidget {
                         // border: Border.all(color: color!, width: 5),
                         // borderRadius: BorderRadius.circular(borderRadius!),
                       ),
-                      child:
-                      FittedBox(
+                      child: FittedBox(
                           fit: BoxFit.cover, child: nodeContents(context)),
                       // nodeContents(context)
-
                     ),
                   ),
                 ),

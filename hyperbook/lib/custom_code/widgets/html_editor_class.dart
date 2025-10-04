@@ -137,21 +137,19 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     FFAppState().currentChapter = widget.chapter;
     FFAppState().currentBody = await hTMLController.getText();
     FFAppState().currentChapterTitle = titleController.text;
-    currentCachedChapterList[currentCachedChapterIndex!].body =
-        FFAppState().currentBody;
-    /*final Map<String, dynamic> chaptersCreateData =
-              createChaptersRecordData(
-            title: FFAppState().currentChapterTitle,
-            body: FFAppState().currentBody,
-          );*/
-    //%print('(D501-1)${FFAppState().currentChapter}');
-    /*final Map<String, dynamic> chaptersUpdateData =
-              createChaptersRecordData(
-            body: FFAppState().currentBody,
-            modifiedTime: DateTime.now(),
-            title: FFAppState().currentChapterTitle,
-          );*/
-    print('(D720A)${FFAppState().currentBody}');
+    int? currentHyperbookIndex;
+    if (currentCachedChapterIndex != null) {
+      cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].body =
+          FFAppState().currentBody;
+      currentHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
+      if (currentHyperbookIndex != null) {
+        cachedHyperbookList[currentHyperbookIndex]
+            .chapterList[currentCachedChapterIndex!]
+            .body = FFAppState().currentBody;
+      }
+    }
+    print('(D999)${currentCachedChapterIndex}++++${currentHyperbookIndex}');
+    // print('(D720A)${FFAppState().currentBody}');
     //await FFAppState().currentChapter!.update(chaptersUpdateData);
     print('(D720B)${widget.chapter!.path}');
     await updateDocument(
@@ -490,7 +488,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   Widget dropdownWidget() {
     List<DropdownMenuEntry<ChaptersRecord>> listOfEntries = [];
-    for (var chapter in currentCachedChapterList) {
+    for (var chapter in cachedHyperbookList[currentCachedHyperbookIndex!].chapterList) {
       listOfEntries.add(DropdownMenuEntry(
         value: chapter,
         label: chapter.title!,
@@ -740,7 +738,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               child: AlertDialog(
                   title: Row(
                     children: [
-                      Text('Editor settings'),
+                      Text('Editor controls'),
                       FlutterFlowIconButton(
                         tooltipMessage: 'Exit',
                         borderColor:
@@ -1146,7 +1144,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       print(file.extension); //file extension (eg jpeg or mp4)
       setCurrentCachedChapterIndex(chapter: widget.chapter!);
       DocumentReference chapter =
-          currentCachedChapterList[currentCachedChapterIndex!].reference!;
+      cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].reference!;
       String? url = await createStorageImageFile(
           chapter: chapter,
           user: currentUser!.reference,
@@ -1199,9 +1197,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       print(file.name); //filename
       print(file.size); //size in bytes
       print(file.extension); //file extension (eg jpeg or mp4)
-      setCurrentCachedChapterIndex(chapter: widget.chapter!);
+     setCurrentCachedChapterIndex(chapter: widget.chapter!);
+
       DocumentReference chapter =
-          currentCachedChapterList[currentCachedChapterIndex!].reference!;
+          cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].reference!;
       String? url = await createStorageImageFile(
           chapter: chapter,
           user: currentUser!.reference,
@@ -1219,11 +1218,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   @override
   Widget build(BuildContext context) {
+    currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(
+        hyperbook: widget.hyperbook!);
+    setCurrentCachedChapterIndex(chapter: widget.chapter!);
+    print('(CC1)${currentCachedChapterIndex}');
     MenuDetails chapterEditMenuDetails = MenuDetails(menuLabelList: [
       'Login',
       'Hyperbook list',
       'Map',
-      'Edit settings',
+      'Editor controls',
       'Chapter list',
       'Save',
     ], menuIconList: [
@@ -1270,29 +1273,29 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         showSettingsDialog(titleController.text);
       },
       (context) {
-          print('(PN1)');
-          context.pushNamed(
-            'chapter_display',
-            queryParameters: <String, String?>{
-              'hyperbook': serializeParam(
-                widget.hyperbook,
-                ParamType.DocumentReference,
-              ),
-              'hyperbookTitle': serializeParam(
-                widget.hyperbookTitle,
-                ParamType.String,
-              ),
-              'hyperbookBlurb': serializeParam(
-                widget.hyperbookBlurb,
-                ParamType.String,
-              ),
-            }.withoutNulls,
-          );
+        print('(PN1)');
+        context.pushNamed(
+          'chapter_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbookBlurb': serializeParam(
+              widget.hyperbookBlurb,
+              ParamType.String,
+            ),
+          }.withoutNulls,
+        );
       },
-    (context) async {
-      print('(PN2)');
-      await saveText();
-    }
+      (context) async {
+        print('(PN2)');
+        await saveText();
+      }
     ]);
 
     AppBar appBar = AppBar(
@@ -1333,8 +1336,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           }),
       backgroundColor: FlutterFlowTheme.of(context).primary,
       title: Text(
-        'Edit: ' +
-            currentCachedChapterList[currentCachedChapterIndex!].title!,
+        'Edit: ' + cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].title!,
         style: FlutterFlowTheme.of(context).headlineMedium.override(
               fontFamily: 'Rubik',
               color: Colors.white,
@@ -1343,7 +1345,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             ),
       ),
       actions: <Widget>[
-      /*  IconButton(
+        /*  IconButton(
             icon: Icon(Icons.refresh, color: Colors.white),
             onPressed: () {
               if (kIsWeb) {
@@ -1416,7 +1418,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         // insertImageEditorButton(),
 */
         insertMenu(context, chapterEditMenuDetails, setState),
-       //insertSaveButton(),
+        //insertSaveButton(),
         InkWell(
           onTap: () async {
             //  //%print('(XI5)${intro!.stepCount}');
@@ -1434,13 +1436,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     FFAppState().currentChapter = widget.chapter;
     setCurrentCachedChapterIndex(chapter: widget.chapter!);
     titleController.text =
-        currentCachedChapterList[currentCachedChapterIndex!].title!;
+    cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].title!;
     //currentVisibleChapter = widget.chapter;
     double screenWidth = MediaQuery.sizeOf(context).width;
     // WidgetsBinding
     // .instance.platformDispatcher.views.first.physicalSize.width;
     print(
-        '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${currentCachedChapterList[currentCachedChapterIndex!].title}????${currentCachedChapterList[currentCachedChapterIndex!].body}');
+        '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].title}????${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].body}');
 
     return Title(
         title: 'chapterEdit',
@@ -1478,7 +1480,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         htmlEditorOptions: HtmlEditorOptions(
                           hint: 'Your text here...',
                           shouldEnsureVisible: true,
-                          initialText: currentCachedChapterList[
+                          initialText: cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[
                                   currentCachedChapterIndex!]
                               .body,
                           autoAdjustHeight: true,
@@ -1532,7 +1534,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                           },
                           onChangeContent: (String? changed) async {
                             if (await hTMLController.getText() !=
-                                currentCachedChapterList[
+                                cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[
                                         currentCachedChapterIndex!]
                                     .body) {
                               // print(

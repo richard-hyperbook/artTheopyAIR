@@ -376,13 +376,22 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       print('(ME5)${currentCachedReadReferenceIndex}');
     }
 
+    bool ableToComment = canUserCommentChapter(
+        user: currentUser!.reference,
+        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+        chapterAuthor: widget.chapterAuthor,
+        chapter: widget.chapterReference,
+        chapterXCoord: widget.chapterXCoord,
+        chapterYCoord: widget.chapterYCoord);
+
     MenuDetails chapterReadMenuDetails = MenuDetails(menuLabelList: [
       'Login',
+      ableToComment ? 'Add comment' : '',
       'Hyperbook list',
       'Map',
       'Edit chapter',
-          //'Chapter state',
-          'Not visited',
+      'Chapter list',
+      'Not visited',
       'Visited',
       'Partially read',
       'Fully read',
@@ -390,10 +399,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       'Depreciated',
     ], menuIconList: [
       kIconLogin,
+      ableToComment ? kIconPostComment : kIconMinimize,
       kIconHyperbooks,
       kIconHyperbookMap,
       kIconEditChapter,
-      // kIconChooseChapterState,
+      kIconList,
       kIconNotVisited,
       kIconVisited,
       kIconPariallyRead,
@@ -405,7 +415,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       kDefaultColor,
       kDefaultColor,
       kDefaultColor,
-      // kDefaultColor,
+      kDefaultColor,
+      kDefaultColor,
       widget.chosenColors![kNotVisitedIndex],
       widget.chosenColors![kVisitedIndex],
       widget.chosenColors![kPartiallyReadIndex],
@@ -415,6 +426,19 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     ], menuTargets: [
       (context) {
         context.goNamedAuth('login', context.mounted);
+      },
+      (context) {
+        if (ableToComment) {
+          custom_widgets.showCommentDialog(
+            context,
+            widget.hyperbook!,
+            widget.chapterReference!,
+            widget.body!,
+            setState,
+            widget.hyperbookTitle!,
+            widget.hyperbookBlurb!,
+          );
+        }
       },
       (context) {
         context.goNamedAuth('hyperbook_display', context.mounted);
@@ -465,6 +489,26 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             'user': serializeParam(
               currentUser!.reference,
               ParamType.DocumentReference,
+            ),
+          }.withoutNulls,
+        );
+      },
+      (context) {
+        print('(PN1)');
+        context.pushNamed(
+          'chapter_display',
+          queryParameters: <String, String?>{
+            'hyperbook': serializeParam(
+              widget.hyperbook,
+              ParamType.DocumentReference,
+            ),
+            'hyperbookTitle': serializeParam(
+              widget.hyperbookTitle,
+              ParamType.String,
+            ),
+            'hyperbookBlurb': serializeParam(
+              widget.hyperbookBlurb,
+              ParamType.String,
             ),
           }.withoutNulls,
         );
@@ -536,7 +580,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       color:
                           widget.chosenColors![readReference.readStateIndex!],
                     )),
-               /* SizedBox(
+                /* SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
@@ -613,14 +657,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     },
                   ),
                 ),
-                *//*Container(
+                */ /*Container(
                   width: 130.0,
                   height: 100.0,
                   constraints: const BoxConstraints(
                     maxWidth: 20.0,
                   ),
                   decoration: const BoxDecoration(),
-                ),*//*
+                ),*/ /*
                 stateChangeButtons(),
                 SizedBox(width: 15),*/
                 insertOutstandingRequestsButton(context),
@@ -650,7 +694,6 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                       )
                     : Container(),
                 insertMenu(context, chapterReadMenuDetails, setState),
-
                 GestureDetector(
                   onTap: () async {
                     await loadCachedChaptersReadReferencesCachedHyperbookIndex(
@@ -681,8 +724,6 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40,
                   ),
                 ),
-
-
                 InkWell(
                   onTap: () async {
                     //  //%print('(XI5)${intro!.stepCount}');

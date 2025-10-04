@@ -283,10 +283,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       }
     }
 */
-    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-      print(
-          '(MS4)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-    }
     String requestedRole = '';
     _hyperbookListRequesting.clear();
     _iHaveRequests = false;
@@ -380,13 +376,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     }
 
     int infoCount = 0;
-
-    print('(RO1)${_iHaveRequests}****${_hyperbookListRequesting.length}');
-    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-      print(
-          '(MS5)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-    }
-
     MenuDetails hyperbookDisplayMenuDetails = MenuDetails(
       menuLabelList: [
         'Login',
@@ -1010,6 +999,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 ),
                               ),
                             ),
+                            (currentUser!.userLevel! >= kUserLevelSupervisor) ?
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: FFButtonWidget(
@@ -1056,7 +1046,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),
                               ),
-                            ),
+                            ) : Container(),
                           ],
                         ),
                       ),
@@ -1246,28 +1236,28 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 false);*/
                                                       for (int i = 0;
                                                           i <
-                                                              currentCachedConnectedUsers
+                                                              cachedHyperbookList[listViewIndex].connectedUserList
                                                                   .length;
                                                           i++) {
                                                         print(
-                                                            '(MS7)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                            '(MS7)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
                                                       }
                                                       await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
-                                                              listViewHyperbooksRecord!
+                                                              listViewHyperbooksRecord
                                                                   .reference,
                                                           user: currentUser);
                                                       int? index =
                                                           await getCurrentConnectedUserIndexOrCreate(
-                                                              listViewHyperbooksRecord!
+                                                              listViewHyperbooksRecord
                                                                   .reference!);
                                                       for (int i = 0;
                                                           i <
-                                                              currentCachedConnectedUsers
+                                                              cachedHyperbookList[listViewIndex].connectedUserList
                                                                   .length;
                                                           i++) {
                                                         print(
-                                                            '(MS8)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+                                                            '(MS8)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
                                                       }
                                                       context.pushNamed(
                                                         'map_display',

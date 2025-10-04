@@ -73,19 +73,19 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
-    MenuDetails profileMenuDetails = MenuDetails(menuLabelList: [
-      'Login',
-    ],
+    MenuDetails profileMenuDetails = MenuDetails(
+      menuLabelList: [
+        'Login',
+      ],
       menuIconList: [
         kIconLogin,
       ],
       menuTargets: [
-            (context) {
+        (context) {
           context.goNamedAuth('login', context.mounted);
         },
       ],
     );
-
 
     // final UsersRecord profilePageUsersRecord = snapshot.data!;
     return Title(
@@ -119,13 +119,11 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
               elevation: 2.0,
             ),
             backgroundColor: const Color(0xFFF1F4F8),
-            body:
-            SafeArea(
+            body: SafeArea(
               child: SingleChildScrollView(
                 child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-
                       Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 8.0, 0.0, 0.0),
@@ -135,7 +133,9 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             currentUser!.displayName,
                             'Balla #1',
                           ),
-                          style: FlutterFlowTheme.of(context).displaySmall.override(
+                          style: FlutterFlowTheme.of(context)
+                              .displaySmall
+                              .override(
                                 fontFamily: 'Lexend Deca',
                                 color: FlutterFlowTheme.of(context).primaryText,
                                 fontSize: 24.0,
@@ -152,14 +152,17 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 8.0, 8.0, 8.0, 8.0),
                             child: Text(
                               key: intro!.keys[2],
-                              loggedInUser!.email,
-                              style:
-                                  FlutterFlowTheme.of(context).bodyMedium.override(
-                                        fontFamily: 'Lexend Deca',
-                                        color: FlutterFlowTheme.of(context).primary,
-                                        fontSize: 14.0,
-                                        fontWeight: FontWeight.normal,
-                                      ),
+                              (currentUser!.userLevel == kUserLevelNotLoggedIn)
+                                  ? 'Not logged in'
+                                  : loggedInUser!.email,
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Lexend Deca',
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    fontSize: 14.0,
+                                    fontWeight: FontWeight.normal,
+                                  ),
                             ),
                           ),
                         ],
@@ -172,21 +175,22 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 24.0, 5.0, 0.0, 12.0),
                             child: Text(
                               'Account Settings',
-                              style:
-                                  FlutterFlowTheme.of(context).bodyMedium.override(
-                                        fontFamily: 'Lexend Deca',
-                                        color: const Color(0xFF090F13),
-                                        fontSize: 14.0,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: 'Lexend Deca',
+                                    color: const Color(0xFF090F13),
+                                    fontSize: 14.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                             ),
                           ),
                         ],
                       ),
                       // ],
                       // ),
-                       EditProfileWidget(),
-   /*                   Padding(
+                      EditProfileWidget(),
+                      /*                   Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 8.0, 0.0, 0.0),
                         child: Row(
@@ -266,16 +270,17 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(8.0),
                                   border: Border.all(
-                                    color: FlutterFlowTheme.of(context)
-                                        .grayLines,
+                                    color:
+                                        FlutterFlowTheme.of(context).grayLines,
                                     width: 2.0,
                                   ),
                                 ),
                                 child: Row(
                                   children: <Widget>[
                                     Padding(
-                                      padding: const EdgeInsetsDirectional
-                                          .fromSTEB(24.0, 0.0, 0.0, 0.0),
+                                      padding:
+                                          const EdgeInsetsDirectional.fromSTEB(
+                                              24.0, 0.0, 0.0, 0.0),
                                       child: Text(
                                         'Reset Password',
                                         style: FlutterFlowTheme.of(context)
@@ -334,8 +339,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                     .bodySmall
                                     .override(
                                       fontFamily: 'Lexend Deca',
-                                      color: FlutterFlowTheme.of(context)
-                                          .primary,
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.normal,
                                     ),
@@ -346,7 +351,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-
                           ],
                         ),
                       ),
@@ -354,8 +358,6 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                       // ),
                     ]),
               ),
-            )
-        )
-    );
+            )));
   }
 }

@@ -134,6 +134,31 @@ final DocumentReference imageStorageRef = DocumentReference(
 );
 */
 
+UsersRecord? currentUser;
+String currentUserDisplayName = '';
+String currentUserEmail = '';
+
+bool hyperbookCacheValid = false;
+bool coonectedUsersCacheValid = false;
+
+List<CachedHyperbook> cachedHyperbookList = [];
+
+// CachedHyperbook? currentCachedHyperbook;
+int? currentCachedHyperbookIndex;
+int? currentCachedChapterIndex;
+int? currentCachedReadReferenceIndex;
+int? currentCachedConnectedIndex;
+List<ChaptersRecord> currentCachedChapterList = [];
+List<ReadReferencesRecord> currentCachedReadReferenceList = [];
+
+//Function? setStateCallback;
+
+//ChaptersRecord? currentCachedChapter;
+//ReadReferencesRecord? currentCachedReadRecord;
+List<ConnectedUsersRecord> currentCachedConnectedUsers = [];
+
+
+
 RealtimeSubscription? hyperbookDisplaySubscription;
 RealtimeSubscription? hyperbookEditSubscription;
 RealtimeSubscription? chapterChapterSubscription;
@@ -149,7 +174,7 @@ const collectionId = 'usernames';
 
 const double kPhonewWidthThreashold = 650;
 const double kIntroductionChapterXCoord = 50.1;
-const double kIntroductionChapterYCoord = 50.2;
+const double kIntroductionChapterYCoord = 100.2;
 const double kMinRandomXCoord = 20;
 const double kMinRandomYCoord = 20;
 const double kMaxRandomXCoord = 300;
@@ -390,6 +415,7 @@ class CachedHyperbook {
   // ConnectedUsersRecord? connectedUser;
   List<ConnectedUsersRecord> connectedUserList = [];
   List<ChaptersRecord> chapterList = [];
+  List<ReadReferencesRecord> readReferenceList = [];
   CachedHyperbook(
     HyperbooksRecord? hyperbook,
     //ConnectedUsersRecord? connectedUser,
@@ -487,8 +513,8 @@ Future<models.DocumentList> listDocuments({
     );
     print('(N11E)${docs}');
   }
-  print('(N11F)${docs}');
-  print('(N11G)${docs!.documents.length}');
+  print('(N11F)${docs.documents.length}');
+  print('(N11G)${docs!.documents}');
   return docs;
 }
 
@@ -866,7 +892,13 @@ Future<ChaptersRecord> createChapter({
     parent: parent,
     authorDisplayName: authorDisplayName,
   );
-  currentCachedChapterList.add(c);
+  // currentCachedChapterList.add(c);
+  int? hyperbookIndex = getCurrentHyperbookIndex(parent);
+  if (hyperbookIndex != null) {
+    cachedHyperbookList[hyperbookIndex].chapterList.add(c);
+  }
+  print(
+      '(N101A)${hyperbookIndex}++++${cachedHyperbookList[hyperbookIndex!].chapterList.last.title}@@@@${cachedHyperbookList[hyperbookIndex].chapterList.last.reference!.path}');
   return c;
 }
 
@@ -901,7 +933,13 @@ Future<ReadReferencesRecord> createReadReference({
     yCoord: yCoord,
     parent: parent,
   );
-  currentCachedReadReferenceList.add(r);
+  //currentCachedReadReferenceList.add(r);
+  int? hyperbookIndex = getCurrentHyperbookIndex(parent);
+  if (hyperbookIndex != null) {
+    cachedHyperbookList[hyperbookIndex].readReferenceList.add(r);
+  }
+
+
   return r;
 }
 
@@ -1452,16 +1490,47 @@ void setupTutorial() {
       tutorialModerator = cachedHyperbookList[i].hyperbook!.moderator;
       tutorialStartChapter = cachedHyperbookList[i].hyperbook!.startChapter;
       tutorialHyperbookBlurb = cachedHyperbookList[i].hyperbook!.blurb!;
+      tutorialHyperbookBlurb = cachedHyperbookList[i].hyperbook!.blurb!;
       print('(SU13)${cachedHyperbookList[i].hyperbook!.reference!.path}');
       break;
     }
   }
 }
+//?
+Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex({
+  required DocumentReference? hyperbook,
+  required UsersRecord? user,
+}) async {
+  currentCachedHyperbookIndex =
+      getCurrentCachedHyperbookIndex(hyperbook: hyperbook!);
+
+  cachedHyperbookList[currentCachedHyperbookIndex!].chapterList = await listChaptersList(parent: hyperbook);
+  print('(NQ1)${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.length}');
+  cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.clear();
+  for (ChaptersRecord c in cachedHyperbookList[currentCachedHyperbookIndex!].chapterList) {
+    print('(NQ5)${c.title}');
+    cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.add(await getOrCreateReadReference(
+      user: currentUser!.reference,
+      hyperbook: hyperbook,
+      chapter: c,
+    ));
+  }
+  // for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
+  //   print(
+  //       '(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+  // }
+}
+
+
+void invalidateHyperbookCache() async {
+  hyperbookCacheValid = false;
+  //await loadCachedHyperbookLists(currentUser!.reference! /*, fromCache: false*/);
+}
 
 Future<void> loadCachedHyperbookLists(
-  DocumentReference user, {
-  bool fromCache = false,
-}) async {
+    DocumentReference user, {
+      bool fromCache = false,
+    }) async {
   if (hyperbookCacheValid) return;
   hyperbookList.clear();
   cachedHyperbookList.clear();
@@ -1474,7 +1543,7 @@ Future<void> loadCachedHyperbookLists(
 
   for (HyperbooksRecord hyperbook in hyperbookList) {
     connectedUsers =
-        await listConnectedUsersList(parent: hyperbook.reference, user: null);
+    await listConnectedUsersList(parent: hyperbook.reference, user: null);
     print('(N4A)${connectedUsers}');
     for (ConnectedUsersRecord c in connectedUsers) {
       print('(N4AA)${c.user!.path}****${c.reference!.path}');
@@ -1503,55 +1572,7 @@ Future<void> loadCachedHyperbookLists(
   // print('(N10)${cachedHyperbookList.first.hyperbook!.title}%%%%${cachedHyperbookList.first.connectedUserList.first.status}');
 }
 
-Future<void> loadCachedChaptersReadReferencesCachedHyperbookIndex({
-  required DocumentReference? hyperbook,
-  required UsersRecord? user,
-}) async {
-  currentCachedHyperbookIndex =
-      getCurrentCachedHyperbookIndex(hyperbook: hyperbook!);
-  currentCachedChapterList = await listChaptersList(parent: hyperbook!);
-  print('(NQ1)${currentCachedChapterList.length}');
-  currentCachedReadReferenceList.clear();
-  for (ChaptersRecord c in currentCachedChapterList) {
-    print('(NQ5)${c.title}');
-    currentCachedReadReferenceList.add(await getOrCreateReadReference(
-      user: currentUser!.reference,
-      hyperbook: hyperbook,
-      chapter: c,
-    ));
-  }
-  // for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-  //   print(
-  //       '(MS9)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-  // }
-}
 
-void invalidateHyperbookCache() async {
-  hyperbookCacheValid = false;
-  //await loadCachedHyperbookLists(currentUser!.reference! /*, fromCache: false*/);
-}
-
-UsersRecord? currentUser;
-String currentUserDisplayName = '';
-String currentUserEmail = '';
-
-bool hyperbookCacheValid = false;
-bool coonectedUsersCacheValid = false;
-
-List<CachedHyperbook> cachedHyperbookList = [];
-
-// CachedHyperbook? currentCachedHyperbook;
-int? currentCachedHyperbookIndex;
-int? currentCachedChapterIndex;
-int? currentCachedReadReferenceIndex;
-List<ChaptersRecord> currentCachedChapterList = [];
-List<ReadReferencesRecord> currentCachedReadReferenceList = [];
-
-//Function? setStateCallback;
-
-//ChaptersRecord? currentCachedChapter;
-//ReadReferencesRecord? currentCachedReadRecord;
-List<ConnectedUsersRecord> currentCachedConnectedUsers = [];
 
 /*
 final DocumentReference Ref = DocumentReference(
@@ -1864,8 +1885,8 @@ bool canUserWriteChapter({
   CachedHyperbook? cachedHyperbook,
   DocumentReference? chapter,
   DocumentReference? chapterAuthor,
-  double? chapterXCoord,
-  double? chapterYCoord,
+  // double? chapterXCoord,
+  // double? chapterYCoord,
 }) {
   if (user == null) return false;
   if (!canUserReadHyperbook(user, cachedHyperbook!.hyperbook)) return false;
@@ -1930,10 +1951,10 @@ bool canUserDeleteChapter(
 
 ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook) {
   setCachedConnectedUsersList(hyperbook);
-  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-    print('(N3800)${currentCachedConnectedUsers[i].user!.path}');
-    if (currentCachedConnectedUsers[i].user!.path == currentUser!.reference) {
-      return currentCachedConnectedUsers[i];
+  for (int i = 0; i <cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.length; i++) {
+    print('(N3800)${cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[i].user!.path}');
+    if (cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[i].user!.path == currentUser!.reference) {
+      return cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[i];
     }
   }
   return null;
@@ -1941,11 +1962,11 @@ ConnectedUsersRecord? getCurrentConnectedUser(DocumentReference hyperbook) {
 
 int? getCurrentConnectedUserIndex(DocumentReference hyperbook) {
   setCachedConnectedUsersList(hyperbook);
-  // print('(N3801A)${currentCachedConnectedUsers.length}');
-  for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-    // print(
-    //     '(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
-    if (currentCachedConnectedUsers[i].user!.path ==
+  print('(N3801A)${currentCachedConnectedUsers.length}');
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.length; i++) {
+    print(
+        '(N3801B)${currentCachedConnectedUsers[i].user!.path}++++${currentUser!.reference!.path}');
+    if (cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[i].user!.path ==
         currentUser!.reference!.path) {
       return i;
     }
@@ -1985,17 +2006,18 @@ Future<int?> getCurrentConnectedUserIndexOrCreate(
 }
 
 void setCachedConnectedUsersList(DocumentReference hyperbook) {
+  print('(N3212)${cachedHyperbookList.length}');
   for (CachedHyperbook v in cachedHyperbookList) {
     if (v.hyperbook!.reference!.path == hyperbook.path) {
-      currentCachedConnectedUsers.clear();
+      cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.clear();
       for (int i = 0; i < v.connectedUserList.length; i++) {
-        currentCachedConnectedUsers.add(v.connectedUserList[i]);
+        cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.add(v.connectedUserList[i]);
       }
-      //currentCachedConnectedUsers = v.connectedUserList;
-      // print('(N3210)${currentCachedConnectedUsers.length}');
-      for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-        // print(
-        //     '(N3211)${i}++++${currentCachedConnectedUsers[i].reference!.path}');
+      currentCachedConnectedUsers = v.connectedUserList;
+      print('(N3210)${cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.length}');
+      for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.length; i++) {
+         print(
+             '(N3211)${i}++++${cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[i].reference!.path}');
       }
       break;
     }
@@ -2010,15 +2032,26 @@ void setCachedHyperbookAndChapterListNotAsync(
     if (v.hyperbook!.reference!.path == hyperbook.path) {
       print('(SU31)${hyperbook.path}');
       currentCachedHyperbookIndex = i;
-//      await setCachedChapterList(hyperbook);
-      currentCachedChapterList.clear();
+      await setCachedChapterList(hyperbook);
+      cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.clear();
       for (int j = 0; j < cachedHyperbookList[i].chapterList.length; j++) {
-        currentCachedChapterList.add(cachedHyperbookList[i].chapterList[j]);
+        cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.add(cachedHyperbookList[i].chapterList[j]);
         print('(SU50)${cachedHyperbookList[i].chapterList[j].title}');
       }
       break;
     }
   }
+}
+
+int? getCurrentHyperbookIndex(DocumentReference hyperbook) {
+  for (int i = 0; i < cachedHyperbookList.length; i++) {
+    var v = cachedHyperbookList[i];
+    if (v.hyperbook!.reference!.path == hyperbook.path) {
+      print('(SU61)${i}++++${hyperbook.path}');
+      return i;
+    }
+  }
+  return null;
 }
 
 Future<void> setCachedHyperbookAndChapterList(
@@ -2030,14 +2063,18 @@ Future<void> setCachedHyperbookAndChapterList(
       print('(SU31)${hyperbook.path}');
       currentCachedHyperbookIndex = i;
       await setCachedChapterList(hyperbook);
+      cachedHyperbookList[currentCachedHyperbookIndex!].chapterList = cachedHyperbookList[i].chapterList;
       break;
     }
   }
 }
 
+
+
 Future<void> setCachedChapterList(DocumentReference hyperbook) async {
   currentCachedChapterList = await listChaptersList(parent: hyperbook);
 }
+
 
 bool canUserCommentChapter(
     {DocumentReference? user,
@@ -2096,10 +2133,15 @@ HyperbooksRecord? getHyperbookRecordFromCache(
   return null;
 }
 
-ChaptersRecord? getChapterFromCache(DocumentReference cRef) {
-  for (ChaptersRecord c in currentCachedChapterList) {
-    if (cRef.path == c.reference!.path) {
-      return c;
+ChaptersRecord? getChapterFromCache(
+    DocumentReference cRef, DocumentReference hRef) {
+  for (CachedHyperbook h in cachedHyperbookList) {
+    if (h.hyperbook!.reference!.path == hRef!.path) {
+      for (ChaptersRecord c in h.chapterList) {
+        if (cRef.path == c.reference!.path) {
+          return c;
+        }
+      }
     }
   }
   return null;
@@ -2118,30 +2160,32 @@ int? getCurrentCachedHyperbookIndex({required DocumentReference hyperbook}) {
 }
 
 void setCurrentCachedChapterIndex({required DocumentReference chapter}) {
-  for (int i = 0; i < currentCachedChapterList.length; i++) {
+  // currentCachedHyperbookIndex =
+  //     getCurrentCachedHyperbookIndex(hyperbook: hyperbook!);
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.length; i++) {
     print(
-        '(NC17XX)${currentCachedChapterList.length}####${i}....${currentCachedChapterList[i].reference!.path}____${chapter.path}');
-    if (currentCachedChapterList[i].reference!.path == chapter.path) {
+        '(NC17XX)${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.length}####${i}....${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[i].reference!.path}____${chapter.path}');
+    if (cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[i].reference!.path == chapter.path) {
       currentCachedChapterIndex = i;
       return;
     }
   }
   print(
-      '(NC17XY)${chapter.path}++++${currentCachedChapterList.length}____${currentCachedChapterList.last.reference!.path}');
+      '(NC17XY)${chapter.path}++++${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.length}____${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList.last.reference!.path}');
   currentCachedChapterIndex = null;
 }
 
 void setCurrentCachedReadReferenceIndex(
     {required DocumentReference readReference}) {
-  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
-    if (currentCachedReadReferenceList[i].reference!.path ==
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length; i++) {
+    if (cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].reference!.path ==
         readReference.path) {
       currentCachedReadReferenceIndex = i;
       return;
     }
   }
   print(
-      '(NC17XB)${readReference.path}++++${currentCachedReadReferenceList.length}');
+      '(NC17XB)${readReference.path}++++${cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length}');
   currentCachedReadReferenceIndex = null;
 }
 
@@ -2150,13 +2194,13 @@ ReadReferencesRecord? getReadReferenceFromChapter({
   required DocumentReference? user,
 }) {
   print(
-      '(GRR1)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList.length}');
-  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+      '(GRR1)${chapter!.path}++++${user!.path}>>>>${cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length}');
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length; i++) {
     print(
-        '(GRR10)${chapter!.path}++++${user!.path}>>>>${i}@@@@${currentCachedReadReferenceList[i]}');
-    if ((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) &&
-        (currentCachedReadReferenceList[i].parent!.path == user!.path)) {
-      return currentCachedReadReferenceList[i];
+        '(GRR10)${chapter!.path}++++${user!.path}>>>>${i}@@@@${cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i]}');
+    if ((cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].chapter!.path == chapter!.path) &&
+        (cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].parent!.path == user!.path)) {
+      return cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i];
     }
   }
   return null;
@@ -2166,13 +2210,13 @@ ReadReferencesRecord? getCachedReadReference({
   required DocumentReference? readReference,
 }) {
   print(
-      '(GRR100)${readReference!.path}>>>>${currentCachedReadReferenceList.length}');
-  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+      '(GRR100)${readReference!.path}>>>>${cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length}');
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length; i++) {
     // print(
     //     '(GRR11)${chapter!.path}++++${user!.path}>>>>${currentCachedReadReferenceList[i].chapter!.path}@@@@${currentCachedReadReferenceList[i].parent!.path}');
-    if (currentCachedReadReferenceList[i].reference!.path ==
+    if (cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].reference!.path ==
         readReference.path) {
-      return currentCachedReadReferenceList[i];
+      return cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i];
     }
   }
   return null;
@@ -2185,10 +2229,10 @@ Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
   required double chapxCoord,
   required double chapyCoord,
 }) async {
-  for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
-    if ((currentCachedReadReferenceList[i].chapter!.path == chapter!.path) &&
-        (currentCachedReadReferenceList[i].parent!.path == user!.path)) {
-      return currentCachedReadReferenceList[i];
+  for (int i = 0; i < cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList.length; i++) {
+    if ((cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].chapter!.path == chapter!.path) &&
+        (cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i].parent!.path == user!.path)) {
+      return cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList[i];
     }
   }
   print('(NY0)');
@@ -2392,7 +2436,6 @@ setupTutorialUser(BuildContext context) async {
       '(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${cachedHyperbookList.length}');
 }
 
-
 Widget insertOutstandingRequestsButton(BuildContext context) {
   bool iHaveRequests = false;
   List<DocumentReference> hyperbookListRequesting = [];
@@ -2401,7 +2444,8 @@ Widget insertOutstandingRequestsButton(BuildContext context) {
     print('(RO3)${v.connectedUserList!.length}////${v.connectedUserList}');
     for (ConnectedUsersRecord c in v.connectedUserList!) {
       print('(RO4)${c.status}%%%${c.requesting}¤¤¤¤${c}');
-      if ((c.requesting != '') && (v.hyperbook!.moderator!.path == currentUser!.reference!.path)) {
+      if ((c.requesting != '') &&
+          (v.hyperbook!.moderator!.path == currentUser!.reference!.path)) {
         iHaveRequests = true;
         hyperbookListRequesting.add(v.hyperbook!.reference!);
         break;
@@ -2424,10 +2468,7 @@ Widget insertOutstandingRequestsButton(BuildContext context) {
         buttonSize: 60,
         icon: kIconRequestsOutstanding,
         onPressed: () {
-
-            context.goNamedAuth(
-                'hyperbook_display', context.mounted);
-
+          context.goNamedAuth('hyperbook_display', context.mounted);
         },
       ),
     );
