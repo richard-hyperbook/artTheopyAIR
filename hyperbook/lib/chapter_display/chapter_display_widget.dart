@@ -95,12 +95,12 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    setCachedHyperbookAndChapterList(widget.hyperbook!);
+   //# setCachedHyperbookAndChapterList(widget.hyperbook!);
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       chapterReadPageChapterAppIsSubscribed = true;
     }
-    print('(NC1)${currentCachedChapterList.length}');
+    print('(NC1)${localDB.workingChapterList().length}');
 
     MenuDetails chapterDisplayMenuDetails = MenuDetails(menuLabelList: [
       'Login',
@@ -234,10 +234,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,
-                      itemCount: currentCachedChapterList.length,
+                      itemCount: /*#currentCachedChapterList*/localDB.workingChapterList().length,
                       itemBuilder: (BuildContext context, int listViewIndex) {
                         final ChaptersRecord listViewChaptersRecord =
-                            currentCachedChapterList[listViewIndex];
+                            /*#currentCachedChapterList*/localDB.workingChapterList()[listViewIndex];
                         ReadReferencesRecord? currentReadReference =
                             getReadReferenceFromChapter(
                                 chapter: listViewChaptersRecord.reference,
@@ -335,8 +335,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           caption: 'Edit',
                                           enabled: (canUserWriteChapter(
                                             user: currentUser!.reference,
-                                            cachedHyperbook: cachedHyperbookList[
-                                                currentCachedHyperbookIndex!],
+                                            hyperbook: cachedHyperbookList[
+                                                currentCachedHyperbookIndex!].hyperbook,
                                             chapter: listViewChaptersRecord
                                                 .reference,
                                             chapterAuthor:
@@ -412,8 +412,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         caption: 'Read',
                                         enabled: (canUserReadChapter(
                                           user: currentUser!.reference,
-                                          cachedHyperbook: cachedHyperbookList[
-                                              currentCachedHyperbookIndex!],
+                                          hyperbook: cachedHyperbookList[
+                                              currentCachedHyperbookIndex!].hyperbook,
                                           chapter: listViewChaptersRecord
                                               .reference,
                                           chapterAuthor:

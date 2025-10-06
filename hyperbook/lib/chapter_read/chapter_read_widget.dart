@@ -696,23 +696,23 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 insertMenu(context, chapterReadMenuDetails, setState),
                 GestureDetector(
                   onTap: () async {
-                    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-                        hyperbook: tutorialHyperbook, user: currentUser);
+                    /*#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                        hyperbook: tutorialHyperbook, user: currentUser);*/
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
                     context.pushNamed(
                       'map_display',
                       queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
-                          tutorialHyperbook,
+                          localDB.getWorkingHyperbook().reference,
                           ParamType.DocumentReference,
                         ),
                         'hyperbookTitle': serializeParam(
-                          tutorialHyperbookTitle,
+                          localDB.getWorkingHyperbook().title,
                           ParamType.String,
                         ),
                         'hyperbookBlurb': serializeParam(
-                          tutorialHyperbookBlurb,
+                          localDB.getWorkingHyperbook().blurb,
                           ParamType.String,
                         ),
                       }.withoutNulls,

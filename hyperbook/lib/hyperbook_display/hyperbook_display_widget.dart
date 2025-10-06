@@ -28,6 +28,7 @@ import 'package:appwrite/models.dart' as models;
 import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../menu.dart';
+import '../../localDB.dart';
 
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];
@@ -117,7 +118,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     await FirebaseMessaging.instance.requestPermission();
   }
 */
-  bool hyperbookTitleExists(String title) {
+  /* bool hyperbookTitleExists(String title) {
     bool foundExisitingHyperbookTitle = false;
     print('(NN3)${cachedHyperbookList.length}++++${cachedHyperbookList}');
     for (CachedHyperbook c in cachedHyperbookList) {
@@ -131,6 +132,16 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           ToastKind.warning);
     }
     return foundExisitingHyperbookTitle;
+  }*/
+  bool hyperbookTitleExists(String title) {
+    HyperbookLocalDB? h = localDB.selectHyperbookDB(
+        hsp: HyperbookStringParameters.title, param: title);
+    bool found = (h != null);
+    if (found) {
+      toast(context, 'Hyperbook exists, please choose alternative title',
+          ToastKind.warning);
+    }
+    return found;
   }
 
   BackupFileDetail? chosenFileDetail;
@@ -230,8 +241,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     });
     //%print(
     //    '(N62)$listViewHyperbooksRecord');
-    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-        hyperbook: listViewHyperbooksRecord!.reference, user: currentUser);
+    //#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+    //#    hyperbook: listViewHyperbooksRecord!.reference, user: currentUser);
+    localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
     context.pushNamed(
       'hyperbook_edit',
       queryParameters: <String, String?>{
@@ -267,14 +279,14 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-    print('(XXDB)${cachedHyperbookList.length}');
+    //print('(XXDB)${cachedHyperbookList.length}');
     // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
     //   print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     // }
     // String s = jsonEncode(cachedHyperbookList.first.toJson());
     // print('(XY2)${s}');
     context.watch<FFAppState>();
-    context.watch<FFAppState>();
+    // context.watch<FFAppState>();
     // getPushPermission();
 /*    List<HyperbooksRecord> visiibleHyperbookList = [];
     for (HyperbooksRecord hyperbook in hyperbookList) {
@@ -413,23 +425,26 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                 insertMenu(context, hyperbookDisplayMenuDetails, setState),
                 GestureDetector(
                   onTap: () async {
-                    await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-                        hyperbook: tutorialHyperbook, user: currentUser);
+                    //# await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                    //#     hyperbook: tutorialHyperbook, user: currentUser);
+                    localDB.setTutorialAsWorkingHyperbook();
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
+                  
+                    localDB.setTutorialAsWorkingHyperbook();
                     context.pushNamed(
                       'map_display',
                       queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
-                          tutorialHyperbook,
+                          localDB.getWorkingHyperbook().reference,
                           ParamType.DocumentReference,
                         ),
                         'hyperbookTitle': serializeParam(
-                          tutorialHyperbookTitle,
+                          localDB.getWorkingHyperbook().title,
                           ParamType.String,
                         ),
                         'hyperbookBlurb': serializeParam(
-                          tutorialHyperbookBlurb,
+                          localDB.getWorkingHyperbook().blurb,
                           ParamType.String,
                         ),
                       }.withoutNulls,
@@ -561,7 +576,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         onPressed: () =>
                                                             Navigator.pop(
                                                                 alertDialogContext,
-                                                                 false),
+                                                                false),
                                                         child: const Text(
                                                             'Cancel'),
                                                       ),
@@ -709,7 +724,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               child: FFButtonWidget(
                                 key: intro!.keys[1],
                                 tooltipMessage:
-                                    'Click to create o new hyperbook',
+                                    'Click to create a new hyperbook',
                                 onPressed: () async {
                                   final bool confirmDialogResponse =
                                       await showDialog<bool>(
@@ -848,56 +863,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       newTitle = getRandomString(20);
                                     }
 
-                                    _model.createdHyperbook =
-                                        await createHyperbook(
-                                      moderator: currentUser!.reference,
-                                      title: newTitle,
-                                      blurb: '',
-                                      startChapter:
-                                          DocumentReference(path: '0'),
-                                      nonMemberRole: kRoleNone,
-                                      moderatorDisplayName:
-                                          currentUser!.displayName,
-                                      createdTime: DateTime.now(),
-                                      modifiedTime: DateTime.now(),
-                                    );
-                                    _model.createdIntroductionChapter =
-                                        await createChapter(
-                                      title: 'Introduction',
-                                      body: '',
-                                      author: currentUser!.reference,
-                                      xCoord: kIntroductionChapterXCoord,
-                                      yCoord: kIntroductionChapterYCoord,
-                                      createdTime: DateTime.now(),
-                                      modifiedTime: DateTime.now(),
-                                      parent:
-                                          _model.createdHyperbook!.reference,
-                                      authorDisplayName:
-                                          currentUser!.displayName,
-                                    );
-                                    // currentCachedChapterList.add(_model.createdIntroductionChapter!);
-                                    await createConnectedUser(
-                                      user: currentUser!.reference,
-                                      status: kRoleModerator,
-                                      displayName: currentUser!.displayName,
-                                      requesting: '',
-                                      parent:
-                                          _model.createdHyperbook!.reference,
-                                      nodeSize: kDefaultNodeSize,
-                                    );
-                                    await updateDocument(
-                                      collection: hyperbooksRef,
-                                      document:
-                                          _model.createdHyperbook!.reference,
-                                      data: {
-                                        'startChapter': _model
-                                            .createdIntroductionChapter!
-                                            .reference!
-                                            .path
-                                      },
-                                    );
-                                    print(
-                                        '(N4001)${_model.createdIntroductionChapter}&&&${_model.createdHyperbook}');
+                                    HyperbookLocalDB createdLocalDBHyperbook = await localDB
+                                        .createLocalDBHyperbook(newTitle);
+
                                     /*£    createReadReference(
                                       hyperbooksRecordReference,
                                       //   _model.createdIntroductionChapter!);
@@ -909,69 +877,73 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       _model.createdIntroductionChapter!.yCoord,
                                     );*/
                                     // invalidateHyperbookCache();
-                                  }
 
-                                  setState(() {});
-                                  if ((_model.createdHyperbook!.nonMemberRole ==
-                                          null) ||
-                                      (_model.createdHyperbook!.nonMemberRole ==
-                                          '')) {
-                                    _model.createdHyperbook!.nonMemberRole =
-                                        kRoleNone;
-                                  }
-                                  hyperbookCacheValid = false;
+
+                                    setState(() {});
+                                    if ((_model.createdHyperbook!
+                                        .nonMemberRole ==
+                                        null) ||
+                                        (_model.createdHyperbook!
+                                            .nonMemberRole ==
+                                            '')) {
+                                      _model.createdHyperbook!.nonMemberRole =
+                                          kRoleNone;
+                                    }
+                                    /*#  hyperbookCacheValid = false;
                                   await loadCachedHyperbookLists(
-                                      currentUser!.reference!);
-                                  print(
-                                      '(N5000)${_model.createdHyperbook!.nonMemberRole}');
-                                  context.pushNamed(
-                                    'hyperbook_edit',
-                                    queryParameters: <String, String?>{
-                                      'hyperbook': serializeParam(
-                                        _model.createdHyperbook!.reference,
-                                        ParamType.DocumentReference,
-                                      ),
-                                      'hyperbookTitle': serializeParam(
-                                        _model.createdHyperbook!.title,
-                                        ParamType.String,
-                                      ),
-                                      'hyperbookBlurb': serializeParam(
-                                        _model.createdHyperbook!.blurb,
-                                        ParamType.String,
-                                      ),
-                                      /*   'hyperbookType': serializeParam(
+                                      currentUser!.reference!);*/
+                                    localDB.setWorkingHyperbook(
+                                        createdLocalDBHyperbook.hyperbook!.reference!);
+                                    context.pushNamed(
+                                      'hyperbook_edit',
+                                      queryParameters: <String, String?>{
+                                        'hyperbook': serializeParam(
+                                          localDB.getWorkingHyperbook().reference,
+                                          ParamType.DocumentReference,
+                                        ),
+                                        'hyperbookTitle': serializeParam(
+                                          localDB.getWorkingHyperbook().title,
+                                          ParamType.String,
+                                        ),
+                                        'hyperbookBlurb': serializeParam(
+                                          localDB.getWorkingHyperbook().blurb,
+                                          ParamType.String,
+                                        ),
+                                        /*   'hyperbookType': serializeParam(
                                         _model.createdHyperbook!.type,
                                         ParamType.int,
                                       ),*/
-                                      /* 'requresReaderApproval': serializeParam(
+                                        /* 'requresReaderApproval': serializeParam(
                                         _model.createdHyperbook!
                                             .requiresReaderApproval,
                                         ParamType.String,
                                       ),*/
-                                      'nonMemberRole': serializeParam(
-                                        _model.createdHyperbook!.nonMemberRole,
-                                        ParamType.String,
-                                      ),
-                                      'startChapter': serializeParam(
-                                        _model.createdHyperbook!.startChapter,
-                                        ParamType.DocumentReference,
-                                      ),
-                                      /* 'collaboratorPriviledges': serializeParam(
+                                        'nonMemberRole': serializeParam(
+                                          localDB.getWorkingHyperbook().
+                                              nonMemberRole,
+                                          ParamType.String,
+                                        ),
+                                        'startChapter': serializeParam(
+                                          localDB.getWorkingHyperbook().startChapter,
+                                          ParamType.DocumentReference,
+                                        ),
+                                        /* 'collaboratorPriviledges': serializeParam(
                                         _model.createdHyperbook!
                                             .collabratorPriviledges,
                                         ParamType.String,
                                       ),*/
-                                      /*   'requiresWriterApproval': serializeParam(
+                                        /*   'requiresWriterApproval': serializeParam(
                                         _model.createdHyperbook!
                                             .requiresWriterApproval,
                                         ParamType.String,
                                       ),*/
-                                      'moderator': serializeParam(
-                                        _model.createdHyperbook!.moderator,
-                                        ParamType.DocumentReference,
-                                      ),
-                                    }.withoutNulls,
-                                  );
+                                        'moderator': serializeParam(
+                                          localDB.getWorkingHyperbook().moderator,
+                                          ParamType.DocumentReference,
+                                        ),
+                                      }.withoutNulls,
+                                    );
+                                  }
                                 },
                                 text: 'Create hyperbook',
                                 options: FFButtonOptions(
@@ -999,54 +971,93 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 ),
                               ),
                             ),
-                            (currentUser!.userLevel! >= kUserLevelSupervisor) ?
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: FFButtonWidget(
-                                text: 'check',
-                                onPressed: () async {
-                                  models.DocumentList rrList =
-                                      await listDocuments(
-                                    collection: readReferencesRef,
-                                  );
-                                  cpList.clear();
-                                  for (int i = 0;
-                                      i < rrList.documents.length;
-                                      i++) {
-                                    findAndIncrementCP(
-                                      rrList.documents[i].data['chapter']
-                                          as String,
-                                      rrList.documents[i].data['parent']
-                                          as String,
-                                    );
-                                  }
-                                  listCP();
-                                },
-                                options: FFButtonOptions(
-                                  //width: 200.0,
-                                  height: 30.0,
-                                  padding: const EdgeInsetsDirectional.fromSTEB(
-                                      10.0, 0.0, 10.0, 0.0),
-                                  iconPadding:
-                                      const EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 0.0),
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  textStyle: FlutterFlowTheme.of(context)
-                                      .titleSmall
-                                      .override(
-                                        fontFamily: 'Rubik',
-                                        color: Colors.white,
-                                        fontSize: 12.0,
-                                        fontWeight: FontWeight.bold,
+                            (currentUser!.userLevel! >= kUserLevelSupervisor)
+                                ? Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: FFButtonWidget(
+                                      text: 'check',
+                                      onPressed: () async {
+                                        models.DocumentList rrList =
+                                            await listDocuments(
+                                          collection: readReferencesRef,
+                                        );
+                                        cpList.clear();
+                                        for (int i = 0;
+                                            i < rrList.documents.length;
+                                            i++) {
+                                          findAndIncrementCP(
+                                            rrList.documents[i].data['chapter']
+                                                as String,
+                                            rrList.documents[i].data['parent']
+                                                as String,
+                                          );
+                                        }
+                                        listCP();
+                                      },
+                                      options: FFButtonOptions(
+                                        //width: 200.0,
+                                        height: 30.0,
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(10.0, 0.0, 10.0, 0.0),
+                                        iconPadding: const EdgeInsetsDirectional
+                                            .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary,
+                                        textStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .override(
+                                              fontFamily: 'Rubik',
+                                              color: Colors.white,
+                                              fontSize: 12.0,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                        elevation: 2.0,
+                                        borderSide: const BorderSide(
+                                          color: Colors.transparent,
+                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
                                       ),
-                                  elevation: 2.0,
-                                  borderSide: const BorderSide(
-                                    color: Colors.transparent,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                              ),
-                            ) : Container(),
+                                    ),
+                                  )
+                                : Container(),
+                            (currentUser!.userLevel! >= kUserLevelSupervisor)
+                                ? Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: FFButtonWidget(
+                                      text: 'loadDB',
+                                      onPressed: () async {
+                                        await localDB.loadLocalDB(
+                                            user: currentUser!.reference);
+                                        await localDB.dumpLocalDB();
+                                      },
+                                      options: FFButtonOptions(
+                                        //width: 200.0,
+                                        height: 30.0,
+                                        padding: const EdgeInsetsDirectional
+                                            .fromSTEB(10.0, 0.0, 10.0, 0.0),
+                                        iconPadding: const EdgeInsetsDirectional
+                                            .fromSTEB(0.0, 0.0, 0.0, 0.0),
+                                        color: FlutterFlowTheme.of(context)
+                                            .primary,
+                                        textStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .override(
+                                              fontFamily: 'Rubik',
+                                              color: Colors.white,
+                                              fontSize: 12.0,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                        elevation: 2.0,
+                                        borderSide: const BorderSide(
+                                          color: Colors.transparent,
+                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(8.0),
+                                      ),
+                                    ),
+                                  )
+                                : Container(),
                           ],
                         ),
                       ),
@@ -1058,11 +1069,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             physics: NeverScrollableScrollPhysics(),
                             padding: EdgeInsets.zero,
                             shrinkWrap: true,
-                            itemCount: cachedHyperbookList.length,
+                            itemCount: localDB
+                                .getHyperbookLocalDBlength(), //#cachedHyperbookList.length,
                             itemBuilder:
                                 (BuildContext context, int listViewIndex) {
                               final HyperbooksRecord listViewHyperbooksRecord =
-                                  cachedHyperbookList[listViewIndex].hyperbook!;
+                                  localDB.hyperbookFromIndex(listViewIndex);
+                              //#cachedHyperbookList[listViewIndex].hyperbook!;
                               bool ifUserCanSeeHyperbook = canUserSeeHyperbook(
                                   currentUser!.reference,
                                   listViewHyperbooksRecord);
@@ -1082,8 +1095,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 iHaveConnectedUser = true;
                               } else {
                                 for (ConnectedUsersRecord c
-                                    in cachedHyperbookList[listViewIndex]
-                                        .connectedUserList) {
+                                    in localDB.getConnectedUserList(
+                                        listViewHyperbooksRecord
+                                            .reference!) /*#cachedHyperbookList[listViewIndex]
+                                        .connectedUserList*/
+                                    ) {
                                   if (c.user == currentUser!.reference) {
                                     iHaveConnectedUser = true;
                                     currentRole = c.status;
@@ -1098,7 +1114,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               print(
                                   '(N3100)${iAmModerator}====${cachedHyperbookList.length}%%%%%%${cachedHyperbookList}?????${listViewHyperbooksRecord.reference}');
                               if (iAmModerator) {
-                                for (CachedHyperbook v in cachedHyperbookList) {
+                                for (HyperbookLocalDB/*#CachedHyperbook*/ v in localDB.hyperbooklocalDBList /*#cachedHyperbookList*/) {
                                   if (v.hyperbook!.reference ==
                                       listViewHyperbooksRecord.reference) {
                                     print('(N3110)${v.hyperbook!.title}');
@@ -1236,29 +1252,35 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 false);*/
                                                       for (int i = 0;
                                                           i <
-                                                              cachedHyperbookList[listViewIndex].connectedUserList
+                                                              /*cachedHyperbookList[
+                                                                      listViewIndex]*/
+                                                              localDB.hyperbooklocalDBList[listViewIndex]
+                                                                  .connectedUserList
                                                                   .length;
                                                           i++) {
-                                                        print(
-                                                            '(MS7)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
+
                                                       }
-                                                      await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                                    /*#  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord
                                                                   .reference,
                                                           user: currentUser);
+
                                                       int? index =
                                                           await getCurrentConnectedUserIndexOrCreate(
                                                               listViewHyperbooksRecord
                                                                   .reference!);
                                                       for (int i = 0;
                                                           i <
-                                                              cachedHyperbookList[listViewIndex].connectedUserList
+                                                              cachedHyperbookList[
+                                                                      listViewIndex]
+                                                                  .connectedUserList
                                                                   .length;
                                                           i++) {
                                                         print(
                                                             '(MS8)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
-                                                      }
+                                                      }*/
+                                                      localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
                                                       context.pushNamed(
                                                         'map_display',
                                                         queryParameters:
@@ -1329,6 +1351,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           await getCurrentConnectedUserIndexOrCreate(
                                                               listViewHyperbooksRecord!
                                                                   .reference!);
+                                                      localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
                                                       context.pushNamed(
                                                         'chapter_display',
                                                         queryParameters:

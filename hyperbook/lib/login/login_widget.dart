@@ -54,7 +54,6 @@ class _LoginWidgetState extends State<LoginWidget> {
     super.dispose();
   }
 
-  LocalDB localDB = LocalDB();
 
 
   @override
@@ -126,9 +125,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: GestureDetector(
                                       onTap: () async {
-                                        await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                        /*#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                             hyperbook: tutorialHyperbook,
                                             user: currentUser);
+                                        */
+                                        localDB.setTutorialAsWorkingHyperbook();
                                         toast(
                                             context,
                                             'Please wait while Hyperbook Tutorial loads',
@@ -137,15 +138,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           'map_display',
                                           queryParameters: <String, String?>{
                                             'hyperbook': serializeParam(
-                                              tutorialHyperbook,
+                                              localDB.getWorkingHyperbook().reference,
                                               ParamType.DocumentReference,
                                             ),
                                             'hyperbookTitle': serializeParam(
-                                              tutorialHyperbookTitle,
+                                              localDB.getWorkingHyperbook().title,
                                               ParamType.String,
                                             ),
                                             'hyperbookBlurb': serializeParam(
-                                              tutorialHyperbookBlurb,
+                                              localDB.getWorkingHyperbook().blurb,
                                               ParamType.String,
                                             ),
                                           }.withoutNulls,
@@ -588,9 +589,6 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               );
                                               print('(N230-7A)');
                                             }
-
-                                            localDB.loadLocalDB(user: currentUser!.reference);
-                                            localDB.dumpLocalDB();
 
                                             context.pushNamed(
                                               'hyperbook_display', /*true*/ /* context.mounted*/

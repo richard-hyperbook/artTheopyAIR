@@ -1056,23 +1056,24 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               top: 10,
               child: GestureDetector(
                 onTap: () async {
-                  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
-                      hyperbook: tutorialHyperbook, user: currentUser);
+                  /*#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                      hyperbook: tutorialHyperbook, user: currentUser);*/
+                  localDB.setTutorialAsWorkingHyperbook();
                   toast(context, 'Please wait while Hyperbook Tutorial loads',
                       ToastKind.success);
                   context.pushNamed(
                     'map_display',
                     queryParameters: <String, String?>{
                       'hyperbook': serializeParam(
-                        tutorialHyperbook,
+                        localDB.getWorkingHyperbook().reference,
                         ParamType.DocumentReference,
                       ),
                       'hyperbookTitle': serializeParam(
-                        tutorialHyperbookTitle,
+                        localDB.getWorkingHyperbook().title,
                         ParamType.String,
                       ),
                       'hyperbookBlurb': serializeParam(
-                        tutorialHyperbookBlurb,
+                        localDB.getWorkingHyperbook().blurb,
                         ParamType.String,
                       ),
                     }.withoutNulls,
@@ -1758,7 +1759,7 @@ class _Item extends StatelessWidget {
 
     bool userIsAbleToWriteChapter = canUserWriteChapter(
       user: currentUser!.reference,
-      cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+      hyperbook: cachedHyperbookList[currentCachedHyperbookIndex!].hyperbook,
       chapter: chapterReference,
       chapterAuthor: chapterAuthor,
       // chapterXCoord: chapter!.xCoord,

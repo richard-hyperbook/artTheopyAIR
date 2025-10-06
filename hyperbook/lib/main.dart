@@ -302,13 +302,14 @@ class _NavBarPageState extends State<NavBarPage> {
 
 
     final Map<String, StatefulWidget> tabs = <String, StatefulWidget>{
-      'introduction':  MapDisplayWidget(
+     /*# 'introduction':  MapDisplayWidget(
         hyperbook: tutorialHyperbook,
         hyperbookTitle: tutorialHyperbookTitle,
         moderator: tutorialModerator,
         startChapter: tutorialStartChapter,
         hyperbookBlurb: tutorialHyperbookBlurb,
-      ), //const IntroductionWidget(),
+      ),*/ //const IntroductionWidget(),
+      'introduction': const LoginWidget(),
       'login': const LoginWidget(),
       'profilePage': const ProfilePageWidget(),
       'hyperbook_display':
