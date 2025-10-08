@@ -82,7 +82,8 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
 
             HtmlWidget(
       //widget.body!,
-      chapter!.body!,
+      //~chapter!.body!,
+              localDB.getWorkingChapter().body!,
       // factoryBuilder: (){return HTMLWidgetFactory();},
       customWidgetBuilder: (element) {
         print(

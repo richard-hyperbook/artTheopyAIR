@@ -1539,17 +1539,17 @@ Future<void> loadCachedHyperbookLists(
   if (hyperbookCacheValid) return;
   hyperbookList.clear();
   cachedHyperbookList.clear();
-  print('(N13A)${client}');
+  print('(N13X)${client}');
   appwriteDatabases = Databases(client!);
-  print('(N13B)${appwriteDatabases}');
+  print('(N13Y)${appwriteDatabases}');
   hyperbookList = await listHyperbookList();
-  print('(N2)${hyperbookList.length}');
+  print('(N2Y)${hyperbookList.length}');
   List<ConnectedUsersRecord> connectedUsers = [];
 
   for (HyperbooksRecord hyperbook in hyperbookList) {
     connectedUsers =
         await listConnectedUsersList(parent: hyperbook.reference, user: null);
-    print('(N4A)${connectedUsers}');
+    print('(N4Z)${connectedUsers}');
     for (ConnectedUsersRecord c in connectedUsers) {
       print('(N4AA)${c.user!.path}****${c.reference!.path}');
     }
@@ -1560,7 +1560,7 @@ Future<void> loadCachedHyperbookLists(
     List<ChaptersRecord> chapters = await listChaptersList(
       parent: hyperbook.reference,
     );
-    print('(N4B)${chapters}');
+    print('(N4X)${chapters}');
     cachedHyperbookList.add(
       CachedHyperbook(
         hyperbook,
@@ -1571,7 +1571,7 @@ Future<void> loadCachedHyperbookLists(
     );
     //# setupTutorial();
 
-    print('(N71)${hyperbookList.length}');
+    print('(N71A)${hyperbookList.length}');
   }
   hyperbookCacheValid = true;
   // print('(N10)${cachedHyperbookList.first.hyperbook!.title}%%%%${cachedHyperbookList.first.connectedUserList.first.status}');
@@ -1878,7 +1878,8 @@ bool canUserReadChapter(
   //    getHyperbookType(cachedHyperbook!.hyperbook!.type);
 //  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
   if (/*#cachedHyperbook!.*/ hyperbook == null) return false;
-  if (!canUserReadHyperbook(user, /*cachedHyperbook!.*/hyperbook)) return false;
+  if (!canUserReadHyperbook(user, /*cachedHyperbook!.*/ hyperbook))
+    return false;
   if (/*#cachedHyperbook!.*/ hyperbook.moderator == user) return true;
   if (chapterAuthor == user) return true;
   return true;
@@ -1899,10 +1900,11 @@ bool canUserWriteChapter({
   if (/*cachedHyperbook.*/ hyperbook!.moderator == user) return true;
   if (chapterAuthor!.path == user.path) return true;
   bool foundConnectedUser = false;
-  String? role = /*cachedHyperbook.*/hyperbook!.nonMemberRole;
-  for (HyperbookLocalDB v in /*cachedHyperbookList*/localDB.hyperbooklocalDBList) {
+  String? role = /*cachedHyperbook.*/ hyperbook!.nonMemberRole;
+  for (HyperbookLocalDB v
+      in /*cachedHyperbookList*/ localDB.hyperbooklocalDBList) {
     if (v.hyperbook!.reference!.path ==
-        /*cachedHyperbook.*/hyperbook!.reference!.path) {
+        /*cachedHyperbook.*/ hyperbook!.reference!.path) {
       for (ConnectedUsersRecord c in v.connectedUserList) {
         if (c.user!.path == user.path) {
           role = c.status;
@@ -1924,14 +1926,15 @@ bool canUserWriteChapter({
 
 bool canUserDeleteChapter(
     {required DocumentReference? user,
-    required CachedHyperbook? visibleHyperbook,
+    //# required CachedHyperbook? visibleHyperbook,
+    required HyperbookLocalDB hyperbookLocalDB,
     required DocumentReference? chapter,
     required DocumentReference? chapterAuthor,
     required double? chapterXCoord,
     required double? chapterYCoord}) {
   print('(N408)${user}++++${chapter}');
   if (user == null) return false;
-  if (visibleHyperbook!.hyperbook!.moderator!.path == user.path) return true;
+  if (hyperbookLocalDB!.hyperbook!.moderator!.path == user.path) return true;
   if (chapterAuthor!.path == user.path) return true;
   return false;
 }
@@ -2113,17 +2116,16 @@ Future<void> setCachedChapterList(DocumentReference hyperbook) async {
 
 bool canUserCommentChapter(
     {DocumentReference? user,
-    CachedHyperbook? cachedHyperbook,
+    HyperbookLocalDB? hyperbookLocalDB,
     DocumentReference? chapter,
     DocumentReference? chapterAuthor,
     double? chapterXCoord,
     double? chapterYCoord}) {
-  print('(N408Z)${cachedHyperbook}');
-  print('(N408A)${user}}######${cachedHyperbook!.hyperbook}???????${chapter}');
+  print('(N408A)${user}}######${hyperbookLocalDB}???????${chapter}');
   bool foundConnectedUser = false;
   int? connectedUserIndex;
-  for (int i = 0; i < cachedHyperbook!.connectedUserList.length; i++) {
-    if (cachedHyperbook.connectedUserList[i].user!.path == user!.path) {
+  for (int i = 0; i < hyperbookLocalDB!.connectedUserList.length; i++) {
+    if (hyperbookLocalDB.connectedUserList[i].user!.path == user!.path) {
       connectedUserIndex = i;
       break;
     }
@@ -2132,7 +2134,7 @@ bool canUserCommentChapter(
   if (connectedUserIndex == null) return false;
   bool canRead = canUserReadChapter(
     user: user,
-    cachedHyperbook: cachedHyperbook,
+    hyperbook: hyperbookLocalDB.hyperbook,
     chapter: chapter,
     chapterAuthor: chapterAuthor,
     chapterXCoord: chapterXCoord,
@@ -2144,7 +2146,7 @@ bool canUserCommentChapter(
   }
   print('(N408D)${canRead}');
   ConnectedUsersRecord c =
-      cachedHyperbook.connectedUserList[connectedUserIndex];
+      hyperbookLocalDB.connectedUserList[connectedUserIndex];
   print('(N408E)${c.status}++++${c.reference!.path}');
   if ((c.status == kRoleReviewer) ||
           (c.status == kRoleContributor) ||

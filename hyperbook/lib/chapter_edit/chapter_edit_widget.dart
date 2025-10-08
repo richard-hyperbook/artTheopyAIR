@@ -59,6 +59,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   void dispose() {
     _model.dispose();
+    print('<LD30>${localDB.getWorkingChapter().body}');
 
     super.dispose();
   }
@@ -66,9 +67,10 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    setCurrentCachedChapterIndex(chapter: widget.chapter!);
-    print('(N1103A)${currentCachedChapterIndex}++++${currentCachedChapterList.length}');
-    print('(N1103B)${widget.chapter!.path}');
+    /*#setCurrentCachedChapterIndex(chapter: widget.chapter!);*/
+    //localDB.setWorkingChapter( widget.chapter!);
+    print('(N1103A)${localDB.getWorkingChapter().reference!.path}****${localDB.getWorkingChapter().body}');
+    // print('(N1103B)${widget.chapter!.path}');
     // print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
@@ -78,13 +80,15 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
       // QuillEditor(
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,
-        chapter: widget.chapter,
-        hyperbook: widget.hyperbook,
-        hyperbookTitle: widget.hyperbookTitle,
-        title: currentCachedChapterList[currentCachedChapterIndex ?? 0].title,
-        body: currentCachedChapterList[currentCachedChapterIndex ?? 0].body,
-        authorDisplayName: widget.authorDisplayName,
-         hyperbookBlurb: widget.hyperbookBlurb,
+        chapter: localDB.getWorkingChapter().reference, //#widget.chapter,
+        hyperbook: localDB.getWorkingHyperbook().reference, //#widget.hyperbook,
+        hyperbookTitle: localDB.getWorkingHyperbook().title,//#widget.hyperbookTitle,
+        title: /*#currentCachedChapterList[currentCachedChapterIndex ?? 0].title,*/
+        localDB.getWorkingChapter().title,
+        body: /*currentCachedChapterList[currentCachedChapterIndex ?? 0].body*/
+        localDB.getWorkingChapter().body,
+        authorDisplayName: localDB.getWorkingChapter().authorDisplayName,//widget.authorDisplayName,
+         hyperbookBlurb: localDB.getWorkingHyperbook().blurb,//#widget.hyperbookBlurb,
       )
 
       /*custom_widgets.GetChapters(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
+import 'package:provider/provider.dart';
 
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
@@ -20,7 +21,6 @@ import 'package:hyperbook/custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:hyperbook/custom_code/widgets/button_change_chapter_state.dart';
 import '../../menu.dart';
 export 'chapter_display_model.dart';
-
 
 class ChapterDisplayWidget extends StatefulWidget {
   const ChapterDisplayWidget({
@@ -95,7 +95,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-   //# setCachedHyperbookAndChapterList(widget.hyperbook!);
+    //# setCachedHyperbookAndChapterList(widget.hyperbook!);
+    localDB.setWorkingHyperbook(widget.hyperbook!);
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       chapterReadPageChapterAppIsSubscribed = true;
@@ -117,13 +118,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
       kDefaultColor,
       kDefaultColor,
     ], menuTargets: [
-          (context) {
+      (context) {
         context.goNamedAuth('login', context.mounted);
       },
-          (context) {
+      (context) {
         context.goNamedAuth('hyperbook_display', context.mounted);
       },
-          (context) {
+      (context) {
         context.pushNamed(
           'map_display',
           queryParameters: <String, String?>{
@@ -177,7 +178,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               ),
               actions: <Widget>[
                 insertOutstandingRequestsButton(context),
-               /* SizedBox(
+                /* SizedBox(
                   width: 40,
                   height: 40,
                   child: FlutterFlowIconButton(
@@ -234,10 +235,12 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
                       shrinkWrap: true,
-                      itemCount: /*#currentCachedChapterList*/localDB.workingChapterList().length,
+                      itemCount: /*#currentCachedChapterList*/
+                          localDB.workingChapterList().length,
                       itemBuilder: (BuildContext context, int listViewIndex) {
                         final ChaptersRecord listViewChaptersRecord =
-                            /*#currentCachedChapterList*/localDB.workingChapterList()[listViewIndex];
+                            /*#currentCachedChapterList*/ localDB
+                                .workingChapterList()[listViewIndex];
                         ReadReferencesRecord? currentReadReference =
                             getReadReferenceFromChapter(
                                 chapter: listViewChaptersRecord.reference,
@@ -335,8 +338,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           caption: 'Edit',
                                           enabled: (canUserWriteChapter(
                                             user: currentUser!.reference,
-                                            hyperbook: cachedHyperbookList[
-                                                currentCachedHyperbookIndex!].hyperbook,
+                                            hyperbook: localDB
+                                                .getHyperbooksRecordFromReference(
+                                                    widget.hyperbook!),
+                                            /*#cachedHyperbookList[
+                                                currentCachedHyperbookIndex!].hyperbook,*/
                                             chapter: listViewChaptersRecord
                                                 .reference,
                                             chapterAuthor:
@@ -365,6 +371,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               FFAppState().currentChapterTitle =
                                                   listViewChaptersRecord.title!;
                                             });
+                                            localDB.setWorkingChapter(listViewChaptersRecord
+                                                .reference!);
                                             //%print(
                                             //  '(N1104)${widget.hyperbookTitle}');
                                             context.pushNamed(
@@ -409,58 +417,70 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         ),
                                       ),
                                       FlutterFlowIconButton(
-                                        caption: 'Read',
-                                        enabled: (canUserReadChapter(
-                                          user: currentUser!.reference,
-                                          hyperbook: cachedHyperbookList[
-                                              currentCachedHyperbookIndex!].hyperbook,
-                                          chapter: listViewChaptersRecord
-                                              .reference,
-                                          chapterAuthor:
-                                              listViewChaptersRecord.author,
-                                          chapterXCoord:
-                                              listViewChaptersRecord.xCoord,
-                                          chapterYCoord:
-                                              listViewChaptersRecord.yCoord,
-                                        )),
-                                        icon: kIconReadChapter,
-                                        key: infoCount == 1
-                                            ? intro!.keys[3]
-                                            : UniqueKey(),
-                                        tooltipMessage: 'Read this chapter',
-                                        borderColor: Colors.transparent,
-                                        borderRadius: 30.0,
-                                        borderWidth: 1.0,
-                                        buttonSize: 40.0,
-                                        onPressed: () async {
-                                          ReadReferencesRecord? readReferenceRecord =
-                                          await getReadReferenceFromChapterOrCreate(
-                                            chapter: listViewChaptersRecord.reference,
+                                          caption: 'Read',
+                                          enabled: (canUserReadChapter(
                                             user: currentUser!.reference,
-                                            hyperbook: widget.hyperbook,
-                                            chapxCoord: listViewChaptersRecord.xCoord!,
-                                            chapyCoord: listViewChaptersRecord.yCoord!,
-                                          );
-                                          DocumentReference? readReference;
-                                          if (readReferenceRecord != null) {
-                                            readReference = readReferenceRecord.reference;
+                                            hyperbook: /*#cachedHyperbookList[
+                                                    currentCachedHyperbookIndex!]
+                                                .hyperbook,*/
+                                                localDB
+                                                    .getHyperbooksRecordFromReference(
+                                                        widget.hyperbook!),
+                                            chapter: listViewChaptersRecord
+                                                .reference,
+                                            chapterAuthor:
+                                                listViewChaptersRecord.author,
+                                            chapterXCoord:
+                                                listViewChaptersRecord.xCoord,
+                                            chapterYCoord:
+                                                listViewChaptersRecord.yCoord,
+                                          )),
+                                          icon: kIconReadChapter,
+                                          key: infoCount == 1
+                                              ? intro!.keys[3]
+                                              : UniqueKey(),
+                                          tooltipMessage: 'Read this chapter',
+                                          borderColor: Colors.transparent,
+                                          borderRadius: 30.0,
+                                          borderWidth: 1.0,
+                                          buttonSize: 40.0,
+                                          onPressed: () async {
+                                            ReadReferencesRecord?
+                                                readReferenceRecord =
+                                                await getReadReferenceFromChapterOrCreate(
+                                              chapter: listViewChaptersRecord
+                                                  .reference,
+                                              user: currentUser!.reference,
+                                              hyperbook: widget.hyperbook,
+                                              chapxCoord: listViewChaptersRecord
+                                                  .xCoord!,
+                                              chapyCoord: listViewChaptersRecord
+                                                  .yCoord!,
+                                            );
+                                            DocumentReference? readReference;
+                                            if (readReferenceRecord != null) {
+                                              readReference =
+                                                  readReferenceRecord.reference;
+                                            }
+                                            print(
+                                                '(D101-1)${listViewChaptersRecord.reference}%%%%${readReference}');
+                                            // if(readReferenceRecord!.readStateIndex == 0) {
+                                            localDB.setWorkingChapter(listViewChaptersRecord
+                                                .reference!);
+                                            await changeChapterState(
+                                              context: context,
+                                              chapter: listViewChaptersRecord
+                                                  .reference,
+                                              hyperbook: widget.hyperbook,
+                                              readReference: readReference,
+                                              user: currentUser!.reference,
+                                              newState: 1,
+                                              ifExistNoChange: true,
+                                              ifReadNewChapter: true,
+                                              existingState: 0,
+                                            );
                                           }
-                                          print(
-                                              '(D101-1)${listViewChaptersRecord.reference}%%%%${readReference}');
-                                          // if(readReferenceRecord!.readStateIndex == 0) {
-                                          await changeChapterState(
-                                            context: context,
-                                            chapter: listViewChaptersRecord.reference,
-                                            hyperbook: widget.hyperbook,
-                                            readReference: readReference,
-                                            user: currentUser!.reference,
-                                            newState: 1,
-                                            ifExistNoChange: true,
-                                            ifReadNewChapter: true,
-                                            existingState: 0,
-                                          );
-                                        }
-                                        /*width: 40.0,
+                                          /*width: 40.0,
                                         height: 40.0,
                                         hyperbookTitle: widget.hyperbookTitle,
                                         //  widget.hyperbookTitle,
@@ -475,13 +495,16 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             listViewChaptersRecord.xCoord,
                                         chapyCoord:
                                             listViewChaptersRecord.yCoord,*/
-                                      ),
+                                          ),
                                       FlutterFlowIconButton(
                                         caption: 'Delete',
                                         enabled: (canUserDeleteChapter(
                                           user: currentUser!.reference,
-                                          visibleHyperbook: cachedHyperbookList[
-                                              currentCachedHyperbookIndex!],
+                                          hyperbookLocalDB: /*cachedHyperbookList[
+                                              currentCachedHyperbookIndex!],*/
+                                              localDB
+                                                  .getHyperbookLocalDBFromHyperbook(
+                                                      widget.hyperbook!),
                                           chapter: listViewChaptersRecord!
                                               .reference!,
                                           chapterAuthor:
@@ -501,12 +524,20 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         buttonSize: 40.0,
                                         icon: kIconDelete,
                                         onPressed: () async {
-                                          if (cachedHyperbookList[
+                                          localDB.setWorkingChapter(listViewChaptersRecord
+                                              .reference!);
+                                          HyperbooksRecord hyperbook = localDB
+                                              .getHyperbooksRecordFromReference(
+                                                  widget.hyperbook!);
+                                          if /*#(cachedHyperbookList[
                                                       currentCachedHyperbookIndex!]
                                                   .hyperbook!
                                                   .startChapter ==
                                               listViewChaptersRecord
-                                                  .reference) {
+                                                  .reference)*/
+                                              (hyperbook.startChapter!.path ==
+                                                  listViewChaptersRecord
+                                                      .reference!.path) {
                                             toast(
                                                 context!,
                                                 'Deleting start chapter not allowed',

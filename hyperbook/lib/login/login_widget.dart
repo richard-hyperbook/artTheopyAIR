@@ -589,7 +589,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               );
                                               print('(N230-7A)');
                                             }
-
+                                            await localDB.loadLocalDB(
+                                                user: currentUser!.reference);
+                                            await localDB.dumpLocalDB();
                                             context.pushNamed(
                                               'hyperbook_display', /*true*/ /* context.mounted*/
                                             );

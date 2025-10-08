@@ -294,6 +294,7 @@ Future<void> changeChapterState({
       //%print('(D243)$finalState');
     }*/
     print('(NN40£)${FFAppState().chosenColors.toList()}');
+    localDB.setWorkingChapter(chapter);
     await Navigator.push(
       context!,
       PageTransition(

@@ -1768,7 +1768,8 @@ class _Item extends StatelessWidget {
 
     bool ableToComment = canUserCommentChapter(
         user: currentUser!.reference,
-        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+        hyperbookLocalDB: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+           localDB.hyperbooklocalDBList[localDB.getHyperbookIndex(hyperbook!)!],
         chapterAuthor: chapterAuthor,
         chapter: chapterReference,
         chapterXCoord: chapterXCoord,

@@ -152,8 +152,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     _model.dispose();
     print('(R10D)${chapterReadPageChapterAppIsSubscribed}');
     if (chapterReadPageChapterAppIsSubscribed) {
-      chapterChapterSubscription!.close();
-      chapterReadReferenceSubscription!.close();
+      if (chapterChapterSubscription != null) {
+        chapterChapterSubscription!.close();
+      }
+      if (chapterReadReferenceSubscription != null) {
+        chapterReadReferenceSubscription!.close();
+      }
       chapterReadPageChapterAppIsSubscribed = false;
       chapterReadPageReadReferenceAppIsSubscribed = false;
     }
@@ -324,20 +328,22 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     chapterClicked = widget.chapterReference!;
-    setCurrentCachedChapterIndex(chapter: widget.chapterReference!);
-    print(
-        '(NN90Build chapter_read)${widget.readReference}++++${widget.chapterReference!.path}====${currentCachedChapterIndex}&&&&${currentCachedChapterList.first.reference!.path}????${chapterClicked!.path}');
+    // localDB.setWorkingChapter(widget.chapterReference!);
+    /*#setCurrentCachedChapterIndex(chapter: widget.chapterReference!);*/
+    //localDB.setWorkingChapter(widget.chapterReference!);
     ReadReferencesRecord? readReference = getReadReferenceFromChapter(
-        chapter: currentCachedChapterList[currentCachedChapterIndex!].reference,
+        chapter: /*#currentCachedChapterList[currentCachedChapterIndex!].reference,*/
+            localDB.getWorkingChapter().reference,
         user: currentUser!.reference);
-    print('(NN20)${currentCachedChapterIndex}@@@@${readReference}');
+    print(
+        '(NN20)${localDB.getWorkingChapter().reference!.path}@@@@${localDB.getWorkingChapter().body}');
     int chapterState = readReference!.readStateIndex!;
     print('(NN20A)${readReference.readStateIndex!}');
 
     if (chapterState == 0) {
       changeChapterState(
         context: context,
-        chapter: widget.chapterReference,
+        chapter: localDB.getWorkingChapter().reference,
         hyperbook: widget.hyperbook,
         readReference: widget.readReference,
         user: currentUser?.reference,
@@ -352,14 +358,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     // if (currentCachedHyperbook == null){
     //   setCachedHyperbookAndChapterList(widget.hyperbook!);
     // }
-    print('(NR0)${currentCachedChapterIndex}');
-    print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
+    // print('(NR0)${currentCachedChapterIndex}');
+    // print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
 
     changeChapterStateInMenu(int newState) {
-      print('(ME3)${currentCachedReadReferenceIndex}');
+      //# print('(ME3)${currentCachedReadReferenceIndex}');
       changeChapterState(
         context: context,
-        chapter: widget.chapterReference,
+        chapter: localDB.getWorkingChapter().reference,
         hyperbook: widget.hyperbook,
         readReference: widget.readReference,
         user: currentUser?.reference,
@@ -368,17 +374,22 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         ifReadNewChapter: false,
         existingState: widget.chapterState,
       );
-      setCurrentCachedReadReferenceIndex(
-          readReference: readReference.reference!);
-      print('(ME4)${currentCachedReadReferenceIndex}');
-      currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
-          .readStateIndex = newState;
-      print('(ME5)${currentCachedReadReferenceIndex}');
+      /*#setCurrentCachedReadReferenceIndex(
+          readReference: readReference.reference!);*/
+      localDB.setWorkingReadReference(readReference.reference!);
+      print('(ME4)${localDB.getWorkingReadReference().reference!.path}');
+      /*#currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
+          .readStateIndex = newState;*/
+      print(
+          '(ME5)${localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex}');
+      localDB.getWorkingHyperbookLocalDB().readReferenceList[
+          localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex!];
     }
 
     bool ableToComment = canUserCommentChapter(
         user: currentUser!.reference,
-        cachedHyperbook: cachedHyperbookList[currentCachedHyperbookIndex!],
+        hyperbookLocalDB: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+            localDB.getHyperbookLocalDBFromHyperbook(widget.hyperbook!),
         chapterAuthor: widget.chapterAuthor,
         chapter: widget.chapterReference,
         chapterXCoord: widget.chapterXCoord,
@@ -670,8 +681,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 insertOutstandingRequestsButton(context),
                 canUserCommentChapter(
                         user: currentUser!.reference,
-                        cachedHyperbook:
-                            cachedHyperbookList[currentCachedHyperbookIndex!],
+                        hyperbookLocalDB:
+                            localDB.getHyperbookLocalDBFromHyperbook(
+                                widget.hyperbook!),
+                        /*# cachedHyperbook:
+                            cachedHyperbookList[currentCachedHyperbookIndex!],*/
                         chapterAuthor: widget.chapterAuthor,
                         chapter: widget.chapterReference,
                         chapterXCoord: widget.chapterXCoord,
@@ -803,7 +817,8 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           child: custom_widgets.DisplayChapterHtml(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: MediaQuery.sizeOf(context).height * 0.9,
-                            body: widget.body,
+                            body: localDB.getWorkingChapter().body,
+                            /*#widget.body,*/
                             hyperbook: widget.hyperbook,
                             user: currentUser!.reference,
                             chapter: widget.chapterReference,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 // import '../../auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
+import '../../localDB.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '../../chapter_edit/chapter_edit_widget.dart';
@@ -109,11 +110,17 @@ void showCommentDialog(
     );
     await sourceChapter!.update(chaptersUpdateData);*/
     print('(R0)${sourceChapter!.path}++++${newBody}');
-    updateDocument(
+    localDB.updateChapter(
+      // hyperbookIndex: localDB.workingHyperbookIndex,
+      // chapterIndex: localDB.getWorkingChapterIndex(),
+      value: {kAttChapterBody : newBody},
+    );
+
+   /*# updateDocument(
       collection: chaptersRef,
       document: sourceChapter,
       data: {'body': newBody},
-    );
+    );*/
   }
 
   print('(SD1)');
@@ -231,7 +238,7 @@ class _ButtonCreateChapterWithLinkTitleState
 
   @override
   Widget build(BuildContext context) {
-    print('(R2A)${widget.chapter!.path}++++${widget.body}');
+    print('(R2A)${localDB.getWorkingChapter().reference!.path}++++${localDB.getWorkingChapter().body}');
     return FlutterFlowIconButton(
         tooltipMessage: widget.tooltipMessage,
         borderColor: Colors.white,

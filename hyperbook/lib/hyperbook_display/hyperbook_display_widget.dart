@@ -135,7 +135,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   }*/
   bool hyperbookTitleExists(String title) {
     HyperbookLocalDB? h = localDB.selectHyperbookDB(
-        hsp: HyperbookStringParameters.title, param: title);
+        hsp: HyperbookParameters.title, param: title);
     bool found = (h != null);
     if (found) {
       toast(context, 'Hyperbook exists, please choose alternative title',

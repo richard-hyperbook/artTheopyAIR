@@ -177,7 +177,7 @@ class _MyAppState extends State<MyApp> {
       },
     );
     print('(M57)');
-    setupTutorialUser(context);
+    //# setupTutorialUser(context);
 
   }
 
