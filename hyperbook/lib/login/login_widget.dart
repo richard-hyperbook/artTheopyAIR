@@ -548,13 +548,13 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   .toList(),
                                             );*/
                                             loggedIn = true;
-                                            hyperbookCacheValid = false;
-                                            coonectedUsersCacheValid = false;
+                                            //#hyperbookCacheValid = false;
+                                            //# coonectedUsersCacheValid = false;
 
-                                            await loadCachedHyperbookLists(
+                                            /*#await loadCachedHyperbookLists(
                                                 DocumentReference(
                                                     path: loggedInUser!
-                                                        .$id) /*, fromCache: false*/);
+                                                        .$id));*/
                                             // await setCurrentReadReferences();
                                             print(
                                                 '(N230-7)${currentUser!.email}****${DocumentReference(path: '')}////');
@@ -565,7 +565,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               value: currentUser!.email,
                                             );
                                             print(
-                                                '(N230-7B)${cachedHyperbookList.length}&&&&${connctedUserList.documents}');
+                                                '(N230-7B)${localDB.hyperbooklocalDBList.length}&&&&${connctedUserList.documents}');
 
                                             /*        models.DocumentList connctedUserList =
                                                 await listDocumentsWithOneQueryString(

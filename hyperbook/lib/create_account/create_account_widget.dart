@@ -78,36 +78,31 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                             24.0, 70.0, 0.0, 0.0),
                         child: Row(
                           children: <Widget>[
-                        SvgPicture.asset(
-                        'assets/images/hyperbooklogosvg10.svg',
-                          width: 100,
-                          height: 100,
-                        ),
-
+                            SvgPicture.asset(
+                              'assets/images/hyperbooklogosvg10.svg',
+                              width: 100,
+                              height: 100,
+                            ),
                           ],
                         ),
                       ),
-
                       Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: FittedBox(
                               fit: BoxFit.contain,
-                              child: Text(
-                                  'Hyperbook App',
+                              child: Text('Hyperbook App',
                                   overflow: TextOverflow.fade,
                                   //   style: FlutterFlowTheme.of(context)
                                   //      .headlineMedium,),
                                   style: TextStyle(
-                                    fontSize:MediaQuery.sizeOf(context).width < 1000 ?
-                                    (MediaQuery.sizeOf(context).width <
-                                        500
-                                        ? 25
-                                        : 50) : 100,
-                                  )
-                              )
-                          ))
-
-
+                                    fontSize: MediaQuery.sizeOf(context).width <
+                                            1000
+                                        ? (MediaQuery.sizeOf(context).width <
+                                                500
+                                            ? 25
+                                            : 50)
+                                        : 100,
+                                  ))))
                     ],
                   ),
                   Padding(
@@ -342,7 +337,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     onPressed: () async {
                                       UsersRecord? user;
                                       GoRouter.of(context).prepareAuthEvent();
-                                      print('(N91A)${_model.emailAddressController.text}');
+                                      print(
+                                          '(N91A)${_model.emailAddressController.text}');
                                       try {
                                         user = await appwriteCreateAccount(
                                             _model.emailAddressController.text,
@@ -351,16 +347,22 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         print('(N91C)${e.message}');
                                       }
                                       // loggedInUser = user!;
-                                      currentUser = await getUser(document: DocumentReference(path: user!.reference!.path));
+                                      currentUser = await getUser(
+                                          document: DocumentReference(
+                                              path: user!.reference!.path));
 
                                       loggedIn = true;
-                                      hyperbookCacheValid = false;
-                                      coonectedUsersCacheValid = false;
+                                      // hyperbookCacheValid = false;
+                                      // coonectedUsersCacheValid = false;
 
-                                      await loadCachedHyperbookLists(
+                                      /*# await loadCachedHyperbookLists(
                                           DocumentReference(
                                               path: loggedInUser!
-                                                  .$id) /*, fromCache: false*/);
+                                                  .$id) );*/
+
+                                      localDB.loadLocalDB(
+                                          user: DocumentReference(
+                                              path: loggedInUser!.$id));
                                       /*£ final BaseAuthUser? user =
                                           await authManager
                                               .createAccountWithEmail(

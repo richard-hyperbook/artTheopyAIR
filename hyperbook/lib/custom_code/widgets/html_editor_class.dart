@@ -292,7 +292,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         'modifiedTime': DateTime.now().toIso8601String(),
                         'title': FFAppState().currentChapterTitle,
                       });
-                  invalidateHyperbookCache();
+                 //# invalidateHyperbookCache();
                   context.pop();
                 },
                 child: Text('Insert link to new chapter',
@@ -504,7 +504,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget dropdownWidget() {
     List<DropdownMenuEntry<ChaptersRecord>> listOfEntries = [];
     for (var chapter
-        in cachedHyperbookList[currentCachedHyperbookIndex!].chapterList) {
+        in localDB.getWorkingHyperbookLocalDB().chapterList) {
       listOfEntries.add(DropdownMenuEntry(
         value: chapter,
         label: chapter.title!,
@@ -1158,11 +1158,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       print(file.name); //filename
       print(file.size); //size in bytes
       print(file.extension); //file extension (eg jpeg or mp4)
-      setCurrentCachedChapterIndex(chapter: widget.chapter!);
-      DocumentReference chapter =
-          cachedHyperbookList[currentCachedHyperbookIndex!]
+      //#setCurrentCachedChapterIndex(chapter: widget.chapter!);
+      DocumentReference chapter = localDB.getWorkingChapter().reference!;
+       /*#   cachedHyperbookList[currentCachedHyperbookIndex!]
               .chapterList[currentCachedChapterIndex!]
-              .reference!;
+              .reference!;*/
       String? url = await createStorageImageFile(
           chapter: chapter,
           user: currentUser!.reference,
@@ -1215,12 +1215,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       print(file.name); //filename
       print(file.size); //size in bytes
       print(file.extension); //file extension (eg jpeg or mp4)
-      setCurrentCachedChapterIndex(chapter: widget.chapter!);
+      //# setCurrentCachedChapterIndex(chapter: widget.chapter!);
 
-      DocumentReference chapter =
-          cachedHyperbookList[currentCachedHyperbookIndex!]
+      DocumentReference chapter = localDB.getWorkingChapter().reference!;
+          /*cachedHyperbookList[currentCachedHyperbookIndex!]
               .chapterList[currentCachedChapterIndex!]
-              .reference!;
+              .reference!;*/
       String? url = await createStorageImageFile(
           chapter: chapter,
           user: currentUser!.reference,

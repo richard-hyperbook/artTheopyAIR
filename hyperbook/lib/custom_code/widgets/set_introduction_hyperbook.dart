@@ -1,3 +1,4 @@
+/*
 // Automatic FlutterFlow imports
 import 'package:appwrite/models.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,8 @@ Future<HyperbooksRecord?> populateIntroductionHyperbook() async {
   List<HyperbooksRecord> hypebookList;
   hypebookList = await listHyperbookList();
   print('(HT1)${hypebookList.length}');
-  /*hypebookList = await queryHyperbooksRecordOnce(
+  */
+/*hypebookList = await queryHyperbooksRecordOnce(
     queryBuilder: (Query<Object?> HyperbooksRecord) =>
         HyperbooksRecord.where('type', isEqualTo: kHyperbookTutorialTypeNumber),
   );
@@ -38,7 +40,8 @@ Future<HyperbooksRecord?> populateIntroductionHyperbook() async {
     FFAppState().introductionHyperbook = hypebookList[0].reference;
   } else {
     FFAppState().introductionHyperbook = null;
-  }*/
+  }*//*
+
 
   for (int i = 0; i < hyperbookList.length; i++) {
     print('(HT2)${hypebookList[i].title}');
@@ -72,7 +75,8 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
               hyperbookTitle: 'Hyperbook Tutorial',
               hyperbookBlurb: "Double-click 'Introduction' to get started",
 
-              /*GetChapters(
+              */
+/*GetChapters(
                   width: MediaQuery.of(context).size.width,
                   height: 20,
                   drawMapWhenComplete: true,
@@ -83,7 +87,8 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
                   hyperbook: FFAppState().introductionHyperbook,
                   chapter: FFAppState().currentChapter,
                   isIntroductionMap: true,
-                )*/
+                )*//*
+
             );
           } else {
             return const Center(
@@ -99,3 +104,4 @@ class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
         });
   }
 }
+*/

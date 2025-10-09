@@ -129,12 +129,12 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
         print('(D44-1)$correctedValue');
         int chapterIndex = -1;
-        if ((currentCachedChapterList != null) &&
-            (currentCachedChapterList.isNotEmpty)) {
-          for (int i = 0; i < currentCachedChapterList.length; i++) {
+        if ((localDB.getWorkingChapterList() != null) &&
+            (localDB.getWorkingChapterList().isNotEmpty)) {
+          for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
             print(
-                '(D44-2)${i}^${currentCachedChapterList![i].reference!.path}*');
-            if (value == ('#${currentCachedChapterList[i].reference!.path}')) {
+                '(D44-2)${i}^${localDB.getWorkingChapterList()[i].reference!.path}*');
+            if (value == ('#${localDB.getWorkingChapterList()[i].reference!.path}')) {
               chapterIndex = i;
               break;
             }
@@ -144,21 +144,21 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         if (chapterIndex != -1) {
           ReadReferencesRecord? readReferenceRecord =
               await getReadReferenceFromChapterOrCreate(
-            chapter: currentCachedChapterList[chapterIndex].reference,
+            chapter: localDB.getWorkingChapterList()[chapterIndex].reference,
             user: currentUser!.reference,
             hyperbook: widget.hyperbook,
-            chapxCoord: currentCachedChapterList[chapterIndex].xCoord!,
-            chapyCoord: currentCachedChapterList[chapterIndex].yCoord!,
+            chapxCoord: localDB.getWorkingChapterList()[chapterIndex].xCoord!,
+            chapyCoord: localDB.getWorkingChapterList()[chapterIndex].yCoord!,
           );
           DocumentReference? readReference;
           print(
-              '(NG1)${currentCachedChapterList[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
+              '(NG1)${localDB.getWorkingChapterList()[chapterIndex].reference!.path}****${currentUser!.reference!.path}&&&&${readReferenceRecord!.reference!.path}');
           if (readReferenceRecord != null)
             readReference = readReferenceRecord.reference;
           //   if(readReferenceRecord!.readStateIndex == 0) {
           changeChapterState(
             context: context,
-            chapter: currentCachedChapterList[chapterIndex].reference,
+            chapter: localDB.getWorkingChapterList()[chapterIndex].reference,
             hyperbook: widget.hyperbook,
             readReference: readReference,
             user: widget.user,

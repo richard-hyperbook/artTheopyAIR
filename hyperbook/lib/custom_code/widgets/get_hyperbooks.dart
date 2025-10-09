@@ -59,7 +59,7 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   //UsersRecord currentUser= await UsersRecord.getDocumentOnce(user!);
 
   hyperbookList.clear();
-  cachedHyperbookList.clear();
+ //~ cachedHyperbookList.clear();
 
   //£hyperbookList = await queryHyperbooksRecordOnce();
 

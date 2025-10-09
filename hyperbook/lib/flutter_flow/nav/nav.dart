@@ -105,14 +105,14 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
     debugLogDiagnostics: true,
     refreshListenable: appStateNotifier,
     errorBuilder: (context, state) =>
-        /*appStateNotifier.*/ loggedIn ? NavBarPage() : IntroductionWidget(),
+        /*appStateNotifier.*/ loggedIn ? NavBarPage() : NavBarPage()/*#IntroductionWidget()*/,
     overridePlatformDefaultLocation: true,
     routes: [
       FFRoute(
         name: '_initialize',
         path: '/',
         builder: (context, _) => /*appStateNotifier.*/
-            loggedIn ? NavBarPage() : IntroductionWidget(),
+            loggedIn ? NavBarPage() : NavBarPage() /*#IntroductionWidget()*/,
         routes: [
           FFRoute(
             name: 'createAccount',
@@ -337,7 +337,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
                 ? NavBarPage(initialPage: 'introduction')
                 : NavBarPage(
                     initialPage: 'introduction',
-                    page: IntroductionWidget(),
+                    page: TutorialWidget()/*#IntroductionWidget()*/,
                   ),
           ),
           FFRoute(

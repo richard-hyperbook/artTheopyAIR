@@ -82,19 +82,20 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   Widget build(BuildContext context) {
     chapterHasBeenEdited = true;
     context.watch<FFAppState>();
-    print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
-    print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
-    DocumentReference? hyperbook = widget.hyperbook;
+    print('<LD50>${localDB.getWorkingChapterIndex()}');
+    //# print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
+    //# print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
+    DocumentReference? hyperbook = localDB.getWorkingHyperbook().reference;//#widget.hyperbook;
     String hyperbookTitle = '';
-    if(widget.hyperbookTitle != null){
-      hyperbookTitle = widget.hyperbookTitle!;
+    if(localDB.getWorkingHyperbook().title != null){
+      hyperbookTitle = localDB.getWorkingHyperbook().title!;
     }
     String hyperbookBlurb = '';
-    if(widget.hyperbookBlurb != null){
-      hyperbookBlurb = widget.hyperbookBlurb!;
+    if(localDB.getWorkingHyperbook().blurb != null){
+      hyperbookBlurb = localDB.getWorkingHyperbook().blurb!;
     }
-    if (widget.hyperbook == null){
-      print('(SU1)${cachedHyperbookList.length}');
+    if (hyperbook == null){
+      /*#print('(SU1)${cachedHyperbookList.length}');
       for(int i = 0; i < cachedHyperbookList.length; i++){
         print('(SU2)${cachedHyperbookList[i].hyperbook!.title}');
         if (cachedHyperbookList[i].hyperbook!.title == 'Hyperbook Tutorial'){
@@ -104,9 +105,10 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
           print('(SU3)${cachedHyperbookList[i].hyperbook!.reference!.path}');
           break;
         }
-      }
+      }*/
+      localDB.setTutorialAsWorkingHyperbook();
     }
-    setCachedHyperbookAndChapterListNotAsync(hyperbook!);
+    // setCachedHyperbookAndChapterListNotAsync(hyperbook!);
     print('(SU4)${currentUser}++++${hyperbook}****${hyperbookTitle}');
     print('(SU5)${currentUser!.reference!.path}<<<<${hyperbook!.path}');
     return DrawMap3(

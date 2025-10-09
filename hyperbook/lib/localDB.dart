@@ -32,6 +32,7 @@ class LocalDB {
     return hList;
   }
 
+
   Future<void> loadLocalDB({required DocumentReference? user}) async {
     if (hyperbooklocalDBValid) return;
     hyperbooklocalDBList.clear();
@@ -132,7 +133,11 @@ class LocalDB {
 
   ChaptersRecord getWorkingChapter() {
     return hyperbooklocalDBList[workingHyperbookIndex!].chapterList[
-        hyperbooklocalDBList[workingHyperbookIndex!].workingChapterIndex!];
+    hyperbooklocalDBList[workingHyperbookIndex!].workingChapterIndex!];
+  }
+
+  List<ChaptersRecord> getWorkingChapterList() {
+    return hyperbooklocalDBList[workingHyperbookIndex!].chapterList;
   }
 
   void setWorkingReadReference(DocumentReference readReference) {
@@ -151,8 +156,58 @@ class LocalDB {
 
   ReadReferencesRecord getWorkingReadReference() {
     return hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList[
-        hyperbooklocalDBList[workingHyperbookIndex!]
-            .workingReadReferenceIndex!];
+    hyperbooklocalDBList[workingHyperbookIndex!]
+        .workingReadReferenceIndex!];
+  }
+
+  List<ReadReferencesRecord> getWorkingReadReferenceList() {
+    return hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList;
+  }
+
+  int? getReadReferenceIndex(DocumentReference readReference){
+    for (int i = 0; i < getWorkingReadReferenceList().length; i++){
+      if(getWorkingReadReferenceList()[i].reference!.path == readReference.path){
+        return i;
+      }
+    }
+    return null;
+  }
+
+  int? getWorkingConnectedUserIndex() {
+    return localDB.getWorkingHyperbookLocalDB().workingConnectedUserIndex;
+  }
+
+  void setWorkingConnectedUserFromIndex(DocumentReference connectedUser) {
+    for (int i = 0;
+        i < getWorkingHyperbookLocalDB().connectedUserList.length;
+        i++) {
+      print(
+          '<WC3>${connectedUser.path}????${i}....${getWorkingHyperbookLocalDB().connectedUserList.length}====${workingHyperbookIndex}');
+      if (getWorkingHyperbookLocalDB().connectedUserList[i].reference!.path! ==
+          connectedUser.path) {
+        getWorkingHyperbookLocalDB().workingConnectedUserIndex = i;
+        return;
+      }
+    }
+  }
+
+  void setWorkingConnectedUserFromHyperbook(
+      {required DocumentReference? hyperbook, required DocumentReference? user}) {
+    for (int i = 0;
+        i < getWorkingHyperbookLocalDB().connectedUserList.length;
+        i++) {
+      print(
+          '<WC4>${user!.path}????${i}....${getWorkingHyperbookLocalDB().connectedUserList.length}====${workingHyperbookIndex}');
+      if ((getWorkingHyperbookLocalDB().connectedUserList[i].parent!.path ==
+              hyperbook!.path) &&
+          (getWorkingHyperbookLocalDB().connectedUserList[i].user!.path ==
+              user!.path)) {
+        getWorkingHyperbookLocalDB().workingConnectedUserIndex = i;
+        print(
+            '<WC5>${getWorkingHyperbookLocalDB().connectedUserList[i].reference!.path}????${i}');
+        return;
+      }
+    }
   }
 
   ConnectedUsersRecord getWorkingConnectedUser() {
@@ -182,7 +237,8 @@ class LocalDB {
       {DocumentReference? hyperbook,
       DocumentReference? user,
       String? role,
-      String? displayName}) async {
+      String? displayName,
+      String? requesting}) async {
     ConnectedUsersRecord createdConnectedUser = await createConnectedUser(
       user: user,
       status: role,
@@ -232,33 +288,33 @@ class LocalDB {
     return hyperbookLocalDB;
   }
 
-  List<String> getHyperbookStringList(HyperbookParameters hsp) {
+  List<String> getHyperbookStringList(String hsp) {
     // DocumentReference h = hyperbook ?? workingHyperbook().reference!;
     List<String> result = [];
     for (int i = 0; i < hyperbooklocalDBList.length; i++) {
       switch (hsp) {
-        case HyperbookParameters.none:
-          break;
-        case HyperbookParameters.reference:
+        case kAttHyperbookReference:
           result.add(hyperbooklocalDBList[i].hyperbook!.reference!.path!);
           break;
-        case HyperbookParameters.moderator:
+        case kAttHyperbookModerator:
           result.add(hyperbooklocalDBList[i].hyperbook!.moderator!.path!);
           break;
-        case HyperbookParameters.title:
+        case kAttHyperbookTitle:
           result.add(hyperbooklocalDBList[i].hyperbook!.title!);
           break;
-        case HyperbookParameters.blurb:
+        case kAttHyperbookBlurb:
           result.add(hyperbooklocalDBList[i].hyperbook!.blurb!);
           break;
-        case HyperbookParameters.startChapter:
+        case kAttHyperbookStartChapter:
           result.add(hyperbooklocalDBList[i].hyperbook!.startChapter!.path!);
           break;
-        case HyperbookParameters.nonMemberRole:
+        case kAttHyperbookNonMemberRole:
           result.add(hyperbooklocalDBList[i].hyperbook!.nonMemberRole!);
           break;
-        case HyperbookParameters.moderatorDisplayName:
+        case kAttHyperbookModeratorDisplayName:
           result.add(hyperbooklocalDBList[i].hyperbook!.moderatorDisplayName!);
+          break;
+        default:
           break;
       }
     }
@@ -266,7 +322,7 @@ class LocalDB {
   }
 
   HyperbookLocalDB? selectHyperbookDB(
-      {HyperbookParameters? hsp, String? param}) {
+      {String? hsp, String? param}) {
     List<String> paramList = getHyperbookStringList(hsp!);
     for (int i = 0; i < paramList.length; i++) {
       if (paramList[i] == param) {

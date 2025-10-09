@@ -166,7 +166,8 @@ void showCommentDialog(
                   //%print(
                   //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
 
-                  invalidateHyperbookCache();
+                 //invalidateHyperbookCache();
+                  localDB.setWorkingChapter(chapterJustCreated.reference!);
                   await Navigator.push(
                     context,
                     PageTransition(

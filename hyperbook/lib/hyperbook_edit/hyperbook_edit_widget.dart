@@ -25,6 +25,7 @@ import 'package:appwrite/models.dart' as models;
 import 'package:hyperbook/custom_code/widgets/email_sender.dart';
 import '../menu.dart';
 import '../appwrite_interface.dart';
+import '../localDB.dart';
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
@@ -97,30 +98,30 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     setState(() {});
   }
 
-  HyperbooksRecord getCurrentHyperbook() {
+/*#  HyperbooksRecord getCurrentHyperbook() {
     int? currenthyperbookIndex =
         getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!);
     CachedHyperbook currentCachedHyperbook =
         cachedHyperbookList[currenthyperbookIndex!];
     HyperbooksRecord currentHyperbook = currentCachedHyperbook.hyperbook!;
     return currentHyperbook;
-  }
+  }*/
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => HyperbookEditModel());
 
-    _model.titleController ??=
-        TextEditingController(text: getCurrentHyperbook().title);
+    _model.titleController ??= TextEditingController(
+        text: localDB.getWorkingHyperbook() /*getCurrentHyperbook()*/ .title);
     _model.blurbController ??=
-        TextEditingController(text: getCurrentHyperbook().blurb);
-    _chosenRoleForNonMembers = getCurrentHyperbook().nonMemberRole!;
+        TextEditingController(text: localDB.getWorkingHyperbook().blurb);
+    _chosenRoleForNonMembers = localDB.getWorkingHyperbook().nonMemberRole!;
     roleController.text = _chosenRoleForNonMembers;
     print('(XXEI)${hyperbookDisplayIsSubscribed}');
     if (!hyperbookEditIsSubscribed) {
-      currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(
-          hyperbook: getCurrentHyperbook().reference!);
+      /*#    currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(
+          hyperbook: getCurrentHyperbook().reference!);*/
       hyperbookEditSubscribe(externalSetState);
       hyperbookEditIsSubscribed = true;
     }
@@ -331,7 +332,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           user: userList[0].reference,
           status: chosenRole,
           requesting: '',
-          parent: getCurrentHyperbook().reference,
+          parent: localDB.getWorkingHyperbook().reference,
           displayName: userList[0].displayName,
           nodeSize: kDefaultNodeSize,
         );
@@ -343,7 +344,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             'User ${userList[0].displayName} given role ${chosenRole}',
             ToastKind.success);
         //%print('(N2014)${invitedConnectedUser}');
-        invalidateHyperbookCache();
+        //# invalidateHyperbookCache();
       }
     }
 /*£    getOrCreateConnectedUsersRecord(
@@ -474,7 +475,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     await showDialog<bool>(
         context: context,
         builder: (BuildContext context) {
-          currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
+          //# currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
           return StatefulBuilder(builder: (context, setState) {
             return AlertDialog(
               title: Text('Backup Hyperbook now?'),
@@ -506,17 +507,21 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 ),
                 TextButton(
                   onPressed: () async {
-                    int? hyperbookIndex = getCurrentCachedHyperbookIndex(
-                        hyperbook: widget.hyperbook!);
+                    int?
+                        hyperbookIndex = /*#getCurrentCachedHyperbookIndex(
+                        hyperbook: widget.hyperbook!);*/
+                        localDB.workingHyperbookIndex;
                     HyperbookUsers hyperbookUsers = HyperbookUsers(
                       userList: [currentUser!],
-                      readReferenceList: cachedHyperbookList[currentCachedHyperbookIndex!].readReferenceList,
+                      readReferenceList: localDB
+                          .getWorkingHyperbookLocalDB() /*cachedHyperbookList[currentCachedHyperbookIndex!]*/
+                          .readReferenceList,
                     );
-                    HyperbookArchive hyperbookArchive = HyperbookArchive(
-                      cachedHyperbook: cachedHyperbookList[hyperbookIndex!],
+                    /*##HyperbookArchive hyperbookArchive = HyperbookArchive(
+                      cachedHyperbook: localDB.getWorkingHyperbook(),
                       hyperbookUsers: hyperbookUsers,
-                    );
-                    String hyperbookJson =
+                    );*/
+                    /*## String hyperbookJson =
                         jsonEncode(hyperbookArchive.toJson());
                     print('(XY4)${hyperbookIndex}++++${hyperbookJson}');
                     await createBackupStorageFile(
@@ -524,10 +529,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       body: hyperbookJson,
                       versionNumber:
                           int.tryParse(numberInputTextController.text) ?? 1,
-                    );
+                    );*/
                     toast(
                         context,
-                        'Backup (Version: ${int.tryParse(numberInputTextController.text) ?? 1}) of ${getCurrentHyperbook().title} created',
+                        'Backup (Version: ${int.tryParse(numberInputTextController.text) ?? 1}) of ${localDB.getWorkingHyperbook().title} created',
                         ToastKind.success);
                     context.pop();
                   },
@@ -558,13 +563,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       kDefaultColor,
       kDefaultColor,
     ], menuTargets: [
-          (context) {
+      (context) {
         context.goNamedAuth('login', context.mounted);
       },
-          (context) {
+      (context) {
         context.goNamedAuth('hyperbook_display', context.mounted);
       },
-          (context) {
+      (context) {
         context.pushNamed(
           'map_display',
           queryParameters: <String, String?>{
@@ -585,14 +590,12 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       },
     ]);
 
-
-
     //_chosenRoleForNonMembers = getCurrentHyperbook().nonMemberRole!;
     print('(XXEB)${hyperbookDisplayIsSubscribed}');
-    setCachedHyperbookAndChapterList(getCurrentHyperbook().reference!);
-    setCachedConnectedUsersList(getCurrentHyperbook().reference!);
+    //# setCachedHyperbookAndChapterList(getCurrentHyperbook().reference!);
+    //# setCachedConnectedUsersList(getCurrentHyperbook().reference!);
     //print('(N3200)${currentCachedConnectedUsers.length}');
-    currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
+    // currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
     return Title(
       title: 'Hyperbook Edit',
       color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -846,23 +849,32 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           key: intro!.keys[4],
                           onPressed: () async {
                             bool foundExisitingHyperbookTitle = false;
-                            for (CachedHyperbook c in cachedHyperbookList) {
+                            /*#  for (CachedHyperbook c in cachedHyperbookList) {
+                              if (c.hyperbook!.title ==
+                                  _model.titleController.text) {
+                                foundExisitingHyperbookTitle = true;
+                                break;
+                              }
+                            }*/
+                            for (HyperbookLocalDB c in localDB
+                                .hyperbooklocalDBList /*#cachedHyperbookList*/) {
                               if (c.hyperbook!.title ==
                                   _model.titleController.text) {
                                 foundExisitingHyperbookTitle = true;
                                 break;
                               }
                             }
+                            List<String> titleList = localDB
+                                .getHyperbookStringList(kAttHyperbookTitle);
                             if ((foundExisitingHyperbookTitle) &&
                                 (_model.titleController.text !=
-                                    getCurrentHyperbook().title)) {
+                                    localDB.getWorkingHyperbook().title)) {
                               toast(
                                   context,
                                   'Hyperbook exists, please choose alternative title',
                                   ToastKind.warning);
                               return;
                             }
-
                             print('(N6010)${_chosenRoleForNonMembers}');
                             /*£                  await currentCachedHyperbook!.hyperbook!.reference
                                 .update(createHyperbooksRecordData(
@@ -882,7 +894,16 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 )); */
                             /*£                  setCachedHyperbookAndChapterList(
                                 currentCachedHyperbook!.hyperbook!.reference);*/
-                            updateDocument(
+                            localDB.updateHyperbook(
+                                hp: kAttHyperbookTitle,
+                                value: _model.titleController.text);
+                            localDB.updateHyperbook(
+                                hp: kAttHyperbookBlurb,
+                                value: _model.blurbController.text);
+                            localDB.updateHyperbook(
+                                hp: kAttHyperbookNonMemberRole,
+                                value: _chosenRoleForNonMembers);
+                            /*#updateDocument(
                                 collection: hyperbooksRef,
                                 document: getCurrentHyperbook().reference,
                                 data: {
@@ -890,7 +911,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   'blurb': _model.blurbController.text,
                                   'nonMemberRole': _chosenRoleForNonMembers,
                                 });
-                            invalidateHyperbookCache();
+                            invalidateHyperbookCache();*/
                             toast(context, 'Hyperbook updated',
                                 ToastKind.success);
                             context.pop();
@@ -1001,7 +1022,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     ],
                   ),
                 ),
-                if (getCurrentHyperbook().moderator!.path ==
+                if (localDB.getWorkingHyperbook().moderator!.path ==
                     currentUser!.reference!.path)
                   Container(
                       width: MediaQuery.sizeOf(context).width * 1.0,
@@ -1026,12 +1047,16 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 shrinkWrap: true,
                                 physics: BouncingScrollPhysics(),
                                 padding: EdgeInsets.zero,
-                                itemCount: cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList.length,
+                                itemCount: localDB
+                                    .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+                                    .connectedUserList
+                                    .length,
                                 itemBuilder:
                                     (BuildContext context, int listViewIndex) {
                                   final ConnectedUsersRecord
-                                      listViewConnectedUsersRecord =
-                                      cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex];
+                                      listViewConnectedUsersRecord = localDB
+                                          .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+                                          .connectedUserList[listViewIndex];
                                   String requesting =
                                       listViewConnectedUsersRecord.requesting!;
                                   //chosenRole = listViewConnectedUsersRecord.status!;
@@ -1108,8 +1133,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                         UsersRecord
                                                                             user =
                                                                             await getUser(document: listViewConnectedUsersRecord.user!);
-                                                                        await setCachedHyperbookAndChapterList(
-                                                                            widget.hyperbook!);
+                                                                        /*# await setCachedHyperbookAndChapterList(
+                                                                            widget.hyperbook!);*/
                                                                         sendEmail(
                                                                             emailType:
                                                                                 EmailType.roleGrant,
@@ -1128,10 +1153,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                         //     '(N3600)${requesting}####${getCurrentHyperbook().reference}');
                                                                         setState(
                                                                             () {
-                                                                              cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].status =
-                                                                              requesting;
-                                                                              cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].requesting =
-                                                                              '';
+                                                                          localDB
+                                                                              .getWorkingHyperbookLocalDB()
+                                                                              .connectedUserList[listViewIndex]
+                                                                              .status = requesting;
+                                                                          localDB
+                                                                              .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+                                                                              .connectedUserList[listViewIndex]
+                                                                              .requesting = '';
                                                                         });
                                                                         context
                                                                             .pop();
@@ -1229,14 +1258,16 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                                 'requesting': '',
                                                                                 'status': chosenRole,
                                                                               });
-                                                                              await setCachedHyperbookAndChapterList(widget.hyperbook!);
+                                                                              /*#await setCachedHyperbookAndChapterList(widget.hyperbook!);*/
                                                                               toast(context, 'Role of ${listViewConnectedUsersRecord.displayName} updated to ${chosenRole} for ${_model.titleController.text}', ToastKind.success);
 
                                                                               //%print(
                                                                               //     '(N3600A)${requesting}####${getCurrentHyperbook().reference}');
                                                                               localSetState(() {
-                                                                                cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
-                                                                                cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
+                                                                                //#cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
+                                                                                localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
+                                                                                //# cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
+                                                                                localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
                                                                               });
                                                                               context.pop();
                                                                             },

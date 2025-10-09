@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 
 // import '/backend/backend.dart';
+import '../../localDB.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -332,8 +333,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   TextEditingController nodeSizeTextController = TextEditingController();
   HyperbooksRecord? thisHyperbook;
   List<AnimationController> _controllers = [];
-  int? _currentCachedHyperbookIndex;
-  HyperbooksRecord? _currentHyperbooksRecord;
+  //# int? _currentCachedHyperbookIndex;
+  //# HyperbooksRecord? _currentHyperbooksRecord;
 
   @override
   void initState() {
@@ -367,12 +368,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    for (int i = 0; i < currentCachedReadReferenceList.length; i++) {
+    for (int i = 0; i < localDB.getWorkingReadReferenceList()/*#currentCachedReadReferenceList*/.length; i++) {
       if (i < _controllers.length) {
         _controllers[i].dispose();
       }
     }
-    print('(SU90)${currentCachedReadReferenceList.length}');
+    print('(SU90)${localDB.getWorkingReadReferenceList().length}');
     super.dispose();
     chapterClicked = DocumentReference(path: '');
   }
@@ -553,17 +554,18 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   void setNodeSize(int intNodeSize) {
-    setCachedConnectedUsersList(widget.hyperbook!);
-    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    currentCachedConnectedUsers[connectedUserIndex!].nodeSize =
-        intNodeSize.toDouble();
+    //# setCachedConnectedUsersList(widget.hyperbook!);
+    //# int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    /*#currentCachedConnectedUsers[connectedUserIndex!].nodeSize =
+        intNodeSize.toDouble();*/
+    localDB.updateConnectedUser(cp: kAttConnectedUserNodeSize,value: intNodeSize.toDouble());
     nodeSize = intNodeSize.toDouble();
     _nodeSizeHasChanged = true;
   }
 
   Widget insertNodeSizeControl() {
-    setCachedConnectedUsersList(widget.hyperbook!);
-    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    //#setCachedConnectedUsersList(widget.hyperbook!);
+    //# int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
     // nodeSize = currentCachedConnectedUsers[connectedUserIndex!].nodeSize!;
     // print('(PR20)${connectedUserIndex}****${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}____${nodeSize}');
     return Container(
@@ -577,7 +579,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             child: NumberInputPrefabbed.directionalButtons(
               fractionDigits: 0,
               initialValue:
-                  currentCachedConnectedUsers[connectedUserIndex!].nodeSize!,
+                  localDB.getWorkingConnectedUser().nodeSize!,
               onChanged: (value) {
                 setNodeSize(value.toInt());
               },
@@ -635,21 +637,17 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     await chapterReadReferenceSubscription!.close();
     print(
         '(MM1)${chapterChapterSubscription!.channels.length}++++${chapterReadReferenceSubscription!.channels.length}');
-    for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
-      print(
-          '(MM2)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
-    }
     isDrawingMap = true;
     // await readReferenceUnsubscribe();
     // await chapterUnsubscribe();
     DocumentReference? moderator = thisHyperbook!.moderator;
     print(
-        '(MM3)${items!.length}&&&&${items![0].offset!.dx}>>>>${currentCachedReadReferenceList.length}');
+        '(MM3)${items!.length}&&&&${items![0].offset!.dx}>>>>${localDB.getWorkingReadReferenceList().length}');
     for (int i = 0; i < items!.length; i++) {
       items![i] = items![i].copyWithNewOffset(Offset(
           items![i].offset!.dx /*+ xOffset*/,
           items![i].offset!.dy /*+ yOffset*/));
-      for (ReadReferencesRecord rr in currentCachedReadReferenceList) {
+      for (ReadReferencesRecord rr in localDB.getWorkingReadReferenceList()) {
         print('(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
         if (rr.chapter!.path == items![i].chapter!.path) {
           print(
@@ -705,24 +703,24 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       toast(context, 'Map saved', ToastKind.success);
     }
 
-    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    // int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
     //  print('(N3900C)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
     DocumentReference connectedUser;
-    if (currentCachedConnectedUsers[connectedUserIndex!] != null) {
+    if (/*#currentCachedConnectedUsers[connectedUserIndex!]*/ localDB.getWorkingConnectedUser() != null) {
       _nodeSizeHasChanged = false;
       if (currentUser!.userLevel != kUserLevelNotLoggedIn) {
         await updateDocument(
           collection: connectedUsersRef,
-          document: currentCachedConnectedUsers[connectedUserIndex].reference,
+          document: localDB.getWorkingConnectedUser().reference,
           data: {
             'nodeSize':
-                currentCachedConnectedUsers[connectedUserIndex].nodeSize,
+            localDB.getWorkingConnectedUser().nodeSize,
           },
         );
       } else {
         globalSharedPrefs!.setDouble(
             widget.hyperbook!.path! + '.' + kConectedUserNodeSizePrefLabel,
-            currentCachedConnectedUsers[connectedUserIndex].nodeSize!);
+            localDB.getWorkingConnectedUser().nodeSize!);
       }
     }
     isDrawingMap = false;
@@ -789,8 +787,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             // print(
             //     '(RM1)${items![i].offset!.dx}++++${items![i].offset!.dy}====${currentCachedChapterList[i].xCoord}????${currentCachedChapterList[i].yCoord}');
             items![i] = items![i] = items![i].copyWithNewOffset(Offset(
-              currentCachedChapterList[i].xCoord!,
-              currentCachedChapterList[i].yCoord!,
+              localDB.getWorkingChapterList()[i].xCoord!,
+              localDB.getWorkingChapterList()[i].yCoord!,
             ));
           }
           setState(() {});
@@ -891,15 +889,15 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     //   return Center(child: Text('Hyperbook map not available'));
     // }
     List<Widget> bItems = _buildItems();
-    setCachedConnectedUsersList(widget.hyperbook!);
-    int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
-    if (connectedUserIndex == null) {
+    //#setCachedConnectedUsersList(widget.hyperbook!);
+    //#int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+    // print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
+    if (localDB.getWorkingConnectedUser() == null) {
       return Center(child: Text('Hyperbook map not available'));
     }
-    if (currentCachedConnectedUsers[connectedUserIndex!] == null) {
+    if (localDB.getWorkingConnectedUser() == null) {
       if (!_nodeSizeHasChanged) {
-        currentCachedConnectedUsers[connectedUserIndex].nodeSize =
+        localDB.getWorkingConnectedUser().nodeSize =
             kDefaultNodeSize;
       }
     } else {
@@ -910,11 +908,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     }
     _pageSetState = setState;
     print(
-        '(1TQ1B)${_pageSetState}&&&&${currentCachedConnectedUsers[connectedUserIndex].nodeSize!}');
+        '(1TQ1B)${_pageSetState}&&&&${localDB.getWorkingConnectedUser().nodeSize!}');
     _collapsedBoxWidth =
-        currentCachedConnectedUsers[connectedUserIndex].nodeSize!;
+    localDB.getWorkingConnectedUser().nodeSize!;
     _collapsedBoxHeight =
-        currentCachedConnectedUsers[connectedUserIndex].nodeSize! +
+        localDB.getWorkingConnectedUser().nodeSize! +
             kHeightMapTitle;
     print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
 
@@ -923,7 +921,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
     }
     // HyperbooksRecord _currentHyperbooksRecord = cachedHyperbookList[_currentCachedHyperbookIndex]; cc
-    String? hyperbookBlurb = _currentHyperbooksRecord!.blurb;
+    String? hyperbookBlurb = localDB.getWorkingHyperbook()/*#_currentHyperbooksRecord!*/.blurb;
     if (hyperbookBlurb != null) {
       if (hyperbookBlurb.length > kMaxBlurbLengthOnMap) {
         hyperbookBlurb =
@@ -969,10 +967,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         context.goNamedAuth('hyperbook_display', context.mounted);
       },
       (context) {
-        int currentCachedHyperbookIndex =
+   /*#     int currentCachedHyperbookIndex =
             getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!)!;
         HyperbooksRecord currentHyperbooksRecord =
-            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;
+            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;*/
         context.pushNamed(
           'chapter_display',
           queryParameters: <String, String?>{
@@ -981,11 +979,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               ParamType.DocumentReference,
             ),
             'hyperbookTitle': serializeParam(
-              currentHyperbooksRecord.title,
+              localDB.getWorkingHyperbook().title,
               ParamType.String,
             ),
             'authorDisplayName': serializeParam(
-              currentHyperbooksRecord.moderatorDisplayName,
+              localDB.getWorkingHyperbook().moderatorDisplayName,
               ParamType.String,
             ),
           }.withoutNulls,
@@ -1258,19 +1256,19 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   void populateChapters() {
     areChaptersLoaded = true;
     items!.clear();
-    for (int i = 0; i < currentCachedChapterList.length; i++) {
-      final ChaptersRecord chapter = currentCachedChapterList[i];
-      double x = currentCachedChapterList[i].xCoord!;
-      double y = currentCachedChapterList[i].yCoord!;
+    for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
+      final ChaptersRecord chapter = localDB.getWorkingChapterList()[i];
+      double x = localDB.getWorkingChapterList()[i].xCoord!;
+      double y = localDB.getWorkingChapterList()[i].yCoord!;
       DateTime createdTime =
-          currentCachedChapterList[i].createdTime ?? DateTime.now();
+          localDB.getWorkingChapterList()[i].createdTime ?? DateTime.now();
       DateTime modifiedTime =
-          currentCachedChapterList[i].modifiedTime ?? DateTime.now();
-      final String title = currentCachedChapterList[i].title!;
+          localDB.getWorkingChapterList()[i].modifiedTime ?? DateTime.now();
+      final String title = localDB.getWorkingChapterList()[i].title!;
       final DocumentReference chapterRef =
-          currentCachedChapterList[i].reference!;
-      final String body = currentCachedChapterList[i].body!;
-      final DocumentReference author = currentCachedChapterList[i].author!;
+      localDB.getWorkingChapterList()[i].reference!;
+      final String body = localDB.getWorkingChapterList()[i].body!;
+      final DocumentReference author = localDB.getWorkingChapterList()[i].author!;
       Color color = Colors.grey;
       // final bool isStartChapter = currentCachedChapterList[i].isStartChapter!;
       String chapterSymbol = ' ';
@@ -1279,34 +1277,34 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       DocumentReference? readReference;
       // print(
       //     '(D69-40)${currentCachedReadReferenceList.length}****${currentCachedChapterList!.length}');
-      for (int j = 0; j < currentCachedReadReferenceList.length; j++) {
+      for (int j = 0; j < localDB.getWorkingReadReferenceList().length; j++) {
         if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
           print('(SU7)${globalSharedPrefs}');
           double? xCoord = globalSharedPrefs!.getDouble(
-                  currentCachedReadReferenceList[j].reference!.path! +
+              localDB.getWorkingReadReferenceList()[j].reference!.path! +
                       '.' +
                       kConectedUserXCoordPrefLabel) ??
-              currentCachedReadReferenceList[j].xCoord;
+              localDB.getWorkingReadReferenceList()[j].xCoord;
           if (xCoord != null) {
-            currentCachedReadReferenceList[j].xCoord = xCoord;
+            localDB.getWorkingReadReferenceList()[j].xCoord = xCoord;
           }
           double? yCoord = globalSharedPrefs!.getDouble(
-                  currentCachedReadReferenceList[j].reference!.path! +
+              localDB.getWorkingReadReferenceList()[j].reference!.path! +
                       '.' +
                       kConectedUserYCoordPrefLabel) ??
-              currentCachedReadReferenceList[j].yCoord;
+              localDB.getWorkingReadReferenceList()[j].yCoord;
           if (yCoord != null) {
-            currentCachedReadReferenceList[j].yCoord = yCoord;
+            localDB.getWorkingReadReferenceList()[j].yCoord = yCoord;
           }
           int? readStateIndex = globalSharedPrefs!.getInt(
-                  currentCachedReadReferenceList[j].reference!.path! +
+              localDB.getWorkingReadReferenceList()[j].reference!.path! +
                       '.' +
                       kConectedUserReadStateIndexPrefLabel) ??
-              currentCachedReadReferenceList[j].readStateIndex;
+              localDB.getWorkingReadReferenceList()[j].readStateIndex;
           print(
-              '(SU60)${j}>>>>${currentCachedReadReferenceList[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
+              '(SU60)${j}>>>>${localDB.getWorkingReadReferenceList()[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
           if (readStateIndex != null) {
-            currentCachedReadReferenceList[j].readStateIndex = readStateIndex;
+            localDB.getWorkingReadReferenceList()[j].readStateIndex = readStateIndex;
           }
           // print(
           //     '(PR1)${j}****${xCoord}!!!!${yCoord}????${currentCachedReadReferenceList[j].reference!.path}++++${readStateIndex}');
@@ -1314,12 +1312,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
         // print(
         //     '(D69-30)${currentCachedReadReferenceList[j].chapter!.path}*${chapter.reference!.path}<<<<${currentCachedReadReferenceList[j].readStateIndex}%%%%${currentUser!.reference!.path}');
-        if (currentCachedReadReferenceList[j].chapter!.path ==
+        if (localDB.getWorkingReadReferenceList()[j].chapter!.path ==
             chapter.reference!.path) {
-          readReference = currentCachedReadReferenceList[j].reference;
-          state = currentCachedReadReferenceList[j].readStateIndex!;
-          x = currentCachedReadReferenceList[j].xCoord!;
-          y = currentCachedReadReferenceList[j].yCoord!;
+          readReference = localDB.getWorkingReadReferenceList()[j].reference;
+          state = localDB.getWorkingReadReferenceList()[j].readStateIndex!;
+          x = localDB.getWorkingReadReferenceList()[j].xCoord!;
+          y = localDB.getWorkingReadReferenceList()[j].yCoord!;
           //<<<>>>>
           if ((FFAppState().chosenColors == null) ||
               (FFAppState().chosenColors.isEmpty)) {
@@ -1338,11 +1336,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       bool isStartChapter =
           (thisHyperbook!.startChapter!.path == chapterRef.path);
 
-      int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
+      //int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
       // print('(PR4)${connectedUserIndex}@@@@${currentCachedConnectedUsers}');
       double actualNodeSize =
-          currentCachedConnectedUsers[connectedUserIndex!].nodeSize!;
-      // print('(PR5)${connectedUserIndex}____${actualNodeSize}');
+      localDB.getWorkingConnectedUser().nodeSize!;
+       print('(PR5)${localDB.getWorkingConnectedUser().reference!.path}____${actualNodeSize}');
 
       items!.add(ItemModel(
         offset: Offset(x, y),
@@ -1368,11 +1366,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
     //%print('(D43-1)${links.length}');
     links.clear();
-    for (int i = 0; i < currentCachedChapterList.length; i++) {
+    for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
       int stringPos = 0;
       int subStartPos = 0;
       int subEndPos = 0;
-      String body = currentCachedChapterList[i].body!;
+      String body = localDB.getWorkingChapterList()[i].body!;
       while (stringPos != -1) {
         String targetRef = '';
         subStartPos = body.indexOf('#', stringPos);
@@ -1380,14 +1378,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           subEndPos = body.indexOf('"', subStartPos);
           if (subEndPos != -1) {
             targetRef = body.substring(subStartPos + 1, subEndPos);
-            for (int j = 0; j < currentCachedChapterList.length; j++) {
+            for (int j = 0; j < localDB.getWorkingChapterList().length; j++) {
               // print(
               //   '(D43-1A)${i}%${j}£${currentCachedChapterList[j].reference!.path!.length}&&&&${targetRef.length}|${currentCachedChapterList[j].reference!.path.runtimeType}====${targetRef.characters}<<<<',
               // );
               // print(
               //   '(D43-1B)${currentCachedChapterList[j].reference!.path == targetRef}%%%%${(currentCachedChapterList[j].reference!.path).toString().compareTo(targetRef)}++++${currentCachedChapterList[j].reference!.path.toString() == targetRef}',
               // );
-              if (currentCachedChapterList[j].reference!.path == targetRef) {
+              if (localDB.getWorkingChapterList()[j].reference!.path == targetRef) {
                 links.add(Link(start: i, end: j));
                 // print('(D43-2)${links.length}');
                 break;
@@ -1429,11 +1427,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     _mapPageContext = context;
-    _currentCachedHyperbookIndex =
+ /*#   _currentCachedHyperbookIndex =
         getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!);
     _currentHyperbooksRecord =
         cachedHyperbookList[_currentCachedHyperbookIndex!].hyperbook!;
-
+*/
     print('(SU20)${chapterHasBeenEdited}****${widget.hyperbook!.path}');
     if (chapterHasBeenEdited) {
       populateChapters();
@@ -1672,11 +1670,11 @@ class _Item extends StatelessWidget {
 
   int? getCurrentReadReferenceIndex() {
     print('(CN2)${title}');
-    for (int i = 0; i < currentCachedChapterList.length; i++) {
-      if (chapterClicked.path == currentCachedChapterList[i].reference!.path) {
+    for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
+      if (chapterClicked.path == localDB.getWorkingChapterList()[i].reference!.path) {
         ReadReferencesRecord? readReference = getReadReferenceFromChapter(
             user: currentUser!.reference,
-            chapter: currentCachedChapterList[i].reference);
+            chapter: localDB.getWorkingChapterList()[i].reference);
         return i;
       }
     }
@@ -1688,7 +1686,7 @@ class _Item extends StatelessWidget {
         '(SM33)${readStateIndex}<<<<${getCurrentReadReferenceIndex()}>>>>${chapterClicked.path}');
     int? readReferenceIndex = getCurrentReadReferenceIndex();
     if (readReferenceIndex != null) {
-      currentCachedReadReferenceList[readReferenceIndex].readStateIndex =
+      localDB.getWorkingReadReferenceList()[readReferenceIndex].readStateIndex =
           readStateIndex;
       for (int i = 0; i < items!.length; i++) {
         if (items![i].chapter!.path == chapterClicked.path) {
@@ -1723,7 +1721,7 @@ class _Item extends StatelessWidget {
   }
 
   changeChapterStateInMenuMap(int newState) {
-    print('(ME3)${currentCachedReadReferenceIndex}');
+    // print('(ME3)${localDB.getWorkingReadReferenceList()}');
     changeChapterState(
       context: _mapPageContext,
       chapter: chapterReference,
@@ -1735,13 +1733,14 @@ class _Item extends StatelessWidget {
       ifReadNewChapter: false,
       existingState: chapterState,
     );
-    setCurrentCachedReadReferenceIndex(readReference: readReference!);
+    //# setCurrentCachedReadReferenceIndex(readReference: readReference!);
+    localDB.setWorkingReadReference(readReference!);
     // localColor = FFAppState().chosenColors[newState];
-    print('(ME4)${newState}***${currentCachedReadReferenceIndex}');
-    currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
+    //# print('(ME4)${newState}***${currentCachedReadReferenceIndex}');
+    localDB.getWorkingReadReference()
         .readStateIndex = newState;
     globalSetState!(() {});
-    print('(ME5)${newState}****${currentCachedReadReferenceIndex}');
+    print('(ME5)${newState}');
   }
 
   void minimizeAllChapter() {
@@ -1759,7 +1758,7 @@ class _Item extends StatelessWidget {
 
     bool userIsAbleToWriteChapter = canUserWriteChapter(
       user: currentUser!.reference,
-      hyperbook: cachedHyperbookList[currentCachedHyperbookIndex!].hyperbook,
+      hyperbook: localDB.getWorkingHyperbook(),//#cachedHyperbookList[currentCachedHyperbookIndex!].hyperbook,
       chapter: chapterReference,
       chapterAuthor: chapterAuthor,
       // chapterXCoord: chapter!.xCoord,
@@ -1844,10 +1843,10 @@ class _Item extends StatelessWidget {
         context.goNamedAuth('login', context.mounted);
       },
       (context) {
-        int currentCachedHyperbookIndex =
+ /*#       int currentCachedHyperbookIndex =
             getCurrentCachedHyperbookIndex(hyperbook: hyperbook!)!;
         HyperbooksRecord currentHyperbooksRecord =
-            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;
+            cachedHyperbookList[currentCachedHyperbookIndex].hyperbook!;*/
         context.pushNamed(
           'chapter_display',
           queryParameters: <String, String?>{
@@ -1856,11 +1855,11 @@ class _Item extends StatelessWidget {
               ParamType.DocumentReference,
             ),
             'hyperbookTitle': serializeParam(
-              currentHyperbooksRecord.title,
+              localDB.getWorkingHyperbook().title,
               ParamType.String,
             ),
             'authorDisplayName': serializeParam(
-              currentHyperbooksRecord.moderatorDisplayName,
+              localDB.getWorkingHyperbook().moderatorDisplayName,
               ParamType.String,
             ),
           }.withoutNulls,
@@ -1979,13 +1978,13 @@ class _Item extends StatelessWidget {
               onTapUrl: (String value) {
                 // print('(HW1)${value}++++');
                 String targetRef = value.substring(1);
-                for (int i = 0; i < currentCachedChapterList.length; i++) {
+                for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
                   // print(
                   //   '(HW2)${i}????${targetRef}++++${currentCachedChapterList[i].reference!.path}',
                   // );
                   if (targetRef ==
-                      currentCachedChapterList[i].reference!.path) {
-                    chapterClicked = currentCachedChapterList[i].reference!;
+                      localDB.getWorkingChapterList()[i].reference!.path) {
+                    chapterClicked = localDB.getWorkingChapterList()[i].reference!;
                     // print(
                     //   '(HW3A)${i}++++${chapterClicked.path}',
                     // );
@@ -2004,13 +2003,16 @@ class _Item extends StatelessWidget {
                           getReadReferenceFromChapter(
                               chapter: chapterClicked,
                               user: currentUser!.reference);
-                      setCurrentCachedReadReferenceIndex(
+                      /*#setCurrentCachedReadReferenceIndex(
                           readReference: readReference!.reference!);
+                      */
                       // print(
                       //   '(HW3B1)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
                       // );
-                      currentCachedReadReferenceList[
-                              currentCachedReadReferenceIndex!]
+                      localDB.setWorkingReadReference( readReference!.reference!);
+                      /*#currentCachedReadReferenceList[
+                              currentCachedReadReferenceIndex!]*/
+                      localDB.getWorkingReadReference()
                           .readStateIndex = kVisitedIndex;
                       // break;
                     }
@@ -2036,20 +2038,20 @@ class _Item extends StatelessWidget {
                   //  var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
                   print('(OH2)$correctedValue');
                   int chapterIndex = -1;
-                  if ((currentCachedChapterList != null) &&
-                      (currentCachedChapterList.isNotEmpty)) {
-                    for (int i = 0; i < currentCachedChapterList.length; i++) {
+                  if ((localDB.getWorkingChapterList() != null) &&
+                      (localDB.getWorkingChapterList().isNotEmpty)) {
+                    for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
                       print(
-                          '(OH3)${i}^${currentCachedChapterList![i].reference!.path}*');
+                          '(OH3)${i}^${localDB.getWorkingChapterList()[i].reference!.path}*');
                       if (value ==
-                          ('#${currentCachedChapterList[i].reference!.path}')) {
+                          ('#${localDB.getWorkingChapterList()[i].reference!.path}')) {
                         chapterIndex = i;
                         break;
                       }
                     }
                   }
                   DocumentReference chapter =
-                      currentCachedChapterList[chapterIndex].reference!;
+                  localDB.getWorkingChapterList()[chapterIndex].reference!;
                   print('(OH4)${chapter!.path}');
                   chapterClicked = chapter;
                   int? index = getCurrentReadReferenceIndex();

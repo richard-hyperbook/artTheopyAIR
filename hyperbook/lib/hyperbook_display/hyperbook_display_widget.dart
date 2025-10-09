@@ -135,7 +135,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
   }*/
   bool hyperbookTitleExists(String title) {
     HyperbookLocalDB? h = localDB.selectHyperbookDB(
-        hsp: HyperbookParameters.title, param: title);
+        hsp: kAttHyperbookTitle, param: title);
     bool found = (h != null);
     if (found) {
       toast(context, 'Hyperbook exists, please choose alternative title',
@@ -353,21 +353,24 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                           listViewHyperbooksRecord.title,
                           listViewHyperbooksRecord.moderator!,
                           moderator.displayName.toString());*/
-                        ConnectedUsersRecord currentConnectedUser =
+
+                        /*#ConnectedUsersRecord currentConnectedUser =
                             await getRelevantConnectedUsersRecord(
                           hyperbook: listViewHyperbooksRecord,
                           user: currentUser!.reference,
                           displayName: currentUser!.displayName,
-                        );
+                        );*/
+
                         print('(N99)${{
                           'status': requestedRole,
                           'requesting': ''
                         }}');
-                        await updateDocument(
+                        localDB.updateConnectedUser(cp: kAttConnectedUserRequesting, value: requestedRole);
+                        /*#await updateDocument(
                           collection: connectedUsersRef,
                           document: currentConnectedUser.reference,
                           data: {'requesting': requestedRole},
-                        );
+                        );*/
                         await sendEmail(
                             emailType: EmailType.roleRequest,
                             senderDisplayName: currentUser!.displayName!,
@@ -655,7 +658,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                         .first);*/
                                                         print(
                                                             '(RB20)${chosenFileDetail!.file}@@@@${chosenFileDetail!.versionNumber}____${chosenFileDetail!.hyperbookName}~~~~${chosenFileDetail!.hyperbookReference!.path}');
-                                                        currentCachedHyperbookIndex =
+                                            /*##            currentCachedHyperbookIndex =
                                                             getCurrentCachedHyperbookIndex(
                                                                 hyperbook:
                                                                     chosenFileDetail!
@@ -677,7 +680,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               'The current version of this hyperbook must be deleted before restoring backup',
                                                               ToastKind
                                                                   .warning);
-                                                        }
+                                                        }*/
                                                         Navigator.pop(
                                                             alertDialogContext,
                                                             true);
@@ -1084,9 +1087,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                   jsonEncode(listViewHyperbooksRecord.toJson());
 
                               print(
-                                  '(N231)${ifUserCanSeeHyperbook}@@@@${cachedHyperbookList[listViewIndex].hyperbook!.title}%%%${cachedHyperbookList.length}£££${listViewIndex}');
-                              print(
-                                  '(XY1)${cachedHyperbookList.length}++++${s}');
+                                  '(N231)${ifUserCanSeeHyperbook}@@@@${localDB.getWorkingHyperbook().title}%%%${localDB.hyperbooklocalDBList.length}£££${listViewIndex}');
+
                               bool iHaveConnectedUser = false;
                               String? currentRole =
                                   listViewHyperbooksRecord.nonMemberRole;
@@ -1112,7 +1114,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       currentUser!.reference!.path);
                               List<ConnectedUsersRecord> connectedUserList = [];
                               print(
-                                  '(N3100)${iAmModerator}====${cachedHyperbookList.length}%%%%%%${cachedHyperbookList}?????${listViewHyperbooksRecord.reference}');
+                                  '(N3100)${iAmModerator}%%%%${listViewHyperbooksRecord.reference}');
                               if (iAmModerator) {
                                 for (HyperbookLocalDB/*#CachedHyperbook*/ v in localDB.hyperbooklocalDBList /*#cachedHyperbookList*/) {
                                   if (v.hyperbook!.reference ==
@@ -1281,6 +1283,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                             '(MS8)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
                                                       }*/
                                                       localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
+                                                      localDB.setWorkingConnectedUserFromHyperbook(hyperbook: listViewHyperbooksRecord.reference,
+                                                          user: currentUser!.reference);
+                                                      print('<LD60>${listViewHyperbooksRecord.reference!.path}****${localDB.workingHyperbookIndex}');
                                                       context.pushNamed(
                                                         'map_display',
                                                         queryParameters:
@@ -1342,15 +1347,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 listViewHyperbooksRecord,
                                                                 false,
                                                                 false);*/
-                                                      await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                                     /*# await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord!
                                                                   .reference,
-                                                          user: currentUser);
-                                                      int? index =
-                                                          await getCurrentConnectedUserIndexOrCreate(
+                                                          user: currentUser);*/
+                                                      /*#int? index =*/
+                                                         /*# await getCurrentConnectedUserIndexOrCreate(
                                                               listViewHyperbooksRecord!
-                                                                  .reference!);
+                                                                  .reference!);*/
                                                       localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
                                                       context.pushNamed(
                                                         'chapter_display',
@@ -1512,7 +1517,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               'Hyperbook deleted',
                                                               ToastKind
                                                                   .success);
-                                                          invalidateHyperbookCache();
+                                                         //# invalidateHyperbookCache();
                                                         }
                                                       },
                                                     ),
