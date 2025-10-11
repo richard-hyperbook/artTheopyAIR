@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 // import '/backend/backend.dart';
+import '../../localDB.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
@@ -203,22 +204,33 @@ Future<void> changeChapterState({
           readReference.path! +
               '.' +
               kConectedUserReadStateIndexPrefLabel, finalState);
-      await updateDocument(
+      await localDB.updateReadReference(
+        readReferenceIndex: localDB.getReadReferenceIndex(readReference),
+        rp: kAttrReadReferenceReadStateIndex,
+        value: existingState
+      );
+     /*# await updateDocument(
           collection: readReferencesRef,
           document: readReference,
           data: {
             'readStateIndex': existingState,
           }
-      );
+      );*/
     } else {
       print('(SC2)${finalState}****${existingState}');
-    await updateDocument(
+      await localDB.updateReadReference(
+          readReferenceIndex: localDB.getReadReferenceIndex(readReference),
+          rp: kAttrReadReferenceReadStateIndex,
+          value: finalState
+      );
+
+    /*#await updateDocument(
       collection: readReferencesRef,
       document: readReference,
       data: {
         'readStateIndex': finalState,
       }
-    );
+    );*/
     /*if (!ifExistNoChange) {
       await readReference.update(readReferencesUpdateData);
       //%print('(D232-2)');

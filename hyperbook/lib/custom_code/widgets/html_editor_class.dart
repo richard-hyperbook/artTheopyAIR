@@ -284,14 +284,22 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                       linkText +
                       after);
                   print('(N29B)${await hTMLController.getText()}');
-                  await updateDocument(
+                  await localDB.updateChapter(
+                    cp: kAttChapterBody,
+                    value: await hTMLController.getText(),
+                  );
+                  await localDB.updateChapter(
+                    cp: kAttChapterTitle,
+                    value: FFAppState().currentChapterTitle,
+                  );
+                  /*#await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
                       data: {
                         'body': await hTMLController.getText(),
                         'modifiedTime': DateTime.now().toIso8601String(),
                         'title': FFAppState().currentChapterTitle,
-                      });
+                      });*/
                  //# invalidateHyperbookCache();
                   context.pop();
                 },
@@ -391,10 +399,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 print(
                     '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
                 //await FFAppState().currentChapter!.update(chaptersUpdateData);
-                await updateDocument(
+
+                localDB.updateChapter(cp: kAttChapterTitle, value: newChapterTitleController.text);
+/*                await updateDocument(
                     collection: chaptersRef,
                     document: FFAppState().currentChapter,
-                    data: {'title': newChapterTitleController.text});
+                    data: {'title': newChapterTitleController.text});*/
                 toast(
                     context,
                     'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',

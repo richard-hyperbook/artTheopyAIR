@@ -1121,7 +1121,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     TextButton(
                                                                       onPressed:
                                                                           () async {
-                                                                        await updateDocument(
+                                                                            await localDB.updateConnectedUser(
+                                                                                cp: kAttConnectedUserStatus,
+                                                                                value: requesting);
+                                                                            await localDB.updateConnectedUser(
+                                                                                cp: kAttConnectedUserRequesting,
+                                                                                value: '');
+                                                                            /*#await updateDocument(
                                                                             collection:
                                                                                 connectedUsersRef,
                                                                             document:
@@ -1129,7 +1135,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                             data: {
                                                                               'requesting': '',
                                                                               'status': requesting,
-                                                                            });
+                                                                            });*/
                                                                         UsersRecord
                                                                             user =
                                                                             await getUser(document: listViewConnectedUsersRecord.user!);
@@ -1205,6 +1211,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                     chosenRole =
                                                                         listViewConnectedUsersRecord
                                                                             .status!;
+                                                                    print('<LD70>${kRoleList},,,,${chosenRole}');
                                                                     return StatefulBuilder(builder:
                                                                         (context,
                                                                             StateSetter
@@ -1223,6 +1230,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           items:
                                                                               kRoleList.map<DropdownMenuItem<String>>((String item) {
                                                                             return DropdownMenuItem<String>(
+                                                                              enabled: (_checkRoleLegal(item)),
                                                                               value: item,
                                                                               child: Text(
                                                                                 item,
@@ -1233,7 +1241,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                               2,
                                                                           onChanged:
                                                                               (String? value) {
-                                                                            setState(() {
+                                                                                localSetState(() {
                                                                               chosenRole = value!;
                                                                             });
 
@@ -1254,11 +1262,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           TextButton(
                                                                             onPressed:
                                                                                 () async {
-                                                                              await updateDocument(collection: connectedUsersRef, document: listViewConnectedUsersRecord.reference, data: {
+                                                                              /*#await updateDocument(collection: connectedUsersRef, document: listViewConnectedUsersRecord.reference, data: {
                                                                                 'requesting': '',
                                                                                 'status': chosenRole,
-                                                                              });
+                                                                              });*/
                                                                               /*#await setCachedHyperbookAndChapterList(widget.hyperbook!);*/
+                                                                                  await localDB.updateConnectedUser(
+                                                                                    cp: kAttConnectedUserRequesting,
+                                                                                    value: ''
+                                                                                  );
+                                                                                  await localDB.updateConnectedUser(
+                                                                                      cp: kAttConnectedUserStatus,
+                                                                                      value: chosenRole,
+                                                                                  );
                                                                               toast(context, 'Role of ${listViewConnectedUsersRecord.displayName} updated to ${chosenRole} for ${_model.titleController.text}', ToastKind.success);
 
                                                                               //%print(
@@ -1294,6 +1310,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                               ),
                                       ));
                                 },
+
                               ),
                             )
                           ])),
@@ -1307,3 +1324,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     ;
   }
 }
+ bool _checkRoleLegal(String item){
+  print('<LD71>${item}');
+  return true;
+ }

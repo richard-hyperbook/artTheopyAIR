@@ -80,7 +80,7 @@ Widget insertMenu(
                 WidgetStateProperty.all(menuDetails.menuColorList[index])),
         onPressed: () {
           externalSetState(() {
-            print('(ME1)${index}');
+            print('(ME1)${index}++++${menuDetails.menuLabelList[index]}');
             menuDetails.menuTargets[index](context);
           });
           print('(ME2)');

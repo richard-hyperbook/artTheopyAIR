@@ -714,6 +714,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                         hyperbook: tutorialHyperbook, user: currentUser);*/
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
+                    localDB.setTutorialAsWorkingHyperbook();
                     context.pushNamed(
                       'map_display',
                       queryParameters: <String, String?>{

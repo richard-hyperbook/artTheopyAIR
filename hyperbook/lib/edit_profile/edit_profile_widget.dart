@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 // import '/backend/firebase_storage/storage.dart';
+import '../localDB.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -502,14 +503,14 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               colorString);
                           print('(SU70)${colorString}');
                         } else {
-                          await updateDocument(
+                         /*### await updateDocument(
                             collection: usersRef,
                             document: currentUser!.reference,
                             data: {
                               'chapterColorInts': currentUser!.chapterColorInts,
                               'displayName': _model.textController.text
                             },
-                          );
+                          );*/
                           models.DocumentList connctedUserList =
                               await listDocumentsWithOneQueryString(
                             collection: connectedUsersRef,
@@ -521,13 +522,17 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                           if (connctedUserList.documents.isNotEmpty) {
                             for (models.Document c
                                 in connctedUserList.documents) {
-                              await updateDocument(
+                              await localDB.updateConnectedUser(
+                                cp: kAttConnectedUserDisplayName,
+                                value: _model.textController.text,
+                              );
+                              /*#await updateDocument(
                                 collection: connectedUsersRef,
                                 document: DocumentReference(path: c.$id),
                                 data: {
                                   'displayName': _model.textController.text
                                 },
-                              );
+                              );*/
                               print('(CU1)${c.$id}');
                             }
                           }

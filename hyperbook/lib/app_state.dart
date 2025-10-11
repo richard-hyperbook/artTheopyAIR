@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 135;
+final int versionNumber = 136;
 
 late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
@@ -530,7 +530,8 @@ const List<String> kRoleList = [
   kRoleReviewer,
   kRoleContributor,
   kRoleEditor,
- // kRoleSupervisor
+  kRoleModerator,
+  // kRoleSupervisor
 ];
 /*
 class HyperbookType {

@@ -30,6 +30,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../menu.dart';
 import '../../localDB.dart';
 
+int _count = 0;
 bool _iHaveRequests = false;
 List<DocumentReference?> _hyperbookListRequesting = [];
 
@@ -134,8 +135,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     return foundExisitingHyperbookTitle;
   }*/
   bool hyperbookTitleExists(String title) {
-    HyperbookLocalDB? h = localDB.selectHyperbookDB(
-        hsp: kAttHyperbookTitle, param: title);
+    HyperbookLocalDB? h =
+        localDB.selectHyperbookDB(hsp: kAttHyperbookTitle, param: title);
     bool found = (h != null);
     if (found) {
       toast(context, 'Hyperbook exists, please choose alternative title',
@@ -185,10 +186,14 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
           createdTime: hyperbook.createdTime,
           modifiedTime: hyperbook.modifiedTime);
       */
-      await updateDocument(
+      localDB.updateHyperbook(
+          hp: kAttHyperbookStartChapter,
+          value: hyperbook.startChapter!);
+      /*#await updateDocument(
           collection: hyperbooksRef,
           document: hyperbook.reference,
           data: {'startChapter': hyperbook.startChapter!.path});
+      */
       print('(NW15B)${hyperbook.title}');
       List<dynamic> connectedUsersListJSON =
           cachedHyperbookMap["connectedUserList"] as List<dynamic>;
@@ -243,7 +248,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     //    '(N62)$listViewHyperbooksRecord');
     //#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
     //#    hyperbook: listViewHyperbooksRecord!.reference, user: currentUser);
-    localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
+    localDB.setWorkingHyperbookAndConnectedUser(
+        hyperbook: listViewHyperbooksRecord.reference!,
+        user: currentUser!.reference);
     context.pushNamed(
       'hyperbook_edit',
       queryParameters: <String, String?>{
@@ -365,7 +372,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                           'status': requestedRole,
                           'requesting': ''
                         }}');
-                        localDB.updateConnectedUser(cp: kAttConnectedUserRequesting, value: requestedRole);
+                        localDB.updateConnectedUser(
+                            cp: kAttConnectedUserRequesting,
+                            value: requestedRole);
                         /*#await updateDocument(
                           collection: connectedUsersRef,
                           document: currentConnectedUser.reference,
@@ -433,7 +442,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     localDB.setTutorialAsWorkingHyperbook();
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
-                  
+
                     localDB.setTutorialAsWorkingHyperbook();
                     context.pushNamed(
                       'map_display',
@@ -658,7 +667,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                         .first);*/
                                                         print(
                                                             '(RB20)${chosenFileDetail!.file}@@@@${chosenFileDetail!.versionNumber}____${chosenFileDetail!.hyperbookName}~~~~${chosenFileDetail!.hyperbookReference!.path}');
-                                            /*##            currentCachedHyperbookIndex =
+                                                        /*##            currentCachedHyperbookIndex =
                                                             getCurrentCachedHyperbookIndex(
                                                                 hyperbook:
                                                                     chosenFileDetail!
@@ -866,8 +875,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       newTitle = getRandomString(20);
                                     }
 
-                                    HyperbookLocalDB createdLocalDBHyperbook = await localDB
-                                        .createLocalDBHyperbook(newTitle);
+                                    HyperbookLocalDB createdLocalDBHyperbook =
+                                        await localDB
+                                            .createLocalDBHyperbook(newTitle);
 
                                     /*£    createReadReference(
                                       hyperbooksRecordReference,
@@ -881,13 +891,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     );*/
                                     // invalidateHyperbookCache();
 
-
                                     setState(() {});
                                     if ((_model.createdHyperbook!
-                                        .nonMemberRole ==
-                                        null) ||
+                                                .nonMemberRole ==
+                                            null) ||
                                         (_model.createdHyperbook!
-                                            .nonMemberRole ==
+                                                .nonMemberRole ==
                                             '')) {
                                       _model.createdHyperbook!.nonMemberRole =
                                           kRoleNone;
@@ -895,13 +904,19 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     /*#  hyperbookCacheValid = false;
                                   await loadCachedHyperbookLists(
                                       currentUser!.reference!);*/
-                                    localDB.setWorkingHyperbook(
-                                        createdLocalDBHyperbook.hyperbook!.reference!);
+                                    localDB.setWorkingHyperbookAndConnectedUser(
+                                        // createdLocalDBHyperbook.hyperbook!.reference!);
+                                        hyperbook: createdLocalDBHyperbook
+                                            .hyperbook!.reference!,
+                                        user: currentUser!.reference);
+
                                     context.pushNamed(
                                       'hyperbook_edit',
                                       queryParameters: <String, String?>{
                                         'hyperbook': serializeParam(
-                                          localDB.getWorkingHyperbook().reference,
+                                          localDB
+                                              .getWorkingHyperbook()
+                                              .reference,
                                           ParamType.DocumentReference,
                                         ),
                                         'hyperbookTitle': serializeParam(
@@ -922,12 +937,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         ParamType.String,
                                       ),*/
                                         'nonMemberRole': serializeParam(
-                                          localDB.getWorkingHyperbook().
-                                              nonMemberRole,
+                                          localDB
+                                              .getWorkingHyperbook()
+                                              .nonMemberRole,
                                           ParamType.String,
                                         ),
                                         'startChapter': serializeParam(
-                                          localDB.getWorkingHyperbook().startChapter,
+                                          localDB
+                                              .getWorkingHyperbook()
+                                              .startChapter,
                                           ParamType.DocumentReference,
                                         ),
                                         /* 'collaboratorPriviledges': serializeParam(
@@ -941,7 +959,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         ParamType.String,
                                       ),*/
                                         'moderator': serializeParam(
-                                          localDB.getWorkingHyperbook().moderator,
+                                          localDB
+                                              .getWorkingHyperbook()
+                                              .moderator,
                                           ParamType.DocumentReference,
                                         ),
                                       }.withoutNulls,
@@ -980,7 +1000,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     child: FFButtonWidget(
                                       text: 'check',
                                       onPressed: () async {
-                                        models.DocumentList rrList =
+                                        print('<TL1>${localDB.getWorkingHyperbook().title}');
+                                        _count++;
+                                        localDB.getWorkingHyperbook().title = localDB.getWorkingHyperbook().title! + _count.toString();
+
+                                       /* models.DocumentList rrList =
                                             await listDocuments(
                                           collection: readReferencesRef,
                                         );
@@ -995,7 +1019,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                 as String,
                                           );
                                         }
-                                        listCP();
+                                        listCP();*/
                                       },
                                       options: FFButtonOptions(
                                         //width: 200.0,
@@ -1116,7 +1140,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               print(
                                   '(N3100)${iAmModerator}%%%%${listViewHyperbooksRecord.reference}');
                               if (iAmModerator) {
-                                for (HyperbookLocalDB/*#CachedHyperbook*/ v in localDB.hyperbooklocalDBList /*#cachedHyperbookList*/) {
+                                for (HyperbookLocalDB /*#CachedHyperbook*/ v
+                                    in localDB
+                                        .hyperbooklocalDBList /*#cachedHyperbookList*/) {
                                   if (v.hyperbook!.reference ==
                                       listViewHyperbooksRecord.reference) {
                                     print('(N3110)${v.hyperbook!.title}');
@@ -1256,13 +1282,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           i <
                                                               /*cachedHyperbookList[
                                                                       listViewIndex]*/
-                                                              localDB.hyperbooklocalDBList[listViewIndex]
+                                                              localDB
+                                                                  .hyperbooklocalDBList[
+                                                                      listViewIndex]
                                                                   .connectedUserList
                                                                   .length;
-                                                          i++) {
-
-                                                      }
-                                                    /*#  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                                          i++) {}
+                                                      /*#  await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord
                                                                   .reference,
@@ -1282,10 +1308,23 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         print(
                                                             '(MS8)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
                                                       }*/
-                                                      localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
-                                                      localDB.setWorkingConnectedUserFromHyperbook(hyperbook: listViewHyperbooksRecord.reference,
-                                                          user: currentUser!.reference);
-                                                      print('<LD60>${listViewHyperbooksRecord.reference!.path}****${localDB.workingHyperbookIndex}');
+                                                      localDB
+                                                          .setWorkingHyperbookAndConnectedUser(
+                                                              //listViewHyperbooksRecord.reference!);
+                                                              hyperbook:
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!,
+                                                              user: currentUser!
+                                                                  .reference);
+
+                                                      localDB.setWorkingConnectedUserFromHyperbook(
+                                                          hyperbook:
+                                                              listViewHyperbooksRecord
+                                                                  .reference,
+                                                          user: currentUser!
+                                                              .reference);
+                                                      print(
+                                                          '<LD60>${listViewHyperbooksRecord.reference!.path}****${localDB.workingHyperbookIndex}');
                                                       context.pushNamed(
                                                         'map_display',
                                                         queryParameters:
@@ -1347,16 +1386,23 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 listViewHyperbooksRecord,
                                                                 false,
                                                                 false);*/
-                                                     /*# await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                                                      /*# await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                                                           hyperbook:
                                                               listViewHyperbooksRecord!
                                                                   .reference,
                                                           user: currentUser);*/
                                                       /*#int? index =*/
-                                                         /*# await getCurrentConnectedUserIndexOrCreate(
+                                                      /*# await getCurrentConnectedUserIndexOrCreate(
                                                               listViewHyperbooksRecord!
                                                                   .reference!);*/
-                                                      localDB.setWorkingHyperbook(listViewHyperbooksRecord.reference!);
+                                                      localDB
+                                                          .setWorkingHyperbookAndConnectedUser(
+                                                              //listViewHyperbooksRecord.reference!);
+                                                              hyperbook:
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!,
+                                                              user: currentUser!
+                                                                  .reference);
                                                       context.pushNamed(
                                                         'chapter_display',
                                                         queryParameters:
@@ -1467,7 +1513,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 ) ??
                                                                 false;
                                                         if (confirmDialogResponse) {
-                                                          List<DocumentReference>
+                                   /*#                       List<DocumentReference>
                                                               chapterList = [];
                                                           List<DocumentReference>
                                                               conectedUserList =
@@ -1494,7 +1540,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 collection:
                                                                     connectedUsersRef,
                                                                 document: c);
-                                                          }
+                                                          }*/
 
                                                           // await deleteDocument(
                                                           //     collection:
@@ -1502,7 +1548,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           //     document:
                                                           //         listViewHyperbooksRecord
                                                           //             .reference!);
-                                                          updateDocument(
+
+                                                          /*#updateDocument(
                                                               collection:
                                                                   hyperbooksRef,
                                                               document:
@@ -1511,13 +1558,95 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               data: {
                                                                 'startChapter':
                                                                     ''
-                                                              });
+                                                              });*/
+                                                          localDB
+                                                              .updateHyperbook(
+                                                            hyperbookIndex: localDB
+                                                                .getHyperbookIndex(
+                                                                    listViewHyperbooksRecord
+                                                                        .reference!),
+                                                            hp: kAttHyperbookStartChapter,
+                                                            value: '',
+                                                          );
+                                                          for (int i = 0;
+                                                          i <
+                                                              localDB
+                                                                  .getConnectedUserList(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!)
+                                                                  .length;
+                                                          i++) {
+                                                            deleteDocument(
+                                                                collection:
+                                                                connectedUsersRef,
+                                                                document: localDB
+                                                                    .getConnectedUserList(
+                                                                    listViewHyperbooksRecord
+                                                                        .reference!)[
+                                                                i]
+                                                                    .reference);
+                                                          }                                                          for (int i = 0;
+                                                          i <
+                                                              localDB
+                                                                  .getConnectedUserList(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!)
+                                                                  .length;
+                                                          i++) {
+                                                            await deleteDocument(
+                                                                collection:
+                                                                connectedUsersRef,
+                                                                document: localDB
+                                                                    .getConnectedUserList(
+                                                                    listViewHyperbooksRecord
+                                                                        .reference!)[
+                                                                i]
+                                                                    .reference);
+                                                          }
+                                                          for (int i = 0;
+                                                          i <
+                                                              localDB
+                                                                  .getChapterList(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!)
+                                                                  .length;
+                                                          i++) {
+                                                            await deleteDocument(
+                                                                collection:
+                                                                chaptersRef,
+                                                                document: localDB
+                                                                    .getChapterList(
+                                                                    listViewHyperbooksRecord
+                                                                        .reference!)[
+                                                                i]
+                                                                    .reference);
+                                                          }
+
+                                                          for (int i = 0;
+                                                          i <
+                                                              localDB
+                                                                  .getReadReferenceList(
+                                                                  listViewHyperbooksRecord
+                                                                      .reference!)
+                                                                  .length;
+                                                          i++) {
+                                                            await deleteDocument(
+                                                                collection:
+                                                                readReferencesRef,
+                                                                document: localDB
+                                                                    .getReadReferenceList(
+                                                                    listViewHyperbooksRecord
+                                                                        .reference!)[
+                                                                i]
+                                                                    .reference);
+                                                          }
+                                                          // .reference!)])
                                                           toast(
                                                               context,
                                                               'Hyperbook deleted',
                                                               ToastKind
                                                                   .success);
-                                                         //# invalidateHyperbookCache();
+                                                          //# invalidateHyperbookCache();
                                                         }
                                                       },
                                                     ),

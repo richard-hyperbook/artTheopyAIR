@@ -177,7 +177,7 @@ class _MyAppState extends State<MyApp> {
       },
     );
     print('(M57)');
-    //# setupTutorialUser(context);
+    setupTutorialUser(context);
 
   }
 
@@ -200,6 +200,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     /*M*/ print('(M3)');
+
 
     return MaterialApp.router(
       title: 'hyperbook',

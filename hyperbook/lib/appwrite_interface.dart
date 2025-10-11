@@ -538,7 +538,7 @@ Future<models.Document> getDocument({
   return doc;
 }
 
-Future<void> updateDocument({
+Future<void> updateDocumentX({
   DocumentReference? collection,
   DocumentReference? document,
   Map<String, dynamic>? data,
@@ -1679,11 +1679,19 @@ Future<UsersRecord?> appwriteLogin(
 
   if (currentUser != null) {
     if (currentUser!.chapterColorInts != null) {
+      print('(N91K)${currentUser}');
+
       FFAppState().chosenColors.clear();
       if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
+        print('(N91L)${currentUser}');
+
         String? colorString = await globalSharedPrefs.getString(
             currentUser!.reference!.path! + '.' + kConectedUserColors);
+        print('(N91LA)${colorString}');
+
         if ((colorString == null) || (colorString.isEmpty)) {
+          print('(N91M)${colorString}');
+
           for (int i = 0; i < currentUser!.chapterColorInts!.length; i++) {
             FFAppState()
                 .chosenColors
@@ -1692,13 +1700,25 @@ Future<UsersRecord?> appwriteLogin(
         } else {
           List<String> colorStringList = colorString.split(',');
           List<int> colorIntList = [];
+          print('(N91MA)${colorStringList}');
+
           for (int i = 0; i < colorStringList.length; i++) {
+            print('(N91MB)${i}');
             colorIntList.add(int.tryParse(colorStringList[i]) ?? 0);
-            FFAppState().chosenColors[i] = Color(colorIntList.last);
+            if (FFAppState().chosenColors.length < i + 1){
+              FFAppState().chosenColors.add(Color(colorIntList.last));
+            }  else {
+              FFAppState().chosenColors[i] = Color(colorIntList.last);
+            }
+            print('(N91MC)${i}');
           }
+          print('(N91MD)${FFAppState().chosenColors}');
+
         }
-        print('(SU80)${colorString}++++${FFAppState().chosenColors}');
+        print('(N91N)${colorString}++++${FFAppState().chosenColors}');
       } else {
+        print('(N91M)${currentUser}');
+
         for (int i = 0; i < currentUser!.chapterColorInts!.length; i++) {
           FFAppState()
               .chosenColors
@@ -1708,7 +1728,7 @@ Future<UsersRecord?> appwriteLogin(
     }
   }
   print(
-      '(N91K)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
+      '(N91O)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
   return currentUser;
@@ -2525,6 +2545,12 @@ setupTutorialUser(BuildContext context) async {
     toast(context, 'Cannot setup guest user', ToastKind.error);
   }
   loggedIn = true;
+  localDB.hyperbooklocalDBValid =
+  false;
+  await localDB.loadLocalDB(
+      user: currentUser!.reference);
+  await localDB.dumpLocalDB();
+
   //# hyperbookCacheValid = false;
   //# coonectedUsersCacheValid = false;
   print('(TU2A)${user}++++${loggedInUser}');
@@ -2532,7 +2558,7 @@ setupTutorialUser(BuildContext context) async {
       DocumentReference(path: loggedInUser!.$id) */ /*, fromCache: false*/ /*);*/
   // await setCurrentReadReferences();
   print(
-      '(TU2B)${user}++++${loggedInUser!.$id}@@@@${localDB.hyperbooklocalDBList.length}');
+      '(TU2B)${localDB.workingHyperbookIndex}¬¬¬¬${user}++++${loggedInUser!.$id}@@@@${localDB.hyperbooklocalDBList.length}');
 
   /* FFAppState().chosenColors[0] = Colors.grey;
     FFAppState().chosenColors[1] = Colors.green;

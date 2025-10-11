@@ -96,7 +96,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
     //# setCachedHyperbookAndChapterList(widget.hyperbook!);
-    localDB.setWorkingHyperbook(widget.hyperbook!);
+    localDB.setWorkingHyperbookAndConnectedUser(//widget.hyperbook!);
+        hyperbook: widget.hyperbook!,
+        user: currentUser!.reference);
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       chapterReadPageChapterAppIsSubscribed = true;

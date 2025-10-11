@@ -663,22 +663,47 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                     kMapNodeMoveMinChange) /*|| (rr.readStateIndex != items![i].)*/) {
               print(
                   '(SM2A)${i}++++${diffX}####${diffY}____${rr.readStateIndex}');
-              await updateDocument(
+              await localDB.updateReadReference(
+                readReferenceIndex: localDB.getReadReferenceIndex(rr.reference!),
+                rp: kAttrReadReferenceXCoord,
+                value: items![i].offset!.dx,
+              );
+              await localDB.updateReadReference(
+                readReferenceIndex: localDB.getReadReferenceIndex(rr.reference!),
+                rp: kAttrReadReferenceYCoord,
+                value: items![i].offset!.dy,
+              );
+              await localDB.updateReadReference(
+                readReferenceIndex: localDB.getReadReferenceIndex(rr.reference!),
+                rp: kAttrReadReferenceReadStateIndex,
+                value: rr.readStateIndex,
+              );
+              /*#await updateDocument(
                   collection: readReferencesRef,
                   document: rr.reference,
                   data: {
                     'xCoord': items![i].offset!.dx,
                     'yCoord': items![i].offset!.dy,
                     'readStateIndex': rr.readStateIndex,
-                  });
+                  });*/
               if (widget.user!.path == moderator!.path) {
-                await updateDocument(
+                await localDB.updateChapter(
+                  chapterIndex: localDB.getReadReferenceIndex(rr.reference!),
+                  cp: kAttChapterXCoord,
+                  value: items![i].offset!.dx,
+                );
+                await localDB.updateChapter(
+                  chapterIndex: localDB.getReadReferenceIndex(rr.reference!),
+                  cp: kAttChapterYCoord,
+                  value: items![i].offset!.dy,
+                );
+                /*#await updateDocument(
                     collection: chaptersRef,
                     document: items![i].chapter!,
                     data: {
                       'xCoord': items![i].offset!.dx,
                       'yCoord': items![i].offset!.dy,
-                    });
+                    });*/
               }
             }
           } else {
@@ -700,7 +725,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
         // print('(N30X)${widget.user}++++${moderator}');
       }
-      toast(context, 'Map saved', ToastKind.success);
+
     }
 
     // int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
@@ -709,14 +734,19 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     if (/*#currentCachedConnectedUsers[connectedUserIndex!]*/ localDB.getWorkingConnectedUser() != null) {
       _nodeSizeHasChanged = false;
       if (currentUser!.userLevel != kUserLevelNotLoggedIn) {
-        await updateDocument(
+        await localDB.updateConnectedUser(
+          connectedUserIndex: localDB.getConnectedUserIndex(connectedUsersRef),
+          cp: kAttConnectedUserNodeSize,
+          value: localDB.getWorkingConnectedUser().nodeSize,
+        );
+         /*#await updateDocument(
           collection: connectedUsersRef,
           document: localDB.getWorkingConnectedUser().reference,
           data: {
             'nodeSize':
             localDB.getWorkingConnectedUser().nodeSize,
           },
-        );
+        );*/
       } else {
         globalSharedPrefs!.setDouble(
             widget.hyperbook!.path! + '.' + kConectedUserNodeSizePrefLabel,
@@ -724,7 +754,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       }
     }
     isDrawingMap = false;
-
+    toast(context, 'Map saved', ToastKind.success);
     setState(() {});
   }
 
@@ -1681,7 +1711,7 @@ class _Item extends StatelessWidget {
     return null;
   }
 
-  void setCurrentReadReferenceReadStateIndex(int readStateIndex) {
+  void setCurrentReadReferenceReadStateIndex(int readStateIndex) async {
     print(
         '(SM33)${readStateIndex}<<<<${getCurrentReadReferenceIndex()}>>>>${chapterClicked.path}');
     int? readReferenceIndex = getCurrentReadReferenceIndex();
@@ -1691,12 +1721,17 @@ class _Item extends StatelessWidget {
       for (int i = 0; i < items!.length; i++) {
         if (items![i].chapter!.path == chapterClicked.path) {
           items![i].color = FFAppState().chosenColors[readStateIndex];
-          updateDocument(
+          await localDB.updateReadReference(
+            readReferenceIndex: localDB.getReadReferenceIndex(readReference!),
+            rp: kAttrReadReferenceReadStateIndex,
+            value: readStateIndex,
+          );
+        /*  updateDocument(
               collection: readReferencesRef,
               document: readReference,
               data: {
                 'readStateIndex': readStateIndex,
-              });
+              });*/
           globalSetState!(() {});
           break;
         }
@@ -2121,9 +2156,11 @@ class _Item extends StatelessWidget {
           onDoubleTap: () async {
             // onDoubleTap: () async {
             print('(DT1A)${chapterClicked.path}++++${readReference}');
+            localDB.setWorkingChapter(chapterReference!);
             if (chapterClicked.path == chapterReference!.path) {
               showLogoEtcOnMap = false;
               // print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
+
               await Navigator.push(
                   context,
                   MaterialPageRoute(

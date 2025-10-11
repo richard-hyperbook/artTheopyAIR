@@ -630,7 +630,7 @@ class FFRoute {
 
           final TransitionInfo transitionInfo = state.transitionInfo;
           print(
-              '(IN7)${state}****${transitionInfo}££££${transitionInfo.hasTransition}????${child}');
+              '(IN7)${state}****${transitionInfo.hasTransition}££££${transitionInfo.hasTransition}????${child}');
           return transitionInfo.hasTransition
               ? CustomTransitionPage(
                   key: state.pageKey,
