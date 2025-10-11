@@ -22,6 +22,8 @@ import '/custom_code/widgets/appwrite_realtime_subscribe.dart';
 import '../../menu.dart';
 import '../custom_code/widgets/toast.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hyperbook/login/login_widget.dart';
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -436,7 +438,15 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       widget.chosenColors![kDepredciatedIndex],
     ], menuTargets: [
       (context) {
-        context.goNamedAuth('login', context.mounted);
+        // context.goNamedAuth('login', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+            ));
       },
       (context) {
         if (ableToComment) {
@@ -452,7 +462,15 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         }
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
+        // context.goNamedAuth('hyperbook_display', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration: kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: HyperbookDisplayWidget(),
+            ));
       },
       (context) {
         context.pushNamed(

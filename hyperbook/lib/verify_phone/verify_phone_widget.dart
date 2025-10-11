@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'verify_phone_model.dart';
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 
 export 'verify_phone_model.dart';
 
@@ -195,8 +196,17 @@ class _VerifyPhoneWidgetState extends State<VerifyPhoneWidget> {
                           //   return;
                           // }
                           await appwritePhoneLogin();
-                          context.goNamedAuth(
-                              'hyperbook_display', context.mounted);
+                          // context.goNamedAuth(
+                          //     'hyperbook_display', context.mounted);
+                          Navigator.push(
+                              context!,
+                              PageTransition(
+                                type: kStandardPageTransitionType,
+                                duration:kStandardTransitionTime,
+                                reverseDuration: kStandardReverseTransitionTime,
+                                child: HyperbookDisplayWidget(
+                                ),
+                              ));
                         },
                         text: 'Verify',
                         options: FFButtonOptions(

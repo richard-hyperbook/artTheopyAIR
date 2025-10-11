@@ -43,7 +43,7 @@ String? loadingParameter;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // setIsIncomingResetPassword();
+  setIsIncomingResetPassword();
 
   // debugPrintRebuildDirtyWidgets = true;
   client = appwrite.Client()

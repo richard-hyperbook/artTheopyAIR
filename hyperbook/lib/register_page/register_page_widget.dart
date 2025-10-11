@@ -9,6 +9,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'register_page_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 
 export 'register_page_model.dart';
 
@@ -358,8 +359,17 @@ class _RegisterPageWidgetState extends State<RegisterPageWidget> {
                           await appwriteCreateAccount(
                               _model.inputNormalController.text,
                               _model.passwordTextController.text);
-                          context.goNamedAuth(
-                              'hyperbook_display', context.mounted);
+                          // context.goNamedAuth(
+                          //     'hyperbook_display', context.mounted);
+                          Navigator.push(
+                              context!,
+                              PageTransition(
+                                type: kStandardPageTransitionType,
+                                duration:kStandardTransitionTime,
+                                reverseDuration: kStandardReverseTransitionTime,
+                                child: HyperbookDisplayWidget(
+                                ),
+                              ));
                         },
                         text: 'Create Account',
                         options: FFButtonOptions(

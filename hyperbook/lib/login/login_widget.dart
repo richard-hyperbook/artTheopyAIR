@@ -22,6 +22,7 @@ import '../menu.dart';
 import '../appwrite_interface.dart';
 import '../localDB.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/profile_page/profile_page_widget.dart';
 
 export 'login_model.dart';
 
@@ -76,29 +77,25 @@ class _LoginWidgetState extends State<LoginWidget> {
         Navigator.push(
             context!,
             PageTransition(
-              type: PageTransitionType.fade,
-              duration: const Duration(milliseconds: 3000),
-              reverseDuration: const Duration(milliseconds: 300),
+        type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
               child: HyperbookDisplayWidget(
-                  /*chapterReference: chapter,
-        title: chapterRec.title,
-        body: chapterRec.body,
-        hyperbookTitle: hyperbookRec.title,
-        hyperbook: hyperbook,
-        chapterState: finalState,
-        readReference: readReference,
-        chosenColors: FFAppState().chosenColors.toList(),
-        chapterAuthor: chapterRec.author,
-        chapterXCoord: chapterRec.xCoord,
-        chapterYCoord: chapterRec.yCoord,
-        hyperbookBlurb: hyperbookRec.blurb,
-      */
                   ),
             ));
         // context.goNamedAuth('hyperbook_display', context.mounted);
       },
       (context) {
-        context.goNamedAuth('profilePage', context.mounted);
+        // context.goNamedAuth('profilePage', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: ProfilePageWidget(),
+            ));
+
       },
     ]);
 
@@ -488,32 +485,32 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           },
                                           text: 'Forgot Password?',
                                           options: FFButtonOptions(
-                                            width: 130.0,
-                                            height: 50.0,
+                                            width: 170.0,
+                                            height: (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold) ? 20.0 : 40.0,
                                             padding: const EdgeInsetsDirectional
                                                 .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                             iconPadding:
-                                                const EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                    0.0, 0.0, 0.0, 0.0),
+                                            const EdgeInsetsDirectional
+                                                .fromSTEB(
+                                                0.0, 0.0, 0.0, 0.0),
                                             color: FlutterFlowTheme.of(context)
-                                                .primary,
+                                                .white,
                                             textStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleSmall
-                                                    .override(
-                                                      fontFamily: 'Rubik',
-                                                      color: Colors.white,
-                                                      fontSize: 18.0,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                    ),
-                                            elevation: 2.0,
+                                            FlutterFlowTheme.of(context)
+                                                .titleSmall
+                                                .override(
+                                              fontFamily: 'Rubik',
+                                              color:
+                                              FlutterFlowTheme.of(
+                                                  context)
+                                                  .primary,
+                                            ),
+                                            elevation: 0.0,
                                             borderSide: const BorderSide(
                                               color: Colors.transparent,
                                             ),
                                             borderRadius:
-                                                BorderRadius.circular(8.0),
+                                            BorderRadius.circular(12.0),
                                           ),
                                         ),
                                         FFButtonWidget(
@@ -645,7 +642,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           },
                                           text: 'Login',
                                           options: FFButtonOptions(
-                                            width: 130.0,
+                                            width: 110.0,
                                             height: 50.0,
                                             padding: const EdgeInsetsDirectional
                                                 .fromSTEB(0.0, 0.0, 0.0, 0.0),
@@ -745,8 +742,17 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             // buttonSize: 60,
                                             icon: kIconProfile,
                                             onPressed: () {
-                                              context.goNamedAuth('profilePage',
-                                                  context.mounted);
+                                              // context.goNamedAuth('profilePage',
+                                              //     context.mounted);
+                                              Navigator.push(
+                                                  context,
+                                                  PageTransition(
+                                                    type: kStandardPageTransitionType,
+                                                    duration:kStandardTransitionTime,
+                                                    reverseDuration: kStandardReverseTransitionTime,
+                                                    child: ProfilePageWidget(),
+                                                  ));
+
                                             },
                                           ),
                                         ),
@@ -841,9 +847,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   '(CA5)${guestUser.clientName}++++${cachedHyperbookList.length}');
                                             }
                                                                     */
-                                            context.goNamedAuth(
-                                                'hyperbook_display',
-                                                context.mounted);
+                                            // context.goNamedAuth(
+                                            //     'hyperbook_display',
+                                            //     context.mounted);
+                                            Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                type: kStandardPageTransitionType,
+                                                duration:kStandardTransitionTime,
+                                                reverseDuration: kStandardReverseTransitionTime,
+                                                child: HyperbookDisplayWidget(),));
                                           },
                                           text: 'Continue as Guest',
                                           icon: const Icon(

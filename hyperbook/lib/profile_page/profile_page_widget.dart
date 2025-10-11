@@ -15,6 +15,7 @@ import '../../menu.dart';
 export 'profile_page_model.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_intro/flutter_intro.dart';
+import 'package:hyperbook/login/login_widget.dart';
 
 class ProfilePageWidget extends StatefulWidget {
   const ProfilePageWidget({super.key});
@@ -82,7 +83,15 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
       ],
       menuTargets: [
         (context) {
-          context.goNamedAuth('login', context.mounted);
+          // context.goNamedAuth('login', context.mounted);
+          Navigator.push(
+              context,
+              PageTransition(
+                type: kStandardPageTransitionType,
+                duration:kStandardTransitionTime,
+                reverseDuration: kStandardReverseTransitionTime,
+                child: LoginWidget(),
+              ));
         },
       ],
     );
@@ -322,8 +331,17 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                                 loggedIn = false;
                                 await setupTutorialUser(context);
                                 GoRouter.of(context).clearRedirectLocation();
-                                context.goNamedAuth(
-                                    'introduction', context.mounted);
+                                // context.goNamedAuth(
+                                //     'introduction', context.mounted);
+                                Navigator.push(
+                                    context!,
+                                    PageTransition(
+                                      type: kStandardPageTransitionType,
+                                      duration:kStandardTransitionTime,
+                                      reverseDuration: kStandardReverseTransitionTime,
+                                      child: LoginWidget(
+                                      ),
+                                    ));
                               },
                               text: 'Log Out',
                               options: FFButtonOptions(

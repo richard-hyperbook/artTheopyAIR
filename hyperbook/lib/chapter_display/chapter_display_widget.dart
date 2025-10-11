@@ -20,6 +20,8 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:hyperbook/custom_code/widgets/button_change_chapter_state.dart';
 import '../../menu.dart';
+import 'package:hyperbook/login/login_widget.dart';
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 export 'chapter_display_model.dart';
 
 class ChapterDisplayWidget extends StatefulWidget {
@@ -121,10 +123,25 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
       kDefaultColor,
     ], menuTargets: [
       (context) {
-        context.goNamedAuth('login', context.mounted);
+        // context.goNamedAuth('login', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+            ));
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
+        // context.goNamedAuth('hyperbook_display', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+            type: kStandardPageTransitionType,
+            duration:kStandardTransitionTime,
+            reverseDuration: kStandardReverseTransitionTime,
+            child: HyperbookDisplayWidget(),));
       },
       (context) {
         context.pushNamed(

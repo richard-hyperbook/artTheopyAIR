@@ -28,6 +28,7 @@ import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/random_data_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import 'localDB.dart';
+import '../hyperbook_display/hyperbook_display_widget.dart';
 
 part 'appwrite_interface.g.dart';
 
@@ -235,6 +236,11 @@ const kConectedUserColors = 'colors';
 
 const double kMapNodeMoveMinChange = 2.0;
 const int kLimitDatabaseListDocuments = 1000;
+
+const PageTransitionType kStandardPageTransitionType =
+    PageTransitionType.leftToRight;
+const Duration kStandardTransitionTime = Duration(milliseconds: 700);
+const Duration kStandardReverseTransitionTime = Duration(milliseconds: 300);
 
 bool showLogoEtcOnMap = true;
 bool isIncomingResetPassword = false;
@@ -1705,15 +1711,14 @@ Future<UsersRecord?> appwriteLogin(
           for (int i = 0; i < colorStringList.length; i++) {
             print('(N91MB)${i}');
             colorIntList.add(int.tryParse(colorStringList[i]) ?? 0);
-            if (FFAppState().chosenColors.length < i + 1){
+            if (FFAppState().chosenColors.length < i + 1) {
               FFAppState().chosenColors.add(Color(colorIntList.last));
-            }  else {
+            } else {
               FFAppState().chosenColors[i] = Color(colorIntList.last);
             }
             print('(N91MC)${i}');
           }
           print('(N91MD)${FFAppState().chosenColors}');
-
         }
         print('(N91N)${colorString}++++${FFAppState().chosenColors}');
       } else {
@@ -2545,10 +2550,8 @@ setupTutorialUser(BuildContext context) async {
     toast(context, 'Cannot setup guest user', ToastKind.error);
   }
   loggedIn = true;
-  localDB.hyperbooklocalDBValid =
-  false;
-  await localDB.loadLocalDB(
-      user: currentUser!.reference);
+  localDB.hyperbooklocalDBValid = false;
+  await localDB.loadLocalDB(user: currentUser!.reference);
   await localDB.dumpLocalDB();
 
   //# hyperbookCacheValid = false;
@@ -2607,7 +2610,15 @@ Widget insertOutstandingRequestsButton(BuildContext context) {
         buttonSize: 60,
         icon: kIconRequestsOutstanding,
         onPressed: () {
-          context.goNamedAuth('hyperbook_display', context.mounted);
+          // context.goNamedAuth('hyperbook_display', context.mounted);
+          Navigator.push(
+              context,
+              PageTransition(
+                type: kStandardPageTransitionType,
+                duration: kStandardTransitionTime,
+                reverseDuration: kStandardReverseTransitionTime,
+                child: HyperbookDisplayWidget(),
+              ));
         },
       ),
     );

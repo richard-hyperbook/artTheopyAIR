@@ -26,7 +26,10 @@ import 'package:hyperbook/custom_code/widgets/email_sender.dart';
 import '../menu.dart';
 import '../appwrite_interface.dart';
 import '../localDB.dart';
+import 'package:hyperbook/login/login_widget.dart';
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 export 'hyperbook_edit_model.dart';
+
 
 String _enteredEmail = '';
 String _chosenRoleForNonMembers = kRoleNone;
@@ -564,10 +567,27 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       kDefaultColor,
     ], menuTargets: [
       (context) {
-        context.goNamedAuth('login', context.mounted);
+        // context.goNamedAuth('login', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+            ));
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
+        // context.goNamedAuth('hyperbook_display', context.mounted);
+        Navigator.push(
+            context!,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: HyperbookDisplayWidget(
+              ),
+            ));
       },
       (context) {
         context.pushNamed(

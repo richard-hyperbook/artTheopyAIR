@@ -28,6 +28,8 @@ import '../../custom_code/widgets/toast.dart';
 import '../../menu.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import 'package:hyperbook/login/login_widget.dart';
+import 'package:hyperbook/hyperbook_display//hyperbook_display_widget.dart';
 
 ///import 'package:gap/gap.dart';
 
@@ -991,10 +993,26 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         showMapSettings(context, setState);
       },
       (context) {
-        context.goNamedAuth('login', context.mounted);
+        // context.goNamedAuth('login', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+            ));
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
+        // context.goNamedAuth('hyperbook_display', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: HyperbookDisplayWidget(),
+            ));
       },
       (context) {
    /*#     int currentCachedHyperbookIndex =
@@ -1875,7 +1893,15 @@ class _Item extends StatelessWidget {
         });
       },
       (context) {
-        context.goNamedAuth('login', context.mounted);
+        // context.goNamedAuth('login', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+            ));
       },
       (context) {
  /*#       int currentCachedHyperbookIndex =
@@ -1901,7 +1927,17 @@ class _Item extends StatelessWidget {
         );
       },
       (context) {
-        context.goNamedAuth('hyperbook_display', context.mounted);
+        // context.goNamedAuth('hyperbook_display', context.mounted);
+        Navigator.push(
+            context!,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: HyperbookDisplayWidget(
+              ),
+            ));
+
       },
       (context) {
         if (userIsAbleToWriteChapter) {

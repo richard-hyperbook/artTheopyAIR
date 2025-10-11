@@ -3,8 +3,8 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 
-import '../custom_code/widgets/email_sender.dart';
-import '../custom_code/widgets/toast.dart';
+import '/../custom_code/widgets/email_sender.dart';
+import '/../custom_code/widgets/toast.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 // import '/backend/backend.dart';
 //import '/backend/push_notifications/push_notifications_util.dart';
@@ -25,10 +25,11 @@ import 'dart:math';
 import 'package:hyperbook/appwrite_interface.dart';
 // import 'package:appwrite/appwrite.dart' as appwrite;
 import 'package:appwrite/models.dart' as models;
-import '../custom_code/widgets/appwrite_realtime_subscribe.dart';
+import '/../custom_code/widgets/appwrite_realtime_subscribe.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../menu.dart';
 import '../../localDB.dart';
+import 'package:hyperbook/login/login_widget.dart';
 
 int _count = 0;
 bool _iHaveRequests = false;
@@ -409,7 +410,17 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       ],
       menuTargets: [
         (context) {
-          context.goNamedAuth('login', context.mounted);
+          //# context.goNamedAuth('login', context.mounted);
+          Navigator.push(
+              context,
+              PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: LoginWidget(),
+          ));
+
+
         },
       ],
     );
