@@ -21,7 +21,7 @@ class MapDisplayWidget extends StatefulWidget {
     this.hyperbookTitle,
     this.moderator,
     this.startChapter,
-    required this.hyperbookBlurb,
+    this.hyperbookBlurb,
 
   });
 
@@ -59,7 +59,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
     if (!drawMapPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
-      readReferenceSubscribe(externalSetState, 'map_display');
+      readReferenceSubscribe(externalSetState);
       print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
       drawMapPageChapterAppIsSubscribed = true;
       drawMapPageReadReferenceAppIsSubscribed = true;

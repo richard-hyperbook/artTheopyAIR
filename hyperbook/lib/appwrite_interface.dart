@@ -29,6 +29,7 @@ import 'flutter_flow/random_data_util.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import 'localDB.dart';
 import '../hyperbook_display/hyperbook_display_widget.dart';
+import 'dart:async';
 
 part 'appwrite_interface.g.dart';
 
@@ -65,6 +66,8 @@ const DocumentReference aaMilneUserRef = DocumentReference(
  */
 //intelvid.co.uk
 
+
+late Timer timer;
 const endpoint = 'https://intelvid.co.uk/v1';
 const project = '68872b090005e77a3f5e';
 const devKey =
@@ -197,6 +200,7 @@ const double kNodeButtonWidth = 40;
 const double kMapNodeBorderWidth = 5;
 const int kMaxBlurbLengthOnMap = 50;
 
+const String kMessageSpitCharacter = '~';
 Random random = Random();
 Client? client;
 Databases? appwriteDatabases;
@@ -239,7 +243,7 @@ const int kLimitDatabaseListDocuments = 1000;
 
 const PageTransitionType kStandardPageTransitionType =
     PageTransitionType.leftToRight;
-const Duration kStandardTransitionTime = Duration(milliseconds: 700);
+const Duration kStandardTransitionTime = Duration(milliseconds:1000);
 const Duration kStandardReverseTransitionTime = Duration(milliseconds: 300);
 
 bool showLogoEtcOnMap = true;
@@ -377,6 +381,7 @@ class UsersRecord {
   List<int>? chapterColorInts;
   DocumentReference? userReference;
   int? userLevel;
+  String? userMessage;
 
   UsersRecord({
     this.reference,
@@ -387,6 +392,7 @@ class UsersRecord {
     this.chapterColorInts,
     this.userReference,
     this.userLevel,
+    this.userMessage,
   });
   factory UsersRecord.fromJson(Map<String, dynamic> json) =>
       _$UsersRecordFromJson(json);
@@ -449,6 +455,45 @@ class CachedHyperbook {
 }
 
 @JsonSerializable()
+class HyperbookLocalDB {
+ // HyperbookLocalDB({this.hyperbook});
+
+  HyperbooksRecord? hyperbook;
+  List<ChaptersRecord> chapterList = [];
+  List<ReadReferencesRecord> readReferenceList = [];
+  List<ConnectedUsersRecord> connectedUserList = [];
+  int? workingChapterIndex;
+  int? workingReadReferenceIndex;
+  int? workingConnectedUserIndex;
+  HyperbookLocalDB({
+    required HyperbooksRecord? hyperbook,
+    //ConnectedUsersRecord? connectedUser,
+    List<ConnectedUsersRecord>? connectedUserList,
+    List<ChaptersRecord>? chapterList,
+  }) {
+    this.hyperbook = hyperbook;
+    // this.connectedUser = connectedUser;
+    if(connectedUserList != null) {
+      this.connectedUserList.clear;
+      for (ConnectedUsersRecord c in connectedUserList!) {
+        this.connectedUserList.add(c);
+      }
+    }
+    if(chapterList != null) {
+      for (ChaptersRecord c in chapterList!) {
+        this.chapterList.add(c);
+      }
+    }
+    print('(RR5)${this.hyperbook!.title}');
+  }
+  factory HyperbookLocalDB.fromJson(Map<String, dynamic> json) =>
+      _$HyperbookLocalDBFromJson(json);
+  Map<String, dynamic> toJson() => _$HyperbookLocalDBToJson(this);
+
+}
+
+
+@JsonSerializable()
 class HyperbookUsers {
   List<UsersRecord>? userList;
   List<ReadReferencesRecord>? readReferenceList;
@@ -463,10 +508,10 @@ class HyperbookUsers {
 
 @JsonSerializable()
 class HyperbookArchive {
-  CachedHyperbook? cachedHyperbook;
+  HyperbookLocalDB? hyperbookLocalDB;
   HyperbookUsers? hyperbookUsers;
   HyperbookArchive({
-    this.cachedHyperbook,
+    this.hyperbookLocalDB,
     this.hyperbookUsers,
   });
   factory HyperbookArchive.fromJson(Map<String, dynamic> json) =>
@@ -544,7 +589,7 @@ Future<models.Document> getDocument({
   return doc;
 }
 
-Future<void> updateDocumentX({
+Future<void> updateDocument({
   DocumentReference? collection,
   DocumentReference? document,
   Map<String, dynamic>? data,
@@ -567,7 +612,7 @@ Future<void> updateConnectedUserRole({
   required String newRole,
   String displayName = '',
 }) async {
-  models.DocumentList connectedReferenceList =
+  models.DocumentList connectedUserReferenceList =
       await listDocumentsWithTwoQueryDocumentReferences(
     collection: connectedUsersRef,
     attribute1: 'user',
@@ -575,8 +620,9 @@ Future<void> updateConnectedUserRole({
     attribute2: 'parent',
     value2: hyperbook,
   );
-  if (connectedReferenceList.documents.isEmpty) {
-    createConnectedUser(
+  print('(CU5)${connectedUserReferenceList.documents.length}');
+  if (connectedUserReferenceList.documents.isEmpty) {
+    createConnectedUserX(
         user: user,
         status: newRole,
         displayName: displayName,
@@ -585,7 +631,7 @@ Future<void> updateConnectedUserRole({
         nodeSize: kDefaultNodeSize);
     return;
   } else {
-    if (connectedReferenceList.documents.first.data['user'].path == '') {
+    if (connectedUserReferenceList.documents.first.data['user'].path == '') {
       //this means that the user has been granted access before becoming hyperbook app user
     }
   }
@@ -908,13 +954,12 @@ Future<ChaptersRecord> createChapter({
     cachedHyperbookList[hyperbookIndex].chapterList.add(c);
   }
 */
-  /*#print(
-      '(N101A)${hyperbookIndex}++++${cachedHyperbookList[hyperbookIndex!].chapterList.last.title}@@@@${cachedHyperbookList[hyperbookIndex].chapterList.last.reference!.path}');
-*/
+  print('(CH30)');
+
   return c;
 }
 
-Future<ReadReferencesRecord> createReadReference({
+Future<ReadReferencesRecord> createReadReferenceX({
   required DocumentReference? chapter,
   required DocumentReference? hyperbook,
   required int? readStateIndex,
@@ -956,12 +1001,12 @@ Future<ReadReferencesRecord> createReadReference({
   return r;
 }
 
-Future<ConnectedUsersRecord> createConnectedUser({
+Future<ConnectedUsersRecord> createConnectedUserX({
   required DocumentReference? user,
   required String? status,
   required String? displayName,
   required String? requesting,
-  required DocumentReference? parent,
+  required DocumentReference? parent, //hyperbook
   String id = '',
   required double? nodeSize,
 }) async {
@@ -1010,7 +1055,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
       await listConnectedUsersList(parent: parent, user: user);
   print('(NY9)${cc.length}');
   if (cc.length < 1) {
-    ConnectedUsersRecord c = await createConnectedUser(
+    ConnectedUsersRecord c = await createConnectedUserX(
       user: user,
       status: status,
       displayName: displayName,
@@ -1035,7 +1080,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
   if (rr.length < 1) {
     print('(NQ3A)${rr.length}');
 
-    return await createReadReference(
+    return await createReadReferenceX(
       chapter: chapter!.reference,
       hyperbook: hyperbook,
       readStateIndex: kNotVisitedIndex,
@@ -1052,7 +1097,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
       }
     }
     print('(NQ3B)${chapter!.reference!.path}');
-    ReadReferencesRecord createdR = await createReadReference(
+    ReadReferencesRecord createdR = await createReadReferenceX(
       chapter: chapter!.reference,
       hyperbook: hyperbook,
       readStateIndex: kNotVisitedIndex,
@@ -1076,6 +1121,7 @@ Future<UsersRecord> createUser({
   List<int>? chapterColorInts,
   DocumentReference? userReference,
   int? userLevel,
+  String? userMessage,
   String id = '',
 }) async {
   print('(M10`)${createdTime!.hour}');
@@ -1089,6 +1135,7 @@ Future<UsersRecord> createUser({
       'chapterColorInts': chapterColorInts,
       'userReference': userReference!.path,
       'userLevel': userLevel,
+      'userMessage': userMessage,
     },
     id: id,
   );
@@ -1101,6 +1148,7 @@ Future<UsersRecord> createUser({
     chapterColorInts: chapterColorInts,
     userReference: userReference,
     userLevel: userLevel,
+      userMessage: userMessage,
   );
   return u;
 }
@@ -1126,6 +1174,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),
     userLevel: (doc.data['userLevel']) as int,
+      userMessage: (doc.data['userMessage'] as String?),
   );
   print('(N2005)${u}');
   return u;
@@ -1462,12 +1511,19 @@ Future<List<ReadReferencesRecord>> listReadReferencsList({
 Future<List<UsersRecord>> listUsersListWithEmail({
   String? email,
 }) async {
+  models.DocumentList docs;
   print('(N2106)${email}¤¤¤¤${usersRef}');
-  models.DocumentList docs = await listDocumentsWithOneQueryString(
-    collection: usersRef,
-    attribute: 'email',
-    value: email,
-  );
+  if (email == null){
+    docs = await listDocuments(
+      collection: usersRef,
+    );
+  } else {
+    docs = await listDocumentsWithOneQueryString(
+      collection: usersRef,
+      attribute: 'email',
+      value: email,
+    );
+  }
   List<UsersRecord> uu = [];
   for (models.Document d in docs.documents) {
     List<dynamic> cCIList = d.data['chapterColorInts'] as List<dynamic>;
@@ -1486,6 +1542,7 @@ Future<List<UsersRecord>> listUsersListWithEmail({
       userReference:
           DocumentReference(path: (d.data['userReference'] as String?)),
       userLevel: (d.data['userLevel'] as int?),
+        userMessage: (d.data['userMessage'] as String?),
     );
     uu.add(u);
   }
@@ -1736,6 +1793,18 @@ Future<UsersRecord?> appwriteLogin(
       '(N91O)${user.$id}****${currentUser!.reference!.path}!!!!${currentUser!.chapterColorInts}');
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
+
+ /* Timer.periodic(
+    Duration(seconds: 10), // Specify the time to repeat the process
+    ((timer){
+      print('(TI1)${timer.isActive}');
+      localDB.loadLocalDB(user: currentUser!.reference);
+      localDB.dumpLocalDB();
+
+    }),
+  ); */
+
+
   return currentUser;
   // });
 }
@@ -1771,6 +1840,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     userReference: DocumentReference(path: id),
     id: id,
     userLevel: kUserLevelFree,
+      userMessage: 'Welcome to the Hyperbook App',
   );
 
   print('(N5001)${userRecord}****${userRecord.email}');
@@ -2372,7 +2442,7 @@ Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
     }
   }
   print('(NY0)');
-  return await createReadReference(
+  return await createReadReferenceX(
       chapter: chapter,
       hyperbook: hyperbook,
       readStateIndex: kNotVisitedIndex,
@@ -2540,28 +2610,34 @@ setupTutorialUser(BuildContext context) async {
   UsersRecord? user;
 
   try {
-    user = await appwriteLogin(
+  /*  user = await appwriteLogin(
       context,
       'info@hyperbook.co.uk',
       '244891244891',
     );
+  */
+   user = await appwriteLogin(context, 'info@hyperbook.co.uk', '244891244891');
   } catch (e) {
     print('(TU1)${e}');
     toast(context, 'Cannot setup guest user', ToastKind.error);
   }
+
+
+
   loggedIn = true;
   localDB.hyperbooklocalDBValid = false;
   await localDB.loadLocalDB(user: currentUser!.reference);
   await localDB.dumpLocalDB();
 
+
   //# hyperbookCacheValid = false;
   //# coonectedUsersCacheValid = false;
-  print('(TU2A)${user}++++${loggedInUser}');
+  print('(TU2A)${user}++++${loggedInUser!.email}????${currentUser}');
   /*# await loadCachedHyperbookLists(
       DocumentReference(path: loggedInUser!.$id) */ /*, fromCache: false*/ /*);*/
   // await setCurrentReadReferences();
   print(
-      '(TU2B)${localDB.workingHyperbookIndex}¬¬¬¬${user}++++${loggedInUser!.$id}@@@@${localDB.hyperbooklocalDBList.length}');
+      '(TU2B)${currentUser!.displayName}____${currentUser!.userMessage}>>>>${localDB.workingHyperbookIndex}¬¬¬¬${user}++++${loggedInUser!.$id}@@@@${localDB.hyperbooklocalDBList.length}');
 
   /* FFAppState().chosenColors[0] = Colors.grey;
     FFAppState().chosenColors[1] = Colors.green;

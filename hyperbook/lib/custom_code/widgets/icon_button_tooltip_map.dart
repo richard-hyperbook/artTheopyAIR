@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '../../flutter_flow/flutter_flow_icon_button.dart';
 import '../../main.dart';
 import 'package:hyperbook/appwrite_interface.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
 
 class IconButtonTooltipMap extends StatefulWidget {
   const IconButtonTooltipMap(
@@ -47,12 +48,20 @@ class _IconButtonTooltipMapState extends State<IconButtonTooltipMap> {
             setState(
                 () => FFAppState().currentHyperbook = widget.currentHyperbook);
             //%print('(N1102)${0}');
-            await Navigator.push(
+            await /*Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (BuildContext context) => const NavBarPage(initialPage: 'map_display'),
               ),
-            );
+            );*/
+            Navigator.push(
+                context,
+                PageTransition(
+                  type: kStandardPageTransitionType,
+                  duration:kStandardTransitionTime,
+                  reverseDuration: kStandardReverseTransitionTime,
+                  child: MapDisplayWidget(),
+                ));
           },
         ));
   }

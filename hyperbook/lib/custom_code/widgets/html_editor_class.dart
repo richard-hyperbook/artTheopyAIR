@@ -40,6 +40,8 @@ import '../../menu.dart';
 import '../../localDB.dart';
 import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/chapter_display/chapter_display_widget.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
 
 class HtmlEditorClass extends StatefulWidget {
   const HtmlEditorClass({
@@ -265,7 +267,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     parent: widget.hyperbook,
                     authorDisplayName: currentUser!.displayName,
                   );
-                  await createReadReference(
+                  await createReadReferenceX(
                       chapter: chapterToLinkTo!.reference,
                       hyperbook: widget.hyperbook,
                       readStateIndex: kNotVisitedIndex,
@@ -294,6 +296,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     cp: kAttChapterTitle,
                     value: FFAppState().currentChapterTitle,
                   );
+                  localDB.hyperbooklocalDBValid = false;
+                  await localDB.loadLocalDB(user: currentUser!.reference);
+                  localDB.dumpLocalDB();
                   /*#await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
@@ -303,6 +308,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         'title': FFAppState().currentChapterTitle,
                       });*/
                  //# invalidateHyperbookCache();
+                  setState(() {
+                  });
                   context.pop();
                 },
                 child: Text('Insert link to new chapter',
@@ -619,7 +626,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     return Column(children: imageWidgetList);
   }
 
-  Widget insertInsertIcon() {
+ printTemp() async {
+    String t = await hTMLController.getText();
+ }
+
+  Widget insertInsertIcon()  {
     List<DropdownMenuEntry<String>> listOfEntries = [];
     for (var key in kIconMapStandard.keys) {
       listOfEntries.add(DropdownMenuEntry(
@@ -644,8 +655,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               "<span style=\"font-family:'material-icons';font-size:30px;\">";
           const String after = "</span>";
           String iconString = before + value! + after;
-          print('(N3930)${iconString}');
-          hTMLController.insertHtml(iconString);
+          print('(N3930A)${iconString}');
+          try {
+            hTMLController.insertHtml(iconString);
+          } on Exception catch (e) {
+            print('(N3930B)${e}');
+          }
+            hTMLController.getText().then((text) {
+            print('(N3930C)${text}');
+          });
+          print('(N3930D)');
         });
       },
     ));
@@ -1190,7 +1209,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       return false;
     },
   );
-
+//<h1>Hello</h1>
   late HtmlToolbarOptions largeScreenHtmlToolbarOptions = HtmlToolbarOptions(
     toolbarPosition: ToolbarPosition.aboveEditor,
     toolbarType: ToolbarType.nativeGrid,
@@ -1300,7 +1319,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             ));
       },
       (context) {
-        context.pushNamed(
+        /*context.pushNamed(
           'map_display',
           queryParameters: <String, String?>{
             'hyperbook': serializeParam(
@@ -1316,14 +1335,23 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               ParamType.String,
             ),
           }.withoutNulls,
-        );
+        );*/
+        Navigator.push(
+            context!,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: MapDisplayWidget(
+              ),
+            ));
       },
       (context) {
         showSettingsDialog(titleController.text);
       },
       (context) {
         print('(PN1)');
-        context.pushNamed(
+/*        context.pushNamed(
           'chapter_display',
           queryParameters: <String, String?>{
             'hyperbook': serializeParam(
@@ -1339,7 +1367,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               ParamType.String,
             ),
           }.withoutNulls,
-        );
+        );*/
+        Navigator.push(
+            context!,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: ChapterDisplayWidget(
+              ),
+            ));
       },
       (context) async {
         print('(PN2)');

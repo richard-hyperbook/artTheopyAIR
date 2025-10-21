@@ -23,6 +23,7 @@ import '../appwrite_interface.dart';
 import '../localDB.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/profile_page/profile_page_widget.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
 
 export 'login_model.dart';
 
@@ -77,11 +78,10 @@ class _LoginWidgetState extends State<LoginWidget> {
         Navigator.push(
             context!,
             PageTransition(
-        type: kStandardPageTransitionType,
-              duration:kStandardTransitionTime,
+              type: kStandardPageTransitionType,
+              duration: kStandardTransitionTime,
               reverseDuration: kStandardReverseTransitionTime,
-              child: HyperbookDisplayWidget(
-                  ),
+              child: HyperbookDisplayWidget(),
             ));
         // context.goNamedAuth('hyperbook_display', context.mounted);
       },
@@ -91,11 +91,10 @@ class _LoginWidgetState extends State<LoginWidget> {
             context,
             PageTransition(
               type: kStandardPageTransitionType,
-              duration:kStandardTransitionTime,
+              duration: kStandardTransitionTime,
               reverseDuration: kStandardReverseTransitionTime,
               child: ProfilePageWidget(),
             ));
-
       },
     ]);
 
@@ -150,7 +149,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             context,
                                             'Please wait while Hyperbook Tutorial loads',
                                             ToastKind.success);
-                                        context.pushNamed(
+                                        /*context.pushNamed(
                                           'map_display',
                                           queryParameters: <String, String?>{
                                             'hyperbook': serializeParam(
@@ -172,7 +171,16 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               ParamType.String,
                                             ),
                                           }.withoutNulls,
-                                        );
+                                        );*/
+                                        Navigator.push(
+                                            context,
+                                            PageTransition(
+                                              type: kStandardPageTransitionType,
+                                              duration: kStandardTransitionTime,
+                                              reverseDuration:
+                                                  kStandardReverseTransitionTime,
+                                              child: MapDisplayWidget(),
+                                            ));
                                       },
                                       child: SvgPicture.asset(
                                         'assets/images/hyperbooklogosvg10.svg',
@@ -486,36 +494,42 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           text: 'Forgot Password?',
                                           options: FFButtonOptions(
                                             width: 170.0,
-                                            height: (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold) ? 20.0 : 40.0,
+                                            height: (MediaQuery.sizeOf(context)
+                                                        .width <
+                                                    kPhonewWidthThreashold)
+                                                ? 20.0
+                                                : 40.0,
                                             padding: const EdgeInsetsDirectional
                                                 .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                             iconPadding:
-                                            const EdgeInsetsDirectional
-                                                .fromSTEB(
-                                                0.0, 0.0, 0.0, 0.0),
+                                                const EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                    0.0, 0.0, 0.0, 0.0),
                                             color: FlutterFlowTheme.of(context)
                                                 .white,
                                             textStyle:
-                                            FlutterFlowTheme.of(context)
-                                                .titleSmall
-                                                .override(
-                                              fontFamily: 'Rubik',
-                                              color:
-                                              FlutterFlowTheme.of(
-                                                  context)
-                                                  .primary,
-                                            ),
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .override(
+                                                      fontFamily: 'Rubik',
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
+                                                    ),
                                             elevation: 0.0,
                                             borderSide: const BorderSide(
                                               color: Colors.transparent,
                                             ),
                                             borderRadius:
-                                            BorderRadius.circular(12.0),
+                                                BorderRadius.circular(12.0),
                                           ),
                                         ),
                                         FFButtonWidget(
                                           onPressed: () async {
                                             // print('(N230-1)${currentReadReferences.length}');
+
+
                                             GoRouter.of(context)
                                                 .prepareAuthEvent();
                                             // print('(N230-2)${currentReadReferences.length}');
@@ -634,11 +648,22 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             await localDB.loadLocalDB(
                                                 user: currentUser!.reference);
                                             await localDB.dumpLocalDB();
-                                            context.pushNamed(
-                                              'hyperbook_display', /*true*/ /* context.mounted*/
-                                            );
+                                            // context.pushNamed(
+                                            //   'hyperbook_display', /*true*/ /* context.mounted*/
+                                            // );
                                             print(
                                                 '(N230-8)${localDB.hyperbooklocalDBList.length}');
+
+                                            Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type: kStandardPageTransitionType,
+                                                  duration: kStandardTransitionTime,
+                                                  reverseDuration: kStandardReverseTransitionTime,
+                                                  child: HyperbookDisplayWidget(),
+                                                ));
+
+
                                           },
                                           text: 'Login',
                                           options: FFButtonOptions(
@@ -747,12 +772,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                               Navigator.push(
                                                   context,
                                                   PageTransition(
-                                                    type: kStandardPageTransitionType,
-                                                    duration:kStandardTransitionTime,
-                                                    reverseDuration: kStandardReverseTransitionTime,
+                                                    type:
+                                                        kStandardPageTransitionType,
+                                                    duration:
+                                                        kStandardTransitionTime,
+                                                    reverseDuration:
+                                                        kStandardReverseTransitionTime,
                                                     child: ProfilePageWidget(),
                                                   ));
-
                                             },
                                           ),
                                         ),
@@ -853,10 +880,15 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             Navigator.push(
                                                 context,
                                                 PageTransition(
-                                                type: kStandardPageTransitionType,
-                                                duration:kStandardTransitionTime,
-                                                reverseDuration: kStandardReverseTransitionTime,
-                                                child: HyperbookDisplayWidget(),));
+                                                  type:
+                                                      kStandardPageTransitionType,
+                                                  duration:
+                                                      kStandardTransitionTime,
+                                                  reverseDuration:
+                                                      kStandardReverseTransitionTime,
+                                                  child:
+                                                      HyperbookDisplayWidget(),
+                                                ));
                                           },
                                           text: 'Continue as Guest',
                                           icon: const Icon(
@@ -933,3 +965,4 @@ class _LoginWidgetState extends State<LoginWidget> {
         ));
   }
 }
+

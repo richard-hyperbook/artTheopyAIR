@@ -22,6 +22,8 @@ import 'package:hyperbook/custom_code/widgets/button_change_chapter_state.dart';
 import '../../menu.dart';
 import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
+import 'package:hyperbook/chapter_edit/chapter_edit_widget.dart';
 export 'chapter_display_model.dart';
 
 class ChapterDisplayWidget extends StatefulWidget {
@@ -99,7 +101,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
     context.watch<FFAppState>();
     //# setCachedHyperbookAndChapterList(widget.hyperbook!);
     localDB.setWorkingHyperbookAndConnectedUser(//widget.hyperbook!);
-        hyperbook: widget.hyperbook!,
+        hyperbook: localDB.getWorkingHyperbook().reference,//#widget.hyperbook!,
         user: currentUser!.reference);
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
@@ -144,7 +146,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
             child: HyperbookDisplayWidget(),));
       },
       (context) {
-        context.pushNamed(
+/*        context.pushNamed(
           'map_display',
           queryParameters: <String, String?>{
             'hyperbook': serializeParam(
@@ -160,7 +162,18 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               ParamType.String,
             ),
           }.withoutNulls,
-        );
+        );*/
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: const MapDisplayWidget(
+                /*hyperbook: widget.hyperbook,
+                hyperbookTitle: widget.hyperbookTitle,
+                hyperbookBlurb: '',*/
+              ),));
       },
     ]);
 
@@ -183,7 +196,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                     children: [
                       TextSpan(text: 'Chapters of '),
                       TextSpan(
-                        text: widget.hyperbookTitle,
+                        text: localDB.getWorkingHyperbook().title!,//#widget.hyperbookTitle,
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -357,9 +370,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           caption: 'Edit',
                                           enabled: (canUserWriteChapter(
                                             user: currentUser!.reference,
-                                            hyperbook: localDB
+                                            hyperbook: localDB.getWorkingHyperbook(),
+                                            /*#localDB
                                                 .getHyperbooksRecordFromReference(
-                                                    widget.hyperbook!),
+                                                    widget.hyperbook!),*/
                                             /*#cachedHyperbookList[
                                                 currentCachedHyperbookIndex!].hyperbook,*/
                                             chapter: listViewChaptersRecord
@@ -394,7 +408,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 .reference!);
                                             //%print(
                                             //  '(N1104)${widget.hyperbookTitle}');
-                                            context.pushNamed(
+                                            /*context.pushNamed(
                                               'chapterEdit',
                                               queryParameters:
                                                   <String, String?>{
@@ -431,7 +445,16 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                   ParamType.DocumentReference,
                                                 ),
                                               }.withoutNulls,
-                                            );
+                                            );*/
+                                            Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type: kStandardPageTransitionType,
+                                                  duration:kStandardTransitionTime,
+                                                  reverseDuration: kStandardReverseTransitionTime,
+                                                  child: const ChapterEditWidget(
+
+                                                  ),));
                                           },
                                         ),
                                       ),
@@ -442,9 +465,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             hyperbook: /*#cachedHyperbookList[
                                                     currentCachedHyperbookIndex!]
                                                 .hyperbook,*/
-                                                localDB
-                                                    .getHyperbooksRecordFromReference(
-                                                        widget.hyperbook!),
+                                            localDB.getWorkingHyperbook(),
                                             chapter: listViewChaptersRecord
                                                 .reference,
                                             chapterAuthor:
@@ -470,7 +491,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               chapter: listViewChaptersRecord
                                                   .reference,
                                               user: currentUser!.reference,
-                                              hyperbook: widget.hyperbook,
+                                              hyperbook: localDB.getWorkingHyperbook().reference,//widget.hyperbook,
                                               chapxCoord: listViewChaptersRecord
                                                   .xCoord!,
                                               chapyCoord: listViewChaptersRecord
@@ -490,13 +511,14 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                               context: context,
                                               chapter: listViewChaptersRecord
                                                   .reference,
-                                              hyperbook: widget.hyperbook,
+                                              hyperbook: localDB.getWorkingHyperbook().reference,//hyperbook,
                                               readReference: readReference,
                                               user: currentUser!.reference,
                                               newState: 1,
                                               ifExistNoChange: true,
                                               ifReadNewChapter: true,
                                               existingState: 0,
+                                              localSetState: setState,
                                             );
                                           }
                                           /*width: 40.0,
@@ -521,10 +543,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           user: currentUser!.reference,
                                           hyperbookLocalDB: /*cachedHyperbookList[
                                               currentCachedHyperbookIndex!],*/
-                                              localDB
+                                              /*localDB
                                                   .getHyperbookLocalDBFromHyperbook(
-                                                      widget.hyperbook!),
-                                          chapter: listViewChaptersRecord!
+                                                      widget.hyperbook!),*/
+                                          localDB.getWorkingHyperbookLocalDB(),
+                                          chapter: listViewChaptersRecord
                                               .reference!,
                                           chapterAuthor:
                                               listViewChaptersRecord.author,
@@ -545,9 +568,11 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                         onPressed: () async {
                                           localDB.setWorkingChapter(listViewChaptersRecord
                                               .reference!);
-                                          HyperbooksRecord hyperbook = localDB
+                                          HyperbooksRecord hyperbook =
+                                              localDB.getWorkingHyperbook();
+                                        /*#  localDB
                                               .getHyperbooksRecordFromReference(
-                                                  widget.hyperbook!);
+                                                  widget.hyperbook!);*/
                                           if /*#(cachedHyperbookList[
                                                       currentCachedHyperbookIndex!]
                                                   .hyperbook!

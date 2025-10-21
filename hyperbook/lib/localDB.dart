@@ -3,6 +3,9 @@ import 'app_state.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 
+import 'custom_code/widgets/draw_map3.dart';
+
+/*
 class HyperbookLocalDB {
   HyperbookLocalDB({this.hyperbook});
 
@@ -14,6 +17,7 @@ class HyperbookLocalDB {
   int? workingReadReferenceIndex;
   int? workingConnectedUserIndex;
 }
+*/
 
 class LocalDB {
   List<HyperbookLocalDB> hyperbooklocalDBList = [];
@@ -104,6 +108,28 @@ class LocalDB {
             i;
       }
     }
+    for(int i = 0; i < hyperbooklocalDBList[workingHyperbookIndex!].chapterList.length; i++){
+      bool foundReadReference = false;
+      for(int j = 0; j < hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList.length; j++){
+        if(hyperbooklocalDBList[workingHyperbookIndex!].chapterList[i].reference!.path == hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList[j].chapter!.path){
+          foundReadReference = true;
+          break;
+        }
+        if(!foundReadReference) {
+          localDB.createLocalDBReadReference(
+              chapter: hyperbooklocalDBList[workingHyperbookIndex!]
+                  .chapterList[i].reference,
+              hyperbook: hyperbook,
+              readStateIndex: kNotVisitedIndex,
+              xCoord: hyperbooklocalDBList[workingHyperbookIndex!]
+                  .chapterList[i].xCoord,
+              yCoord: hyperbooklocalDBList[workingHyperbookIndex!]
+                  .chapterList[i].yCoord,
+              parent: currentUser!.reference);
+        }
+      }
+    }
+
   }
 
   HyperbookLocalDB getWorkingHyperbookLocalDB() {
@@ -261,13 +287,25 @@ class LocalDB {
     }
   }
 
-  ConnectedUsersRecord getWorkingConnectedUser() {
-    return hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList[
-        hyperbooklocalDBList[workingHyperbookIndex!]
-            .workingConnectedUserIndex!];
+  ConnectedUsersRecord getWorkingConnectedUser()  {
+    print('(CU1)${workingHyperbookIndex}++++${hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex}');
+    if(hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex == null){
+      createLocalDBConnectedUser(
+        hyperbook: getWorkingHyperbook().reference,
+        user: currentUser!.reference,
+        role: kRoleReader,
+        displayName: currentUser!.displayName,
+        requesting: ''
+      );
+      print('(CU2)${ hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length}');
+    }
+    print('(CU3)${ hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length}');
+      return hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList[
+      hyperbooklocalDBList[workingHyperbookIndex!]
+          .workingConnectedUserIndex!];
   }
 
-  void createLocalDBChapter(
+  Future<void> createLocalDBChapter(
       {String? title, DocumentReference? hyperbook}) async {
     ChaptersRecord createdChapter = await createChapter(
       title: title,
@@ -281,27 +319,107 @@ class LocalDB {
       authorDisplayName: currentUser!.displayName,
     );
     int? hyperbookIndex = getHyperbookIndex(hyperbook!);
+    print('(CH12A)${hyperbooklocalDBList.length}++++${hyperbookIndex}====${hyperbooklocalDBList.length}');
     hyperbooklocalDBList[hyperbookIndex!].chapterList.add(createdChapter);
+    print('(CH12B)${hyperbooklocalDBList.length}++++${hyperbookIndex}====${hyperbooklocalDBList.length}');
   }
 
-  void createLocalDBConnectedUser(
+  Future<void> createLocalDBConnectedUser(
       {DocumentReference? hyperbook,
-      DocumentReference? user,
-      String? role,
-      String? displayName,
-      String? requesting}) async {
-    ConnectedUsersRecord createdConnectedUser = await createConnectedUser(
+        DocumentReference? user,
+        String? role,
+        String? displayName,
+        String? requesting,
+        DocumentReference? reference,
+        double? nodeSize,
+
+      }) async {
+    int? hyperbookIndex = getHyperbookIndex(hyperbook!);
+    print('(CU5)${hyperbookIndex}++++${hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length}');
+
+    ConnectedUsersRecord cu;
+    if(reference == null){
+      cu = await createConnectedUserX(
+        user: user,
+        status: role,
+        displayName: displayName,
+        requesting: '',
+        parent: hyperbook,
+        nodeSize: kDefaultNodeSize,
+      );
+
+    } else {
+      cu = await createConnectedUserX(
+        user: user,
+        status: role,
+        displayName: displayName,
+        requesting: '',
+        parent: hyperbook,
+        nodeSize: kDefaultNodeSize,
+        id: reference.path!,
+      );
+    }
+    ConnectedUsersRecord createdConnectedUser = ConnectedUsersRecord(
+      reference: cu.reference,
       user: user,
       status: role,
       displayName: displayName,
       requesting: '',
       parent: hyperbook,
-      nodeSize: kDefaultNodeSize,
-    );
-    int? hyperbookIndex = getHyperbookIndex(hyperbook!);
+      nodeSize: nodeSize ?? kDefaultNodeSize,);
     hyperbooklocalDBList[hyperbookIndex!]
         .connectedUserList
         .add(createdConnectedUser);
+    print('(CU6)${hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length}');
+  }
+
+  Future<void> createLocalDBReadReference(
+      {
+        required DocumentReference? chapter,
+        required DocumentReference? hyperbook,
+        required int? readStateIndex,
+        required double? xCoord,
+        required double? yCoord,
+        required DocumentReference? parent,
+        DocumentReference? reference,
+      }) async {
+    int? hyperbookIndex = getHyperbookIndex(hyperbook!);
+    print('(CH50)${hyperbookIndex}++++${hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length}');
+
+    ReadReferencesRecord rr;
+    if(reference == null){
+      rr = await createReadReferenceX(
+        chapter: chapter,
+        hyperbook: hyperbook,
+        readStateIndex: readStateIndex,
+        xCoord: xCoord,
+        yCoord: yCoord,
+        parent: parent,
+      );
+
+    } else {
+      rr = await createReadReferenceX(
+        chapter: chapter,
+        hyperbook: hyperbook,
+        readStateIndex: readStateIndex,
+        xCoord: xCoord,
+        yCoord: yCoord,
+        parent: parent,
+        id: reference.path!,
+      );
+    }
+    ReadReferencesRecord createdReadReference = ReadReferencesRecord(
+      reference: rr.reference,
+        chapter: chapter,
+        hyperbook: hyperbook,
+        readStateIndex: readStateIndex,
+        xCoord: xCoord,
+        yCoord: yCoord,
+        parent: parent,);
+    hyperbooklocalDBList[hyperbookIndex]
+        .readReferenceList
+        .add(createdReadReference);
+    print('(CH51)${hyperbooklocalDBList[hyperbookIndex].connectedUserList.length}');
   }
 
   Future<HyperbookLocalDB> createLocalDBHyperbook(String title) async {
@@ -315,27 +433,42 @@ class LocalDB {
       createdTime: DateTime.now(),
       modifiedTime: DateTime.now(),
     );
+    print('(CH16)${createdHyperbook.title}');
+    localDB.dumpLocalDB();
     HyperbookLocalDB hyperbookLocalDB =
         HyperbookLocalDB(hyperbook: createdHyperbook);
     hyperbooklocalDBList.add(hyperbookLocalDB);
-    createLocalDBChapter(
+    int? hyperbookIndex = localDB.getHyperbookIndex(createdHyperbook.reference!);
+
+
+    print('(CH17)${hyperbookIndex}>>>>${hyperbooklocalDBList.length}<<<<${hyperbooklocalDBList.last.hyperbook!.title}');
+    localDB.dumpLocalDB();
+    await createLocalDBChapter(
         title: 'Introduction', hyperbook: createdHyperbook.reference);
+    print('(CH18)${hyperbooklocalDBList.length}');
+
+
+    ChaptersRecord startChapter = hyperbooklocalDBList[hyperbookIndex!].chapterList.last;
     createLocalDBConnectedUser(
         hyperbook: createdHyperbook!.reference,
         user: currentUser!.reference,
         role: kRoleModerator,
         displayName: currentUser!.displayName);
-    int hyperbookIndex = getHyperbookIndex(createdHyperbook.reference!)!;
+     int hyperbookIndex2 = getHyperbookIndex(createdHyperbook.reference!)!;
+    localDB.dumpLocalDB();
+    print('(CH19)${hyperbooklocalDBList.length}');
     await updateDocument(
       collection: hyperbooksRef,
       document: createdHyperbook!.reference,
       data: {
-        'startChapter':
-            hyperbooklocalDBList[hyperbookIndex].hyperbook!.reference!.path
+        kAttHyperbookStartChapter:
+          //  hyperbooklocalDBList[hyperbookIndex].hyperbook!.reference!.path
+          startChapter.reference!.path
       },
     );
+    localDB.dumpLocalDB();
     print(
-        '(N4001)${hyperbooklocalDBList[hyperbookIndex].hyperbook!.startChapter!.path}&&&${createdHyperbook}');
+        '(CH19)${hyperbooklocalDBList[hyperbookIndex2].hyperbook!.startChapter!.path}&&&${createdHyperbook}');
     return hyperbookLocalDB;
   }
 
@@ -372,7 +505,8 @@ class LocalDB {
     return result;
   }
 
-  HyperbookLocalDB? selectHyperbookDB({String? hsp, String? param}) {
+  HyperbookLocalDB? selectHyperbookDB({String? hsp,
+    String? param}) {
     List<String> paramList = getHyperbookStringList(hsp!);
     for (int i = 0; i < paramList.length; i++) {
       if (paramList[i] == param) {
@@ -386,6 +520,7 @@ class LocalDB {
     int? hyperbookIndex, //null if WorkingHyperbook
     String? hp,
     dynamic value,
+    Function? contextualSetState,
   }) async {
     int i = hyperbookIndex ?? workingHyperbookIndex!;
     switch (hp) {
@@ -420,6 +555,10 @@ class LocalDB {
         collection: hyperbooksRef,
         document: hyperbooklocalDBList[i]!.hyperbook!.reference,
         data: {hp!: value});
+    if(contextualSetState != null){
+      contextualSetState((){});
+      print('(CS1)');
+    }
   }
 
 /*
@@ -438,11 +577,12 @@ class LocalDB {
     int? chapterIndex, //null if WorkingHyperbook
     String? cp, // chapter attribute
     dynamic value,
+    Function? contextualSetState,
   }) async {
     int i = hyperbookIndex ?? workingHyperbookIndex!;
     int j = chapterIndex ?? hyperbooklocalDBList[i].workingChapterIndex!;
     print(
-        '<LD11>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].chapterList[j].reference!.path}');
+        '<LD11>${i}++++${j}====${cp}????${value}');
     switch (cp) {
       case kAttChapterReference:
         hyperbooklocalDBList[i].chapterList[j].reference =
@@ -482,6 +622,10 @@ class LocalDB {
         collection: chaptersRef,
         document: hyperbooklocalDBList[i].chapterList[j].reference,
         data: {cp!: value});
+    if(contextualSetState != null){
+      contextualSetState((){});
+      print('(CS1)');
+    }
   }
 
   /*const kAttrReadReferenceReference = 'reference';
@@ -498,6 +642,7 @@ class LocalDB {
     int? readReferenceIndex, //null if WorkingHyperbook
     String? rp, // chapter attribute
     dynamic value,
+    Function? contextualSetState,
   }) async {
     int i = hyperbookIndex ?? workingHyperbookIndex!;
     int j = readReferenceIndex ?? hyperbooklocalDBList[i].workingChapterIndex!;
@@ -540,6 +685,10 @@ class LocalDB {
         collection: readReferencesRef,
         document: hyperbooklocalDBList[i].readReferenceList[j].reference,
         data: {rp!: value});
+    if(contextualSetState != null){
+      contextualSetState((){});
+      print('(CS1)');
+    }
   }
 
 /*
@@ -557,12 +706,13 @@ class LocalDB {
     int? connectedUserIndex, //null if WorkingHyperbook
     String? cp, // chapter attribute
     dynamic value,
+    Function? contextualSetState,
   }) async {
     int i = hyperbookIndex ?? workingHyperbookIndex!;
     int j = connectedUserIndex ??
         hyperbooklocalDBList[i].workingConnectedUserIndex!;
     print(
-        '<LD11>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].chapterList[j].reference!.path}');
+        '<LD11>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference!.path}');
     switch (cp) {
       case kAttConnectedUserReference:
         hyperbooklocalDBList[i].connectedUserList[j].reference =
@@ -589,12 +739,16 @@ class LocalDB {
         break;
     }
     print(
-        '<LD14>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].chapterList[j].body}');
+        '<LD14>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference}');
 
     await updateDocument(
         collection: connectedUsersRef,
         document: hyperbooklocalDBList[i].connectedUserList[j].reference,
         data: {cp!: value});
+    if(contextualSetState != null){
+      contextualSetState((){});
+      print('(CS1)');
+    }
   }
 
   List<ConnectedUsersRecord> getConnectedUserList(DocumentReference hyperbook) {
@@ -751,3 +905,19 @@ const kAttConnectedUserDisplayName = 'displayName';
 const kAttConnectedUserRequesting = 'requesting';
 const kAttConnectedUserParent = 'parent';
 const kAttConnectedUserNodeSize = 'nodeSize';
+
+const kAttrUserReference = 'reference';
+const kAttrUserEmail = 'email';
+const kAttrUserDisplayName = 'displayName';
+const kAttrUserCreatedTime = 'createdTime';
+const kAttrUserPhoneNumber = 'phoneNumber';
+const kAttrUserChapterColorInts = 'chapterColorInts';
+const kAttrUserUserReference = 'userReference';
+const kAttrUserUserLevel = 'userLevel';
+const kAttrUserUserMessage = 'userMessage';
+
+const kAttrBackupHyperbookLocalDB = 'hyperbookLocalDB';
+const kAttrBackupUsers = 'hyperbookUsers';
+const kAttrBackupHyperbook = 'hyperbook';
+const kAttrBackupConnectedUserList = 'connectedUserList';
+const kAttrBackupChapterList = 'chapterList';

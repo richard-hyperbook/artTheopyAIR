@@ -4,6 +4,7 @@ import 'package:http/http.dart';
 import 'package:provider/provider.dart';
 
 // import '../custom_code/widgets/draw_map3.dart';
+import '../chapter_edit/chapter_edit_widget.dart';
 import '../custom_code/widgets/permissions.dart';
 // import '/auth/firebase_auth/auth_util.dart';
 import '/custom_code/widgets/button_change_chapter_state.dart';
@@ -24,6 +25,9 @@ import '../custom_code/widgets/toast.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
+import 'package:hyperbook/chapter_display/chapter_display_widget.dart';
+
 
 class ChapterReadWidget extends StatefulWidget {
   const ChapterReadWidget({
@@ -141,7 +145,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     print('(R10IA)${chapterReadPageChapterAppIsSubscribed}');
     if (!chapterReadPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
-      readReferenceSubscribe(externalSetState, 'chapter_read');
+      readReferenceSubscribe(externalSetState);
       print('(R10IB)${chapterReadPageChapterAppIsSubscribed}');
       chapterReadPageChapterAppIsSubscribed = true;
       chapterReadPageReadReferenceAppIsSubscribed = true;
@@ -188,6 +192,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Not visited',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
         SizedBox(
@@ -207,6 +212,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Visited',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
         SizedBox(
@@ -226,6 +232,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Partially read',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
         SizedBox(
@@ -245,6 +252,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Fully read',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
         SizedBox(
@@ -264,6 +272,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Highlighted',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
         SizedBox(
@@ -283,6 +292,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             customIconString: ' ',
             tooltipMessage: 'Depreciated',
             existingState: widget.chapterState,
+            localSetState: setState,
           ),
         ),
       ]),
@@ -353,6 +363,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         ifExistNoChange: false,
         ifReadNewChapter: false,
         existingState: widget.chapterState,
+        localSetState: setState,
       );
     }
 
@@ -375,6 +386,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         ifExistNoChange: false,
         ifReadNewChapter: false,
         existingState: widget.chapterState,
+        localSetState: setState,
       );
       /*#setCurrentCachedReadReferenceIndex(
           readReference: readReference.reference!);*/
@@ -472,7 +484,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               child: HyperbookDisplayWidget(),
             ));
       },
-      (context) {
+      (context) {/*
         context.pushNamed(
           'map_display',
           queryParameters: <String, String?>{
@@ -489,10 +501,23 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ParamType.String,
             ),
           }.withoutNulls,
-        );
+        );*/
+
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: const MapDisplayWidget(
+                /*hyperbook: widget.hyperbook,
+                hyperbookTitle: widget.hyperbookTitle,
+                hyperbookBlurb: '',*/
+              ),));
+
       },
       (context) {
-        context.pushNamed(
+/*        context.pushNamed(
           'chapterEdit',
           queryParameters: <String, String?>{
             'chapter': serializeParam(
@@ -520,11 +545,23 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ParamType.DocumentReference,
             ),
           }.withoutNulls,
-        );
+        );*/
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: const ChapterEditWidget(
+                /*hyperbook: widget.hyperbook,
+                hyperbookTitle: widget.hyperbookTitle,
+                hyperbookBlurb: '',*/
+              ),));
+
       },
       (context) {
         print('(PN1)');
-        context.pushNamed(
+        /*context.pushNamed(
           'chapter_display',
           queryParameters: <String, String?>{
             'hyperbook': serializeParam(
@@ -540,7 +577,16 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ParamType.String,
             ),
           }.withoutNulls,
-        );
+        );*/
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration:kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: const ChapterDisplayWidget(
+
+              ),));
       },
       (context) async {
         changeChapterStateInMenu(kNotVisitedIndex);
@@ -733,7 +779,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
                     localDB.setTutorialAsWorkingHyperbook();
-                    context.pushNamed(
+                    /*context.pushNamed(
                       'map_display',
                       queryParameters: <String, String?>{
                         'hyperbook': serializeParam(
@@ -749,7 +795,16 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           ParamType.String,
                         ),
                       }.withoutNulls,
-                    );
+                    );*/
+                    Navigator.push(
+                        context,
+                        PageTransition(
+                          type: kStandardPageTransitionType,
+                          duration:kStandardTransitionTime,
+                          reverseDuration: kStandardReverseTransitionTime,
+                          child: const MapDisplayWidget(
+
+                          ),));
                   },
                   child: SvgPicture.asset(
                     'assets/images/hyperbooklogosvg10.svg',

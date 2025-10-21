@@ -8,13 +8,14 @@ TODO
 * Investigate monetization
 * add tooltips to Chapter Read, Hyperbook Display, etc.
 * Speed up saving map and other operations
-* Regularise caching
+
 * Change Android launch icon
 * Get working on iOS
 * Changes on editing a chpter to be seen when returning to Chapter read
 * Inserting pictures - remove <p>
 * Add comment to edit menu
-* Make icon button with caption responsive on whole box
+* Sometimes hyperbooks appear twice in hyperbook list
+
 
 
 
@@ -25,7 +26,7 @@ ENHANCEMENTS
 
 * Add like/dislike facility with publicly visible results
 * Decide whether shapes and sizes of nodes should carry meaning
-* Add notification system on hyperbook changes
+
 
 
 

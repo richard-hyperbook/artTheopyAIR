@@ -190,23 +190,44 @@ Map<String, dynamic> _$ReadReferencesRecordToJson(
 
 CachedHyperbook _$CachedHyperbookFromJson(Map<String, dynamic> json) =>
     CachedHyperbook(
-      json['hyperbook'] == null
-          ? null
-          : HyperbooksRecord.fromJson(
+          json['hyperbook'] == null
+              ? null
+              : HyperbooksRecord.fromJson(
               json['hyperbook'] as Map<String, dynamic>),
-      (json['connectedUserList'] as List<dynamic>)
-          .map((e) => ConnectedUsersRecord.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      (json['chapterList'] as List<dynamic>)
-          .map((e) => ChaptersRecord.fromJson(e as Map<String, dynamic>))
-          .toList(),
+          (json['connectedUserList'] as List<dynamic>)
+              .map((e) => ConnectedUsersRecord.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          (json['chapterList'] as List<dynamic>)
+              .map((e) => ChaptersRecord.fromJson(e as Map<String, dynamic>))
+              .toList(),
     );
 
 Map<String, dynamic> _$CachedHyperbookToJson(CachedHyperbook instance) =>
     <String, dynamic>{
-      'hyperbook': instance.hyperbook,
-      'connectedUserList': instance.connectedUserList,
-      'chapterList': instance.chapterList,
+          'hyperbook': instance.hyperbook,
+          'connectedUserList': instance.connectedUserList,
+          'chapterList': instance.chapterList,
+    };
+
+HyperbookLocalDB _$HyperbookLocalDBFromJson(Map<String, dynamic> json) =>
+    HyperbookLocalDB(
+          hyperbook: json[kAttrBackupHyperbook] == null
+              ? null
+              : HyperbooksRecord.fromJson(
+              json[kAttrBackupHyperbook] as Map<String, dynamic>),
+          connectedUserList: (json[kAttrBackupConnectedUserList] as List<dynamic>)
+              .map((e) => ConnectedUsersRecord.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          chapterList: (json[kAttrBackupChapterList] as List<dynamic>)
+              .map((e) => ChaptersRecord.fromJson(e as Map<String, dynamic>))
+              .toList(),
+    );
+
+Map<String, dynamic> _$HyperbookLocalDBToJson(HyperbookLocalDB instance) =>
+    <String, dynamic>{
+          kAttrBackupHyperbook: instance.hyperbook,
+          kAttrBackupConnectedUserList: instance.connectedUserList,
+          kAttrBackupChapterList: instance.chapterList,
     };
 
 HyperbookUsers _$HyperbookUsersFromJson(Map<String, dynamic> json) =>
@@ -227,18 +248,18 @@ Map<String, dynamic> _$HyperbookUsersToJson(HyperbookUsers instance) =>
 
 HyperbookArchive _$HyperbookArchiveFromJson(Map<String, dynamic> json) =>
     HyperbookArchive(
-      cachedHyperbook: json['cachedHyperbook'] == null
+      hyperbookLocalDB: json[kAttrBackupHyperbookLocalDB] == null
           ? null
-          : CachedHyperbook.fromJson(
-              json['cachedHyperbook'] as Map<String, dynamic>),
-      hyperbookUsers: json['hyperbookUsers'] == null
+          : HyperbookLocalDB.fromJson(
+              json[kAttrBackupHyperbookLocalDB] as Map<String, dynamic>),
+      hyperbookUsers: json[kAttrBackupUsers] == null
           ? null
           : HyperbookUsers.fromJson(
-              json['hyperbookUsers'] as Map<String, dynamic>),
+              json[kAttrBackupUsers] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$HyperbookArchiveToJson(HyperbookArchive instance) =>
     <String, dynamic>{
-      'cachedHyperbook': instance.cachedHyperbook,
-      'hyperbookUsers': instance.hyperbookUsers,
+          kAttrBackupHyperbookLocalDB: instance.hyperbookLocalDB,
+          kAttrBackupUsers: instance.hyperbookUsers,
     };

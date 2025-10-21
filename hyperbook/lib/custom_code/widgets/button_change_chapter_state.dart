@@ -92,6 +92,7 @@ class ButtonChangeChapterState extends StatefulWidget {
     this.customIconString,
     this.tooltipMessage,
     required this.existingState,
+    required this.localSetState,
   });
 
   final double? width;
@@ -106,6 +107,7 @@ class ButtonChangeChapterState extends StatefulWidget {
   final String? customIconString;
   final String? tooltipMessage;
   final int? existingState;
+  final Function? localSetState;
 
   @override
   _ButtonChangeChapterStateState createState() =>
@@ -153,6 +155,7 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
                 ifExistNoChange: false,
                 ifReadNewChapter: false,
                 existingState: widget.existingState,
+                localSetState: widget.localSetState,
               );
               await showDialog(
                 context: context,
@@ -185,7 +188,8 @@ Future<void> changeChapterState({
   required int? newState,
   required bool ifExistNoChange,
   required bool ifReadNewChapter,
-  required int? existingState,}
+  required int? existingState,
+required Function? localSetState}
 ) async {
 
 
@@ -207,8 +211,10 @@ Future<void> changeChapterState({
       await localDB.updateReadReference(
         readReferenceIndex: localDB.getReadReferenceIndex(readReference),
         rp: kAttrReadReferenceReadStateIndex,
-        value: existingState
+        value: existingState,
+        contextualSetState: localSetState,
       );
+      chapterHasBeenEdited = true;
      /*# await updateDocument(
           collection: readReferencesRef,
           document: readReference,
@@ -221,7 +227,8 @@ Future<void> changeChapterState({
       await localDB.updateReadReference(
           readReferenceIndex: localDB.getReadReferenceIndex(readReference),
           rp: kAttrReadReferenceReadStateIndex,
-          value: finalState
+          value: finalState,
+        contextualSetState: localSetState,
       );
 
     /*#await updateDocument(
@@ -311,8 +318,8 @@ Future<void> changeChapterState({
       context!,
       PageTransition(
         type: PageTransitionType.fade,
-        duration: const Duration(milliseconds: 300),
-        reverseDuration: const Duration(milliseconds: 300),
+        duration: kStandardTransitionTime,
+        reverseDuration: kStandardReverseTransitionTime,
         child: ChapterReadWidget(
           chapterReference: chapter,
           title: chapterRec.title,

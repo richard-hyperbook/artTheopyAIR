@@ -6,6 +6,7 @@ import 'package:appwrite/appwrite.dart';
 import '../../localDB.dart';
 
 Future<void> chapterSubscribe(Function setStateCallback) async {
+  // return;
   final realtime = appwrite.Realtime(client!);
   final String chapterItemPrefix =
       'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
@@ -80,7 +81,8 @@ Future<void> chapterUnsubscribe() async {
   }
 }
 
-void readReferenceSubscribe(Function setStateCallback, String caller) {
+void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
+  // return;
   final realtime = appwrite.Realtime(client!);
   final String readReferenceItemPrefix =
       'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
@@ -160,6 +162,7 @@ Future<void> readReferenceUnsubscribe() async {
 }
 
 void hyperbookDisplaySubscribe(Function setStateCallBack) {
+  // return;
   final realtime = appwrite.Realtime(client!);
 
   List<String> subscriptionStringList = [
@@ -214,7 +217,7 @@ void hyperbookDisplaySubscribe(Function setStateCallBack) {
         HyperbookLocalDB cachedH = HyperbookLocalDB(
           hyperbook: hyperbook, /* null,*/ /*# [], []*/
         );
-        localDB.hyperbooklocalDBList.add(cachedH);
+        // localDB.hyperbooklocalDBList.add(cachedH);
         print(
             '(SSS51)${localDB.hyperbooklocalDBList}++++${localDB.hyperbooklocalDBList.last.hyperbook!.title}');
         break;
@@ -235,6 +238,7 @@ Future<void> hyperbookDisplayUnsubscribe() async {
 }
 
 void hyperbookEditSubscribe(Function setStateCallBack) {
+  // return;
   final realtime = appwrite.Realtime(client!);
 
   print('(SSNCW1)${localDB.workingHyperbookIndex}');
@@ -247,6 +251,9 @@ void hyperbookEditSubscribe(Function setStateCallBack) {
   for (int i = 0; i < localDB.hyperbooklocalDBList.length; i++) {
     for (ConnectedUsersRecord cu
         in localDB.hyperbooklocalDBList[i].connectedUserList) {
+      print('(CH1)${i}+++${localDB.hyperbooklocalDBList.length}****${localDB.hyperbooklocalDBList[i].connectedUserList.length}££££${cu}');
+      print('(CH2)${ cu.reference}');
+      print('(CH3)${ cu.reference!.path}');
       subscriptionStringList.add(
           'databases.${databaseRef.path}.collections.${connectedUsersRef.path}.documents.' +
               cu.reference!.path!);

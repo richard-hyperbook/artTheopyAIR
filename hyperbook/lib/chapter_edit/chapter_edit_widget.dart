@@ -27,7 +27,7 @@ class ChapterEditWidget extends StatefulWidget {
     this.user,
     this.hyperbookTitle,
     this.authorDisplayName,
-    required this.hyperbookBlurb,
+    this.hyperbookBlurb,
   });
 
   final DocumentReference? chapter;

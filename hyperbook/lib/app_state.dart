@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 137;
+final int versionNumber = 138;
 
 late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
@@ -1078,6 +1078,40 @@ List<ConnectedUsersRecord> currentCachedConnectedUsers = [];
 <span class='material-icons'>save</span>
 
 
+<span style="font-family:'material-icons';font-size:30px;">arrow_back</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">battery_0_bar</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">battery_3_bar</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">battery_full</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">call_rounded</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">cancel</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">comment</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">delete</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">edit_note</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">fit_screen</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">folder_copy</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">help_center_rounded</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">highlight</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">image</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">list_alt</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">local_library</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">login</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">menu</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">minimize</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">minimizeAll</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">open_book</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">palette</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">person</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">save</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">school</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">settings</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">share</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">star</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">thumb_down</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">visibility</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">visibility_off</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">visibility_off_outlined</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">visibility_outlined</span>:   <br>
+<span style="font-family:'material-icons';font-size:30px;">white</span>:   <br>
 
 
  */

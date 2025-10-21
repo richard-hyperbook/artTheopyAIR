@@ -14,6 +14,10 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hyperbook/phone_sign_in/phone_sign_in_widget.dart';
+import 'package:hyperbook/profile_page/profile_page_widget.dart';
+import 'package:hyperbook/edit_profile/edit_profile_widget.dart';
+import 'package:hyperbook/login/login_widget.dart';
 
 export 'create_account_model.dart';
 
@@ -138,7 +142,16 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onTap: () async {
-                                      context.pushNamed('phoneSignIn');
+                                      // context.pushNamed('phoneSignIn');
+                                      Navigator.push(
+                                          context,
+                                          PageTransition(
+                                            type: kStandardPageTransitionType,
+                                            duration:kStandardTransitionTime,
+                                            reverseDuration: kStandardReverseTransitionTime,
+                                            child: const PhoneSignInWidget(
+
+                                            ),));
                                     },
                                     child: Container(
                                       width: 40.0,
@@ -421,8 +434,17 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         FFAppState().introductionHyperbook =
                                             null;
                                       }*/
-                                      context.pushNamedAuth(
-                                          'profilePage', context.mounted);
+                                     /* context.pushNamedAuth(
+                                          'profilePage', context.mounted);*/
+                                      Navigator.push(
+                                          context,
+                                          PageTransition(
+                                            type: kStandardPageTransitionType,
+                                            duration:kStandardTransitionTime,
+                                            reverseDuration: kStandardReverseTransitionTime,
+                                            child: const ProfilePageWidget(
+
+                                            ),));
                                     },
                                     text: 'Create Account',
                                     options: FFButtonOptions(
@@ -466,7 +488,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                   0.0, 12.0, 0.0, 24.0),
                               child: FFButtonWidget(
                                 onPressed: () async {
-                                  context.pushNamed(
+/*                                  context.pushNamed(
                                     'login',
                                     extra: <String, dynamic>{
                                       kTransitionInfoKey: const TransitionInfo(
@@ -474,7 +496,16 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         duration: Duration(milliseconds: 250),
                                       ),
                                     },
-                                  );
+                                  );*/
+                                  Navigator.push(
+                                      context,
+                                      PageTransition(
+                                        type: kStandardPageTransitionType,
+                                        duration:kStandardTransitionTime,
+                                        reverseDuration: kStandardReverseTransitionTime,
+                                        child: const LoginWidget(
+
+                                        ),));
                                 },
                                 text: 'Login',
                                 options: FFButtonOptions(

@@ -102,7 +102,7 @@ class _GetChaptersStateOLD extends State<GetChaptersOLD> {
     //%print('(D502-1)${widget.chapter}');
     return FutureBuilder<void>(
         future:
-            populateChaptersAndReadReferences(widget.hyperbook, widget.user),
+            populateChaptersAndReadReferences(localDB.getWorkingHyperbook().reference,/*#widget.hyperbook*/ currentUser!.reference/*#widget.user*/),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           bool approvedToRead = false;
           //%print('(D876-0)$connectedUsersList^${connectedUsersList.length}');
