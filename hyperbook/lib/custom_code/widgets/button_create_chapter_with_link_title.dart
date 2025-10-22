@@ -111,9 +111,11 @@ void showCommentDialog(
     await sourceChapter!.update(chaptersUpdateData);*/
     print('(R0)${sourceChapter!.path}++++${newBody}');
     localDB.updateChapter(
-      // hyperbookIndex: localDB.workingHyperbookIndex,
-      // chapterIndex: localDB.getWorkingChapterIndex(),
-      value: {kAttChapterBody : newBody},
+      hyperbookIndex: localDB.workingHyperbookIndex,
+      chapterIndex: localDB.getWorkingChapterIndex(),
+      cp: kAttChapterBody,
+      value: newBody,
+      contextualSetState: setState,
     );
 
    /*# updateDocument(
@@ -139,18 +141,18 @@ void showCommentDialog(
                 onPressed: () async {
                   // print('(N85)${titleController!.text}');
 
-                  ChaptersRecord chapterJustCreated = await createChapter(
+                  ChaptersRecord chapterJustCreated = await localDB.createLocalDBChapter(
                     title: titleController!.text,
                     body: '',
                     xCoord: random_data.randomDouble(
                         kMinRandomXCoord, kMaxRandomXCoord),
                     yCoord: random_data.randomDouble(
                         kMinRandomYCoord, kMaxRandomXCoord),
-                    author: currentUser!.reference,
-                    createdTime: DateTime.now(),
-                    modifiedTime: DateTime.now(),
-                    parent: hyperbook,
-                    authorDisplayName: currentUser!.displayName,
+                    // author: currentUser!.reference,
+                    // createdTime: DateTime.now(),
+                    // modifiedTime: DateTime.now(),
+                    hyperbook: hyperbook,
+                    // authorDisplayName: currentUser!.displayName,
                   );
 
                   setState(() => FFAppState().currentChapter =
@@ -167,13 +169,15 @@ void showCommentDialog(
                   //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
 
                  //invalidateHyperbookCache();
+                  print('(CH80)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
                   localDB.setWorkingChapter(chapterJustCreated.reference!);
+                  print('(CH81)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
                   await Navigator.push(
                     context,
                     PageTransition(
-                      type: PageTransitionType.fade,
-                      duration: const Duration(milliseconds: 300),
-                      reverseDuration: const Duration(milliseconds: 300),
+                      type: kStandardPageTransitionType,
+                      duration: kStandardTransitionTime,
+                      reverseDuration: kStandardReverseTransitionTime,
                       child: ChapterEditWidget(
                         chapter: chapterJustCreated.reference,
                         title: titleController!.text,

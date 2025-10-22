@@ -349,25 +349,28 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         user: currentUser!.reference);
     print(
         '(NN20)${localDB.getWorkingChapter().reference!.path}@@@@${localDB.getWorkingChapter().body}');
-    int chapterState = readReference!.readStateIndex!;
-    print('(NN20A)${readReference.readStateIndex!}');
+    if (readReference != null) {
+      int chapterState = readReference!.readStateIndex!;
+      print('(NN20A)${readReference.readStateIndex!}');
 
-    if (chapterState == 0) {
-      changeChapterState(
-        context: context,
-        chapter: localDB.getWorkingChapter().reference,
-        hyperbook: widget.hyperbook,
-        readReference: widget.readReference,
-        user: currentUser?.reference,
-        newState: 1,
-        ifExistNoChange: false,
-        ifReadNewChapter: false,
-        existingState: widget.chapterState,
-        localSetState: setState,
-      );
+      if (chapterState == 0) {
+        changeChapterState(
+          context: context,
+          chapter: localDB
+              .getWorkingChapter()
+              .reference,
+          hyperbook: widget.hyperbook,
+          readReference: readReference.reference,
+          user: currentUser?.reference,
+          newState: 1,
+          ifExistNoChange: false,
+          ifReadNewChapter: false,
+          existingState: widget.chapterState,
+          localSetState: setState,
+        );
+      }
     }
-
-    int infoCount = 0;
+    // int infoCount = 0;
     // if (currentCachedHyperbook == null){
     //   setCachedHyperbookAndChapterList(widget.hyperbook!);
     // }
@@ -390,14 +393,14 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       );
       /*#setCurrentCachedReadReferenceIndex(
           readReference: readReference.reference!);*/
-      localDB.setWorkingReadReference(readReference.reference!);
+      localDB.setWorkingReadReference(readReference!.reference!);
       print('(ME4)${localDB.getWorkingReadReference().reference!.path}');
       /*#currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
           .readStateIndex = newState;*/
       print(
           '(ME5)${localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex}');
-      localDB.getWorkingHyperbookLocalDB().readReferenceList[
-          localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex!];
+      // localDB.getWorkingHyperbookLocalDB().readReferenceList[
+      //     localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex!];
     }
 
     bool ableToComment = canUserCommentChapter(
@@ -653,7 +656,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: kAbbBarButtonSize,
                     child: Container(
                       color:
-                          widget.chosenColors![readReference.readStateIndex!],
+                          widget.chosenColors![readReference!.readStateIndex!],
                     )),
                 /* SizedBox(
                   width: 40,

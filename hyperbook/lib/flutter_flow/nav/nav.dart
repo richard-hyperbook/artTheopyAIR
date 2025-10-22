@@ -653,8 +653,8 @@ class FFRoute {
 class TransitionInfo {
   const TransitionInfo({
     required this.hasTransition,
-    this.transitionType = PageTransitionType.fade,
-    this.duration = const Duration(milliseconds: 300),
+    this.transitionType =  kStandardPageTransitionType,
+    this.duration = kStandardTransitionTime,
     this.alignment,
   });
 

@@ -706,12 +706,13 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                   chapterIndex: localDB.getReadReferenceIndex(rr.reference!),
                   cp: kAttChapterXCoord,
                   value: items![i].offset!.dx,
+                  contextualSetState: setState,
                 );
                 await localDB.updateChapter(
                   chapterIndex: localDB.getReadReferenceIndex(rr.reference!),
                   cp: kAttChapterYCoord,
                   value: items![i].offset!.dy,
-
+                  contextualSetState: setState,
                 );
                 /*#await updateDocument(
                     collection: chaptersRef,

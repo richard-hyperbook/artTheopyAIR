@@ -116,7 +116,7 @@ void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
     setCurrentCachedReadReferenceIndex(
         readReference: DocumentReference(path: readReferencePath));
 */
-    localDB.setWorkingReadReference(DocumentReference(path: readReferencePath));
+    localDB.setWorkingReadReference(DocumentReference(path: readReferencePath)); //?
     switch (payloadOp) {
       case 'delete':
         for (int i = 0; i < localDB.getWorkingReadReferenceList().length; i++) {

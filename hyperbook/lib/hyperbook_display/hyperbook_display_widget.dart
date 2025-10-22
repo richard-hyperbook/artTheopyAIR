@@ -231,7 +231,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
       for (int i = 0; i < chaptersListJSON.length; i++) {
         ChaptersRecord chapter = ChaptersRecord.fromJson(
             chaptersListJSON[i] as Map<String, dynamic>);
-        await createChapter(
+        await createChapterX(
             title: chapter.title,
             body: chapter.body,
             author: chapter.author,
@@ -259,7 +259,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     //    '(N62)$listViewHyperbooksRecord');
     //#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
     //#    hyperbook: listViewHyperbooksRecord!.reference, user: currentUser);
-    localDB.setWorkingHyperbookAndConnectedUser(
+    await localDB.setWorkingHyperbookAndConnectedUser(
         hyperbook: listViewHyperbooksRecord.reference!,
         user: currentUser!.reference);
     context.pushNamed(
@@ -938,7 +938,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                     /*#  hyperbookCacheValid = false;
                                   await loadCachedHyperbookLists(
                                       currentUser!.reference!);*/
-                                    localDB.setWorkingHyperbookAndConnectedUser(
+                                    await localDB.setWorkingHyperbookAndConnectedUser(
                                         // createdLocalDBHyperbook.hyperbook!.reference!);
                                         hyperbook: createdLocalDBHyperbook
                                             .hyperbook!.reference!,
@@ -1401,7 +1401,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                         print(
                                                             '(MS8)${i}++++${cachedHyperbookList[listViewIndex].connectedUserList[i].displayName}____${cachedHyperbookList[listViewIndex].connectedUserList[i].reference!.path}');
                                                       }*/
-                                                      localDB
+                                                      await localDB
                                                           .setWorkingHyperbookAndConnectedUser(
                                                               //listViewHyperbooksRecord.reference!);
                                                               hyperbook:
@@ -1500,7 +1500,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                       /*# await getCurrentConnectedUserIndexOrCreate(
                                                               listViewHyperbooksRecord!
                                                                   .reference!);*/
-                                                      localDB
+                                                      await localDB
                                                           .setWorkingHyperbookAndConnectedUser(
                                                               //listViewHyperbooksRecord.reference!);
                                                               hyperbook:

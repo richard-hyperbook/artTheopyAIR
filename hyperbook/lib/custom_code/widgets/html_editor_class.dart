@@ -125,12 +125,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
+  bool hasJustLoaded = false;
+
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => ChapterEditModel());
     // quillController = QuillEditorController();
     hasChanged = false;
+   hasJustLoaded = true;
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -149,10 +152,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Future<void> saveText() async {
-    FFAppState().currentChapter = widget.chapter;
+    FFAppState().currentChapter = localDB.getWorkingChapter().reference;
     FFAppState().currentBody = await hTMLController.getText();
     FFAppState().currentChapterTitle = titleController.text;
-    localDB.setWorkingChapter(widget.chapter!);
+    // localDB.setWorkingChapter(widget.chapter!);
     /*#  int? currentHyperbookIndex;
     if (currentCachedChapterIndex != null) {
       cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].body =
@@ -167,9 +170,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     print('(D999)${currentCachedChapterIndex}++++${currentHyperbookIndex}');
   */ // print('(D720A)${FFAppState().currentBody}');
     //await FFAppState().currentChapter!.update(chaptersUpdateData);
-    print('(D720B)${widget.chapter!.path}');
-    localDB.updateChapter(cp: kAttChapterBody, value: FFAppState().currentBody);
-    localDB.updateChapter(cp: kAttChapterTitle, value: FFAppState().currentChapterTitle);
+    print('(CH100)${localDB.getWorkingChapter().reference!.path}');
+    // print('(CH101)${chapterToLinkTo!.reference!.path!}++++${FFAppState().currentBody}');
+    localDB.updateChapter(cp: kAttChapterBody, value: FFAppState().currentBody, contextualSetState: setState);
+    localDB.updateChapter(cp: kAttChapterTitle, value: FFAppState().currentChapterTitle, contextualSetState: setState);
     setState(() {});
    /*# await updateDocument(
         collection: chaptersRef,
@@ -183,7 +187,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     chapterHasBeenEdited = true;
     toast(
         context,
-        'Chapter "${FFAppState().currentChapterTitle}" of hyperbook "${widget.hyperbookTitle}" saved',
+        'Chapter "${FFAppState().currentChapterTitle}" of hyperbook "${localDB.getWorkingChapter().title}" saved',
         ToastKind.success);
     //£ String? token = await FirebaseMessaging.instance.getToken();
     //%print('(N401)${token}');
@@ -207,7 +211,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Widget insertNewChapter() {
-    print('(102A)${widget.authorDisplayName}');
+    print('(102A)${localDB.getWorkingChapter().authorDisplayName}');
     return Padding(
         key: intro!.keys[6],
         padding: const EdgeInsets.all(8.0),
@@ -254,7 +258,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     createdTime: DateTime.now(),
                     modifiedTime: DateTime.now(),
                   );*/
-                  chapterToLinkTo = await createChapter(
+                  chapterToLinkTo = await createChapterX(
                     title: linkNewChapterController.text,
                     body: '',
                     author: currentUser!.reference,
@@ -264,12 +268,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         kMinRandomYCoord, kMaxRandomXCoord),
                     createdTime: DateTime.now(),
                     modifiedTime: DateTime.now(),
-                    parent: widget.hyperbook,
+                    parent: localDB.getWorkingHyperbook().reference,
                     authorDisplayName: currentUser!.displayName,
                   );
                   await createReadReferenceX(
                       chapter: chapterToLinkTo!.reference,
-                      hyperbook: widget.hyperbook,
+                      hyperbook: localDB.getWorkingHyperbook().reference,
                       readStateIndex: kNotVisitedIndex,
                       xCoord: chapterToLinkTo!.xCoord,
                       yCoord: chapterToLinkTo!.yCoord,
@@ -291,10 +295,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   await localDB.updateChapter(
                     cp: kAttChapterBody,
                     value: await hTMLController.getText(),
+                      contextualSetState: setState,
                   );
                   await localDB.updateChapter(
                     cp: kAttChapterTitle,
                     value: FFAppState().currentChapterTitle,
+                      contextualSetState: setState,
                   );
                   localDB.hyperbooklocalDBValid = false;
                   await localDB.loadLocalDB(user: currentUser!.reference);
@@ -409,14 +415,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     '(N81)${FFAppState().currentChapterTitle}%%%%%${FFAppState().currentChapter}');
                 //await FFAppState().currentChapter!.update(chaptersUpdateData);
 
-                localDB.updateChapter(cp: kAttChapterTitle, value: newChapterTitleController.text);
+                localDB.updateChapter(cp: kAttChapterTitle, value: newChapterTitleController.text, contextualSetState: setState);
 /*                await updateDocument(
                     collection: chaptersRef,
                     document: FFAppState().currentChapter,
                     data: {'title': newChapterTitleController.text});*/
                 toast(
                     context,
-                    'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${widget.hyperbookTitle} saved',
+                    'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${localDB.getWorkingHyperbook().title} saved',
                     ToastKind.success);
                 setState(() {});
                 //%print('(N33)${controller.getText()}');
@@ -454,7 +460,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: TextButton(
               style: TextButton.styleFrom(
                   backgroundColor: FlutterFlowTheme.of(context).primaryColor),
-              onPressed: () {
+              onPressed: () async {
                 String linkText = linkExistingChapterController.text;
                 if (linkExistingChapterController.text == '') {
                   linkText = chapterToLinkTo!.title!;
@@ -464,7 +470,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     middle +
                     linkText +
                     after);
-                //%print('(D29-3)${controller.getText()}');
+                print('(D29-3)${chapterToLinkTo!.reference!.path!}++++${await hTMLController.getText()}');
                 context.pop();
               },
               child: const Text('Insert link to existing chapter',
@@ -1524,7 +1530,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
     print('(D1)');
     // setHtmlText('This is some text');
-    FFAppState().currentChapter = widget.chapter;
+    FFAppState().currentChapter = localDB.getWorkingChapter().reference;
     // setCurrentCachedChapterIndex(chapter: widget.chapter!);
     titleController.text =
     localDB.getWorkingChapter().title!;
@@ -1538,9 +1544,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // .instance.platformDispatcher.views.first.physicalSize.width;
     // print(
     //     '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].title}????${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].body}');
-    hTMLController.clear();
-    hTMLController.insertHtml(localDB.getWorkingChapter().body!);
-    hTMLController.getText().then((value) {print('<LD22>${value}');});
+
+    print('(CH111)${hasJustLoaded}');
+    // hTMLController.getText().then((value) {print('(CH112)${value}');});
     return Title(
         title: 'chapterEdit',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -1628,6 +1634,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                             height: MediaQuery.of(context).size.height -
                                 appBar.preferredSize.height),
                         callbacks: Callbacks(
+                          onEnter: (){
+                            if(hasJustLoaded) {
+                              hTMLController.clear();
+                              hTMLController.insertHtml(localDB
+                                  .getWorkingChapter()
+                                  .body!);
+                              hasJustLoaded = false;
+                            }
+                            print('(CH114)${hasJustLoaded}');
+                          },
                           onBeforeCommand: (String? currentHtml) {
                             //%print('html before change is $currentHtml');
                           },
