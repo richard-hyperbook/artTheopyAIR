@@ -216,7 +216,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
             parent: connectedUser.parent,
             id: connectedUser.reference!.path!,
             nodeSize: connectedUser.nodeSize);*/
-        await localDB.createLocalDBConnectedUser(
+        int connectedUserIndex =await localDB.createLocalDBConnectedUserReturnIndex(
             user: connectedUser.user,
             role: connectedUser.status,
             displayName: connectedUser.displayName,
@@ -224,6 +224,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
             hyperbook: connectedUser.parent,
             reference: connectedUser.reference,
             nodeSize: connectedUser.nodeSize);
+        print('(CU110)${i}....${connectedUserIndex};;;;${connectedUser.displayName}');
       }
       List<dynamic> chaptersListJSON =
           cachedHyperbookMap["chapterList"] as List<dynamic>;

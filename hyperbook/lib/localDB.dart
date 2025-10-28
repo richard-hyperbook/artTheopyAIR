@@ -108,50 +108,18 @@ class LocalDB {
             i;
       }
     }
-    print('(CH70)${hyperbooklocalDBList[workingHyperbookIndex!].chapterList.length}+++${hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList.length}');
-    bool foundReadReference = false;
-
-    for(int i = 0; i < hyperbooklocalDBList[workingHyperbookIndex!].chapterList.length; i++) {
-      if (hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList
-          .length > 0) {
-        for (int j = 0; j <
-            hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList
-                .length; j++) {
-          if (hyperbooklocalDBList[workingHyperbookIndex!].chapterList[i]
-              .reference!.path ==
-              hyperbooklocalDBList[workingHyperbookIndex!].readReferenceList[j]
-                  .chapter!.path) {
-            foundReadReference = true;
-            print('(CH71)${i}>>>>${j}');
-            break;
-          }
-          if (!foundReadReference) {
-            await createLocalDBReadReference(
-                chapter: hyperbooklocalDBList[workingHyperbookIndex!]
-                    .chapterList[i].reference,
-                hyperbook: hyperbook,
-                readStateIndex: kNotVisitedIndex,
-                xCoord: hyperbooklocalDBList[workingHyperbookIndex!]
-                    .chapterList[i].xCoord,
-                yCoord: hyperbooklocalDBList[workingHyperbookIndex!]
-                    .chapterList[i].yCoord,
-                parent: currentUser!.reference);
-            print('(CH72)');
-          }
-        }
-      } else {
-        await createLocalDBReadReference(
-            chapter: hyperbooklocalDBList[workingHyperbookIndex!]
-                .chapterList[i].reference,
-            hyperbook: hyperbook,
-            readStateIndex: kNotVisitedIndex,
-            xCoord: hyperbooklocalDBList[workingHyperbookIndex!]
-                .chapterList[i].xCoord,
-            yCoord: hyperbooklocalDBList[workingHyperbookIndex!]
-                .chapterList[i].yCoord,
-            parent: currentUser!.reference);
-        print('(CH73)');
-      }
+    if( hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex == null){
+      HyperbooksRecord h = getWorkingHyperbook();
+      int connectedUserIndex = await createLocalDBConnectedUserReturnIndex(
+        hyperbook: hyperbook,
+        user: currentUser!.reference,
+        role: h.nonMemberRole,
+        displayName: currentUser!.displayName,
+        requesting: '',
+        nodeSize: kDefaultNodeSize,
+      );
+      hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex = connectedUserIndex;
+      print('(CU210)${workingHyperbookIndex}....${connectedUserIndex}');
     }
   }
 
@@ -242,13 +210,15 @@ class LocalDB {
     print('(WC100)${readReference}');
     DocumentReference? localReadReference = readReference;
     if(readReference == null){
-      localReadReference = await localDB.createLocalDBReadReference(chapter: localDB.getWorkingChapter()!.reference,
+     /* localReadReference = await localDB.createLocalDBReadReference(chapter: localDB.getWorkingChapter()!.reference,
           hyperbook: localDB.getWorkingHyperbook().reference,
           readStateIndex: kNotVisitedIndex,
           xCoord: localDB.getWorkingChapter()!.xCoord,
           yCoord: localDB.getWorkingChapter()!.yCoord,
-          parent: currentUser!.reference);
-      print('(WC101)${localDB.getWorkingChapter()!.reference!.path}');
+          parent: currentUser!.reference);*/
+
+      print('(WC101ERROR)${localDB.getWorkingChapter()!.reference!.path}');
+      return;
     }
     for (int i = 0;
         i < getWorkingHyperbookLocalDB().readReferenceList.length;
@@ -350,16 +320,10 @@ class LocalDB {
     }
   }
 
-  ConnectedUsersRecord getWorkingConnectedUser()  {
+  ConnectedUsersRecord? getWorkingConnectedUser()   {
     print('(CU1)${workingHyperbookIndex}++++${hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex}');
     if(hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex == null){
-      createLocalDBConnectedUser(
-        hyperbook: getWorkingHyperbook().reference,
-        user: currentUser!.reference,
-        role: kRoleReader,
-        displayName: currentUser!.displayName,
-        requesting: ''
-      );
+      return null;
       hyperbooklocalDBList[workingHyperbookIndex!]
           .workingConnectedUserIndex = hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length - 1;
       print('(CU2)${ hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length}');
@@ -401,7 +365,7 @@ class LocalDB {
     return createdChapter;
   }
 
-  Future<void> createLocalDBConnectedUser(
+  Future<int> createLocalDBConnectedUserReturnIndex(
       {DocumentReference? hyperbook,
         DocumentReference? user,
         String? role,
@@ -448,6 +412,7 @@ class LocalDB {
         .connectedUserList
         .add(createdConnectedUser);
     print('(CU6)${hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length}');
+    return hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length - 1;
   }
 
   Future<DocumentReference> createLocalDBReadReference(
@@ -463,7 +428,7 @@ class LocalDB {
     int? hyperbookIndex = getHyperbookIndex(hyperbook!);
     print('(CH50)${hyperbookIndex}++++${hyperbooklocalDBList[hyperbookIndex!].connectedUserList.length}');
 
-    ReadReferencesRecord rr;
+    ReadReferencesRecord? rr;
     if(reference == null){
       rr = await createReadReferenceX(
         chapter: chapter,
@@ -474,19 +439,19 @@ class LocalDB {
         parent: parent,
       );
 
-    } else {
-      rr = await createReadReferenceX(
-        chapter: chapter,
-        hyperbook: hyperbook,
-        readStateIndex: readStateIndex,
-        xCoord: xCoord,
-        yCoord: yCoord,
-        parent: parent,
-        id: reference.path!,
-      );
-    }
+    } /*else {
+      // rr = await createReadReferenceX(
+      //   chapter: chapter,
+      //   hyperbook: hyperbook,
+      //   readStateIndex: readStateIndex,
+      //   xCoord: xCoord,
+      //   yCoord: yCoord,
+      //   parent: parent,
+      //   id: reference.path!,
+      // );
+    }*/
     ReadReferencesRecord createdReadReference = ReadReferencesRecord(
-      reference: rr.reference,
+      reference: rr!.reference,
         chapter: chapter,
         hyperbook: hyperbook,
         readStateIndex: readStateIndex,
@@ -496,7 +461,7 @@ class LocalDB {
     hyperbooklocalDBList[hyperbookIndex]
         .readReferenceList
         .add(createdReadReference);
-    print('(CH51)${hyperbooklocalDBList[hyperbookIndex].connectedUserList.length}');
+    print('(CH51)${rr}....${createdReadReference.reference!.path}');
     return createdReadReference.reference!;
   }
 
@@ -527,14 +492,14 @@ class LocalDB {
 
 
     ChaptersRecord startChapter = hyperbooklocalDBList[hyperbookIndex!].chapterList.last;
-    createLocalDBConnectedUser(
+    int connectedUserIndex = await createLocalDBConnectedUserReturnIndex(
         hyperbook: createdHyperbook!.reference,
         user: currentUser!.reference,
         role: kRoleModerator,
         displayName: currentUser!.displayName);
      int hyperbookIndex2 = getHyperbookIndex(createdHyperbook.reference!)!;
     localDB.dumpLocalDB();
-    print('(CH19)${hyperbooklocalDBList.length}');
+    print('(CH19)${hyperbooklocalDBList.length}....${connectedUserIndex}');
     await updateDocument(
       collection: hyperbooksRef,
       document: createdHyperbook!.reference,
