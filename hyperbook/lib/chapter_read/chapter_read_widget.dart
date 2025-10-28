@@ -15,7 +15,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'chapter_read_model.dart';
 
 export 'chapter_read_model.dart';
-import 'package:flutter_intro/flutter_intro.dart';
+// import 'package:flutter_intro/flutter_intro.dart';
 // import '/backend/backend.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:appwrite/appwrite.dart' as appwrite;
@@ -44,7 +44,7 @@ class ChapterReadWidget extends StatefulWidget {
     this.chapterAuthor,
     this.chapterXCoord,
     this.chapterYCoord,
-    required this.hyperbookBlurb,
+    this.hyperbookBlurb,
   });
 
   final DocumentReference? chapterReference;
@@ -69,7 +69,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   late ChapterReadModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  Intro? intro;
+  // Intro? intro;
 
   void externalSetState() {
     print('(R10X)chapter_read++++${context}');
@@ -81,7 +81,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     double screenWidth = WidgetsBinding
         .instance.platformDispatcher.views.first.physicalSize.width;
     print('(XI3AA)${screenWidth}++++${kPhonewWidthThreashold}');
-    if (screenWidth < kPhonewWidthThreashold) {
+/*    if (screenWidth < kPhonewWidthThreashold) {
       intro = Intro(
         borderRadius: BorderRadius.all(Radius.circular(10)),
         stepCount: 10,
@@ -129,11 +129,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
           },
         ),
       );
-    }
-    intro!.setStepConfig(
+    }*/
+/*    intro!.setStepConfig(
       0,
       borderRadius: BorderRadius.circular(64),
-    );
+    );*/
     //%print(
     //   '(N1200)${MediaQueryData.fromWindow(WidgetsBinding.instance.window).size.width.toInt()}');
   }
@@ -171,12 +171,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   }
 
   Widget insertStateChangeButtons({bool onAppBar = false}) {
-    print('(ISCB1)${onAppBar}^^^^${widget.readReference}');
+    print('(ISCB1)${onAppBar}^^^^${localDB.getWorkingReadReference()}');
     return Container(
       width: 500,
       child: Wrap(children: [
         SizedBox(
-          key: onAppBar ? intro!.keys[3] : Key('Not visited'),
+          // key: onAppBar ? intro!.keys[3] : Key('Not visited'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -185,18 +185,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 0,
             buttonLabel: 'Not visited',
             buttonIcon: kIconNotVisited,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            readReference: localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
-            hyperbook: widget.hyperbook,
+            hyperbook: localDB.getWorkingHyperbook().reference,
             customIconString: ' ',
             tooltipMessage: 'Not visited',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
         SizedBox(
-          key: onAppBar ? intro!.keys[4] : Key('Visited'),
+          // key: onAppBar ? intro!.keys[4] : Key('Visited'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -205,18 +205,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 1,
             buttonLabel: 'Visited',
             buttonIcon: kIconVisited,
-            hyperbook: widget.hyperbook,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference: localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Visited',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
         SizedBox(
-          key: onAppBar ? intro!.keys[5] : Key('Partially read'),
+          // key: onAppBar ? intro!.keys[5] : Key('Partially read'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -225,18 +225,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 2,
             buttonLabel: 'Partially read',
             buttonIcon: kIconPariallyRead,
-            hyperbook: widget.hyperbook,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference: localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Partially read',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
         SizedBox(
-          key: onAppBar ? intro!.keys[6] : Key('Fully read'),
+          // key: onAppBar ? intro!.keys[6] : Key('Fully read'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -245,18 +245,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 3,
             buttonLabel: 'Fully read',
             buttonIcon: kIconFullyRead,
-            hyperbook: widget.hyperbook,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference:  localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Fully read',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
         SizedBox(
-          key: onAppBar ? intro!.keys[7] : Key('Highlighted'),
+          // key: onAppBar ? intro!.keys[7] : Key('Highlighted'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -265,18 +265,18 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 4,
             buttonLabel: 'Highlighted',
             buttonIcon: kIconHighlighted,
-            hyperbook: widget.hyperbook,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference:  localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Highlighted',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
         SizedBox(
-          key: onAppBar ? intro!.keys[8] : Key('Depreciated'),
+          // key: onAppBar ? intro!.keys[8] : Key('Depreciated'),
           width: 40.0,
           height: 40.0,
           child: custom_widgets.ButtonChangeChapterState(
@@ -285,13 +285,13 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
             newState: 5,
             buttonLabel: 'Depreciated',
             buttonIcon: kIconDepreciated,
-            hyperbook: widget.hyperbook,
-            readReference: widget.readReference,
-            chapter: widget.chapterReference,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference:  localDB.getWorkingReadReference()!.reference,
+            chapter: localDB.getWorkingChapter()!.reference,
             user: currentUser!.reference,
             customIconString: ' ',
             tooltipMessage: 'Depreciated',
-            existingState: widget.chapterState,
+            existingState: localDB.getWorkingReadReference()!.readStateIndex,
             localSetState: setState,
           ),
         ),
@@ -322,7 +322,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
           width: 40,
           height: 40,
           child: FlutterFlowIconButton(
-            key: intro!.keys[3],
+            // key: intro!.keys[3],
             tooltipMessage: 'Change chapter state',
             borderColor: FlutterFlowTheme.of(context).primaryBtnText,
             borderRadius: kAbbBarButtonSize / 2.0,
@@ -339,25 +339,26 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    chapterClicked = widget.chapterReference!;
+    // chapterClicked = widget.chapterReference!;
     // localDB.setWorkingChapter(widget.chapterReference!);
     /*#setCurrentCachedChapterIndex(chapter: widget.chapterReference!);*/
     //localDB.setWorkingChapter(widget.chapterReference!);
-    ReadReferencesRecord? readReference = getReadReferenceFromChapter(
-        chapter: /*#currentCachedChapterList[currentCachedChapterIndex!].reference,*/
-            localDB.getWorkingChapter().reference,
-        user: currentUser!.reference);
+    // DocumentReference? readReference = getReadReferenceFromChapter(
+    //     chapter: /*#currentCachedChapterList[currentCachedChapterIndex!].reference,*/
+    //         localDB.getWorkingChapter()!.reference,
+    //     user: currentUser!.reference);
+    ReadReferencesRecord? readReference = localDB.getWorkingReadReference();
     print(
-        '(NN20)${localDB.getWorkingChapter().reference!.path}@@@@${localDB.getWorkingChapter().body}');
+        '(NN20)${localDB.getWorkingChapter()!.reference!.path}@@@@${localDB.getWorkingChapter()!.body}');
     if (readReference != null) {
-      int chapterState = readReference!.readStateIndex!;
+      int chapterState = readReference.readStateIndex!;
       print('(NN20A)${readReference.readStateIndex!}');
 
       if (chapterState == 0) {
         changeChapterState(
           context: context,
           chapter: localDB
-              .getWorkingChapter()
+              .getWorkingChapter()!
               .reference,
           hyperbook: widget.hyperbook,
           readReference: readReference.reference,
@@ -365,7 +366,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
           newState: 1,
           ifExistNoChange: false,
           ifReadNewChapter: false,
-          existingState: widget.chapterState,
+          existingState: readReference.readStateIndex,
           localSetState: setState,
         );
       }
@@ -377,24 +378,24 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     // print('(NR0)${currentCachedChapterIndex}');
     // print('(NR1)${currentCachedChapterList[currentCachedChapterIndex!]}');
 
-    changeChapterStateInMenu(int newState) {
+Future<void> changeChapterStateInMenu(int newState) async {
       //# print('(ME3)${currentCachedReadReferenceIndex}');
       changeChapterState(
         context: context,
-        chapter: localDB.getWorkingChapter().reference,
-        hyperbook: widget.hyperbook,
-        readReference: widget.readReference,
+        chapter: localDB.getWorkingChapter()!.reference,
+        hyperbook: localDB.getWorkingHyperbook().reference,
+        readReference: localDB.getWorkingReadReference()!.reference,
         user: currentUser?.reference,
         newState: newState,
         ifExistNoChange: false,
         ifReadNewChapter: false,
-        existingState: widget.chapterState,
+        existingState: localDB.getWorkingReadReference()!.readStateIndex,
         localSetState: setState,
       );
       /*#setCurrentCachedReadReferenceIndex(
           readReference: readReference.reference!);*/
-      localDB.setWorkingReadReference(readReference!.reference!);
-      print('(ME4)${localDB.getWorkingReadReference().reference!.path}');
+      await localDB.setWorkingReadReference(readReference!.reference);
+      print('(ME4)${localDB.getWorkingReadReference()!.reference!.path}');
       /*#currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
           .readStateIndex = newState;*/
       print(
@@ -406,11 +407,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     bool ableToComment = canUserCommentChapter(
         user: currentUser!.reference,
         hyperbookLocalDB: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
-            localDB.getHyperbookLocalDBFromHyperbook(widget.hyperbook!),
-        chapterAuthor: widget.chapterAuthor,
-        chapter: widget.chapterReference,
-        chapterXCoord: widget.chapterXCoord,
-        chapterYCoord: widget.chapterYCoord);
+            localDB.getWorkingHyperbookLocalDB(),
+        chapterAuthor: localDB.getWorkingChapter()!.author,//widget.chapterAuthor,
+        chapter: localDB.getWorkingChapter()!.reference,//widget.chapterReference,
+        chapterXCoord: localDB.getWorkingChapter()!.xCoord,
+        chapterYCoord: localDB.getWorkingChapter()!.yCoord);
 
     MenuDetails chapterReadMenuDetails = MenuDetails(menuLabelList: [
       'Login',
@@ -445,12 +446,22 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
       kDefaultColor,
       kDefaultColor,
       kDefaultColor,
+      // FFAppState().chosenColors.toList()
+      FFAppState().chosenColors[kNotVisitedIndex],
+      FFAppState().chosenColors[kVisitedIndex],
+      FFAppState().chosenColors[kPartiallyReadIndex],
+      FFAppState().chosenColors[kFullyReadIndex],
+      FFAppState().chosenColors[kHighlightedIndex],
+      FFAppState().chosenColors[kDepredciatedIndex],
+
+/*
       widget.chosenColors![kNotVisitedIndex],
       widget.chosenColors![kVisitedIndex],
       widget.chosenColors![kPartiallyReadIndex],
       widget.chosenColors![kFullyReadIndex],
       widget.chosenColors![kHighlightedIndex],
       widget.chosenColors![kDepredciatedIndex],
+*/
     ], menuTargets: [
       (context) {
         // context.goNamedAuth('login', context.mounted);
@@ -467,12 +478,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
         if (ableToComment) {
           custom_widgets.showCommentDialog(
             context,
-            widget.hyperbook!,
-            widget.chapterReference!,
-            widget.body!,
+            localDB.getWorkingHyperbook().reference!,
+            localDB.getWorkingReadReference()!.reference!,
+            localDB.getWorkingChapter()!.body!,
             setState,
-            widget.hyperbookTitle!,
-            widget.hyperbookBlurb!,
+            localDB.getWorkingHyperbook().title!,
+            localDB.getWorkingHyperbook().blurb!,
           );
         }
       },
@@ -592,25 +603,27 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ),));
       },
       (context) async {
-        changeChapterStateInMenu(kNotVisitedIndex);
+        await changeChapterStateInMenu(kNotVisitedIndex);
       },
       (context) async {
-        changeChapterStateInMenu(kVisitedIndex);
+        await changeChapterStateInMenu(kVisitedIndex);
       },
       (context) async {
-        changeChapterStateInMenu(kPartiallyReadIndex);
+        await changeChapterStateInMenu(kPartiallyReadIndex);
       },
       (context) async {
-        changeChapterStateInMenu(kFullyReadIndex);
+        await changeChapterStateInMenu(kFullyReadIndex);
       },
       (context) async {
-        changeChapterStateInMenu(kHighlightedIndex);
+        await changeChapterStateInMenu(kHighlightedIndex);
       },
       (context) async {
-        changeChapterStateInMenu(kDepredciatedIndex);
+        await changeChapterStateInMenu(kDepredciatedIndex);
       },
     ]);
-
+    if (localDB.getWorkingChapter() == null){
+      toast(context, 'Error in Chapter selection', ToastKind.error);
+    }
     return Title(
         title: 'chapterRead',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -637,7 +650,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     children: [
                       // TextSpan(text: 'Hyperbook: '),
                       TextSpan(
-                        text: widget.hyperbookTitle,
+                        text: localDB.getWorkingHyperbook().title,
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -651,12 +664,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
               ),
               actions: <Widget>[
                 SizedBox(
-                    key: intro!.keys[0],
+                    // key: intro!.keys[0],
                     width: kAbbBarButtonSize,
                     height: kAbbBarButtonSize,
                     child: Container(
                       color:
-                          widget.chosenColors![readReference!.readStateIndex!],
+                      FFAppState().chosenColors[readReference!.readStateIndex!],
                     )),
                 /* SizedBox(
                   width: 40,
@@ -749,28 +762,27 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                 canUserCommentChapter(
                         user: currentUser!.reference,
                         hyperbookLocalDB:
-                            localDB.getHyperbookLocalDBFromHyperbook(
-                                widget.hyperbook!),
+                            localDB.getWorkingHyperbookLocalDB(),
                         /*# cachedHyperbook:
                             cachedHyperbookList[currentCachedHyperbookIndex!],*/
-                        chapterAuthor: widget.chapterAuthor,
-                        chapter: widget.chapterReference,
-                        chapterXCoord: widget.chapterXCoord,
-                        chapterYCoord: widget.chapterYCoord)
+                        chapterAuthor: localDB.getWorkingChapter()!.author,
+                        chapter: localDB.getWorkingChapter()!.reference,
+                        chapterXCoord: localDB.getWorkingReadReference()!.xCoord,
+                        chapterYCoord: localDB.getWorkingReadReference()!.yCoord)
                     ? SizedBox(
-                        key: intro!.keys[9],
+                        // key: intro!.keys[9],
                         width: 40.0,
                         height: 40.0,
                         child: custom_widgets.ButtonCreateChapterWithLinkTitle(
                           tooltipMessage: 'Post comment on this chapter',
                           width: 40.0,
                           height: 40.0,
-                          body: widget.body,
-                          hyperbook: widget.hyperbook,
-                          chapter: widget.chapterReference,
-                          hyperbookTitle: widget.hyperbookTitle,
+                          body: localDB.getWorkingChapter()!.body,
+                          hyperbook: localDB.getWorkingHyperbook().reference,
+                          chapter: localDB.getWorkingChapter()!.reference,
+                          hyperbookTitle: localDB.getWorkingChapter()!.title,
                           icon: kIconPostCommentWhite,
-                          hyperbookBlurb: widget.hyperbookBlurb,
+                          hyperbookBlurb: localDB.getWorkingHyperbook().blurb,
                         ),
                       )
                     : Container(),
@@ -815,13 +827,13 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                     height: 40,
                   ),
                 ),
-                InkWell(
+                /*InkWell(
                   onTap: () async {
                     //  //%print('(XI5)${intro!.stepCount}');
                     intro!.start(context);
                   },
                   child: kIconInfoStartWhite,
-                ),
+                ),*/
               ],
               centerTitle: false,
               elevation: 2.0,
@@ -863,7 +875,7 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                                 children: [
                                   // TextSpan(text: 'Chapter: '),
                                   TextSpan(
-                                    text: widget.title,
+                                    text: localDB.getWorkingHyperbook().title,
                                     style: FlutterFlowTheme.of(context)
                                         .headlineMedium
                                         .override(
@@ -894,11 +906,11 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
                           child: custom_widgets.DisplayChapterHtml(
                             width: MediaQuery.sizeOf(context).width * 1.0,
                             height: MediaQuery.sizeOf(context).height * 0.9,
-                            body: localDB.getWorkingChapter().body,
+                            body: localDB.getWorkingChapter()!.body,
                             /*#widget.body,*/
-                            hyperbook: widget.hyperbook,
+                            hyperbook: localDB.getWorkingHyperbook().reference,
                             user: currentUser!.reference,
-                            chapter: widget.chapterReference,
+                            chapter: localDB.getWorkingChapter()!.reference,
                           ),
                         ),
                       ),

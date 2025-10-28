@@ -193,23 +193,34 @@ Future<void> changeChapterState(
     required bool ifExistNoChange,
     required bool ifReadNewChapter,
     required int? existingState,
-    required Function? localSetState}) async {
+    required Function? localSetState}) async  {
   List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
   print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter');
   bool isNewState = false;
-  if (readReference != null) {
+  ChaptersRecord? chapterRecord;
+  DocumentReference? localReadReference = readReference;;
+  if (readReference == null) {
+    chapterRecord = localDB.getChapterRecordFromWorkingList(chapter!);
+    /*localReadReference = await localDB.createLocalDBReadReference(chapter: chapter,
+        hyperbook: hyperbook,
+        readStateIndex: kNotVisitedIndex,
+        xCoord: chapterRecord!.xCoord,
+        yCoord: chapterRecord.yCoord,
+        parent: currentUser!.reference);*/
+    print('[ERROR 1]');
+  }
     /*final Map<String, dynamic> readReferencesUpdateData =
         createReadReferencesRecordData(
       readStateIndex: newState,
     );*/
     print('(SC1)${finalState}****${existingState}');
     if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
-      globalSharedPrefs!.setInt(
-          readReference.path! + '.' + kConectedUserReadStateIndexPrefLabel,
+      globalSharedPrefs.setInt(
+          localReadReference!.path! + '.' + kConectedUserReadStateIndexPrefLabel,
           finalState);
       await localDB.updateReadReference(
-        readReferenceIndex: localDB.getReadReferenceIndex(readReference),
+        readReferenceIndex: localDB.getReadReferenceIndex(localReadReference),
         rp: kAttrReadReferenceReadStateIndex,
         value: existingState,
         contextualSetState: localSetState,
@@ -223,9 +234,9 @@ Future<void> changeChapterState(
           }
       );*/
     } else {
-      print('(SC2)${finalState}****${existingState}');
+      print('(SC2)${finalState}****${existingState}>>>>${localDB.getReadReferenceIndex(localReadReference!)}!!!!${localReadReference.path}');
       await localDB.updateReadReference(
-        readReferenceIndex: localDB.getReadReferenceIndex(readReference),
+        readReferenceIndex: localDB.getReadReferenceIndex(localReadReference),
         rp: kAttrReadReferenceReadStateIndex,
         value: finalState,
         contextualSetState: localSetState,
@@ -291,7 +302,7 @@ Future<void> changeChapterState(
       }
       //%print('(D240)');
     }*/
-    }
+
   }
 
   if (ifReadNewChapter) {

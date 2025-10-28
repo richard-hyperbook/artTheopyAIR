@@ -14,7 +14,7 @@ import '/flutter_flow/form_field_controller.dart';
 import 'hyperbook_edit_model.dart';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/app_state.dart';
-import 'package:flutter_intro/flutter_intro.dart';
+// import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/app_state.dart';
@@ -66,10 +66,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   TextEditingController numberInputTextController = TextEditingController();
   String chosenRole = kRoleNone;
 
-  Intro? intro;
+  // Intro? intro;
   _HyperbookEditWidgetState() {
     //%print('(XI3)');
-    intro = Intro(
+    /*intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 8,
       maskClosable: true,
@@ -93,7 +93,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     intro!.setStepConfig(
       0,
       borderRadius: BorderRadius.circular(64),
-    );
+    );*/
   }
 
   void externalSetState() {
@@ -146,7 +146,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     //%print('(N351)&$_model');
 
     return SizedBox(
-        key: intro!.keys[2],
+        // key: intro!.keys[2],
         width: 250,
         child: Form(
 //key: formKey,
@@ -655,7 +655,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             ),
             actions: [
               insertMenu(context, hyperbookEditMenuDetails, setState),
-              InkWell(
+              /*InkWell(
                 onTap: () async {
                   intro!.start(context);
                   //--//////%print('(XI5)');
@@ -665,7 +665,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                   color: Colors.white,
                   size: 24,
                 ),
-              ),
+              ),*/
             ],
             centerTitle: false,
             elevation: 2.0,
@@ -684,7 +684,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           children: <Widget>[
                             Expanded(
                               child: TextFormField(
-                                key: intro!.keys[0],
+                                // key: intro!.keys[0],
                                 controller: _model.titleController,
                                 decoration: InputDecoration(
                                   labelText: 'Title',
@@ -758,7 +758,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           children: <Widget>[
                             Expanded(
                               child: TextFormField(
-                                key: intro!.keys[1],
+                                // key: intro!.keys[1],
                                 controller: _model.blurbController,
                                 decoration: InputDecoration(
                                   labelText: 'Blurb',
@@ -852,7 +852,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
-                          key: intro!.keys[3],
+                          // key: intro!.keys[3],
                           tooltipMessage: 'Click to cancel',
                           onPressed: () async {
                             context.pop();
@@ -885,7 +885,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
-                          key: intro!.keys[4],
+                          // key: intro!.keys[4],
                           onPressed: () async {
                             bool foundExisitingHyperbookTitle = false;
                             /*#  for (CachedHyperbook c in cachedHyperbookList) {
@@ -983,7 +983,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
-                          key: intro!.keys[5],
+                          // key: intro!.keys[5],
                           onPressed: () async {
                             await backupHyperbook();
                           },
@@ -1015,7 +1015,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: FFButtonWidget(
-                          key: intro!.keys[6],
+                          // key: intro!.keys[6],
                           onPressed: () async {
                             print('(N6040)${_chosenRoleForNonMembers}');
                             handleAddUserToThisHyperbook();
@@ -1070,7 +1070,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       child: Column(
-                          key: intro!.keys[7],
+                          // key: intro!.keys[7],
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
                             Align(

@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 139;
+final int versionNumber = 140;
 
 late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
@@ -354,7 +354,7 @@ bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
 
 const kIconDepreciated = Icon(Icons.thumb_down);
 const kIconInfoStart = Icon(Icons.help_center_rounded);
-const kIconInfoStartWhite = Icon(Icons.help_center_rounded, color: Colors.white);
+// const kIconInfoStartWhite = Icon(Icons.help_center_rounded, color: Colors.white);
 const kIconNotVisited = Icon(Icons.visibility_off);
 const kIconVisited = Icon(Icons.battery_0_bar);
 const kIconPariallyRead = Icon(Icons.battery_3_bar);
@@ -453,7 +453,7 @@ const Map<String, Icon> kIconMapStandard ={
 const Map<String, Widget> kIconMap =
 {"kIconDepreciated": kIconDepreciated,
   "kIconInfoStart": kIconInfoStart,
-  "kIconInfoStartWhite": kIconInfoStartWhite,
+  // "kIconInfoStartWhite": kIconInfoStartWhite,
   "kIconNotVisited": kIconNotVisited,
   "kIconVisited": kIconVisited,
   "kIconPariallyRead": kIconPariallyRead,

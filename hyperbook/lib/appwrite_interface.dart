@@ -216,7 +216,7 @@ bool chapterReadPageReadReferenceAppIsSubscribed = false;
 bool drawMapPageChapterAppIsSubscribed = false;
 bool drawMapPageReadReferenceAppIsSubscribed = false;
 bool isDrawingMap = false;
-DocumentReference chapterClicked = DocumentReference(path: '');
+// DocumentReference chapterClicked = DocumentReference(path: '');
 bool resetPasswordCommandRecived = false;
 bool chapterHasBeenEdited = false;
 
@@ -1069,7 +1069,7 @@ Future<ConnectedUsersRecord> getOrCreateConnectedUser({
   }
 }
 
-Future<ReadReferencesRecord> getOrCreateReadReference({
+/*Future<ReadReferencesRecord> getOrdCreateReaReference({
   DocumentReference? user,
   DocumentReference? hyperbook,
   ChaptersRecord? chapter,
@@ -1110,7 +1110,7 @@ Future<ReadReferencesRecord> getOrCreateReadReference({
         '(NQ3C)${createdR.reference!.path}^^^^${createdR.chapter!.path}&&&&${createdR.parent!.path}');
     return createdR;
   }
-}
+}*/
 
 Future<UsersRecord> createUser({
   DocumentReference? reference,
@@ -1504,6 +1504,10 @@ Future<List<ReadReferencesRecord>> listReadReferencsList({
       parent: DocumentReference(path: (d.data['parent'] as String?)),
     );
     rr.add(r);
+  }
+  if(rr.length == 0)print('(LD100)');
+  for(int i = 0; i < rr.length; i++) {
+    print('(LD101)${i}....${rr[i].reference!.path}----${rr[i].hyperbook!.path}====${rr[i].chapter!.path}');
   }
   return rr;
 }
@@ -2371,7 +2375,7 @@ void setCurrentCachedReadReferenceIndex(
 }
 */
 
-ReadReferencesRecord? getReadReferenceFromChapter({
+DocumentReference? getReadReferenceFromChapter({
   required DocumentReference? chapter,
   required DocumentReference? user,
 }) {
@@ -2391,12 +2395,20 @@ ReadReferencesRecord? getReadReferenceFromChapter({
                 .readReferenceList[i].parent!.path ==
             user!.path)) {
       return localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!]
-          .readReferenceList[i];
+          .readReferenceList[i].reference;
     }
   }
+ /* ChaptersRecord c = localDB.getWorkingChapter()!;
+  DocumentReference rr = await localDB.createLocalDBReadReference(
+      chapter: chapter,
+      hyperbook: localDB.getWorkingHyperbook().reference,
+      readStateIndex: kNotVisitedIndex,
+      xCoord: c.xCoord,
+      yCoord: c.yCoord,
+      parent: currentUser!.reference);*/
   return null;
 }
-
+/*
 ReadReferencesRecord? getCachedReadReference({
   required DocumentReference? readReference,
 }) {
@@ -2418,6 +2430,7 @@ ReadReferencesRecord? getCachedReadReference({
   }
   return null;
 }
+*/
 
 Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
   required DocumentReference? chapter,
@@ -2428,7 +2441,7 @@ Future<ReadReferencesRecord?> getReadReferenceFromChapterOrCreate({
 }) async {
   for (int i = 0;
       i <
-          localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!!]
+          localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!]
               .readReferenceList.length;
       i++) {
     if ((localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!]

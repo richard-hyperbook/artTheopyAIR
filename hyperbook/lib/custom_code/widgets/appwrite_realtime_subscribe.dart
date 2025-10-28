@@ -92,12 +92,12 @@ void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
         .add(readReferenceItemPrefix + c.reference!.path!);
   }
   print('(SSR1)${readReferenceSubscriptionStringList}');
-  chapterReadReferenceSubscription =
-      realtime.subscribe(readReferenceSubscriptionStringList);
-  print(
-      '(SSR2)${chapterReadReferenceSubscription!.channels}^^^^${chapterReadReferenceSubscription!.toString()}');
+  // chapterReadReferenceSubscription =
+  //    realtime.subscribe(readReferenceSubscriptionStringList);
+  // print(
+  //     '(SSR2)${chapterReadReferenceSubscription!.channels}^^^^${chapterReadReferenceSubscription!.toString()}');
   /////////////////////////////////////////////
-  chapterReadReferenceSubscription!.stream.listen((data) async {
+ /* chapterReadReferenceSubscription!.stream.listen((data) async {
     print(
         '(SSR3R)${data.events.first}****${data.payload.length}????${data.payload.entries}');
     String firstEvent = data.events.first;
@@ -112,10 +112,7 @@ void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
       print('(SSR5)${x}:${data.payload[x]}');
     }
     String payloadOp = firstEventList.last;
-/*#
-    setCurrentCachedReadReferenceIndex(
-        readReference: DocumentReference(path: readReferencePath));
-*/
+
     localDB.setWorkingReadReference(DocumentReference(path: readReferencePath)); //?
     switch (payloadOp) {
       case 'delete':
@@ -151,7 +148,7 @@ void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
     setStateCallback();
     // }
   });
-}
+*/}
 
 Future<void> readReferenceUnsubscribe() async {
   print('(SSUS1)${chapterReadReferenceSubscription}');

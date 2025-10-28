@@ -14,7 +14,7 @@ import '../../menu.dart';
 
 export 'profile_page_model.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter_intro/flutter_intro.dart';
+// import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/login/login_widget.dart';
 
 class ProfilePageWidget extends StatefulWidget {
@@ -28,7 +28,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   late ProfilePageModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  Intro? intro;
+/*  Intro? intro;
   _ProfilePageWidgetState() {
     //%print('(XI3)');
     intro = Intro(
@@ -54,7 +54,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
       0,
       borderRadius: BorderRadius.circular(64),
     );
-  }
+  }*/
   @override
   void initState() {
     super.initState();
@@ -116,13 +116,13 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
               ),
               actions: [
                 insertMenu(context, profileMenuDetails, setState),
-                InkWell(
+/*                InkWell(
                   onTap: () async {
-                    intro!.start(context);
+                    // intro!.start(context);
                     //--//////%print('(XI5)');
                   },
                   child: kIconInfoStartWhite,
-                ),
+                ),*/
               ],
               centerTitle: false,
               elevation: 2.0,
@@ -137,7 +137,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                         padding: const EdgeInsetsDirectional.fromSTEB(
                             0.0, 8.0, 0.0, 0.0),
                         child: Text(
-                          key: intro!.keys[1],
+                          // key: intro!.keys[1],
                           valueOrDefault<String>(
                             currentUser!.displayName,
                             'Balla #1',
@@ -160,7 +160,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                             padding: const EdgeInsetsDirectional.fromSTEB(
                                 8.0, 8.0, 8.0, 8.0),
                             child: Text(
-                              key: intro!.keys[2],
+                              // key: intro!.keys[2],
                               (currentUser!.userLevel == kUserLevelNotLoggedIn)
                                   ? 'Not logged in'
                                   : loggedInUser!.email,
@@ -264,7 +264,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             InkWell(
-                              key: intro!.keys[4],
+                              // key: intro!.keys[4],
                               splashColor: Colors.transparent,
                               focusColor: Colors.transparent,
                               hoverColor: Colors.transparent,
@@ -323,7 +323,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             FFButtonWidget(
-                              key: intro!.keys[5],
+                              // key: intro!.keys[5],
                               onPressed: () async {
                                 GoRouter.of(context).prepareAuthEvent();
                                 //await authManager.signOut();

@@ -16,7 +16,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'hyperbook_display_model.dart';
 import 'package:hyperbook/app_state.dart';
 import '/app_state.dart';
-import 'package:flutter_intro/flutter_intro.dart';
+// import 'package:flutter_intro/flutter_intro.dart';
 import '/custom_code/widgets/permissions.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
@@ -48,10 +48,10 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   TextEditingController? enteredHyperbookTitleController;
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  Intro? intro;
+  // Intro? intro;
   _HyperbookDisplayWidgetState() {
     //%print('(XI3)');
-    intro = Intro(
+/*    intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 11,
       maskClosable: true,
@@ -78,7 +78,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     intro!.setStepConfig(
       0,
       borderRadius: BorderRadius.circular(64),
-    );
+    );*/
   }
 
   int? externalSetState() {
@@ -495,13 +495,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     height: 40,
                   ),
                 ),
-                InkWell(
+          /*      InkWell(
                   onTap: () async {
                     intro!.start(context);
                     //%print('(XI5)');
                   },
                   child: kIconInfoStartWhite,
-                ),
+                ),*/
               ],
               centerTitle: false,
               elevation: 2.0,
@@ -528,7 +528,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: FFButtonWidget(
-                                key: intro!.keys[0],
+                                // key: intro!.keys[0],
                                 tooltipMessage:
                                     'Click to restore a hyperbook from backup store',
                                 onPressed: () async {
@@ -768,7 +768,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: FFButtonWidget(
-                                key: intro!.keys[1],
+                                // key: intro!.keys[1],
                                 tooltipMessage:
                                     'Click to create a new hyperbook',
                                 onPressed: () async {
@@ -1293,9 +1293,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                 SingleChildScrollView(
                                                   scrollDirection:
                                                       Axis.horizontal,
-                                                  key: infoCount == 1
-                                                      ? intro!.keys[2]
-                                                      : UniqueKey(),
+                                                  // key: infoCount == 1
+                                                      // ? intro!.keys[2]
+                                                      // : UniqueKey(),
                                                   child: Text(
                                                     'Title: ${listViewHyperbooksRecord.title!}',
                                                     softWrap: false,
@@ -1305,9 +1305,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                   ),
                                                 ),
                                                 SingleChildScrollView(
-                                                  key: infoCount == 1
-                                                      ? intro!.keys[3]
-                                                      : UniqueKey(),
+                                                  // key: infoCount == 1
+                                                  //     ? intro!.keys[3]
+                                                  //     : UniqueKey(),
                                                   scrollDirection:
                                                       Axis.horizontal,
                                                   child: Text(
@@ -1322,9 +1322,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                   scrollDirection:
                                                       Axis.horizontal,
                                                   child: Row(
-                                                    key: infoCount == 1
-                                                        ? intro!.keys[4]
-                                                        : UniqueKey(),
+                                                    // key: infoCount == 1
+                                                    //     ? intro!.keys[4]
+                                                    //     : UniqueKey(),
                                                     children: <Widget>[
                                                       Text(
                                                         'Moderator: ${listViewHyperbooksRecord.moderatorDisplayName}',
@@ -1349,9 +1349,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     enabled: (canUserReadHyperbook(
                                                         currentUser!.reference,
                                                         listViewHyperbooksRecord)),
-                                                    key: infoCount == 1
-                                                        ? intro!.keys[6]
-                                                        : UniqueKey(),
+                                                    // key: infoCount == 1
+                                                    //     ? intro!.keys[6]
+                                                    //     : UniqueKey(),
                                                     tooltipMessage:
                                                         'Go to hyperbook map',
                                                     borderColor:
@@ -1469,9 +1469,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     enabled: canUserReadHyperbook(
                                                         currentUser!.reference,
                                                         listViewHyperbooksRecord),
-                                                    key: infoCount == 1
-                                                        ? intro!.keys[7]
-                                                        : UniqueKey(),
+                                                    // key: infoCount == 1
+                                                    //     ? intro!.keys[7]
+                                                    //     : UniqueKey(),
                                                     tooltipMessage:
                                                         'Go to list of chapters of this hyperbook',
                                                     borderColor:
@@ -1540,9 +1540,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     enabled: (isUserTheModerator(
                                                         currentUser!.reference!,
                                                         listViewHyperbooksRecord)),
-                                                    key: infoCount == 1
-                                                        ? intro!.keys[5]
-                                                        : UniqueKey(),
+                                                    // key: infoCount == 1
+                                                    //     ? intro!.keys[5]
+                                                    //     : UniqueKey(),
                                                     tooltipMessage:
                                                         'Hyperbook settings',
                                                     borderColor:
@@ -1567,9 +1567,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     FlutterFlowIconButton(
                                                       caption: 'Delete',
                                                       enabled: iAmModerator,
-                                                      key: infoCount == 1
-                                                          ? intro!.keys[8]
-                                                          : UniqueKey(),
+                                                      // key: infoCount == 1
+                                                      //     ? intro!.keys[8]
+                                                      //     : UniqueKey(),
                                                       tooltipMessage:
                                                           'Delete this hyperbook',
                                                       borderColor:
@@ -1765,9 +1765,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                       .reference))),
                                                       colorIfEnabled:
                                                           Colors.yellow,
-                                                      key: infoCount == 1
-                                                          ? intro!.keys[9]
-                                                          : UniqueKey(),
+                                                      // key: infoCount == 1
+                                                      //     ? intro!.keys[9]
+                                                      //     : UniqueKey(),
                                                       tooltipMessage:
                                                           'Enabled if you need to respond to requests',
                                                       borderColor:
@@ -1818,9 +1818,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                               currentUser!
                                                                   .reference,
                                                               listViewHyperbooksRecord)),
-                                                      key: infoCount == 1
-                                                          ? intro!.keys[10]
-                                                          : UniqueKey(),
+                                                      // key: infoCount == 1
+                                                      //     ? intro!.keys[10]
+                                                      //     : UniqueKey(),
                                                       borderColor:
                                                           Colors.transparent,
                                                       borderRadius: 0.0,

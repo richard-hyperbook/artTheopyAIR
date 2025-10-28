@@ -328,7 +328,7 @@ final List<Color> readStateColors = [
 ];
 
 double nodeSize = 40;
-DocumentReference chapterClicked = DocumentReference(path: '');
+// DocumentReference chapterClicked = DocumentReference(path: '');
 
 class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   bool areChaptersLoaded = false;
@@ -358,11 +358,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _pageSetState = setState;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      print('(AB1)${chapterClicked.path}');
-      if (chapterClicked.path != '') {
+      print(
+          '(AB1)${/*chapterClicked.path*/ localDB.getWorkingChapter()!.reference!.path}');
+      if (localDB.getWorkingChapter()!.reference!.path != '') {
         for (int i = 0; i < items!.length; i++) {
-          if (items![i].chapter!.path == chapterClicked.path) {
-            print('(AB2)${chapterClicked.path}____${i}++++${items![i].title}');
+          if (items![i].chapter!.path ==
+              localDB.getWorkingChapter()!.reference!.path) {
+            print(
+                '(AB2)${localDB.getWorkingChapter()!.reference!.path}____${i}++++${items![i].title}');
             items![i].animationController!.forward();
             break;
           }
@@ -385,7 +388,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     }
     print('(SU90)${localDB.getWorkingReadReferenceList().length}');
     super.dispose();
-    chapterClicked = DocumentReference(path: '');
+    // chapterClicked = DocumentReference(path: '');
+    localDB.setWorkingChapter(null);
   }
 
   void updateNumber(int value) {
@@ -569,8 +573,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     /*#currentCachedConnectedUsers[connectedUserIndex!].nodeSize =
         intNodeSize.toDouble();*/
     localDB.updateConnectedUser(
-        cp: kAttConnectedUserNodeSize, value: intNodeSize.toDouble(),
-      contextualSetState: setState,);
+      cp: kAttConnectedUserNodeSize,
+      value: intNodeSize.toDouble(),
+      contextualSetState: setState,
+    );
     nodeSize = intNodeSize.toDouble();
     _nodeSizeHasChanged = true;
   }
@@ -644,8 +650,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Future<void> mapSave() async {
-     await chapterChapterSubscription!.close();
-     await chapterReadReferenceSubscription!.close();
+    await chapterChapterSubscription!.close();
+    await chapterReadReferenceSubscription!.close();
     // print(
     //     '(MM1)${chapterChapterSubscription!.channels.length}++++${chapterReadReferenceSubscription!.channels.length}');
     isDrawingMap = true;
@@ -1206,7 +1212,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               Positioned(
                   left: 20,
                   top: 20,
-                  child: showMessage ? Container(
+                  child: showMessage
+                      ? Container(
                           width: 300,
                           height: 250,
                           decoration: BoxDecoration(
@@ -1225,7 +1232,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                               child: Column(children: [
                                 Container(
                                   width: 250,
-                                  child: Text(message!,
+                                  child: Text(
+                                    message!,
                                     maxLines: 10,
                                     overflow: TextOverflow.ellipsis,
                                     style: FlutterFlowTheme.of(context)
@@ -1263,8 +1271,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                                   options: kButtonOptions,
                                 ),
                                 SizedBox(height: 30),
-
-
                               ]),
                             ),
                           ))
@@ -1393,11 +1399,13 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   void minimizeAll() {
     // print('(D10-11A)');
-    chapterClicked = DocumentReference(path: '');
+    // chapterClicked = DocumentReference(path: '');
+    localDB.setWorkingChapter(null);
     for (int i = 0; i < items!.length; i++) {
       items![i].animationController!.reverse();
     }
-    chapterClicked = DocumentReference(path: '');
+    localDB.setWorkingChapter(null);
+    // chapterClicked = DocumentReference(path: '');
     setState(() {});
   }
 
@@ -1420,6 +1428,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   void populateChapters() {
     areChaptersLoaded = true;
+    localDB.setWorkingChapter(null);
+    // localDB.setWorkingReadReference(null);
     items!.clear();
     for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
       final ChaptersRecord chapter = localDB.getWorkingChapterList()[i];
@@ -1481,7 +1491,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         //     '(D69-30)${currentCachedReadReferenceList[j].chapter!.path}*${chapter.reference!.path}<<<<${currentCachedReadReferenceList[j].readStateIndex}%%%%${currentUser!.reference!.path}');
         if (localDB.getWorkingReadReferenceList()[j].chapter!.path ==
             chapter.reference!.path) {
-          print('(RR2)${j}++++${ localDB.getWorkingReadReferenceList()[j]}');
+          print('(RR2)${j}++++${localDB.getWorkingReadReferenceList()[j]}');
           readReference = localDB.getWorkingReadReferenceList()[j].reference;
           state = localDB.getWorkingReadReferenceList()[j].readStateIndex!;
           x = localDB.getWorkingReadReferenceList()[j].xCoord!;
@@ -1513,8 +1523,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       //int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
       // print('(PR4)${connectedUserIndex}@@@@${currentCachedConnectedUsers}');
       double actualNodeSize = localDB.getWorkingConnectedUser().nodeSize!;
-      print(
-          '(RR3)${readReference}====${title}++++${i}');
+      print('(RR3)${readReference}====${title}++++${i}');
 
       items!.add(ItemModel(
         offset: Offset(x, y),
@@ -1589,14 +1598,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Function onDragStart(int index) => (double x, double y) {
-        print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
-      /*  if ((chapterClicked == null) ||
+        // print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
+        /*  if ((chapterClicked == null) ||
             (chapterClicked.path == null) ||
             (chapterClicked.path!.length < 10)) {*/
-          setState(() {
-            items![index] = items![index].copyWithNewOffset(Offset(x, y));
-          });
-       /* }*/
+        setState(() {
+          items![index] = items![index].copyWithNewOffset(Offset(x, y));
+        });
+        /* }*/
       };
 
   @override
@@ -1650,7 +1659,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           animationController: item.animationController,
           itemNumber: index,
           hyperbookBlurb: widget.hyperbookBlurb,
-
         ),
       );
     }
@@ -1658,15 +1666,17 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     int expandedItemIndex = 0;
     int itemCount = 0;
     expandedItemIndex = -1;
-    print(
-        '(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
+    // print(
+    //     '(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
     // items!.asMap().forEach((int ind, ItemModel item) {
     // print('(D26)${item.title}#${item.offset}@');
     // List<ItemModel> itemsRev = items!.reversed.toList();
     // for (int i = 0; i < items!.length; i++) {
     for (int i = 0; i < items!.length; i++) {
       ItemModel item = items![i];
-      if (item.chapter!.path == chapterClicked!.path) {
+      if ((localDB.getWorkingChapter() != null) &&
+          (item.chapter!.path == /*chapterClicked!.path*/
+              localDB.getWorkingChapter()!.reference!.path)) {
         expandedItemIndex = i;
       } else {
         addToRes(i);
@@ -1846,7 +1856,7 @@ class _Item extends StatelessWidget {
     }
     return factor;
   }
-
+/*
   int? getCurrentReadReferenceIndex() {
     print('(CN2)${title}');
     for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
@@ -1860,6 +1870,8 @@ class _Item extends StatelessWidget {
     }
     return null;
   }
+*/
+/*
 
   void setCurrentReadReferenceReadStateIndex(int readStateIndex, Function? localSetState) async {
     print(
@@ -1877,37 +1889,44 @@ class _Item extends StatelessWidget {
             value: readStateIndex,
             contextualSetState: localSetState,
           );
-          /*  updateDocument(
+          */
+/*  updateDocument(
               collection: readReferencesRef,
               document: readReference,
               data: {
                 'readStateIndex': readStateIndex,
-              });*/
+              });*/ /*
+
           globalSetState!(() {});
           break;
         }
       }
     }
   }
+*/
 
   double calculateBoxWidth(DocumentReference chapterReference) {
-    double x = (chapterClicked.path == chapterReference.path)
-        ? widthOfBox(body!.length)
-        : _collapsedBoxWidth;
+    double x =
+        (localDB.getWorkingChapter()!.reference!.path == chapterReference.path)
+            ? widthOfBox(body!.length)
+            : _collapsedBoxWidth;
     print('(CBW)$x');
     return x;
   }
 
   double calculateBoxHeight(DocumentReference chapterReference) {
-    double x = (chapterClicked.path == chapterReference.path)
-        ? heightOfBox(body!.length)
-        : _collapsedBoxHeight;
+    double x =
+        (localDB.getWorkingChapter()!.reference!.path == chapterReference.path)
+            ? heightOfBox(body!.length)
+            : _collapsedBoxHeight;
     print('(CBH)$x');
     return x;
   }
 
-  changeChapterStateInMenuMap(int newState) {
-    // print('(ME3)${localDB.getWorkingReadReferenceList()}');
+  changeChapterStateInMenuMap(int newState) async {
+    print('(ME3A)${localDB.getWorkingReadReference()}');
+    print('(ME3B)${localDB.getWorkingReadReference()!.reference!.path}');
+
     changeChapterState(
       context: _mapPageContext,
       chapter: chapterReference,
@@ -1923,10 +1942,10 @@ class _Item extends StatelessWidget {
     //# setCurrentCachedReadReferenceIndex(readReference: readReference!);
     //# print('(ME4)${newState}***${currentCachedReadReferenceIndex}');
     print('(RR1)${readReference}++++${chapterReference}');
-    localDB.setWorkingReadReference(readReference!);
+    await localDB.setWorkingReadReference(readReference);
     // localColor = FFAppState().chosenColors[newState];
 
-    localDB.getWorkingReadReference().readStateIndex = newState;
+    localDB.getWorkingReadReference()!.readStateIndex = newState;
     chapterHasBeenEdited = true;
     globalSetState!(() {});
     print('(ME5)${newState}');
@@ -1934,11 +1953,12 @@ class _Item extends StatelessWidget {
 
   void minimizeAllChapter() {
     // print('(D10-11A)');
-    chapterClicked = DocumentReference(path: '');
+    localDB.setWorkingChapter(null);
+    // chapterClicked = DocumentReference(path: '');
     for (int i = 0; i < items!.length; i++) {
       items![i].animationController!.reverse();
     }
-    chapterClicked = DocumentReference(path: '');
+    // chapterClicked = DocumentReference(path: '');
   }
 
   Widget nodeContents(BuildContext context) {
@@ -2208,8 +2228,8 @@ class _Item extends StatelessWidget {
                   // );
                   if (targetRef ==
                       localDB.getWorkingChapterList()[i].reference!.path) {
-                    chapterClicked =
-                        localDB.getWorkingChapterList()[i].reference!;
+                    // chapterClicked =
+                    //     localDB.getWorkingChapterList()[i].reference!;
                     // print(
                     //   '(HW3A)${i}++++${chapterClicked.path}',
                     // );
@@ -2219,14 +2239,19 @@ class _Item extends StatelessWidget {
                     // print(
                     //   '(HW3AA)${i}++++${items![i].chapter!.path}&&&&$items![i].color}',
                     // );
-                    if ((items![i].chapter!.path == chapterClicked.path) &&
+                    if ((items![i].chapter!.path ==
+                            localDB
+                                .getWorkingChapterList()[i]
+                                .reference!
+                                .path) &&
                         (items![i].color ==
                             FFAppState().chosenColors[kNotVisitedIndex])) {
                       items![i].color =
                           FFAppState().chosenColors[kVisitedIndex];
-                      ReadReferencesRecord? readReference =
+                      DocumentReference? readReference =
                           getReadReferenceFromChapter(
-                              chapter: chapterClicked,
+                              chapter:
+                                  localDB.getWorkingChapterList()[i].reference,
                               user: currentUser!.reference);
                       /*#setCurrentCachedReadReferenceIndex(
                           readReference: readReference!.reference!);
@@ -2234,11 +2259,10 @@ class _Item extends StatelessWidget {
                       // print(
                       //   '(HW3B1)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
                       // );
-                      localDB
-                          .setWorkingReadReference(readReference!.reference!);
+                      localDB.setWorkingReadReference(readReference);
                       /*#currentCachedReadReferenceList[
                               currentCachedReadReferenceIndex!]*/
-                      localDB.getWorkingReadReference().readStateIndex =
+                      localDB.getWorkingReadReference()!.readStateIndex =
                           kVisitedIndex;
                       // break;
                     }
@@ -2281,10 +2305,11 @@ class _Item extends StatelessWidget {
                   DocumentReference chapter =
                       localDB.getWorkingChapterList()[chapterIndex].reference!;
                   print('(OH4)${chapter!.path}');
-                  chapterClicked = chapter;
-                  int? index = getCurrentReadReferenceIndex();
-                  print('(OH5)${chapterIndex}++++${index}');
-                  items![index!].animationController!.forward();
+                  // chapterClicked = chapter;
+                  localDB.setWorkingChapter(chapter);
+                  // int? index = localDB.getWorkingChapterIndex();
+                  print('(OH5)${chapterIndex}');
+                  items![chapterIndex].animationController!.forward();
                 });
                 return true;
               },
@@ -2307,7 +2332,7 @@ class _Item extends StatelessWidget {
     );
     print(
         // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
-        '(D27A)${r}++++${title}????${chapterClicked.path}----${color}');
+        '(D27A)${r}++++${title}????${localDB.getWorkingChapter()}----${color}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
     print('(ME7)${color}');
@@ -2348,16 +2373,40 @@ class _Item extends StatelessWidget {
           },*/
           onDoubleTap: () async {
             // onDoubleTap: () async {
-            print('(DT1A)${chapterClicked.path}++++${readReference}');
-            localDB.setWorkingChapter(chapterReference!);
-            if (chapterClicked.path == chapterReference!.path) {
+            print(
+                '(DT1A)${localDB.getWorkingChapter()}++++${readReference}');
+            bool goToFullScreen = ((localDB.getWorkingChapter() != null) && (localDB.getWorkingChapter()!.reference!.path ==
+                chapterReference!.path));
+            await localDB.setWorkingChapter(chapterReference!);
+            DocumentReference? readreference = getReadReferenceFromChapter(
+                chapter: localDB.getWorkingChapter()!.reference,
+                user: currentUser!.reference);
+            print(
+                '(DT1X)${localDB.getWorkingChapter()!.reference}....${readreference}----${localDB.getWorkingChapter()!.reference!.path}');
+            if (readReference == null) {
+              readreference = await localDB.createLocalDBReadReference(
+                  chapter: chapterReference,
+                  hyperbook: localDB.getWorkingHyperbook().reference,
+                  readStateIndex: kNotVisitedIndex,
+                  xCoord: localDB.getWorkingChapter()!.xCoord,
+                  yCoord: localDB.getWorkingChapter()!.yCoord,
+                  parent: currentUser!.reference);
+            }
+            localDB.setWorkingReadReference(readReference);
+            print(
+                '(DT1Y)${localDB.getWorkingReadReference()!.reference!.path}....${readreference}');
+            if (goToFullScreen) {
               showLogoEtcOnMap = false;
               // print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
-
               await Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (BuildContext context) => ChapterReadWidget(
+                  PageTransition(
+                      type: kStandardPageTransitionType,
+                      duration: kStandardTransitionTime,
+                      reverseDuration: kStandardReverseTransitionTime,
+                      child: ChapterReadWidget()));
+              /*MaterialPageRoute(
+                    builder: (BuildContext context) =>*/ /* ChapterReadWidget(
                       chapterReference: chapterReference,
                       title: title,
                       body: body,
@@ -2373,9 +2422,9 @@ class _Item extends StatelessWidget {
                     ),
                   )).then((_) {
                 //%print('(D1001)');
-              });
+              });*/
             } else {
-              chapterClicked = chapterReference!;
+              // chapterClicked = chapterReference!;
               _itemNumberToGoForward = itemNumber;
 
               print(

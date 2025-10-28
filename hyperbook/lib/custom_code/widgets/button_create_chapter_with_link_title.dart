@@ -243,7 +243,7 @@ class _ButtonCreateChapterWithLinkTitleState
 
   @override
   Widget build(BuildContext context) {
-    print('(R2A)${localDB.getWorkingChapter().reference!.path}++++${localDB.getWorkingChapter().body}');
+    print('(R2A)${localDB.getWorkingChapter()!.reference!.path}++++${localDB.getWorkingChapter()!.body}');
     return FlutterFlowIconButton(
         tooltipMessage: widget.tooltipMessage,
         borderColor: Colors.white,

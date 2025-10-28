@@ -12,7 +12,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 import 'chapter_display_model.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'package:flutter_intro/flutter_intro.dart';
+// import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/custom_code/widgets/permissions.dart';
 import 'package:hyperbook/custom_code/widgets/toast.dart';
 import 'package:hyperbook/app_state.dart';
@@ -44,10 +44,10 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   late ChapterDisplayModel _model;
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  Intro? intro;
+  // Intro? intro;
   _ChapterDisplayWidgetState() {
     //%print('(XI3)');
-    intro = Intro(
+   /* intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 6,
       maskClosable: true,
@@ -69,7 +69,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
     intro!.setStepConfig(
       0,
       borderRadius: BorderRadius.circular(64),
-    );
+    );*/
   }
   @override
   void initState() {
@@ -241,13 +241,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                   ),
                 ),*/
                 insertMenu(context, chapterDisplayMenuDetails, setState),
-                InkWell(
+/*                InkWell(
                   onTap: () async {
                     //%print('(XI5)${intro!.stepCount}');
-                    intro!.start(context);
+                    // intro!.start(context);
                   },
                   child: kIconInfoStartWhite,
-                ),
+                ),*/
               ],
               centerTitle: false,
               elevation: 2.0,
@@ -273,7 +273,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                         final ChaptersRecord listViewChaptersRecord =
                             /*#currentCachedChapterList*/ localDB
                                 .workingChapterList()[listViewIndex];
-                        ReadReferencesRecord? currentReadReference =
+                        DocumentReference? currentReadReference =
                             getReadReferenceFromChapter(
                                 chapter: listViewChaptersRecord.reference,
                                 user: currentUser!.reference);
@@ -320,9 +320,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                 SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
                                   child: Row(
-                                    key: infoCount == 1
-                                        ? intro!.keys[1]
-                                        : UniqueKey(),
+                                    // key: infoCount == 1
+                                    //     ? intro!.keys[1]
+                                    //     : UniqueKey(),
                                     children: <Widget>[
                                       Text(
                                         'Title: ',
@@ -340,9 +340,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                 SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
                                   child: Row(
-                                    key: infoCount == 1
-                                        ? intro!.keys[2]
-                                        : UniqueKey(),
+                                    // key: infoCount == 1
+                                    //     ? intro!.keys[2]
+                                    //     : UniqueKey(),
                                     children: <Widget>[
                                       Text(
                                         'Author: ',
@@ -385,9 +385,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             // chapterYCoord:
                                             //     listViewChaptersRecord.yCoord,
                                           )),
-                                          key: infoCount == 1
-                                              ? intro!.keys[3]
-                                              : UniqueKey(),
+                                          // key: infoCount == 1
+                                          //     ? intro!.keys[3]
+                                          //     : UniqueKey(),
                                           tooltipMessage: 'Edit this chapter',
                                           borderColor: Colors.transparent,
                                           borderRadius: 30.0,
@@ -476,9 +476,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 listViewChaptersRecord.yCoord,
                                           )),
                                           icon: kIconReadChapter,
-                                          key: infoCount == 1
-                                              ? intro!.keys[3]
-                                              : UniqueKey(),
+                                          // key: infoCount == 1
+                                          //     ? intro!.keys[3]
+                                          //     : UniqueKey(),
                                           tooltipMessage: 'Read this chapter',
                                           borderColor: Colors.transparent,
                                           borderRadius: 30.0,
@@ -556,9 +556,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           chapterYCoord:
                                               listViewChaptersRecord.yCoord,
                                         )),
-                                        key: infoCount == 1
-                                            ? intro!.keys[5]
-                                            : UniqueKey(),
+                                        // key: infoCount == 1
+                                        //     ? intro!.keys[5]
+                                        //     : UniqueKey(),
                                         tooltipMessage: 'Delete chapter',
                                         borderColor: Colors.transparent,
                                         borderRadius: 30.0,
@@ -634,8 +634,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                     .reference);
                                             await deleteDocument(
                                                 collection: readReferencesRef,
-                                                document: currentReadReference!
-                                                    .reference);
+                                                document: currentReadReference);
                                             chapterChapterSubscription!.close();
                                             toast(
                                                 context,

@@ -13,6 +13,7 @@ import '/flutter_flow/upload_data.dart';
 import 'chapter_edit_model.dart';
 import 'package:hyperbook/appwrite_interface.dart';
 import 'package:hyperbook/custom_code/widgets/html_editor_class.dart';
+import '../../custom_code/widgets/toast.dart';
 // import 'package:hyperbook/custom_code/widgets/quill_editor_class.dart';
 
 export 'chapter_edit_model.dart';
@@ -59,7 +60,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   void dispose() {
     _model.dispose();
-    print('<LD30>${localDB.getWorkingChapter().body}');
+    print('<LD30>${localDB.getWorkingChapter()!.body}');
 
     super.dispose();
   }
@@ -69,9 +70,12 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     context.watch<FFAppState>();
     /*#setCurrentCachedChapterIndex(chapter: widget.chapter!);*/
     //localDB.setWorkingChapter( widget.chapter!);
-    print('(N1103A)${localDB.getWorkingChapter().reference!.path}****${localDB.getWorkingChapter().body}');
+    print('(N1103A)${localDB.getWorkingChapter()!.reference!.path}****${localDB.getWorkingChapter()!.body}');
     // print('(N1103B)${widget.chapter!.path}');
     // print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
+    if (localDB.getWorkingChapter() == null){
+      toast(context, 'Error in Chapter selection', ToastKind.error);
+    }
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,
       height: MediaQuery.sizeOf(context).height * 0.95,
@@ -80,14 +84,14 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
       // QuillEditor(
         width: MediaQuery.sizeOf(context).width * 1.0,
         height: MediaQuery.sizeOf(context).height * 0.95,
-        chapter: localDB.getWorkingChapter().reference, //#widget.chapter,
+        chapter: localDB.getWorkingChapter()!.reference, //#widget.chapter,
         hyperbook: localDB.getWorkingHyperbook().reference, //#widget.hyperbook,
         hyperbookTitle: localDB.getWorkingHyperbook().title,//#widget.hyperbookTitle,
         title: /*#currentCachedChapterList[currentCachedChapterIndex ?? 0].title,*/
-        localDB.getWorkingChapter().title,
+        localDB.getWorkingChapter()!.title,
         body: /*currentCachedChapterList[currentCachedChapterIndex ?? 0].body*/
-        localDB.getWorkingChapter().body,
-        authorDisplayName: localDB.getWorkingChapter().authorDisplayName,//widget.authorDisplayName,
+        localDB.getWorkingChapter()!.body,
+        authorDisplayName: localDB.getWorkingChapter()!.authorDisplayName,//widget.authorDisplayName,
          hyperbookBlurb: localDB.getWorkingHyperbook().blurb,//#widget.hyperbookBlurb,
       )
 
