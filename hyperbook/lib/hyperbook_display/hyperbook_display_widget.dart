@@ -334,7 +334,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                     value: requestedRole,
                     hint: const Text('Please select hyperbook role'),
                     items:
-                        kRoleList.map<DropdownMenuItem<String>>((String item) {
+                    kRoleListWithoutModerator.map<DropdownMenuItem<String>>((String item) {
                       return DropdownMenuItem<String>(
                         value: item,
                         child: Text(

@@ -494,7 +494,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text('Version number:'),
-                  SizedBox(width: 100,
+                  SizedBox(
+                    width: 100,
                     child: NumberInputPrefabbed.directionalButtons(
                       initialValue: maxVersion + 1,
                       onChanged: (value) {
@@ -1272,7 +1273,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           hint:
                                                                               const Text('Please select hyperbook role'),
                                                                           items:
-                                                                              kRoleList.map<DropdownMenuItem<String>>((String item) {
+                                                                          kRoleListWithoutModerator.map<DropdownMenuItem<String>>((String item) {
                                                                             return DropdownMenuItem<String>(
                                                                               enabled: (_checkRoleLegal(item: item, currentRole: listViewConnectedUsersRecord.status!)),
                                                                               value: item,
@@ -1309,8 +1310,10 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                                 'status': chosenRole,
                                                                               });*/
                                                                               /*#await setCachedHyperbookAndChapterList(widget.hyperbook!);*/
-                                                                              await localDB.updateConnectedUser(cp: kAttConnectedUserRequesting, value: '');
+                                                                              await localDB.updateConnectedUser(hyperbookIndex: localDB.workingHyperbookIndex, connectedUserIndex: localDB.getConnectedUserIndex(listViewConnectedUsersRecord.reference!), cp: kAttConnectedUserRequesting, value: '');
                                                                               await localDB.updateConnectedUser(
+                                                                                hyperbookIndex: localDB.workingHyperbookIndex,
+                                                                                connectedUserIndex: localDB.getConnectedUserIndex(listViewConnectedUsersRecord.reference!),
                                                                                 cp: kAttConnectedUserStatus,
                                                                                 value: chosenRole,
                                                                               );

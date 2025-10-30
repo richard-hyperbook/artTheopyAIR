@@ -24,6 +24,7 @@ import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
 import 'package:hyperbook/chapter_edit/chapter_edit_widget.dart';
+import 'package:hyperbook/chapter_read/chapter_read_widget.dart';
 export 'chapter_display_model.dart';
 
 class ChapterDisplayWidget extends StatefulWidget {
@@ -485,7 +486,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           borderWidth: 1.0,
                                           buttonSize: 40.0,
                                           onPressed: () async {
-                                            ReadReferencesRecord?
+                                            await localDB.setupWorkingChapter(chapterReference: listViewChaptersRecord
+                                                .reference);
+                                        /*    ReadReferencesRecord?
                                                 readReferenceRecord =
                                                 await getReadReferenceFromChapterOrCreate(
                                               chapter: listViewChaptersRecord
@@ -501,25 +504,40 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             if (readReferenceRecord != null) {
                                               readReference =
                                                   readReferenceRecord.reference;
-                                            }
+                                            }*/
                                             print(
-                                                '(D101-1)${listViewChaptersRecord.reference}%%%%${readReference}');
+                                                '(D101-1)${listViewChaptersRecord.reference}%%%%${localDB.getWorkingReadReference()!.reference!.path}');
                                             // if(readReferenceRecord!.readStateIndex == 0) {
-                                            localDB.setWorkingChapter(listViewChaptersRecord
+                                     /*       localDB.setWorkingChapter(listViewChaptersRecord
                                                 .reference!);
-                                            await changeChapterState(
-                                              context: context,
-                                              chapter: listViewChaptersRecord
-                                                  .reference,
-                                              hyperbook: localDB.getWorkingHyperbook().reference,//hyperbook,
-                                              readReference: readReference,
-                                              user: currentUser!.reference,
-                                              newState: 1,
-                                              ifExistNoChange: true,
-                                              ifReadNewChapter: true,
-                                              existingState: 0,
-                                              localSetState: setState,
-                                            );
+                                     */
+                                            if(localDB.getWorkingReadReference()!.readStateIndex == kNotVisitedIndex) {
+                                              await changeChapterState(
+                                                context: context,
+                                                chapter: listViewChaptersRecord
+                                                    .reference,
+                                                hyperbook: localDB
+                                                    .getWorkingHyperbook()
+                                                    .reference,
+                                                //hyperbook,
+                                                readReference: localDB
+                                                    .getWorkingChapter()!
+                                                    .reference,
+                                                user: currentUser!.reference,
+                                                newState: kVisitedIndex,
+                                                ifExistNoChange: true,
+                                                ifReadNewChapter: true,
+                                                existingState: 0,
+                                                localSetState: setState,
+                                              );
+                                            }
+                                            await Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                    type: kStandardPageTransitionType,
+                                                    duration: kStandardTransitionTime,
+                                                    reverseDuration: kStandardReverseTransitionTime,
+                                                    child: ChapterReadWidget()));
                                           }
                                           /*width: 40.0,
                                         height: 40.0,

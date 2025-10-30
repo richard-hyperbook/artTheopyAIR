@@ -1201,7 +1201,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 top: MediaQuery.sizeOf(context).height - 120,
                 child: insertArrowPad(setState),
               ),
-
               ...bbItems,
               Positioned(
                 left: -50,
@@ -1214,24 +1213,34 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                   top: 20,
                   child: showMessage
                       ? Container(
-                          width: 300,
-                          height: 250,
+                          width: 400,
+                          height: 350,
                           decoration: BoxDecoration(
                               boxShadow: [
                                 BoxShadow(
-                                  blurRadius: 4.0,
-                                  color: Color(0x33000000),
+                                  blurRadius: 8.0,
+                                  color: Color(0x88000000),
                                   offset: Offset(0.0, 2.0),
                                 )
                               ],
                               border: Border.all(width: 1, color: Colors.black),
                               color: Colors.white),
-                          child: Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
                             child: SizedBox(
                               height: 200,
+                              width: 250,
                               child: Column(children: [
-                                Container(
-                                  width: 250,
+                                Text('Hyperbook Message',
+                                  style: FlutterFlowTheme.of(context)
+                                      .titleLarge
+                                      .override(
+                                    fontFamily: 'Rubik',
+                                    color: Colors.black,
+                                    // fontSize: 12.0,
+                                  ),),
+                                SizedBox(height: 20),
+                                SingleChildScrollView(
                                   child: Text(
                                     message!,
                                     maxLines: 10,
@@ -2029,7 +2038,16 @@ class _Item extends StatelessWidget {
       FFAppState().chosenColors[kDepreciatedIndex],
     ], menuTargets: [
       (context) {
+        localDB.setWorkingChapter(chapterReference);
         Navigator.push(
+            context,
+            PageTransition(
+            type: kStandardPageTransitionType,
+            duration: kStandardTransitionTime,
+            reverseDuration: kStandardReverseTransitionTime,
+            child: const ChapterReadWidget(),
+            ));
+        /*Navigator.push(
             context,
             MaterialPageRoute(
               builder: (BuildContext context) => ChapterReadWidget(
@@ -2048,7 +2066,7 @@ class _Item extends StatelessWidget {
               ),
             )).then((_) {
           //%print('(D1001A)');
-        });
+        });*/
       },
       (context) {
         // context.goNamedAuth('login', context.mounted);
@@ -2217,8 +2235,8 @@ class _Item extends StatelessWidget {
             margin: const EdgeInsets.only(top: 5.0),
             child: HtmlWidget(
               body!,
-              onTapUrl: (String value) {
-                // print('(HW1)${value}++++');
+              onTapUrl: (String value) async {
+                print('(HW1)${value}++++');
                 String targetRef = value.substring(1);
                 for (int i = 0;
                     i < localDB.getWorkingChapterList().length;
@@ -2282,7 +2300,7 @@ class _Item extends StatelessWidget {
                 items![itemNumber!]
                     .animationController!
                     .reverse()
-                    .then((dynamic value2) {
+                    .then((dynamic value2) async {
                   print('(OH1)${value}');
                   String correctedValue = value.replaceAll('#', '/');
                   //  var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
@@ -2306,9 +2324,12 @@ class _Item extends StatelessWidget {
                       localDB.getWorkingChapterList()[chapterIndex].reference!;
                   print('(OH4)${chapter!.path}');
                   // chapterClicked = chapter;
-                  localDB.setWorkingChapter(chapter);
+                  await localDB.setupWorkingChapter(chapterReference: chapter);
+                  /*localDB.setWorkingChapter(chapter);
+                  localDB.setWorkingChapter(chapter);*/
                   // int? index = localDB.getWorkingChapterIndex();
                   print('(OH5)${chapterIndex}');
+                  _pageSetState!(() {});
                   items![chapterIndex].animationController!.forward();
                 });
                 return true;
@@ -2377,6 +2398,8 @@ class _Item extends StatelessWidget {
                 '(DT1A)${localDB.getWorkingChapter()}++++${readReference}');
             bool goToFullScreen = ((localDB.getWorkingChapter() != null) && (localDB.getWorkingChapter()!.reference!.path ==
                 chapterReference!.path));
+            localDB.setupWorkingChapter(chapterReference: chapterReference);
+/*
             await localDB.setWorkingChapter(chapterReference!);
             DocumentReference? localReadReference = getReadReferenceFromChapter(
                 chapter: localDB.getWorkingChapter()!.reference,
@@ -2397,6 +2420,7 @@ class _Item extends StatelessWidget {
             localDB.setWorkingReadReference(localReadReference);
             // print(
             //     '(DT1Z)${readReference};;;;${localDB.getWorkingReadReference()!.reference!.path}....${readreference}');
+*/
             if (goToFullScreen) {
               showLogoEtcOnMap = false;
               // print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
@@ -2492,11 +2516,14 @@ class CurvedPainter extends CustomPainter {
     if (links.isNotEmpty) {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
-        final Offset o2 =
+        /*final*/ Offset o2 =
             items![links[index].start!].offset! /*+ Offset(xOffset, yOffset)*/;
-        final Offset o1 =
+        /*final*/ Offset o1 =
             items![links[index].end!].offset! /*+ Offset(xOffset, yOffset*/;
         // print('(D42)$o1*$o2&$index?$link');
+        o2 = Offset(o2.dx - 10, o2.dy);
+        o1 = Offset(o1.dx - 10 , o1.dy);
+
         canvas.drawLine(
           o1,
           o2,

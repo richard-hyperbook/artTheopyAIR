@@ -128,6 +128,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         String correctedValue = value.replaceAll('#', '/');
         //var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
         print('(D44-1)$correctedValue');
+        DocumentReference? targetChapter;
         int chapterIndex = -1;
         if ((localDB.getWorkingChapterList() != null) &&
             (localDB.getWorkingChapterList().isNotEmpty)) {
@@ -136,13 +137,16 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
                 '(D44-2)${i}^${localDB.getWorkingChapterList()[i].reference!.path}*');
             if (value == ('#${localDB.getWorkingChapterList()[i].reference!.path}')) {
               chapterIndex = i;
+              targetChapter = localDB.getWorkingChapterList()[i].reference;
               break;
             }
           }
         }
         // chapterIndex = 1;
         if (chapterIndex != -1) {
-          ReadReferencesRecord? readReferenceRecord =
+          localDB.setupWorkingChapter(chapterReference: targetChapter);
+
+          /*ReadReferencesRecord? readReferenceRecord =
               await getReadReferenceFromChapterOrCreate(
             chapter: localDB.getWorkingChapterList()[chapterIndex].reference,
             user: currentUser!.reference,
@@ -156,12 +160,14 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
           if (readReferenceRecord != null)
             readReference = readReferenceRecord.reference;
           //   if(readReferenceRecord!.readStateIndex == 0) {
+          */
+
           changeChapterState(
             context: context,
-            chapter: localDB.getWorkingChapterList()[chapterIndex].reference,
-            hyperbook: widget.hyperbook,
-            readReference: readReference,
-            user: widget.user,
+            chapter: targetChapter,
+            hyperbook: localDB.getWorkingHyperbook().reference,
+            readReference: localDB.getWorkingReadReference()!.reference,
+            user: currentUser!.reference,
             newState: 1,
             ifExistNoChange: true,
             ifReadNewChapter: true,
