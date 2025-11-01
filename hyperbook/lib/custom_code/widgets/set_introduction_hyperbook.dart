@@ -27,10 +27,10 @@ class SetIntroductionHyperbook extends StatefulWidget {
 HyperbooksRecord? tutorialHyperbook;
 
 Future<HyperbooksRecord?> populateIntroductionHyperbook() async {
-  print('(D831)');
+  //>//>print('(D831)');
   List<HyperbooksRecord> hypebookList;
   hypebookList = await listHyperbookList();
-  print('(HT1)${hypebookList.length}');
+  //>//>print('(HT1)${hypebookList.length}');
   */
 /*hypebookList = await queryHyperbooksRecordOnce(
     queryBuilder: (Query<Object?> HyperbooksRecord) =>
@@ -44,10 +44,10 @@ Future<HyperbooksRecord?> populateIntroductionHyperbook() async {
 
 
   for (int i = 0; i < hyperbookList.length; i++) {
-    print('(HT2)${hypebookList[i].title}');
+    //>//>print('(HT2)${hypebookList[i].title}');
     if (hypebookList[i].title == 'Hyperbook Tutorial') {
       tutorialHyperbook = hypebookList[i];
-      print('(HT3)${i}');
+      //>//>print('(HT3)${i}');
       break;
     }
   }
@@ -59,13 +59,13 @@ Future<HyperbooksRecord?> populateIntroductionHyperbook() async {
 class _SetIntroductionHyperbookState extends State<SetIntroductionHyperbook> {
   @override
   Widget build(BuildContext context) {
-    //%print('(D830)');
+    //%//>//>print('(D830)');
     chapterList.clear();
     return FutureBuilder<void>(
         future: populateIntroductionHyperbook(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            print('(HT4)${tutorialHyperbook!.title}');
+            //>//>print('(HT4)${tutorialHyperbook!.title}');
             return DrawMap3(
               width: MediaQuery.sizeOf(context).width * 1.0,
               height: MediaQuery.sizeOf(context).height * 1.0,

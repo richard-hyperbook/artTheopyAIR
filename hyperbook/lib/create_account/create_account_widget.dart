@@ -357,7 +357,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             _model.emailAddressController.text,
                                             _model.passwordController.text);
                                       } on AppwriteException catch (e) {
-                                        print('(N91C)${e.message}');
+                                        //>print('(N91C)${e.message}');
                                       }
                                       // loggedInUser = user!;
                                       currentUser = await getUser(

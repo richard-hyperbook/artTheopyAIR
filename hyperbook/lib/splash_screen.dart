@@ -12,6 +12,7 @@ class SplashScreenState extends State<SplashScreen> {
   void initState() async {
  // Future.delay(Duration(milisecound:500));
   Navigator.of(context).pushNamed('/home');
+
   }
 
   @override
@@ -118,7 +119,13 @@ class SplashScreenState extends State<SplashScreen> {
 ''';
   return Scaffold(
   body:Center(
-  child:SvgPicture.string(logoSvg)
+  child:
+  Column(
+    children: [
+      Text('Hyperbook App'),
+      SvgPicture.string(logoSvg),
+    ],
+  )
   )
   );
   }

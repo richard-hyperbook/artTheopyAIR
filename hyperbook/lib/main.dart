@@ -67,18 +67,18 @@ void main() async {
       // FirebaseFunctions.instance.useFunctionsEmulator(emulatorHost, 9099);
     } catch (e) {
       // ignore: avoid_print
-      print('(N4000)$e');
+      //>print('(N4000)$e');
     }
   }
 
   await FlutterFlowTheme.initialize();
-  print('(SU8)${globalSharedPrefs}');
+  //>print('(SU8)${globalSharedPrefs}');
 
   final FFAppState appState = FFAppState(); // Initialize FFAppState
   // await appState.initializePersistedState();
 
   // await initializePersistedState();
-  print('(SU6)${globalSharedPrefs}');
+  //>print('(SU6)${globalSharedPrefs}');
   runApp(ChangeNotifierProvider(
     create: (BuildContext context) => appState,
     child: MyApp(),
@@ -125,7 +125,7 @@ class _MyAppState extends State<MyApp> {
     final user = await widget.account!.get();
     setState(() async {
       loggedInUser = user;
-      print('(M2)${user}');
+      //>print('(M2)${user}');
       currentUser =
           await getUser(document: DocumentReference(path: user.registration));
       currentUserDisplayName = currentUser!.displayName!;
@@ -153,30 +153,30 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    /*M*/ print('(M5)');
+    /*M*/ //>print('(M5)');
     super.initState();
-    /*M*/ print('(M50)');
+    /*M*/ //>print('(M50)');
     _appStateNotifier = AppStateNotifier.instance;
-    /*M*/ print('(M51)');
+    /*M*/ //>print('(M51)');
     _router = createRouter(_appStateNotifier);
-    /*M*/ print('(M52)');
+    /*M*/ //>print('(M52)');
     // userStream = hyperbookFirebaseUserStream()
     //   ..listen((BaseAuthUser user) => _appStateNotifier.update(user));
-    /*M*/ print('(M53)');
+    /*M*/ //>print('(M53)');
     // jwtTokenStream.listen((_) {});
-    /*M*/ print('(M54)');
+    /*M*/ //>print('(M54)');
     // SharedPreferences.setMockInitialValues({});
 
     Future.delayed(
       const Duration(seconds: 1),
       () {
-        /*M*/ print('(M55)');
+        /*M*/ //>print('(M55)');
         _appStateNotifier.stopShowingSplashImage();
 
-        /*M*/ print('(M56)');
+        /*M*/ //>print('(M56)');
       },
     );
-    print('(M57)');
+    //>print('(M57)');
     setupTutorialUser(context);
 
   }
@@ -199,7 +199,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    /*M*/ print('(M3)');
+    /*M*/ //>//>print('(M3)');
 
 
     return MaterialApp.router(
@@ -244,7 +244,7 @@ class _NavBarPageState extends State<NavBarPage> {
 
   @override
   void initState() {
-    /*M*/ print('(M4)');
+    /*M*/ //>print('(M4)');
     super.initState();
     _currentPageName = widget.initialPage ?? _currentPageName;
     _currentPage = widget.page;
@@ -254,7 +254,7 @@ class _NavBarPageState extends State<NavBarPage> {
   ScrollController tempScrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
-    /*print('(M1A)${hyperbookDisplayscrollController}');
+    /*//>print('(M1A)${hyperbookDisplayscrollController}');
     if(hyperbookDisplayscrollController != null) {
       hyperbookDisplayscrollController!.addListener(() {
         if (hyperbookDisplayscrollController!.hasClients) {
@@ -264,7 +264,7 @@ class _NavBarPageState extends State<NavBarPage> {
               setState(() {
                 isNavBarVisible = false;
                 */ /*M*/ /*
-                print('(N4001)$isNavBarVisible up');
+                //>print('(N4001)$isNavBarVisible up');
               });
           }
           if (hyperbookDisplayscrollController!.position.userScrollDirection ==
@@ -273,7 +273,7 @@ class _NavBarPageState extends State<NavBarPage> {
               setState(() {
                 isNavBarVisible = true;
                 */ /*M*/ /*
-                print('(N4002) $isNavBarVisible down');
+                //>print('(N4002) $isNavBarVisible down');
               });
           }
         }
@@ -287,15 +287,15 @@ class _NavBarPageState extends State<NavBarPage> {
     String hyperbookTitle = '';
     DocumentReference? moderator;
     DocumentReference? startChapter;
-    print('(SU11)${cachedHyperbookList.length}');
+    //>print('(SU11)${cachedHyperbookList.length}');
     for (int i = 0; i < cachedHyperbookList.length; i++) {
-      print('(SU12)${cachedHyperbookList[i].hyperbook!.title}');
+      //>print('(SU12)${cachedHyperbookList[i].hyperbook!.title}');
       if (cachedHyperbookList[i].hyperbook!.title == 'Hyperbook Tutorial') {
         hyperbook = cachedHyperbookList[i].hyperbook!.reference!;
         hyperbookTitle = cachedHyperbookList[i].hyperbook!.title!;
         moderator = cachedHyperbookList[i].hyperbook!.moderator;
         startChapter = cachedHyperbookList[i].hyperbook!.startChapter;
-        print('(SU13)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+        //>print('(SU13)${cachedHyperbookList[i].hyperbook!.reference!.path}');
         break;
       }
     }*/
@@ -319,7 +319,7 @@ class _NavBarPageState extends State<NavBarPage> {
     final int currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
     final MediaQueryData queryData = MediaQuery.of(context);
-    /*M*/ print('(M2)');
+    /*M*/ //>print('(M2)');
     return Scaffold(
       body: MediaQuery(
           data: queryData

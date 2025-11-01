@@ -122,14 +122,14 @@ class _ButtonChangeChapterStateState extends State<ButtonChangeChapterState> {
   Widget build(BuildContext context) {
     print(
         '(D230-1A)${widget.chapter}£££££${widget.hyperbook}^^^^${widget.readReference}');
-    // print('(D230-1B)${widget.chapter!.path}£££££${widget.hyperbook!.path}^^^^${widget.readReference!.path}');
+    // //>//>print('(D230-1B)${widget.chapter!.path}£££££${widget.hyperbook!.path}^^^^${widget.readReference!.path}');
     print(
         '(D230-11)${FFAppState().currentChapterStateIndex}£${FFAppState().chosenColors}');
     Widget icon = widget.buttonIcon!;
     if ((widget.customIconString != null) &&
         (widget.customIconString! != '') &&
         (widget.customIconString! != ' ')) {
-      //%print('(N71)${0}');
+      //%//>//>print('(N71)${0}');
       icon = kIconChooseChapterState;
     }
     print(
@@ -194,10 +194,10 @@ Future<void> changeChapterState(
     required bool ifReadNewChapter,
     required int? existingState,
     required Function? localSetState}) async  {
-  List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
+  // List<ReadReferencesRecord> readReferenceList = <ReadReferencesRecord>[];
   int finalState = newState!;
   print('(D231)$newState?$chapter£$ifExistNoChange***+$ifReadNewChapter');
-  bool isNewState = false;
+  // bool isNewState = false;
   ChaptersRecord? chapterRecord;
   DocumentReference? localReadReference = readReference;;
   if (readReference == null) {
@@ -208,7 +208,7 @@ Future<void> changeChapterState(
         xCoord: chapterRecord!.xCoord,
         yCoord: chapterRecord.yCoord,
         parent: currentUser!.reference);*/
-    print('[ERROR 1]');
+    //>//>print('[ERROR 1]');
   }
     /*final Map<String, dynamic> readReferencesUpdateData =
         createReadReferencesRecordData(
@@ -236,7 +236,7 @@ Future<void> changeChapterState(
     } else {
       print('(SC2)${finalState}****${existingState}>>>>${localDB.getReadReferenceIndex(localReadReference!)}!!!!${localReadReference.path}');
       await localDB.updateReadReference(
-        readReferenceIndex: localDB.getReadReferenceIndex(localReadReference),
+        readReferenceIndex: localDB.getReadReferenceIndex(localReadReference!),
         rp: kAttrReadReferenceReadStateIndex,
         value: finalState,
         contextualSetState: localSetState,
@@ -251,11 +251,11 @@ Future<void> changeChapterState(
     );*/
       /*if (!ifExistNoChange) {
       await readReference.update(readReferencesUpdateData);
-      //%print('(D232-2)');
+      //%//>//>print('(D232-2)');
       //%print(readReferencesUpdateData);
       isNewState = true;
     }*/
-/*    print('(D233)');
+/*    //>//>print('(D233)');
 
     createReadReference(
       chapter: chapter,
@@ -270,9 +270,9 @@ Future<void> changeChapterState(
       queryBuilder: (Query<Object?> ReadReferencesRecord) =>
           ReadReferencesRecord.where('chapter', isEqualTo: chapter),
     );
-    //%print('(D234)${readReferenceList.length}^$chapter');
+    //%//>//>print('(D234)${readReferenceList.length}^$chapter');
     if ((readReferenceList == null) || (readReferenceList.isEmpty)) {
-      //%print('(D235)');
+      //%//>//>print('(D235)');
 
       final Map<String, dynamic> readReferencesCreateData =
           createReadReferencesRecordData(
@@ -280,50 +280,50 @@ Future<void> changeChapterState(
         readStateIndex: newState,
         hyperbook: hyperbook,
       );
-      //%print('(D236)$readReferencesCreateData');
+      //%//>//>print('(D236)$readReferencesCreateData');
 
       await ReadReferencesRecord.createDoc(user!).set(readReferencesCreateData);
       isNewState = true;
-      //%print('(D237)');
+      //%//>//>print('(D237)');
     } else {
       final Map<String, dynamic> readReferencesUpdateData =
           createReadReferencesRecordData(
         readStateIndex: newState,
       );
-      //%print('(D238)$newState');
+      //%//>//>print('(D238)$newState');
       if (!ifExistNoChange) {
         await readReference!.update(readReferencesUpdateData);
         finalState = newState;
       } else {
         if (readReferenceList.isNotEmpty) {
-        //  //%print('(N99)${0}');
+        //  //%//>//>print('(N99)${0}');
           finalState = readReferenceList[0].readStateIndex;
         }
       }
-      //%print('(D240)');
+      //%//>//>print('(D240)');
     }*/
 
   }
 
-  if (ifReadNewChapter) {
+  /*if (ifReadNewChapter) {
     ChaptersRecord chapterRec;
     //chapterRec = await ChaptersRecord.getDocumentOnce(chapter!);
     chapterRec = await getChapter(
       document: chapter!,
     );
-    print('(D241)');
+    //>//>print('(D241)');
     HyperbooksRecord hyperbookRec;
     hyperbookRec = await getHyperbook(document: hyperbook!);
-    //%print('(D242)');
+    //%//>//>print('(D242)');
 
-    /*  if ((readReference != null) && ifExistNoChange) {
+    *//*  if ((readReference != null) && ifExistNoChange) {
       ReadReferencesRecord readReferenceRec;
       readReferenceRec =
           await ReadReferencesRecord.getDocumentOnce(readReference);
       finalState = readReferenceRec.readStateIndex;
-      //%print('(D243)$finalState');
-    }*/
-    print('(NN40£)${FFAppState().chosenColors.toList()}');
+      //%//>//>print('(D243)$finalState');
+    }*//*
+    //>//>print('(NN40£)${FFAppState().chosenColors.toList()}');
     localDB.setWorkingChapter(chapter);
     await Navigator.push(
       context!,
@@ -347,5 +347,5 @@ Future<void> changeChapterState(
         ),
       ),
     );
-  }
+  }*/
 }

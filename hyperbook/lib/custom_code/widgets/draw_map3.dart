@@ -1,3 +1,4 @@
+//import 'dart:js_interop';
 import 'dart:math';
 import 'package:flutter/material.dart';
 // import 'package:html_editor_enhanced/utils/utils.dart';
@@ -358,9 +359,9 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _pageSetState = setState;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // print(
-      //     '(AB1)${/*chapterClicked.path*/ localDB.getWorkingChapter()!.reference!.path}');
-      if (localDB.getWorkingChapter()!.reference!.path != '') {
+      print('(AB1)${/*chapterClicked.path*/ localDB.getWorkingChapter()}');
+      if ((localDB.getWorkingChapter() != null) &&
+          (localDB.getWorkingChapter()!.reference!.path != '')) {
         for (int i = 0; i < items!.length; i++) {
           if (items![i].chapter!.path ==
               localDB.getWorkingChapter()!.reference!.path) {
@@ -386,14 +387,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         _controllers[i].dispose();
       }
     }
-    print('(SU90)${localDB.getWorkingReadReferenceList().length}');
+    print('(WC100A)${localDB.getWorkingReadReferenceList().length}');
     super.dispose();
     // chapterClicked = DocumentReference(path: '');
     localDB.setWorkingChapter(null);
   }
 
   void updateNumber(int value) {
-    //%print('(N2100)${_previousDaysToHighlight}&&&&${value}');
+    //%//>//>print('(N2100)${_previousDaysToHighlight}&&&&${value}');
     _previousDaysToHighlight = value;
   }
 
@@ -454,7 +455,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                   break;
                 }
             }
-            // print('(AP1)${xOffset}:${yOffset}');
+            // //>//>print('(AP1)${xOffset}:${yOffset}');
             for (int i = 0; i < items!.length; i++) {
               items![i] = items![i].copyWithNewOffset(
                 Offset(
@@ -482,7 +483,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         if (value < 0) {
           changeMulipyer = 1.0 / zoomChangeMultiplyer;
         }
-        print('(AP20)${value}++++$changeMulipyer}');
+        //>//>print('(AP20)${value}++++$changeMulipyer}');
         for (int i = 0; i < items!.length; i++) {
           items![i] = items![i].copyWithNewOffset(
             Offset(
@@ -504,11 +505,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             child: NumberInputPrefabbed.directionalButtons(
               initialValue: 0,
               onIncrement: (value) {
-                print('(AP21inc)');
+                //>//>print('(AP21inc)');
                 actionZoomChange(1);
               },
               onDecrement: (value) {
-                print('(AP21Adec');
+                //>//>print('(AP21Adec');
                 actionZoomChange(-1);
               },
               isInt: true,
@@ -585,7 +586,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     //#setCachedConnectedUsersList(widget.hyperbook!);
     //# int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
     // nodeSize = currentCachedConnectedUsers[connectedUserIndex!].nodeSize!;
-    // print('(PR20)${connectedUserIndex}****${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}____${nodeSize}');
+    // //>//>print('(PR20)${connectedUserIndex}****${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}____${nodeSize}');
     return Container(
       width: 400,
       height: 60,
@@ -604,7 +605,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                 setNodeSize(value.toInt());
               },
               onDecrement: (value) {
-                print('(N3910)${value}');
+                //>//>print('(N3910)${value}');
                 setNodeSize(value.toInt());
               },
               isInt: true,
@@ -665,7 +666,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           items![i].offset!.dx /*+ xOffset*/,
           items![i].offset!.dy /*+ yOffset*/));
       for (ReadReferencesRecord rr in localDB.getWorkingReadReferenceList()) {
-        print('(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
+        //>//>print('(N299A)${rr.reference!.path}%%%%%%${items![i].chapter!.path}');
         if (rr.chapter!.path == items![i].chapter!.path) {
           print(
               '(N299B)${currentUser!.userLevel}!!!!${rr.reference!.path}%%%%%%${items![i].chapterState}****${rr.readStateIndex}');
@@ -674,7 +675,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             double diffX = (items![i].offset!.dx - oldX!).abs();
             double? oldY = rr.yCoord;
             double diffY = (items![i].offset!.dy - oldY!).abs();
-            print('(SM1)${items![i].offset!.dx}++++${oldX}####${diffX}');
+            //>//>print('(SM1)${items![i].offset!.dx}++++${oldX}####${diffX}');
             if ((diffX > kMapNodeMoveMinChange) ||
                 (diffY >
                     kMapNodeMoveMinChange) /*|| (rr.readStateIndex != items![i].)*/) {
@@ -741,17 +742,17 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                     '.' +
                     kConectedUserReadStateIndexPrefLabel,
                 items![i].chapterState!);
-            print('(N300A)${i}++++${items![i].chapterState!}');
+            //>//>print('(N300A)${i}++++${items![i].chapterState!}');
           }
-          print('(N300B)${rr}');
+          //>//>print('(N300B)${rr}');
         }
 
-        // print('(N30X)${widget.user}++++${moderator}');
+        // //>//>print('(N30X)${widget.user}++++${moderator}');
       }
     }
 
     // int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    //  print('(N3900C)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
+    //  //>//>print('(N3900C)${_nodeSizeHasChanged}££££${currentCachedConnectedUsers[connectedUserIndex!].nodeSize}&&&&${connectedUserIndex}++++${currentCachedConnectedUsers[connectedUserIndex!].reference!.path}');
     DocumentReference connectedUser;
     if (/*#currentCachedConnectedUsers[connectedUserIndex!]*/ localDB
             .getWorkingConnectedUser() !=
@@ -931,7 +932,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Widget makeScreen() {
-    print('(RA1A)${0}');
+    //>//>print('(RA1A)${0}');
     // for (int i = 0; i < currentCachedConnectedUsers.length; i++) {
     // print(
     //     '(MS3)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
@@ -939,14 +940,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     //populateChapters();
     // setCachedConnectedUsersList(widget.hyperbook!);
     // int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    // print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
+    // //>//>print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
     // if (connectedUserIndex == null) {
     //   return Center(child: Text('Hyperbook map not available'));
     // }
     List<Widget> bItems = _buildItems();
     //#setCachedConnectedUsersList(widget.hyperbook!);
     //#int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-    // print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
+    // //>//>print('(RA1B)${connectedUserIndex}&&&&${_nodeSizeHasChanged}');
     if (localDB.getWorkingConnectedUser() == null) {
       return Center(child: Text('Hyperbook map not available'));
     }
@@ -966,11 +967,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _collapsedBoxWidth = localDB.getWorkingConnectedUser()!.nodeSize!;
     _collapsedBoxHeight =
         localDB.getWorkingConnectedUser()!.nodeSize! + kHeightMapTitle;
-    print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
+    //>//>print('(NS10)${_collapsedBoxWidth}¬¬¬¬${_collapsedBoxHeight}');
 
     List<Widget> bbItems = _buildItems();
     for (int i = 0; i < bbItems.length; i++) {
-      print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
+      //>//>print('(TQ87)${i};;;;${(bbItems[i] as _Item).title}');
     }
     // HyperbooksRecord _currentHyperbooksRecord = cachedHyperbookList[_currentCachedHyperbookIndex]; cc
     String? hyperbookBlurb =
@@ -1084,7 +1085,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         }
       }
     }
-    print('(MU30)${showMessage}++++${message}<<<<${splitMessage}');
+    //>//>print('(MU30)${showMessage}++++${message}<<<<${splitMessage}');
     return SafeArea(
       child: Scaffold(
         body: Container(
@@ -1231,14 +1232,16 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                               height: 200,
                               width: 250,
                               child: Column(children: [
-                                Text('Hyperbook Message',
+                                Text(
+                                  'Hyperbook Message',
                                   style: FlutterFlowTheme.of(context)
                                       .titleLarge
                                       .override(
-                                    fontFamily: 'Rubik',
-                                    color: Colors.black,
-                                    // fontSize: 12.0,
-                                  ),),
+                                        fontFamily: 'Rubik',
+                                        color: Colors.black,
+                                        // fontSize: 12.0,
+                                      ),
+                                ),
                                 SizedBox(height: 20),
                                 SingleChildScrollView(
                                   child: Text(
@@ -1361,7 +1364,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           buttonSize: 60,
           icon: kIconSettings,
           onPressed: () async {
-            //%print('(D10-1)');
+            //%//>//>print('(D10-1)');
          */
 
   void showMapSettings(BuildContext context, Function externalSetState) {
@@ -1407,7 +1410,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   void minimizeAll() {
-    // print('(D10-11A)');
+    print('(WC100B)');
     // chapterClicked = DocumentReference(path: '');
     localDB.setWorkingChapter(null);
     for (int i = 0; i < items!.length; i++) {
@@ -1437,7 +1440,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 
   void populateChapters() {
     areChaptersLoaded = true;
-    localDB.setWorkingChapter(null);
+    print('(WC100D)');
+    // localDB.setWorkingChapter(null);
     // localDB.setWorkingReadReference(null);
     items!.clear();
     for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
@@ -1464,7 +1468,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
       //     '(D69-40)${currentCachedReadReferenceList.length}****${currentCachedChapterList!.length}');
       for (int j = 0; j < localDB.getWorkingReadReferenceList().length; j++) {
         if (currentUser!.userLevel == kUserLevelNotLoggedIn) {
-          print('(SU7)${globalSharedPrefs}');
+          //>//>print('(SU7)${globalSharedPrefs}');
           double? xCoord = globalSharedPrefs!.getDouble(
                   localDB.getWorkingReadReferenceList()[j].reference!.path! +
                       '.' +
@@ -1486,8 +1490,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                       '.' +
                       kConectedUserReadStateIndexPrefLabel) ??
               localDB.getWorkingReadReferenceList()[j].readStateIndex;
-          print(
-              '(SU60)${j}>>>>${localDB.getWorkingReadReferenceList()[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
+          //>print(
+          //>    '(SU60)${j}>>>>${localDB.getWorkingReadReferenceList()[j].reference!.path!}----${readStateIndex}????${FFAppState().chosenColors}');
           if (readStateIndex != null) {
             localDB.getWorkingReadReferenceList()[j].readStateIndex =
                 readStateIndex;
@@ -1500,7 +1504,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         //     '(D69-30)${currentCachedReadReferenceList[j].chapter!.path}*${chapter.reference!.path}<<<<${currentCachedReadReferenceList[j].readStateIndex}%%%%${currentUser!.reference!.path}');
         if (localDB.getWorkingReadReferenceList()[j].chapter!.path ==
             chapter.reference!.path) {
-          print('(RR2)${j}++++${localDB.getWorkingReadReferenceList()[j]}');
+          //>//>print('(RR2)${j}++++${localDB.getWorkingReadReferenceList()[j]}');
           readReference = localDB.getWorkingReadReferenceList()[j].reference;
           state = localDB.getWorkingReadReferenceList()[j].readStateIndex!;
           x = localDB.getWorkingReadReferenceList()[j].xCoord!;
@@ -1512,8 +1516,8 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           }
           color = FFAppState().chosenColors[state];
 
-          print(
-              '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
+          //>print(
+          //>   '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
           break;
         }
       }
@@ -1523,16 +1527,16 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
           chapter:
         );
       }*/
-      // print('(PR3A)${thisHyperbook}@@@@${chapterRef.path}');
-      // print('(PR3B)${thisHyperbook!.startChapter}');
-      // print('(PR3C)${thisHyperbook!.startChapter!.path}');
+      // //>//>print('(PR3A)${thisHyperbook}@@@@${chapterRef.path}');
+      // //>//>print('(PR3B)${thisHyperbook!.startChapter}');
+      // //>//>print('(PR3C)${thisHyperbook!.startChapter!.path}');
       bool isStartChapter =
           (thisHyperbook!.startChapter!.path == chapterRef.path);
 
       //int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
-      // print('(PR4)${connectedUserIndex}@@@@${currentCachedConnectedUsers}');
+      // //>//>print('(PR4)${connectedUserIndex}@@@@${currentCachedConnectedUsers}');
       double actualNodeSize = localDB.getWorkingConnectedUser()!.nodeSize!;
-      print('(RR3)${readReference}====${title}++++${i}');
+      //>//>print('(RR3)${readReference}====${title}++++${i}');
 
       items!.add(ItemModel(
         offset: Offset(x, y),
@@ -1552,11 +1556,11 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             duration: const Duration(milliseconds: 1000), vsync: this),
         itemNumber: i,
       ));
-      print(
-          '(TQA70)${items!.last.itemNumber}++++${items!.last.animationController}');
+      //> print(
+      //>    '(TQA70)${items!.last.itemNumber}++++${items!.last.animationController}');
     }
 
-    //%print('(D43-1)${links.length}');
+    //%//>//>print('(D43-1)${links.length}');
     links.clear();
     for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
       int stringPos = 0;
@@ -1580,34 +1584,34 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               if (localDB.getWorkingChapterList()[j].reference!.path ==
                   targetRef) {
                 links.add(Link(start: i, end: j));
-                // print('(D43-2)${links.length}');
+                // //>//>print('(D43-2)${links.length}');
                 break;
               }
             }
-            // print('(D43-3)$subEndPos');
+            // //>//>print('(D43-3)$subEndPos');
             subStartPos = subEndPos;
           }
-          // print('(D43-4)$subEndPos');
+          // //>//>print('(D43-4)$subEndPos');
           if (subEndPos > 0) {
             stringPos = subEndPos;
           } else {
             stringPos = -1;
           }
-          // print('(D43-5)$subEndPos');
+          // //>//>print('(D43-5)$subEndPos');
         } else {
           stringPos = -1;
         }
-        // print('(D43-6)$subEndPos');
+        // //>//>print('(D43-6)$subEndPos');
       }
-      // print('(D43-7)$subEndPos');
+      // //>//>print('(D43-7)$subEndPos');
     }
-    // print('(D43-8)${links.length}');
+    // //>//>print('(D43-8)${links.length}');
 
     return;
   }
 
   Function onDragStart(int index) => (double x, double y) {
-        // print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
+        // //>//>print('(D23-1)${chapterClicked.path}++++$x*$y?${Offset(x, y)}');
         /*  if ((chapterClicked == null) ||
             (chapterClicked.path == null) ||
             (chapterClicked.path!.length < 10)) {*/
@@ -1625,15 +1629,15 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     _currentHyperbooksRecord =
         cachedHyperbookList[_currentCachedHyperbookIndex!].hyperbook!;
 */
-    print('(SU20)${chapterHasBeenEdited}****${widget.hyperbook!.path}');
+    //>//>print('(SU20)${chapterHasBeenEdited}****${widget.hyperbook!.path}');
 
-    print('(UM3)${currentUser}');
+    //>//>print('(UM3)${currentUser}');
 
     if (chapterHasBeenEdited) {
       populateChapters();
       chapterHasBeenEdited = false;
     }
-    print('NN91Build draw_map');
+    //>//>print('NN91Build draw_map');
     screenWidth = MediaQuery.sizeOf(context).width;
     return makeScreen();
   }
@@ -1641,7 +1645,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   List<Widget> _buildItems() {
     final List<Widget> res = <Widget>[];
     void addToRes(int index) {
-      print('(TQ2)${index}++++${items![index].title}');
+      //>//>print('(TQ2)${index}++++${items![index].title}');
       ItemModel item = items![index];
       res.add(
         _Item(
@@ -1678,7 +1682,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     // print(
     //     '(TQ1A)${items!.length}++++${expandedItemIndex}####${chapterClicked.path}');
     // items!.asMap().forEach((int ind, ItemModel item) {
-    // print('(D26)${item.title}#${item.offset}@');
+    // //>//>print('(D26)${item.title}#${item.offset}@');
     // List<ItemModel> itemsRev = items!.reversed.toList();
     // for (int i = 0; i < items!.length; i++) {
     for (int i = 0; i < items!.length; i++) {
@@ -1689,42 +1693,42 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         expandedItemIndex = i;
       } else {
         addToRes(i);
-        print('(TQ84A)${i}++++${(res.last as _Item).title}');
+        //>//>print('(TQ84A)${i}++++${(res.last as _Item).title}');
       }
     }
     if (expandedItemIndex != -1) {
       addToRes(expandedItemIndex);
-      print('(TQ84B)${expandedItemIndex}++++${(res.last as _Item).title}');
+      //>//>print('(TQ84B)${expandedItemIndex}++++${(res.last as _Item).title}');
     }
-    print('(TQ81)${_itemNumberToGoForward}');
+    //>//>print('(TQ81)${_itemNumberToGoForward}');
     for (int i = 0; i < res.length; i++) {
-      print('(TQ85)${i}----${(res[i] as _Item).title}');
+      //>//>print('(TQ85)${i}----${(res[i] as _Item).title}');
     }
     if (_itemNumberToGoForward != null) {
-      print('(TQ82)${_itemNumberToGoForward}====${res.length}');
+      //>//>print('(TQ82)${_itemNumberToGoForward}====${res.length}');
       /*for (int i = 0; i < res.length; i++) {
 
         Widget w = res[_itemNumberToGoForward!];
-        print('(TQ9C)${w}');
+        //>//>print('(TQ9C)${w}');
         _Item r = w as _Item;
-        print('(TQ9D)${r}');
+        //>//>print('(TQ9D)${r}');
         int? x = r.itemNumber;
-        print('(TQ(E)${x}');
+        //>//>print('(TQ(E)${x}');
         if (x == _itemNumberToGoForward) {
           a = r.animationController;
-          print('(TQ9F)${a}');
+          //>//>print('(TQ9F)${a}');
           break;
         }
       }
       if (a != null) {
         a.forward();
-        print('(TQ9E)${_itemNumberToGoForward}');
+        //>//>print('(TQ9E)${_itemNumberToGoForward}');
         _itemNumberToGoForward = null;
       }*/
-      print('(TQ83)${items}');
-      // print('(TQ84)${items![_itemNumberToGoForward!]}');
+      //>//>print('(TQ83)${items}');
+      // //>//>print('(TQ84)${items![_itemNumberToGoForward!]}');
       // items![_itemNumberToGoForward!].animationController!.forward();
-      // print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
+      // //>//>print('(TQ85)${items![_itemNumberToGoForward!].animationController}');
     }
     return res;
   }
@@ -1791,17 +1795,17 @@ class _Item extends StatelessWidget {
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
-    // print('(D23-0)$details££££${details.globalPosition}');
-    print('(CN6)${title}');
+    // //>//>print('(D23-0)$details££££${details.globalPosition}');
+    //>//>print('(CN6)${title}');
     final x = details.globalPosition.dx /*+ xOffset*/;
     final y = details.globalPosition.dy /* - 100 */ /*+ yOffset*/;
     onDragStart!(x, y);
   }
 
   bool identifyRecentlightChapter(DateTime modifiedTime) {
-    print('(CN5)${title}');
+    //>//>print('(CN5)${title}');
     int days = DateTime.now().difference(modifiedTime).inDays;
-    // print('(N2110)${days}####${DateTime.now()}&&&&${modifiedTime}');
+    // //>//>print('(N2110)${days}####${DateTime.now()}&&&&${modifiedTime}');
     return (days < _previousDaysToHighlight);
   }
 
@@ -1842,12 +1846,12 @@ class _Item extends StatelessWidget {
           break;
         }
       }
-      print('(DT1B)${chapterClicked!.path}');
+      //>//>print('(DT1B)${chapterClicked!.path}');
     });
   }*/
 
   double widthOfBox(int textLength) {
-    print('(CN4)${title}');
+    //>//>print('(CN4)${title}');
     double doubleTextLength = textLength.toDouble();
     double factor = sqrt(doubleTextLength) * kBoxSizeWidthFactor;
     if (factor < kMinBoxWidth) {
@@ -1857,7 +1861,7 @@ class _Item extends StatelessWidget {
   }
 
   double heightOfBox(int textLength) {
-    print('(CN3)${title}');
+    //>//>print('(CN3)${title}');
     double doubleTextLength = textLength.toDouble();
     double factor = sqrt(doubleTextLength) * kBoxSizeHeightFactor;
     if (factor < kMinBoxHeight) {
@@ -1867,7 +1871,7 @@ class _Item extends StatelessWidget {
   }
 /*
   int? getCurrentReadReferenceIndex() {
-    print('(CN2)${title}');
+    //>//>print('(CN2)${title}');
     for (int i = 0; i < localDB.getWorkingChapterList().length; i++) {
       if (chapterClicked.path ==
           localDB.getWorkingChapterList()[i].reference!.path) {
@@ -1919,7 +1923,7 @@ class _Item extends StatelessWidget {
         (localDB.getWorkingChapter()!.reference!.path == chapterReference.path)
             ? widthOfBox(body!.length)
             : _collapsedBoxWidth;
-    print('(CBW)$x');
+    //>//>print('(CBW)$x');
     return x;
   }
 
@@ -1928,13 +1932,13 @@ class _Item extends StatelessWidget {
         (localDB.getWorkingChapter()!.reference!.path == chapterReference.path)
             ? heightOfBox(body!.length)
             : _collapsedBoxHeight;
-    print('(CBH)$x');
+    //>//>print('(CBH)$x');
     return x;
   }
 
   changeChapterStateInMenuMap(int newState) async {
-    print('(ME3A)${localDB.getWorkingReadReference()}');
-    print('(ME3B)${localDB.getWorkingReadReference()!.reference!.path}');
+    //>//>print('(ME3A)${localDB.getWorkingReadReference()}');
+    //>//>print('(ME3B)${localDB.getWorkingReadReference()!.reference!.path}');
 
     changeChapterState(
       context: _mapPageContext,
@@ -1949,30 +1953,35 @@ class _Item extends StatelessWidget {
       localSetState: globalSetState,
     );
     //# setCurrentCachedReadReferenceIndex(readReference: readReference!);
-    //# print('(ME4)${newState}***${currentCachedReadReferenceIndex}');
-    print('(RR1)${readReference}++++${chapterReference}');
+    //# //>//>print('(ME4)${newState}***${currentCachedReadReferenceIndex}');
+    //>//>print('(RR1)${readReference}++++${chapterReference}');
     await localDB.setWorkingReadReference(readReference);
     // localColor = FFAppState().chosenColors[newState];
 
     localDB.getWorkingReadReference()!.readStateIndex = newState;
     chapterHasBeenEdited = true;
     globalSetState!(() {});
-    print('(ME5)${newState}');
+    //>//>print('(ME5)${newState}');
   }
 
   void minimizeAllChapter() {
-    // print('(D10-11A)');
+    print('(WC100C)');
     localDB.setWorkingChapter(null);
     // chapterClicked = DocumentReference(path: '');
     for (int i = 0; i < items!.length; i++) {
       items![i].animationController!.reverse();
     }
+
+    if(_pageSetState != null){
+      _pageSetState!((){});
+    }
+
     // chapterClicked = DocumentReference(path: '');
   }
 
   Widget nodeContents(BuildContext context) {
     // localColor = color;
-    print('(CN1)${title}****${chapter}');
+    //>//>print('(CN1)${title}****${chapter}');
 
     bool userIsAbleToWriteChapter = canUserWriteChapter(
       user: currentUser!.reference,
@@ -2042,10 +2051,10 @@ class _Item extends StatelessWidget {
         Navigator.push(
             context,
             PageTransition(
-            type: kStandardPageTransitionType,
-            duration: kStandardTransitionTime,
-            reverseDuration: kStandardReverseTransitionTime,
-            child: const ChapterReadWidget(),
+              type: kStandardPageTransitionType,
+              duration: kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: const ChapterReadWidget(),
             ));
         /*Navigator.push(
             context,
@@ -2065,7 +2074,7 @@ class _Item extends StatelessWidget {
                 hyperbookBlurb: hyperbookBlurb,
               ),
             )).then((_) {
-          //%print('(D1001A)');
+          //%//>//>print('(D1001A)');
         });*/
       },
       (context) {
@@ -2236,7 +2245,7 @@ class _Item extends StatelessWidget {
             child: HtmlWidget(
               body!,
               onTapUrl: (String value) async {
-                print('(HW1)${value}++++');
+                //>//>print('(HW1)${value}++++');
                 String targetRef = value.substring(1);
                 for (int i = 0;
                     i < localDB.getWorkingChapterList().length;
@@ -2291,7 +2300,7 @@ class _Item extends StatelessWidget {
                             FFAppState().chosenColors[kNotVisitedIndex])) {
                       items![i].color =
                           FFAppState().chosenColors[kVisitedIndex];
-                      // print('(HW3C)${i}++++${targetRef}');
+                      // //>//>print('(HW3C)${i}++++${targetRef}');
                       // break;
                     }
                   }
@@ -2301,18 +2310,18 @@ class _Item extends StatelessWidget {
                     .animationController!
                     .reverse()
                     .then((dynamic value2) async {
-                  print('(OH1)${value}');
+                  //>//>print('(OH1)${value}');
                   String correctedValue = value.replaceAll('#', '/');
                   //  var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
-                  print('(OH2)$correctedValue');
+                  //>//>print('(OH2)$correctedValue');
                   int chapterIndex = -1;
                   if ((localDB.getWorkingChapterList() != null) &&
                       (localDB.getWorkingChapterList().isNotEmpty)) {
                     for (int i = 0;
                         i < localDB.getWorkingChapterList().length;
                         i++) {
-                      print(
-                          '(OH3)${i}^${localDB.getWorkingChapterList()[i].reference!.path}*');
+                      //>print(
+                      //>   '(OH3)${i}^${localDB.getWorkingChapterList()[i].reference!.path}*');
                       if (value ==
                           ('#${localDB.getWorkingChapterList()[i].reference!.path}')) {
                         chapterIndex = i;
@@ -2322,13 +2331,13 @@ class _Item extends StatelessWidget {
                   }
                   DocumentReference chapter =
                       localDB.getWorkingChapterList()[chapterIndex].reference!;
-                  print('(OH4)${chapter!.path}');
+                  //>//>print('(OH4)${chapter!.path}');
                   // chapterClicked = chapter;
                   await localDB.setupWorkingChapter(chapterReference: chapter);
                   /*localDB.setWorkingChapter(chapter);
                   localDB.setWorkingChapter(chapter);*/
                   // int? index = localDB.getWorkingChapterIndex();
-                  print('(OH5)${chapterIndex}');
+                  //>//>print('(OH5)${chapterIndex}');
                   _pageSetState!(() {});
                   items![chapterIndex].animationController!.forward();
                 });
@@ -2351,12 +2360,12 @@ class _Item extends StatelessWidget {
       Rect.fromLTWH(30, 30, bigLogo, bigLogo),
       biggest,
     );
-    print(
-        // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
-        '(D27A)${r}++++${title}????${localDB.getWorkingChapter()}----${color}');
+    //>print(
+    // '(D27)${chapterClicked.path}----${_collapsedBoxWidth}++++${_collapsedBoxHeight}????${chapterClicked!.path == chapterReference!.path}^^^^${widthOfBox(body!.length)}');
+    //> '(D27A)${r}++++${title}????${localDB.getWorkingChapter()}----${color}');
     bool isRecentChangesZero = _previousDaysToHighlight == 0;
     // double nodeSize = kDefaultNodeSize;
-    print('(ME7)${color}');
+    //>//>print('(ME7)${color}');
     return PositionedTransition(
       rect: RelativeRectTween(
         begin: RelativeRect.fromSize(
@@ -2377,28 +2386,46 @@ class _Item extends StatelessWidget {
         message: 'Chapter: ${title}',
         child: GestureDetector(
           onPanStart: (details) {
-            print('(DT5)${details}');
+            //>//>print('(DT5)${details}');
             _enableTranslation = false;
             _handleDrag(details);
           },
           onPanUpdate: (details) {
-            print('(DT6)${details}%${_transformationController.value}');
+            //>//>print('(DT6)${details}%${_transformationController.value}');
             _handleDrag(details);
             _enableTranslation = true;
           },
           /* onTap: () async {
-            print('(DT7)${_transformationController.value}');
+            //>//>print('(DT7)${_transformationController.value}');
             chapterClicked = chapterReference!;
             _itemNumberToGoForward = itemNumber;
             _pageSetState!(() {});
           },*/
           onDoubleTap: () async {
             // onDoubleTap: () async {
-            print(
-                '(DT1A)${localDB.getWorkingChapter()}++++${readReference}');
-            bool goToFullScreen = ((localDB.getWorkingChapter() != null) && (localDB.getWorkingChapter()!.reference!.path ==
-                chapterReference!.path));
-            localDB.setupWorkingChapter(chapterReference: chapterReference);
+
+            bool goToFullScreen = ((localDB.getWorkingChapter() != null) &&
+                (localDB.getWorkingChapter()!.reference!.path ==
+                    chapterReference!.path));
+            await localDB.setupWorkingChapter(
+                chapterReference: chapterReference);
+            print('(DT1A)${localDB.getWorkingChapter()!.reference!.path}++++${readReference!.path}');
+            if ((localDB.getWorkingReadReference() != null) &&
+                (localDB.getWorkingReadReference()!.readStateIndex ==
+                    kNotVisitedIndex)) {
+              await changeChapterState(
+                  context: context,
+                  chapter: localDB.getWorkingReadReference()!.reference,
+                  hyperbook: hyperbook,
+                  readReference: localDB.getWorkingReadReference()!.reference,
+                  user: currentUser!.reference,
+                  newState: kVisitedIndex,
+                  ifExistNoChange: false,
+                  ifReadNewChapter: false,
+                  existingState:
+                      localDB.getWorkingReadReference()!.readStateIndex,
+                  localSetState: _pageSetState);
+            }
 /*
             await localDB.setWorkingChapter(chapterReference!);
             DocumentReference? localReadReference = getReadReferenceFromChapter(
@@ -2423,7 +2450,8 @@ class _Item extends StatelessWidget {
 */
             if (goToFullScreen) {
               showLogoEtcOnMap = false;
-              // print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
+              // //>//>print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
+
               await Navigator.push(
                   context,
                   PageTransition(
@@ -2447,7 +2475,7 @@ class _Item extends StatelessWidget {
                       hyperbookBlurb: hyperbookBlurb,
                     ),
                   )).then((_) {
-                //%print('(D1001)');
+                //%//>//>print('(D1001)');
               });*/
             } else {
               // chapterClicked = chapterReference!;
@@ -2512,7 +2540,7 @@ class _Item extends StatelessWidget {
 class CurvedPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // print('(XH14A)$links%');
+    // //>//>print('(XH14A)$links%');
     if (links.isNotEmpty) {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
@@ -2520,9 +2548,9 @@ class CurvedPainter extends CustomPainter {
             items![links[index].start!].offset! /*+ Offset(xOffset, yOffset)*/;
         /*final*/ Offset o1 =
             items![links[index].end!].offset! /*+ Offset(xOffset, yOffset*/;
-        // print('(D42)$o1*$o2&$index?$link');
+        // //>//>print('(D42)$o1*$o2&$index?$link');
         o2 = Offset(o2.dx - 10, o2.dy);
-        o1 = Offset(o1.dx - 10 , o1.dy);
+        o1 = Offset(o1.dx - 10, o1.dy);
 
         canvas.drawLine(
           o1,

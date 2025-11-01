@@ -7,7 +7,8 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'tutorial_model.dart';
-
+import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
+import 'package:hyperbook/appwrite_interface.dart';
 export 'tutorial_model.dart';
 
 class TutorialWidget extends StatefulWidget {
@@ -229,8 +230,17 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                 buttonSize: 60.0,
                                                 icon: kIconHyperbooks,
                                                 onPressed: () async {
-                                                  context.pushNamed(
-                                                      'hyperbook_display');
+                                                  Navigator.push(
+                                                      context!,
+                                                      PageTransition(
+                                                        type: kStandardPageTransitionType,
+                                                        duration:kStandardTransitionTime,
+                                                        reverseDuration: kStandardReverseTransitionTime,
+                                                        child: HyperbookDisplayWidget(
+                                                        ),
+                                                      ));
+                                                  // context.pushNamed(
+                                                  //     'hyperbook_display');
                                                 },
                                               ),
                                             ),
@@ -286,8 +296,17 @@ class _TutorialWidgetState extends State<TutorialWidget> {
                                                 buttonSize: 60.0,
                                                 icon: kIconHyperbooks,
                                                 onPressed: () async {
-                                                  context.pushNamed(
-                                                      'hyperbook_display');
+                                                  Navigator.push(
+                                                      context!,
+                                                      PageTransition(
+                                                        type: kStandardPageTransitionType,
+                                                        duration:kStandardTransitionTime,
+                                                        reverseDuration: kStandardReverseTransitionTime,
+                                                        child: HyperbookDisplayWidget(
+                                                        ),
+                                                      ));
+                                                  // context.pushNamed(
+                                                  //     'hyperbook_display');
                                                 },
                                               ),
                                             ),

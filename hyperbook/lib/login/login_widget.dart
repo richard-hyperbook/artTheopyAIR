@@ -24,7 +24,7 @@ import '../localDB.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/profile_page/profile_page_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
-
+import 'package:hyperbook/change_password/change_password_widget.dart';
 export 'login_model.dart';
 
 class LoginWidget extends StatefulWidget {
@@ -74,7 +74,7 @@ class _LoginWidgetState extends State<LoginWidget> {
       kDefaultColor,
     ], menuTargets: [
       (context) {
-        print('<ME100>');
+        //>print('<ME100>');
         Navigator.push(
             context!,
             PageTransition(
@@ -194,7 +194,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                       child: FittedBox(
                                           fit: BoxFit.contain,
                                           child: Text(
-                                              '\u2B05Click the\n\u2B05Hyperbook App\n\u2B05to learn about\n\u2B05hyperbooks.',
+                                              '\u2B05Click the\n\u2B05Hyperbook\n\u2B05to learn about\n\u2B05hyperbooks.',
                                               overflow: TextOverflow.fade,
                                               //   style: FlutterFlowTheme.of(context)
                                               //      .headlineMedium,),
@@ -489,7 +489,14 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           tooltipMessage:
                                               'Click to change password',
                                           onPressed: () async {
-                                            context.pushNamed('changePassword');
+                                            Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                    type: kStandardPageTransitionType,
+                                                    duration:kStandardTransitionTime,
+                                                    reverseDuration: kStandardReverseTransitionTime,
+                                                    child:ChangePasswordWidget()));
+                                            //context.pushNamed('changePassword');
                                           },
                                           text: 'Forgot Password?',
                                           options: FFButtonOptions(
@@ -527,12 +534,12 @@ class _LoginWidgetState extends State<LoginWidget> {
                                         ),
                                         FFButtonWidget(
                                           onPressed: () async {
-                                            // print('(N230-1)${currentReadReferences.length}');
+                                            // //>print('(N230-1)${currentReadReferences.length}');
 
 
                                             GoRouter.of(context)
                                                 .prepareAuthEvent();
-                                            // print('(N230-2)${currentReadReferences.length}');
+                                            // //>print('(N230-2)${currentReadReferences.length}');
                                             // BaseAuthUser? user =
                                             //     await authManager.signInWithEmail(
                                             //   context,
@@ -587,7 +594,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             // await getUser(document: user!.reference);
                                             print(
                                                 '(N91-C)${loggedInUser}%%%%${_model.emailAddressController.text}++++${_model.passwordController.text}');
-                                            // print('(N230-3B)${loggedInUser!.email}');
+                                            // //>print('(N230-3B)${loggedInUser!.email}');
                                             print(
                                                 '(N91-D)${user!.reference!.path}');
                                             print(
@@ -641,7 +648,7 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                   'user': user!.reference!.path
                                                 },
                                               );*/
-                                              print('(N230-7A)');
+                                              //>print('(N230-7A)');
                                             }
                                             localDB.hyperbooklocalDBValid =
                                                 false;
@@ -843,17 +850,17 @@ class _LoginWidgetState extends State<LoginWidget> {
                                             /*        GoRouter.of(context).prepareAuthEvent();
                                             // final BaseAuthUser? user = await authManager
                                             // .signInAnonymously(context);
-                                            print('(CA1)${loggedInUser}');
+                                            //>print('(CA1)${loggedInUser}');
                                             try {
                                               await appwriteLogout();
                                             } on AppwriteException catch (e) {
-                                              print('(CA1E)${e}');
+                                              //>print('(CA1E)${e}');
                                             }
-                                            print('(CA2)${loggedInUser}');
+                                            //>print('(CA2)${loggedInUser}');
                                             final guestUser =
                                                 await account!.createAnonymousSession();
                                             loggedInUser = await account!.get();
-                                            print('(CA3)${guestUser}****${loggedInUser}');
+                                            //>print('(CA3)${guestUser}****${loggedInUser}');
                                             toast(context, 'Please create account',
                                                 ToastKind.warning);
                                             if (guestUser == null) {

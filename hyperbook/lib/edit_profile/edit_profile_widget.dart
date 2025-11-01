@@ -501,7 +501,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   '.' +
                                   kConectedUserColors,
                               colorString);
-                          print('(SU70)${colorString}');
+                          //>print('(SU70)${colorString}');
                         } else {
                          /*### await updateDocument(
                             collection: usersRef,
@@ -533,7 +533,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                   'displayName': _model.textController.text
                                 },
                               );*/
-                              print('(CU1)${c.$id}');
+                              //>print('(CU1)${c.$id}');
                             }
                           }
                         }

@@ -27,11 +27,11 @@ class _DisplayChapterAuthorState extends State<DisplayChapterAuthor> {
 
 
   Future<UsersRecord> populateAuthor() async {
-    print('(D111-2)${widget.author!.path}');
+    //>//>print('(D111-2)${widget.author!.path}');
     authorRec = await getUser(
       document: widget.author
     );
-    print('(D111-3)$authorRec');
+    //>//>print('(D111-3)$authorRec');
     return authorRec!;
   }
 
@@ -42,13 +42,13 @@ class _DisplayChapterAuthorState extends State<DisplayChapterAuthor> {
         future: populateAuthor(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            print('(D111-4)$snapshot@${widget.author}%$authorRec>');
+            //>//>print('(D111-4)$snapshot@${widget.author}%$authorRec>');
             return Text(
               authorRec!.displayName!,
               style: FlutterFlowTheme.of(context).bodyText1,
             );
           } else {
-            print('(D111-5)${widget.author}%$authorRec');
+            //>//>print('(D111-5)${widget.author}%$authorRec');
             return Text(
               'Unknown',
               style: FlutterFlowTheme.of(context).bodyText1,

@@ -68,7 +68,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
               // InkWell(
               //   onTap: () async {
               //     intro!.start(context);
-              //     //%print('(XI5)');
+              //     //%//>print('(XI5)');
               //   },
               //   child: kIconInfoStartWhite,
               // ),
@@ -217,7 +217,7 @@ class _ChangePasswordWidgetState extends State<ChangePasswordWidget> {
                           }).onError((e, t) {
                             toast(context, 'Email not sent: ${e}',
                                 ToastKind.error);
-                            print('(SMTP2)${e}++++${t}');
+                            //>print('(SMTP2)${e}++++${t}');
                           });
                           context.pop();
                         },

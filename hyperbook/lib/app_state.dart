@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 142;
+final int versionNumber = 143;
 
 late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
@@ -347,7 +347,7 @@ String getRandomString(int length) => String.fromCharCodes(Iterable.generate(
     length, (_) => _chars.codeUnitAt(_rnd.nextInt(_chars.length))));
 
 bool isUserTheModerator(DocumentReference user, HyperbooksRecord hyperbook) {
-  print('(N403)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
+  //>print('(N403)${hyperbook.moderator!.path}****${currentUser!.reference!.path}');
   return (hyperbook.moderator!.path == currentUser!.reference!.path);
 }
 

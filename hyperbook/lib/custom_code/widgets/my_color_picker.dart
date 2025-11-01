@@ -108,7 +108,7 @@ class _MyColorPickerState extends State<MyColorPicker> {
           setState(() {
             this.color = color;
             FFAppState().chosenColors[widget.index!] = color;
-            print('(D45)${FFAppState().chosenColors.length}');
+            //>//>print('(D45)${FFAppState().chosenColors.length}');
           })
         },
         //   showLabel: false,

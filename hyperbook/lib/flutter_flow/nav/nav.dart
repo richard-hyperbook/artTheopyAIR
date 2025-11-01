@@ -86,7 +86,7 @@ class AppStateNotifier extends ChangeNotifier {
   }
 */
   void stopShowingSplashImage() {
-    print('(M100)');
+    //>print('(M100)');
     showSplashImage = false;
     notifyListeners();
   }
@@ -99,7 +99,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
     initialRoute = resetPasswordRoute;
     resetPasswordCommandRecived = true;
   }
-  print('(IN20)${initialRoute}____${resetPasswordCommandRecived}');
+  //>print('(IN20)${initialRoute}____${resetPasswordCommandRecived}');
   return (GoRouter(
     initialLocation: initialRoute,
     debugLogDiagnostics: true,
@@ -357,7 +357,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
               name: 'hyperbook_display',
               path: 'hyperbookDisplay',
               builder: (context, params) {
-                print('(N810)${params.isEmpty}');
+                //>print('(N810)${params.isEmpty}');
                 return HyperbookDisplayWidget();
                   /*
                   true *//*params.isEmpty*//*
@@ -369,7 +369,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) {
             name: 'resetPassword',
             path: 'resetPassword',
             builder: (context, params) {
-              print('(IN3)');
+              //>print('(IN3)');
               return ResetPasswordWidget();
             },
           ),
@@ -401,7 +401,7 @@ extension NavigationExtensions on BuildContext {
     !mounted || GoRouter.of(this).shouldRedirect(ignoreRedirect)
         ? null
         : {
-            print('(N775)${name}%${pathParameters}&${extra}'),
+            //>print('(N775)${name}%${pathParameters}&${extra}'),
             goNamed(
               name,
               pathParameters: pathParameters,
@@ -564,7 +564,7 @@ class FFRoute {
                   builder: (BuildContext context, _) => builder(context, ffParams),
                 )
               : builder(context, ffParams);
-          print('(N60A)${appStateNotifier.loggedIn}');
+          //>print('(N60A)${appStateNotifier.loggedIn}');
           final Widget child = appStateNotifier.loading ?
           NavBarPage(initialPage: 'login')
 
@@ -578,9 +578,9 @@ class FFRoute {
                   ),
                 ) */ /*
               : PushNotificationsHandler(child: page);
-          print('(N60B)${appStateNotifier.loggedIn}');
+          //>print('(N60B)${appStateNotifier.loggedIn}');
           final TransitionInfo transitionInfo = state.transitionInfo;
-          print('(N60C)${transitionInfo.hasTransition}&&&&${child}****${child.toString()}');
+          //>print('(N60C)${transitionInfo.hasTransition}&&&&${child}****${child.toString()}');
 
           return */ /*transitionInfo.hasTransition*/ /* false
               ? CustomTransitionPage(
@@ -609,7 +609,7 @@ class FFRoute {
               : builder(context, ffParams);
           print(
               '(IN6)${appStateNotifier.loggedIn}++++${page}****${appStateNotifier.loading}!!!!${resetPasswordCommandRecived}');
-          //%print('(N)');
+          //%//>print('(N)');
           final Widget child = appStateNotifier.loading
               ?
               //NavBarPage(initialPage: 'login')

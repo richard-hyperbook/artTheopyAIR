@@ -60,7 +60,7 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
   @override
   void dispose() {
     _model.dispose();
-    print('<LD30>${localDB.getWorkingChapter()!.body}');
+    //>print('<LD30>${localDB.getWorkingChapter()!.body}');
 
     super.dispose();
   }
@@ -70,9 +70,9 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     context.watch<FFAppState>();
     /*#setCurrentCachedChapterIndex(chapter: widget.chapter!);*/
     //localDB.setWorkingChapter( widget.chapter!);
-    print('(N1103A)${localDB.getWorkingChapter()!.reference!.path}****${localDB.getWorkingChapter()!.body}');
-    // print('(N1103B)${widget.chapter!.path}');
-    // print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
+    //>print('(N1103A)${localDB.getWorkingChapter()!.reference!.path}****${localDB.getWorkingChapter()!.body}');
+    // //>print('(N1103B)${widget.chapter!.path}');
+    // //>print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     if (localDB.getWorkingChapter() == null){
       toast(context, 'Error in Chapter selection', ToastKind.error);
     }

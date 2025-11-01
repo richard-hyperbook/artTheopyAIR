@@ -109,7 +109,7 @@ void showCommentDialog(
       body: newBody,
     );
     await sourceChapter!.update(chaptersUpdateData);*/
-    print('(R0)${sourceChapter!.path}++++${newBody}');
+    //>//>print('(R0)${sourceChapter!.path}++++${newBody}');
     localDB.updateChapter(
       hyperbookIndex: localDB.workingHyperbookIndex,
       chapterIndex: localDB.getWorkingChapterIndex(),
@@ -125,7 +125,7 @@ void showCommentDialog(
     );*/
   }
 
-  print('(SD1)');
+  //>//>print('(SD1)');
   showDialog<bool>(
         context: context,
         builder: (BuildContext alertDialogContext) {
@@ -139,7 +139,7 @@ void showCommentDialog(
               ),
               TextButton(
                 onPressed: () async {
-                  // print('(N85)${titleController!.text}');
+                  // //>//>print('(N85)${titleController!.text}');
 
                   ChaptersRecord chapterJustCreated = await localDB.createLocalDBChapter(
                     title: titleController!.text,
@@ -164,14 +164,14 @@ void showCommentDialog(
                     hyperbook,
                     titleController!.text,
                   );
-                  print('(R3)${chapter!.path}++++${body}');
+                  //>//>print('(R3)${chapter!.path}++++${body}');
                   //%print(
                   //  '(N94)${chapterJustCreated.title}=${chaptersCreateData}');
 
                  //invalidateHyperbookCache();
-                  print('(CH80)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
+                  //>//>print('(CH80)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
                   localDB.setWorkingChapter(chapterJustCreated.reference!);
-                  print('(CH81)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
+                  //>//>print('(CH81)${chapterJustCreated.title}++++${localDB.getWorkingHyperbookLocalDB().workingChapterIndex}');
                   await Navigator.push(
                     context,
                     PageTransition(
@@ -243,7 +243,7 @@ class _ButtonCreateChapterWithLinkTitleState
 
   @override
   Widget build(BuildContext context) {
-    print('(R2A)${localDB.getWorkingChapter()!.reference!.path}++++${localDB.getWorkingChapter()!.body}');
+    //>//>print('(R2A)${localDB.getWorkingChapter()!.reference!.path}++++${localDB.getWorkingChapter()!.body}');
     return FlutterFlowIconButton(
         tooltipMessage: widget.tooltipMessage,
         borderColor: Colors.white,

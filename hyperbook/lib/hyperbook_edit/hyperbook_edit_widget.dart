@@ -68,7 +68,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   // Intro? intro;
   _HyperbookEditWidgetState() {
-    //%print('(XI3)');
+    //%//>print('(XI3)');
     /*intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 8,
@@ -85,7 +85,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           'List of readers and writers, including approval requests',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //--//////%print('(XI1)${currPage}%${totalPage}');
+          //--//////%//>print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -97,7 +97,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   }
 
   void externalSetState() {
-    print('(RE10X)${context}');
+    //>print('(RE10X)${context}');
     setState(() {});
   }
 
@@ -121,7 +121,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         TextEditingController(text: localDB.getWorkingHyperbook().blurb);
     _chosenRoleForNonMembers = localDB.getWorkingHyperbook().nonMemberRole!;
     roleController.text = _chosenRoleForNonMembers;
-    print('(XXEI)${hyperbookDisplayIsSubscribed}');
+    //>print('(XXEI)${hyperbookDisplayIsSubscribed}');
     if (!hyperbookEditIsSubscribed) {
       /*#    currentCachedHyperbookIndex = getCurrentCachedHyperbookIndex(
           hyperbook: getCurrentHyperbook().reference!);*/
@@ -134,7 +134,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   @override
   void dispose() {
     _model.dispose();
-    print('(XXED)${hyperbookDisplayIsSubscribed}');
+    //>print('(XXED)${hyperbookDisplayIsSubscribed}');
     if (hyperbookEditIsSubscribed) {
       hyperbookEditSubscription!.close();
       hyperbookEditIsSubscribed = false;
@@ -143,7 +143,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   }
 
   Widget showHyperbookTypeDropdown() {
-    //%print('(N351)&$_model');
+    //%//>print('(N351)&$_model');
 
     return SizedBox(
         // key: intro!.keys[2],
@@ -181,7 +181,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           TextFormField(
                             // key: intro!.keys[0],
                             onChanged: (text) {
-                              //%print('(N2020)${text}');
+                              //%//>print('(N2020)${text}');
                               _enteredEmail = text;
                             },
                             controller: _model.emailController,
@@ -263,7 +263,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                 chosenRole = value!;
                               });
 
-                              //%print('(N4402)$chosenRole');
+                              //%//>print('(N4402)$chosenRole');
                             },
                             isExpanded: true,
                             focusColor: Colors.transparent,
@@ -289,14 +289,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               );
             }) ??
         false;
-    //%print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
+    //%//>print('(N2010)${confirmDialogResponse}¤${_model.emailController.text}%');
     if (confirmDialogResponse) {
       List<UsersRecord> userList = <UsersRecord>[];
       userList = await listUsersListWithEmail(email: _enteredEmail);
-      //%print('(N2011)${userList}&${getCurrentHyperbook()}');
+      //%//>print('(N2011)${userList}&${getCurrentHyperbook()}');
       if (userList.isEmpty) {
         setState(() {
-          //%print('(N2012)${currentHyperbook!.reference}');
+          //%//>print('(N2012)${currentHyperbook!.reference}');
 
           sendEmail(
               emailType: EmailType.inviteUser,
@@ -333,7 +333,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           status: chosenRole,
         ));
         */
-        print('(NY8)${userList[0].reference!.path}');
+        //>print('(NY8)${userList[0].reference!.path}');
         ConnectedUsersRecord invitedConnectedUserRecord =
             await getOrCreateConnectedUser(
           user: userList[0].reference,
@@ -350,7 +350,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
             context,
             'User ${userList[0].displayName} given role ${chosenRole}',
             ToastKind.success);
-        //%print('(N2014)${invitedConnectedUser}');
+        //%//>print('(N2014)${invitedConnectedUser}');
         //# invalidateHyperbookCache();
       }
     }
@@ -365,7 +365,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   Widget insertRoleGrantDialog() {
     // chosenRole = currentRole;
-    //%print('(N4400)${chosenRole}');
+    //%//>print('(N4400)${chosenRole}');
     return */ /*DropdownButton<String>(
       key: ValueKey(widget),
       value: chosenRole,
@@ -384,7 +384,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
           chosenRole = value!;
         });
 
-        //%print('(N4402)$chosenRole');
+        //%//>print('(N4402)$chosenRole');
       },
       isExpanded: true,
       focusColor: Colors.transparent,
@@ -393,7 +393,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   Widget insertRoleGrantDialogForNonMembersOLD() {
     // chosenRole = currentRole;
-    print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
+    //>print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
     return DropdownButton<String>(
       key: ValueKey(widget),
       value: _chosenRoleForNonMembers,
@@ -410,7 +410,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       onChanged: (String? value) {
         setState(() {
           _chosenRoleForNonMembers = value!;
-          print('(N6000)${_chosenRoleForNonMembers}');
+          //>print('(N6000)${_chosenRoleForNonMembers}');
         });
       },
       isExpanded: true,
@@ -420,7 +420,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 
   Widget insertRoleGrantDialogForNonMembers() {
     // chosenRole = currentRole;
-    print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
+    //>print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
     List<DropdownMenuEntry<String>> listOfEntries = [];
     for (String role in kRoleList) {
       listOfEntries.add(DropdownMenuEntry(
@@ -442,7 +442,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       onSelected: (value) {
         setState(() {
           _chosenRoleForNonMembers = value!;
-          print('(N6030)${_chosenRoleForNonMembers}');
+          //>print('(N6030)${_chosenRoleForNonMembers}');
         });
       },
     );
@@ -451,7 +451,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
   int versionNumber = 1;
 
   void updateNumber(int value) {
-    //%print('(N2100)${_previousDaysToHighlight}&&&&${value}');
+    //%//>print('(N2100)${_previousDaysToHighlight}&&&&${value}');
     versionNumber = value;
   }
 
@@ -461,7 +461,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     int maxVersion = 0;
     for (models.File file in backupFileList!.files) {
       String filename = file.name;
-      print('(BI1)${filename}&&&&');
+      //>print('(BI1)${filename}&&&&');
       String hyperbookRef = localDB
           .getWorkingHyperbook()
           .reference!
@@ -537,7 +537,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                     );
                     String hyperbookJson =
                         jsonEncode(hyperbookArchive.toJson());
-                    print('(XY4)${hyperbookIndex}++++${hyperbookJson}');
+                    //>print('(XY4)${hyperbookIndex}++++${hyperbookJson}');
                     await createBackupStorageFile(
                       hyperbook: localDB.getWorkingHyperbook(),
                       body: hyperbookJson,
@@ -629,13 +629,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     ]);
 
     //_chosenRoleForNonMembers = getCurrentHyperbook().nonMemberRole!;
-    print('(XXEB)${hyperbookDisplayIsSubscribed}');
+    //>print('(XXEB)${hyperbookDisplayIsSubscribed}');
     //# setCachedHyperbookAndChapterList(getCurrentHyperbook().reference!);
     //# setCachedConnectedUsersList(getCurrentHyperbook().reference!);
-    //print('(N3200)${currentCachedConnectedUsers.length}');
+    ////>print('(N3200)${currentCachedConnectedUsers.length}');
     // currentCachedHyperbookIndex = getCurrentHyperbookIndex(widget.hyperbook!);
-    print(
-        '(HS1)${localDB.getWorkingHyperbookLocalDB().connectedUserList.length}');
+    //> print(
+    //>    '(HS1)${localDB.getWorkingHyperbookLocalDB().connectedUserList.length}');
     return Title(
       title: 'Hyperbook Edit',
       color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
@@ -659,7 +659,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
               /*InkWell(
                 onTap: () async {
                   intro!.start(context);
-                  //--//////%print('(XI5)');
+                  //--//////%//>print('(XI5)');
                 },
                 child: Icon(
                   Icons.help_center_rounded,
@@ -915,7 +915,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                   ToastKind.warning);
                               return;
                             }
-                            print('(N6010)${_chosenRoleForNonMembers}');
+                            //>print('(N6010)${_chosenRoleForNonMembers}');
                             /*£                  await currentCachedHyperbook!.hyperbook!.reference
                                 .update(createHyperbooksRecordData(
                               title: _model.titleController.text,
@@ -1018,7 +1018,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                         child: FFButtonWidget(
                           // key: intro!.keys[6],
                           onPressed: () async {
-                            print('(N6040)${_chosenRoleForNonMembers}');
+                            //>print('(N6040)${_chosenRoleForNonMembers}');
                             handleAddUserToThisHyperbook();
                           },
                           text: 'Add user to hyperbook',
@@ -1101,8 +1101,8 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                       listViewConnectedUsersRecord.requesting!;
                                   //chosenRole = listViewConnectedUsersRecord.status!;
                                   bool isRequesting = (requesting != '');
-                                  print(
-                                      '(HE2)${listViewConnectedUsersRecord.reference!.path}++++${listViewConnectedUsersRecord.displayName}>>>>${listViewConnectedUsersRecord.status}');
+                                  // print(
+                                  //>    '(HE2)${listViewConnectedUsersRecord.reference!.path}++++${listViewConnectedUsersRecord.displayName}>>>>${listViewConnectedUsersRecord.status}');
                                   return Material(
                                       color: Colors.transparent,
                                       elevation: 5.0,
@@ -1225,7 +1225,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                           ) ??
                                                           false;
                                                   if (confirmDialogResponse) {
-                                                    //%print('(N3901)${0}');
+                                                    //%//>print('(N3901)${0}');
                                                   }
                                                 },
                                                 child: Text(
@@ -1288,7 +1288,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                               chosenRole = value!;
                                                                             });
 
-                                                                            //%print('(N4402)$chosenRole');
+                                                                            //%//>print('(N4402)$chosenRole');
                                                                           },
                                                                           isExpanded:
                                                                               true,
@@ -1341,7 +1341,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                               }) ??
                                                           false;
                                                   if (confirmDialogResponse) {
-                                                    //%print('(N3901)${0}');
+                                                    //%//>print('(N3901)${0}');
                                                   }
                                                 },
                                                 child: Text(
@@ -1368,7 +1368,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
 }
 
 bool _checkRoleLegal({required String item, required String currentRole}) {
-  print('<LD71>${item}');
+  //>print('<LD71>${item}');
   if ((currentRole == kRoleModerator) && (item == kRoleModerator)) {
     return true;
   }

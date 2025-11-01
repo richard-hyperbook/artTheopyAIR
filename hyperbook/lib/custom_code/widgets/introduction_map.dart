@@ -77,7 +77,7 @@ class _DrawMapState extends State<DrawMap> {
         ElevatedButton(
           child: const Text('Save'),
           onPressed: () async {
-            //%print('(D10-1)');
+            //%//>//>print('(D10-1)');
             for (int i = 0; i < items!.length; i++) {
               */
 /*£final Map<String, dynamic> chaptersUpdateData = createChaptersRecordData(
@@ -120,8 +120,8 @@ class _DrawMapState extends State<DrawMap> {
     List<ReadReferencesRecord> readReferenceList = [];
     //£     await queryReadReferencesRecordOnce(parent: widget.user);
 
-    ////+//%print('(C87-0)$chapterList');
-    ////+//%print('(C87-1)$readReferenceList');
+    ////+//%//>//>print('(C87-0)$chapterList');
+    ////+//%//>//>print('(C87-1)$readReferenceList');
     areChaptersLoaded = true;
     for (int i = 0; i < chapterList.length; i++) {
       final ChaptersRecord chapter = chapterList[i];
@@ -147,12 +147,12 @@ class _DrawMapState extends State<DrawMap> {
           int state = 0;
       DocumentReference? readReference;
       for (int j = 0; j < readReferenceList.length; j++) {
-        // //%print('(D69-0)${readReferenceList[j].chapter}*${chapter.ffRef}');
+        // //%//>//>print('(D69-0)${readReferenceList[j].chapter}*${chapter.ffRef}');
         if (readReferenceList[j].chapter == chapter.reference) {
           readReference = readReferenceList[j].reference;
           state = readReferenceList[j].readStateIndex!;
           color = FFAppState().chosenColors[state];
-          //%print('(D69-1)$state*$j£$color');
+          //%//>//>print('(D69-1)$state*$j£$color');
           break;
         }
       }
@@ -172,10 +172,10 @@ class _DrawMapState extends State<DrawMap> {
 
       ));
     }
-    //+//%print('(D43-1)${links.length}');
+    //+//%//>//>print('(D43-1)${links.length}');
     links.clear();
     for (int i = 0; i < chapterList.length; i++) {
-      ////+//%print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
+      ////+//%//>//>print('(D43-0)${i}£${chapterList[i].ffRef!.path}');
       int stringPos = 0;
       final String body = chapterList[i].body!;
       int subStartPos = 0;
@@ -192,34 +192,34 @@ class _DrawMapState extends State<DrawMap> {
               //        '(D43-1)${i}%${j}£${chapterList[j].ffRef!.path}&&&${targetRef}');
               if (chapterList[j].reference!.path == targetRef) {
                 links.add(Link(start: i, end: j));
-                //+//%print('(D43-2)${links.length}');
+                //+//%//>//>print('(D43-2)${links.length}');
                 break;
               }
             }
-            //+//%print('(D43-3)$subEndPos');
+            //+//%//>//>print('(D43-3)$subEndPos');
             subStartPos = subEndPos;
           }
-          //+//%print('(D43-)$subEndPos');
+          //+//%//>//>print('(D43-)$subEndPos');
           if (subEndPos > 0) {
             stringPos = subEndPos;
           } else {
             stringPos = -1;
           }
-          //+//%print('(D43-5)$subEndPos');
+          //+//%//>//>print('(D43-5)$subEndPos');
         } else {
           stringPos = -1;
         }
-        //+//%print('(D43-6)$subEndPos');
+        //+//%//>//>print('(D43-6)$subEndPos');
       }
-      //+//%print('(D43-7)$subEndPos');
+      //+//%//>//>print('(D43-7)$subEndPos');
     }
-    //+//%print('(D43-8)${links.length}');
+    //+//%//>//>print('(D43-8)${links.length}');
 
     return;
   }
 
   Function onDragStart(int index) => (double x, double y) {
-        //%print('(D23-1)$x*$y?${Offset(x, y)}');
+        //%//>//>print('(D23-1)$x*$y?${Offset(x, y)}');
         setState(() {
           items![index] = items![index].copyWithNewOffset(Offset(x, y));
         });
@@ -232,9 +232,9 @@ class _DrawMapState extends State<DrawMap> {
 
   List<Widget> _buildItems() {
     final List<Widget> res = <Widget>[];
-    //%print('(D21)${items!.length}');
+    //%//>//>print('(D21)${items!.length}');
     items!.asMap().forEach((int ind, ItemModel item) {
-      //%print('(D26)${item.text}+${item.chapterReference}#${item.offset}@');
+      //%//>//>print('(D26)${item.text}+${item.chapterReference}#${item.offset}@');
       res.add(_Item(
         onDragStart: onDragStart(ind),
         offset: item.offset,
@@ -250,7 +250,7 @@ class _DrawMapState extends State<DrawMap> {
         chapter: item.chapter,
       ));
     });
-    //%print('(D22)$res%$items');
+    //%//>//>print('(D22)$res%$items');
     return res;
   }
 }
@@ -288,7 +288,7 @@ class _Item extends StatelessWidget {
   _handleDrag(details) {
     // final positionScreen = _keyScreen.currentContext!.findRenderObject()!.localToGlobal(Offset.zero);
 
-    //%print('(D23)$details£${details.globalPosition}');
+    //%//>//>print('(D23)$details£${details.globalPosition}');
     final x = details.globalPosition.dx;
     final y = details.globalPosition.dy - 100;
     onDragStart!(x, y);
@@ -296,7 +296,7 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //%print('(D27)${offset!.dx}^${offset!.dy}&$text');
+    //%//>//>print('(D27)${offset!.dx}^${offset!.dy}&$text');
     return Positioned(
       left: offset!.dx - size! / 2,
       top: offset!.dy - size! / 2,
@@ -304,7 +304,7 @@ class _Item extends StatelessWidget {
           onPanStart: _handleDrag,
           onPanUpdate: _handleDrag,
           onDoubleTap: () async {
-            //%print('(D24)$body%$chapterReference*$text+');
+            //%//>//>print('(D24)$body%$chapterReference*$text+');
             await Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -354,13 +354,13 @@ class CurvedPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    ////%print('(XH14B)$links%');
+    ////%//>//>print('(XH14B)$links%');
     if (links.isNotEmpty) {
       links.asMap().forEach((int index, Link link) {
         // if (index == 0) return;
         final Offset o2 = items![links[index].start!].offset!;
         final Offset o1 = items![links[index].end!].offset!;
-        ////+//%print('(D42A)$o1*$o2&$index?$link');
+        ////+//%//>//>print('(D42A)$o1*$o2&$index?$link');
         canvas.drawLine(
           o1,
           o2,

@@ -65,7 +65,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
   @override
   Widget build(BuildContext context) {
     ChaptersRecord? chapter = localDB.getWorkingChapter();//#getChapterFromCache(widget.chapter!, widget.hyperbook!);
-    print('(D998)${chapter!.body}');
+    //>//>print('(D998)${chapter!.body}');
     return SingleChildScrollView(
         // child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         //GetChapters(
@@ -93,7 +93,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
               '(DX6)${element.text}++++${element.outerHtml}****${element.nodeType}');
           Icon? icon = kIconMapStandard[element.text];
           if (icon == null) {
-            print('(DX6A)');
+            //>//>print('(DX6A)');
             return InlineCustomWidget(
                 child: Text(element.text,
                     style: TextStyle(decoration: TextDecoration.lineThrough)));
@@ -105,7 +105,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
           print(
               '(DX41)${element.text}++++${element.outerHtml}****${element.innerHtml}');
           List<String> elementList = element.outerHtml.split('"');
-          print('(DX41A)${elementList[1]}');
+          //>//>print('(DX41A)${elementList[1]}');
           return Image.network(elementList[1]);
         }*/
 
@@ -127,7 +127,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         //    '(D44-0)$value');
         String correctedValue = value.replaceAll('#', '/');
         //var doc = DocumentReference()/*£_firestore.doc(correctedValue)*/;
-        print('(D44-1)$correctedValue');
+        //>//>print('(D44-1)$correctedValue');
         DocumentReference? targetChapter;
         int chapterIndex = -1;
         if ((localDB.getWorkingChapterList() != null) &&
@@ -144,7 +144,7 @@ class _DisplayChapterHtmlState extends State<DisplayChapterHtml> {
         }
         // chapterIndex = 1;
         if (chapterIndex != -1) {
-          localDB.setupWorkingChapter(chapterReference: targetChapter);
+          await localDB.setupWorkingChapter(chapterReference: targetChapter);
 
           /*ReadReferencesRecord? readReferenceRecord =
               await getReadReferenceFromChapterOrCreate(

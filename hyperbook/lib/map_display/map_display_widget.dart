@@ -42,10 +42,10 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   void externalSetState() {
 
-    print('(MD1)');
+    //>print('(MD1)');
     if (context != null) {
       if (context.mounted) {
-        print('(MD2)');
+        //>print('(MD2)');
         setState(() {});
       }
     }
@@ -60,7 +60,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
     if (!drawMapPageChapterAppIsSubscribed) {
       chapterSubscribe(externalSetState);
       readReferenceSubscribe(externalSetState);
-      print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
+      //>print('(R10I)${chapterReadPageChapterAppIsSubscribed}');
       drawMapPageChapterAppIsSubscribed = true;
       drawMapPageReadReferenceAppIsSubscribed = true;
     }
@@ -82,9 +82,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
   Widget build(BuildContext context) {
     chapterHasBeenEdited = true;
     context.watch<FFAppState>();
-    print('<LD50>${localDB.getWorkingChapterIndex()}');
-    //# print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
-    //# print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
+    //>print('<LD50>${localDB.getWorkingChapterIndex()}');
+    //# //>print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
+    //# //>print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
     DocumentReference? hyperbook = localDB.getWorkingHyperbook().reference;//#widget.hyperbook;
     String hyperbookTitle = '';
     if(localDB.getWorkingHyperbook().title != null){
@@ -95,22 +95,22 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
       hyperbookBlurb = localDB.getWorkingHyperbook().blurb!;
     }
     if (hyperbook == null){
-      /*#print('(SU1)${cachedHyperbookList.length}');
+      /*#//>print('(SU1)${cachedHyperbookList.length}');
       for(int i = 0; i < cachedHyperbookList.length; i++){
-        print('(SU2)${cachedHyperbookList[i].hyperbook!.title}');
+        //>print('(SU2)${cachedHyperbookList[i].hyperbook!.title}');
         if (cachedHyperbookList[i].hyperbook!.title == 'Hyperbook Tutorial'){
           hyperbook = cachedHyperbookList[i].hyperbook!.reference!;
           hyperbookTitle =  cachedHyperbookList[i].hyperbook!.title!;
 
-          print('(SU3)${cachedHyperbookList[i].hyperbook!.reference!.path}');
+          //>print('(SU3)${cachedHyperbookList[i].hyperbook!.reference!.path}');
           break;
         }
       }*/
       localDB.setTutorialAsWorkingHyperbook();
     }
     // setCachedHyperbookAndChapterListNotAsync(hyperbook!);
-    print('(SU4)${currentUser}++++${hyperbook}****${hyperbookTitle}');
-    print('(SU5)${currentUser!.reference!.path}<<<<${hyperbook!.path}');
+    //>print('(SU4)${currentUser}++++${hyperbook}****${hyperbookTitle}');
+    //>print('(SU5)${currentUser!.reference!.path}<<<<${hyperbook!.path}');
     return DrawMap3(
       width: MediaQuery
           .sizeOf(context)
@@ -129,7 +129,7 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 }
 
     /*for(int i = 0; i < currentCachedConnectedUsers.length; i++){
-      print('(MS10)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
+      //>print('(MS10)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     }
     return Title(
         title: 'map_display',

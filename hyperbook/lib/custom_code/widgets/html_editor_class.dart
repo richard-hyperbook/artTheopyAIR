@@ -97,7 +97,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
   // Intro? intro;
   _HtmlEditorClassState() {
-    //%print('(XI3)');
+    //%//>//>print('(XI3)');
    /* intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 8,
@@ -114,7 +114,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           'Click to insert an image here',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //%print('(XI1)${currPage}%${totalPage}');
+          //%//>//>print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -140,7 +140,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 /*  @override
   void dispose() {
     _model.dispose();
-    print('<LD31>${localDB.getWorkingChapter().body}');
+    //>//>print('<LD31>${localDB.getWorkingChapter().body}');
     // if (hasChanged)
     // saveText();x
     super.dispose();
@@ -167,11 +167,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             .body = FFAppState().currentBody;
       }
     }
-    print('(D999)${currentCachedChapterIndex}++++${currentHyperbookIndex}');
-  */ // print('(D720A)${FFAppState().currentBody}');
+    //>//>print('(D999)${currentCachedChapterIndex}++++${currentHyperbookIndex}');
+  */ // //>//>print('(D720A)${FFAppState().currentBody}');
     //await FFAppState().currentChapter!.update(chaptersUpdateData);
-    print('(CH100)${localDB.getWorkingChapter()!.reference!.path}');
-    // print('(CH101)${chapterToLinkTo!.reference!.path!}++++${FFAppState().currentBody}');
+    //>//>print('(CH100)${localDB.getWorkingChapter()!.reference!.path}');
+    // //>//>print('(CH101)${chapterToLinkTo!.reference!.path!}++++${FFAppState().currentBody}');
     localDB.updateChapter(
         cp: kAttChapterBody,
         value: FFAppState().currentBody,
@@ -196,7 +196,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         'Chapter "${FFAppState().currentChapterTitle}" of hyperbook "${localDB.getWorkingChapter()!.title}" saved',
         ToastKind.success);
     //£ String? token = await FirebaseMessaging.instance.getToken();
-    //%print('(N401)${token}');
+    //%//>//>print('(N401)${token}');
     // dV9wq9m2SC6NrV9Bz4P2rc:APA91bHWAukGfNCjwSrTT43G5iRw0r4QzwlhnjmglHF_Yk8r5WdeAELAp_kKpTeuZKTaM5abnbuk9WRRxsV_XqfkqC-4h5debTT916UNc7ciBpEagtdNkG4
   }
 
@@ -217,7 +217,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   Widget insertNewChapter() {
-    print('(102A)${localDB.getWorkingChapter()!.authorDisplayName}');
+    //>//>print('(102A)${localDB.getWorkingChapter()!.authorDisplayName}');
     return Padding(
         // key: intro!.keys[6],
         padding: const EdgeInsets.all(8.0),
@@ -294,13 +294,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                   if (linkNewChapterController.text == '') {
                     linkText = chapterToLinkTo!.title!;
                   }
-                  print('(N29A)${await hTMLController.getText()}');
+                  //>//>print('(N29A)${await hTMLController.getText()}');
                   hTMLController.insertHtml(before +
                       chapterToLinkTo!.reference!.path! +
                       middle +
                       linkText +
                       after);
-                  print('(N29B)${await hTMLController.getText()}');
+                  //>//>print('(N29B)${await hTMLController.getText()}');
                   await localDB.updateChapter(
                     cp: kAttChapterBody,
                     value: await hTMLController.getText(),
@@ -411,7 +411,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               //   FFButtonWidget(
 
               onPressed: () async {
-                //%print('(N80)${FFAppState().currentChapter}');
+                //%//>//>print('(N80)${FFAppState().currentChapter}');
                 FFAppState().currentChapterTitle =
                     newChapterTitleController.text;
                 /* final Map<String, dynamic> chaptersUpdateData =
@@ -436,7 +436,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     'Chapter ${FFAppState().currentChapterTitle} of hyperbook ${localDB.getWorkingHyperbook().title} saved',
                     ToastKind.success);
                 setState(() {});
-                //%print('(N33)${controller.getText()}');
+                //%//>//>print('(N33)${controller.getText()}');
                 context.pop();
               },
               child: Text('Change chapter title',
@@ -519,7 +519,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             /*£final Map<String, dynamic> usersUpdateData = createUsersRecordData(
             photoUrl: uploadedFileUrl,
           );*/
-            //%print('(D700)$uploadedFileUrl');
+            //%//>//>print('(D700)$uploadedFileUrl');
             hTMLController.insertNetworkImage(uploadedFileUrl,
                 filename: 'IMAGE');
           },
@@ -568,7 +568,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget insertImageList(String chapterBody, Function setState) {
     imageWidgetList.clear();
     for (int i = 0; i < imageHtmlList.length; i++) {
-      print('(MI70)${i}++++${imageHtmlList[i].float}');
+      //>//>print('(MI70)${i}++++${imageHtmlList[i].float}');
       imageWidgetList.add(Column(children: [
         Padding(
           padding: const EdgeInsets.all(8.0),
@@ -639,7 +639,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         Divider(height: 3, thickness: 3, color: Colors.black),
       ]));
     }
-    print('(MI50)${imageWidgetList.length}');
+    //>//>print('(MI50)${imageWidgetList.length}');
     return Column(children: imageWidgetList);
   }
 
@@ -672,16 +672,16 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               "<span style=\"font-family:'material-icons';font-size:30px;\">";
           const String after = "</span>";
           String iconString = before + value! + after;
-          print('(N3930A)${iconString}');
+          //>//>print('(N3930A)${iconString}');
           try {
             hTMLController.insertHtml(iconString);
           } on Exception catch (e) {
-            print('(N3930B)${e}');
+            //>//>print('(N3930B)${e}');
           }
           hTMLController.getText().then((text) {
-            print('(N3930C)${text}');
+            //>//>print('(N3930C)${text}');
           });
-          print('(N3930D)');
+          //>//>print('(N3930D)');
         });
       },
     ));
@@ -693,7 +693,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       onPressed: () async {
         String rawHTML = '';
         rawHTML = await FlutterClipboard.paste();
-        print('(CB1)${rawHTML}');
+        //>//>print('(CB1)${rawHTML}');
         hTMLController.insertHtml(rawHTML);
       },
       text: 'Enter HTML from clipboard',
@@ -721,7 +721,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   Widget textInputField(BuildContext context, String label, String hint,
       TextEditingController controller,
       {double width = 200, double height = 40}) {
-    //%print('(D20)$label');
+    //%//>//>print('(D20)$label');
     return Container(
       height: height,
       width: width,
@@ -860,7 +860,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       buttonSize: kAbbBarButtonSize,
       icon: kIconSettingsWhite,
       onPressed: () async {
-        //%print('(D10-1)');
+        //%//>//>print('(D10-1)');
         showSettingsDialog(currentChapterTitle);
       },
     );
@@ -875,7 +875,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       buttonSize: kAbbBarButtonSize,
       icon: kIconImageWhite,
       onPressed: () async {
-        //%print('(D10-1)');
+        //%//>//>print('(D10-1)');
 
         await populateImageHTMLList();
 
@@ -899,7 +899,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                 child: FFButtonWidget(
                                   tooltipMessage: 'Change',
                                   onPressed: () async {
-                                    print('(MI40)');
+                                    //>//>print('(MI40)');
                                     bool changed = false;
                                     for (int i = 0;
                                         i < imageHtmlList.length;
@@ -909,14 +909,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                           imageHtmlList[i]
                                               .imageWidthTextEditingController
                                               .text);
-                                      print('(MI41)${newWidth}');
+                                      //>//>print('(MI41)${newWidth}');
                                       if (newWidth != null) {
                                         String newWidthString = newWidth
                                             .floor()
                                             .toDouble()
                                             .toString()
                                             .padLeft(4);
-                                        print('(MI42)${newWidthString}%');
+                                        //>//>print('(MI42)${newWidthString}%');
 
                                         imageHtmlList[i].htmlSegment =
                                             imageHtmlList[i]
@@ -1020,12 +1020,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                       newEditorText = newEditorText +
                                           kImageTag +
                                           imageHtmlList[i].htmlSegment!;
-                                      print('(MI45)${newEditorText}}');
+                                      //>//>print('(MI45)${newEditorText}}');
                                     }
                                     hTMLController.clear();
                                     hTMLController.insertHtml(newEditorText);
                                     setState(() {});
-                                    print('(MI46)${newEditorText}}');
+                                    //>//>print('(MI46)${newEditorText}}');
                                     context.pop();
                                   },
                                   text: 'Change',
@@ -1081,15 +1081,15 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     imageHtmlList.clear();
     for (int i = 1; i < imageStrings.length; i++) {
       String imageString = imageStrings[i];
-      print('(MI12)${imageString}');
+      //>//>print('(MI12)${imageString}');
       final int startFilenamePos =
           imageString.indexOf(kStorageFilenameStartString);
-      print('(MI13)${startFilenamePos}');
+      //>//>print('(MI13)${startFilenamePos}');
       final int endFilenamePos = imageString.indexOf(kStorageFilenameEndString);
-      print('(MI14)${endFilenamePos}');
+      //>//>print('(MI14)${endFilenamePos}');
       final String filename =
           imageString.substring(startFilenamePos + 2, endFilenamePos);
-      print('(MI15)${filename}');
+      //>//>print('(MI15)${filename}');
       imageFilenameList.add(filename);
       final int widthStartPos = imageString.indexOf('width:');
       String widthString = '';
@@ -1097,7 +1097,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       if (widthStartPos != -1) {
         widthEndPos = widthStartPos + 10;
         widthString = imageString.substring(widthStartPos + 6, widthEndPos);
-        print('(MI16)$widthStartPos&$widthEndPos+$widthString?');
+        //>//>print('(MI16)$widthStartPos&$widthEndPos+$widthString?');
       }
       final int heightStartPos = imageString.indexOf('height:');
       String heightString = '';
@@ -1105,7 +1105,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       if (heightStartPos != -1) {
         heightEndPos = heightStartPos + 11;
         heightString = imageString.substring(heightStartPos + 7, heightEndPos);
-        print('(MI16)$heightStartPos+$heightString?');
+        //>//>print('(MI16)$heightStartPos+$heightString?');
       }
       final int floatPos = imageString.indexOf('float:');
       String floatString = imageString.substring(floatPos + 6, floatPos + 11);
@@ -1141,7 +1141,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       ));
       imageHtmlList.last.imageWidthTextEditingController.text = widthString;
       imageHtmlList.last.imageHeightTextEditingController.text = heightString;
-      print('(MI99A)${floatPos}++++${floatString}^^^^${float}');
+      //>//>print('(MI99A)${floatPos}++++${floatString}^^^^${float}');
     }
     for (var x in imageHtmlList)
       print(
@@ -1149,9 +1149,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
 /*  FutureOr<bool> imageCaptor(*/ /*PlatformFile*/ /* PlatformFile, String insertFileType) async {
-    print('(IC1)${PlatformFile.runtimeType}++++${insertFileType}');
+    //>//>print('(IC1)${PlatformFile.runtimeType}++++${insertFileType}');
     //String? url = await createStorageImageFile(user: currentUser!.reference, path: PlatformFile.path,  name: platformFile.name, bytes: platformFile.bytes! );
-    //print('(IC2)${url}');
+    ////>//>print('(IC2)${url}');
     return false;
   }*/
 
@@ -1202,7 +1202,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       ),
     ],
     mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
-      print('(MI1A)');
+      //>//>print('(MI1A)');
       print(file.name); //filename
       print(file.size); //size in bytes
       print(file.extension); //file extension (eg jpeg or mp4)
@@ -1217,12 +1217,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           path: '',
           name: file.name,
           bytes: file.bytes!);
-      print('(MI2)${url}');
+      //>//>print('(MI2)${url}');
       final String imageHTML =
           //        '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
           '<img style="width: 50%; border: 2px solid; box-shadow: black 5px 5px 8px, grey 10px 10px 8px, grey 15px 15px 8px; margin: 20px 10px 20px 20px; padding: 0px;;/*${file.name}*/" src="${url}">';
       hTMLController.insertHtml(imageHTML);
-      print('(MI3)${imageHTML}');
+      //>//>print('(MI3)${imageHTML}');
       return false;
     },
   );
@@ -1259,7 +1259,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       )
     ],
     mediaUploadInterceptor: (PlatformFile file, InsertFileType type) async {
-      print('(MI1A)');
+      //>//>print('(MI1A)');
       print(file.name); //filename
       print(file.size); //size in bytes
       print(file.extension); //file extension (eg jpeg or mp4)
@@ -1275,11 +1275,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           path: '',
           name: file.name,
           bytes: file.bytes!);
-      print('(MI2)${url}');
+      //>//>print('(MI2)${url}');
       final String imageHTML =
           '<img style="width:    px;height:    px;float:     ;border:10px solid grey;border-radius:20px;padding: 10px;/*${file.name}*/" src="${url}">';
       hTMLController.insertHtml(imageHTML);
-      print('(MI3)${imageHTML}');
+      //>//>print('(MI3)${imageHTML}');
       return false;
     },
   );
@@ -1289,7 +1289,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     /*#currentCachedHyperbookIndex =
         getCurrentCachedHyperbookIndex(hyperbook: widget.hyperbook!);
     */ //# setCurrentCachedChapterIndex(chapter: widget.chapter!);
-    // print('(CC1)${currentCachedChapterIndex}....${localDB.getWorkingChapter().body}');
+    // //>//>print('(CC1)${currentCachedChapterIndex}....${localDB.getWorkingChapter().body}');
     MenuDetails chapterEditMenuDetails = MenuDetails(menuLabelList: [
       'Login',
       'Hyperbook list',
@@ -1365,7 +1365,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         showSettingsDialog(titleController.text);
       },
       (context) {
-        print('(PN1)');
+        //>//>print('(PN1)');
 /*        context.pushNamed(
           'chapter_display',
           queryParameters: <String, String?>{
@@ -1393,7 +1393,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             ));
       },
       (context) async {
-        print('(PN2)');
+        //>//>print('(PN2)');
         await saveText();
       }
     ]);
@@ -1403,7 +1403,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           color: Colors.white,
           onPressed: () async {
             if (hasChanged) {
-              print('(PH2)');
+              //>//>print('(PH2)');
               bool? confirmDialogResponse = await showDialog<bool>(
                   context: context,
                   builder: (BuildContext alertDialogContext) {
@@ -1427,7 +1427,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     });
                   });
               if (confirmDialogResponse!) {
-                print('(PH3)');
+                //>//>print('(PH3)');
                 await saveText();
               }
               //Navigator.pop(context, true);
@@ -1497,7 +1497,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
           buttonSize: kAbbBarButtonSize,
           icon: kIconHyperbookMapWhite,
           onPressed: () async {
-            //%print('(N1101)${widget.hyperbookTitle}');
+            //%//>//>print('(N1101)${widget.hyperbookTitle}');
             context.pushNamed(
               'map_display',
               queryParameters: <String, String?>{
@@ -1525,7 +1525,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
         //insertSaveButton(),
 /*        InkWell(
           onTap: () async {
-            //  //%print('(XI5)${intro!.stepCount}');
+            //  //%//>//>print('(XI5)${intro!.stepCount}');
             intro!.start(context);
           },
           child: kIconInfoStartWhite,
@@ -1535,7 +1535,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
       elevation: 2.0,
     );
 
-    print('(D1)');
+    //>//>print('(D1)');
     // setHtmlText('This is some text');
     FFAppState().currentChapter = localDB.getWorkingChapter()!.reference;
     // setCurrentCachedChapterIndex(chapter: widget.chapter!);
@@ -1551,8 +1551,8 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     // print(
     //     '(NE100)${screenWidth}||||${currentCachedChapterIndex};;;;${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].title}????${cachedHyperbookList[currentCachedHyperbookIndex!].chapterList[currentCachedChapterIndex!].body}');
 
-    print('(CH111)${hasJustLoaded}');
-    // hTMLController.getText().then((value) {print('(CH112)${value}');});
+    //>//>print('(CH111)${hasJustLoaded}');
+    // hTMLController.getText().then((value) {//>//>print('(CH112)${value}');});
     if (localDB.getWorkingChapter() == null){
       toast(context, 'Error in Chapter selection', ToastKind.error);
     }
@@ -1566,7 +1566,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 //  key: scaffoldKey,
                 // floatingActionButton: FloatingActionButton(
                 //   onPressed: () {
-                //     print('(FAB1)');
+                //     //>//>print('(FAB1)');
                 //     hTMLController.toggleCodeView();
                 //   },
                 //   child: Text(r'<\>',
@@ -1650,10 +1650,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                                   localDB.getWorkingChapter()!.body!);
                               hasJustLoaded = false;
                             }
-                            print('(CH114)${hasJustLoaded}');
+                            //>//>print('(CH114)${hasJustLoaded}');
                           },
                           onBeforeCommand: (String? currentHtml) {
-                            //%print('html before change is $currentHtml');
+                            //%//>//>print('html before change is $currentHtml');
                           },
                           onChangeContent: (String? changed) async {
                             if (await hTMLController.getText() !=

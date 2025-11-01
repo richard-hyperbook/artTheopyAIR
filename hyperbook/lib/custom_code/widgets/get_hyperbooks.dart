@@ -81,24 +81,24 @@ Future<List<HyperbooksRecord>> populateHyperbooksAndReadReferences(
   readReferenceList.clear();
   //£readReferenceList = await queryReadReferencesRecordOnce(parent: user);
 
-  //%print('(N87A-0)$hyperbookList');
-  //%print('(N87A-1)$readReferenceList');
+  //%//>//>print('(N87A-0)$hyperbookList');
+  //%//>//>print('(N87A-1)$readReferenceList');
   return hyperbookList;
 }
 
 class _GetHyperbooksState extends State<GetHyperbooks> {
   @override
   Widget build(BuildContext context) {
-   //%print('(N800)${currentUser}');
-//    //%print('(D200-2)%${widget.hyperbook}&$currentHyperbook+$kRWA1@');
-//    //%print('(D502-1)${widget.chapter}');
+   //%//>//>print('(N800)${currentUser}');
+//    //%//>//>print('(D200-2)%${widget.hyperbook}&$currentHyperbook+$kRWA1@');
+//    //%//>//>print('(D502-1)${widget.chapter}');
     return FutureBuilder<void>(
         future:
         populateHyperbooksAndReadReferences(currentUser!.reference),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
-          print('(NB1)');
+          //>//>print('(NB1)');
           if (snapshot.hasData) {
-                //%print('(N600-1)${currentUserReference}');
+                //%//>//>print('(N600-1)${currentUserReference}');
                 return HyperbookDisplayWidget();
          } else {
             return const Center(

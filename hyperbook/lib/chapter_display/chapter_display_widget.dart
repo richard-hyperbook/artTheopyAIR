@@ -47,7 +47,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   // Intro? intro;
   _ChapterDisplayWidgetState() {
-    //%print('(XI3)');
+    //%//>print('(XI3)');
    /* intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 6,
@@ -62,7 +62,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
           'Delete chapter',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //%print('(XI1)${currPage}%${totalPage}');
+          //%//>print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -85,13 +85,13 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
     _model.dispose();
     chapterUnsubscribe();
     chapterReadPageChapterAppIsSubscribed = false;
-    print('(DC1)');
+    //>print('(DC1)');
 
     super.dispose();
   }
 
   void externalSetState() {
-    print('(ES1)chhapter_display++++${context}');
+    //>print('(ES1)chhapter_display++++${context}');
     setState(() {});
   }
 
@@ -108,7 +108,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
       chapterSubscribe(externalSetState);
       chapterReadPageChapterAppIsSubscribed = true;
     }
-    print('(NC1)${localDB.workingChapterList().length}');
+    //>print('(NC1)${localDB.workingChapterList().length}');
 
     MenuDetails chapterDisplayMenuDetails = MenuDetails(menuLabelList: [
       'Login',
@@ -244,7 +244,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                 insertMenu(context, chapterDisplayMenuDetails, setState),
 /*                InkWell(
                   onTap: () async {
-                    //%print('(XI5)${intro!.stepCount}');
+                    //%//>print('(XI5)${intro!.stepCount}');
                     // intro!.start(context);
                   },
                   child: kIconInfoStartWhite,

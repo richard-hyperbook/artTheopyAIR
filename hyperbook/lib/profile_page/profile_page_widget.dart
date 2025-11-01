@@ -16,6 +16,7 @@ export 'profile_page_model.dart';
 // import 'package:firebase_messaging/firebase_messaging.dart';
 // import 'package:flutter_intro/flutter_intro.dart';
 import 'package:hyperbook/login/login_widget.dart';
+import 'package:hyperbook/change_password/change_password_widget.dart';
 
 class ProfilePageWidget extends StatefulWidget {
   const ProfilePageWidget({super.key});
@@ -30,7 +31,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 /*  Intro? intro;
   _ProfilePageWidgetState() {
-    //%print('(XI3)');
+    //%//>print('(XI3)');
     intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 6,
@@ -45,7 +46,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
           'Click to logout',
         ],
         buttonTextBuilder: (currPage, totalPage) {
-          //--//////%print('(XI1)${currPage}%${totalPage}');
+          //--//////%//>print('(XI1)${currPage}%${totalPage}');
           return currPage < totalPage - 1 ? 'Next' : 'Finish';
         },
       ),
@@ -119,7 +120,7 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
 /*                InkWell(
                   onTap: () async {
                     // intro!.start(context);
-                    //--//////%print('(XI5)');
+                    //--//////%//>print('(XI5)');
                   },
                   child: kIconInfoStartWhite,
                 ),*/
@@ -270,7 +271,18 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
-                                context.pushNamed('changePassword');
+                                Navigator.push(
+                                    context!,
+                                    PageTransition(
+                                      type: kStandardPageTransitionType,
+                                      duration:kStandardTransitionTime,
+                                      reverseDuration: kStandardReverseTransitionTime,
+                                      child: ChangePasswordWidget(
+                                      ),
+                                    ));
+
+                                                                // context.pushNamed('changePassword');
+
                               },
                               child: Container(
                                 width: MediaQuery.sizeOf(context).width * 0.9,

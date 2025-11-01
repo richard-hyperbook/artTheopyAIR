@@ -43,7 +43,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
   }
 
   Widget showModeratorDropdown() {
-    //%print('(D351)&$chosenModerator%$moderatorList');
+    //%//>//>print('(D351)&$chosenModerator%$moderatorList');
 
     return SizedBox(
         width: 400,
@@ -92,7 +92,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
                       FFAppState().chosenModerator = chosenModerator!.reference;
                     });
 
-                    //%print('(D352)$chosenModerator');
+                    //%//>//>print('(D352)$chosenModerator');
                     // widget.onChanged(value);
                   },
                   //icon: widget.icon,
@@ -111,9 +111,9 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
   Widget build(BuildContext context) {
     Future<List<UsersRecord>> populateModerators() async {
       if ((moderatorList == null) || (moderatorList!.isEmpty)) {
-        //%print('(D310-1)');
+        //%//>//>print('(D310-1)');
         //£moderatorList = await queryUsersRecordOnce();
-        //%print('(D357)$moderatorList');
+        //%//>//>print('(D357)$moderatorList');
         chosenModerator = moderatorList![0];
         FFAppState().chosenModerator = chosenModerator!.reference;
       }
@@ -124,7 +124,7 @@ class _SelectModeratorForSearchState extends State<SelectModeratorForSearch> {
         future: populateModerators(),
         builder: (BuildContext context, AsyncSnapshot<void> snapshot) {
           if (snapshot.hasData) {
-            //%print('(D356)$moderatorList£$chosenModerator');
+            //%//>//>print('(D356)$moderatorList£$chosenModerator');
             return showModeratorDropdown();
           } else {
             return const Center(

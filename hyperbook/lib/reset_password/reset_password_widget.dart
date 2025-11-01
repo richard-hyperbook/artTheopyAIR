@@ -54,7 +54,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
     if ((href != null) && (href!.contains('userId'))){
       _savedHref = href!;
     }
-    print('(HPR1A)${href}&&&&${_savedHref}');
+    //>print('(HPR1A)${href}&&&&${_savedHref}');
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -115,9 +115,9 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
               elevation: WidgetStatePropertyAll<double>(5.0),
             ),
             onPressed: () {
-              print('(HPR1B)${client!.endPoint}||||${account}____${_savedHref}}');
+              //>print('(HPR1B)${client!.endPoint}||||${account}____${_savedHref}}');
               List<String> breakUserIdStart = _savedHref.split('userId=');
-              print('(HPR2)${breakUserIdStart.length}++++');
+              //>print('(HPR2)${breakUserIdStart.length}++++');
               if (breakUserIdStart.length < 2) {
                 toast(context, 'Error 1: illformed url', ToastKind.error);
                 return;
@@ -139,10 +139,10 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                 return;
               }
               String secret = breakSecretEnd[0];
-              print('(HPR3)${_savedHref + '++++' + userId + '~~~~' + secret}');
-              print('(HPR4)${userId}');
-              print('(HPR5)${secret}');
-              print('(HPR6)${controller.text}');
+              //>print('(HPR3)${_savedHref + '++++' + userId + '~~~~' + secret}');
+              //>print('(HPR4)${userId}');
+              //>print('(HPR5)${secret}');
+              //>print('(HPR6)${controller.text}');
               try {
                 account!
                     .updateRecovery(
@@ -151,18 +151,18 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                   password: controller.text,
                 )
                     .then((x) {
-                  print('(HPR9)${x}');
+                  //>print('(HPR9)${x}');
                   toast(context, 'Password changed', ToastKind.success);
                 })
                     .onError((e, f) {
-                  print('(HPR10)${e}++++${f}');
+                  //>print('(HPR10)${e}++++${f}');
                   toast(context, 'Error 5: ${e}', ToastKind.error);
                 });
               } on AppwriteException catch (e) {
-                print('(HPR7)${e.message}');
+                //>print('(HPR7)${e.message}');
                 toast(context, 'Error 6: ${e.message}', ToastKind.error);
               }
-              print('(HPR8)');
+              //>print('(HPR8)');
             },
           ),
           SizedBox(height: 100),
@@ -178,7 +178,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
   @override
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
-    print('(IN2)');
+    //>print('(IN2)');
     resetPasswordCommandRecived = false;
     return Title(
         title: 'resetPassword',
@@ -352,7 +352,7 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                             toast(context, 'Password changed', ToastKind.success);
                           }).onError((e, t) {
                             toast(context, 'Password Not changed: ${e}', ToastKind.error);
-                            print('(SMTP2)${e}++++${t}');
+                            //>print('(SMTP2)${e}++++${t}');
                           });
                         },
                         text: 'Send Reset Link',

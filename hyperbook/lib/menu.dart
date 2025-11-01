@@ -80,10 +80,10 @@ Widget insertMenu(
                 WidgetStateProperty.all(menuDetails.menuColorList[index])),
         onPressed: () {
           externalSetState(() {
-            print('(ME1)${index}++++${menuDetails.menuLabelList[index]}');
+            //>print('(ME1)${index}++++${menuDetails.menuLabelList[index]}');
             menuDetails.menuTargets[index](context);
           });
-          print('(ME2)');
+          //>print('(ME2)');
         },
         child: PointerInterceptor(
             child: Container(child: Text(menuDetails.menuLabelList[index]))),
