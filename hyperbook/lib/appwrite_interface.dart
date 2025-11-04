@@ -30,6 +30,10 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import 'localDB.dart';
 import '../hyperbook_display/hyperbook_display_widget.dart';
 import 'dart:async';
+// import 'dart:html' as html show window;
+import 'package:flutter/foundation.dart' show kIsWeb;
+// import 'package:web/web.dart';
+import 'package:universal_html/html.dart' as html;
 
 part 'appwrite_interface.g.dart';
 
@@ -65,7 +69,6 @@ const DocumentReference aaMilneUserRef = DocumentReference(
 
  */
 //intelvid.co.uk
-
 
 late Timer timer;
 const endpoint = 'https://intelvid.co.uk/v1';
@@ -243,7 +246,7 @@ const int kLimitDatabaseListDocuments = 1000;
 
 const PageTransitionType kStandardPageTransitionType =
     PageTransitionType.leftToRight;
-const Duration kStandardTransitionTime = Duration(milliseconds:1000);
+const Duration kStandardTransitionTime = Duration(milliseconds: 1000);
 const Duration kStandardReverseTransitionTime = Duration(milliseconds: 300);
 
 bool showLogoEtcOnMap = true;
@@ -456,7 +459,7 @@ class CachedHyperbook {
 
 @JsonSerializable()
 class HyperbookLocalDB {
- // HyperbookLocalDB({this.hyperbook});
+  // HyperbookLocalDB({this.hyperbook});
 
   HyperbooksRecord? hyperbook;
   List<ChaptersRecord> chapterList = [];
@@ -473,13 +476,13 @@ class HyperbookLocalDB {
   }) {
     this.hyperbook = hyperbook;
     // this.connectedUser = connectedUser;
-    if(connectedUserList != null) {
+    if (connectedUserList != null) {
       this.connectedUserList.clear;
       for (ConnectedUsersRecord c in connectedUserList!) {
         this.connectedUserList.add(c);
       }
     }
-    if(chapterList != null) {
+    if (chapterList != null) {
       for (ChaptersRecord c in chapterList!) {
         this.chapterList.add(c);
       }
@@ -489,9 +492,7 @@ class HyperbookLocalDB {
   factory HyperbookLocalDB.fromJson(Map<String, dynamic> json) =>
       _$HyperbookLocalDBFromJson(json);
   Map<String, dynamic> toJson() => _$HyperbookLocalDBToJson(this);
-
 }
-
 
 @JsonSerializable()
 class HyperbookUsers {
@@ -578,7 +579,7 @@ Future<models.Document> getDocument({
 }) async {
   appwriteDatabases = Databases(client!);
   print(
-       '(N2011A)${databaseRef.path}<<<<${collection!.path}++++${document!.path}');
+      '(N2011A)${databaseRef.path}<<<<${collection!.path}++++${document!.path}');
   models.Document doc = await appwriteDatabases!.getDocument(
     databaseId: databaseRef.path!,
     collectionId: collection!.path!,
@@ -1148,7 +1149,7 @@ Future<UsersRecord> createUser({
     chapterColorInts: chapterColorInts,
     userReference: userReference,
     userLevel: userLevel,
-      userMessage: userMessage,
+    userMessage: userMessage,
   );
   return u;
 }
@@ -1174,7 +1175,7 @@ Future<UsersRecord> getUser({DocumentReference? document}) async {
     userReference:
         (DocumentReference(path: (doc.data['userReference']) as String)),
     userLevel: (doc.data['userLevel']) as int,
-      userMessage: (doc.data['userMessage'] as String?),
+    userMessage: (doc.data['userMessage'] as String?),
   );
   //>print('(N2005)${u}');
   return u;
@@ -1506,7 +1507,7 @@ Future<List<ReadReferencesRecord>> listReadReferencsList({
     rr.add(r);
   }
   //> if(rr.length == 0)//>print('(LD100)');
-  for(int i = 0; i < rr.length; i++) {
+  for (int i = 0; i < rr.length; i++) {
     //>print('(LD101)${i}....${rr[i].reference!.path}----${rr[i].hyperbook!.path}====${rr[i].chapter!.path}');
   }
   return rr;
@@ -1517,7 +1518,7 @@ Future<List<UsersRecord>> listUsersListWithEmail({
 }) async {
   models.DocumentList docs;
   //>print('(N2106)${email}¤¤¤¤${usersRef}');
-  if (email == null){
+  if (email == null) {
     docs = await listDocuments(
       collection: usersRef,
     );
@@ -1546,7 +1547,7 @@ Future<List<UsersRecord>> listUsersListWithEmail({
       userReference:
           DocumentReference(path: (d.data['userReference'] as String?)),
       userLevel: (d.data['userLevel'] as int?),
-        userMessage: (d.data['userMessage'] as String?),
+      userMessage: (d.data['userMessage'] as String?),
     );
     uu.add(u);
   }
@@ -1798,7 +1799,7 @@ Future<UsersRecord?> appwriteLogin(
   currentUserDisplayName = currentUser!.displayName!;
   currentUserEmail = currentUser!.email!;
 
- /* Timer.periodic(
+  /* Timer.periodic(
     Duration(seconds: 10), // Specify the time to repeat the process
     ((timer){
       //>print('(TI1)${timer.isActive}');
@@ -1807,7 +1808,6 @@ Future<UsersRecord?> appwriteLogin(
 
     }),
   ); */
-
 
   return currentUser;
   // });
@@ -1844,7 +1844,7 @@ Future<UsersRecord> appwriteCreateAccount(String email, String password) async {
     userReference: DocumentReference(path: id),
     id: id,
     userLevel: kUserLevelFree,
-      userMessage: 'Welcome to the Hyperbook App',
+    userMessage: 'Welcome to the Hyperbook App',
   );
 
   //>print('(N5001)${userRecord}****${userRecord.email}');
@@ -1984,18 +1984,28 @@ bool canUserReadHyperbook(
   }
 }
 
-bool canUserReadChapter(
-    {DocumentReference? user,
-    /*# CachedHyperbook? cachedHyperbook,*/
-    HyperbooksRecord? hyperbook,
-    DocumentReference? chapter,
-    DocumentReference? chapterAuthor,
-    double? chapterXCoord,
-    double? chapterYCoord}) {
+bool canUserReadChapter({
+  DocumentReference? user,
+  /*# CachedHyperbook? cachedHyperbook,*/
+  HyperbooksRecord? hyperbook,
+  DocumentReference? chapter,
+  // DocumentReference? chapterAuthor,
+  // double? chapterXCoord,
+  // double? chapterYCoord
+}) {
   //%//>print('(N408A)${user}#####${visibleHyperbook!.hyperbook}???????${chapter}');
   //HyperbookType hyperbookType =
   //    getHyperbookType(cachedHyperbook!.hyperbook!.type);
 //  if (user == null) return hyperbookType.hyperbookVisibleToAllPlusLoggedOut;
+  if (chapter == null) {
+    return false;
+  }
+  ChaptersRecord? chapterRecord =
+      localDB.getChapterRecordFromWorkingList(chapter);
+  if (chapterRecord == null) {
+    return false;
+  }
+  DocumentReference? chapterAuthor = chapterRecord.author;
   if (/*#cachedHyperbook!.*/ hyperbook == null) return false;
   if (!canUserReadHyperbook(user, /*cachedHyperbook!.*/ hyperbook))
     return false;
@@ -2009,7 +2019,7 @@ bool canUserWriteChapter({
   /*#CachedHyperbook? cachedHyperbook,*/
   HyperbooksRecord? hyperbook,
   DocumentReference? chapter,
-  DocumentReference? chapterAuthor,
+  // DocumentReference? chapterAuthor,
   // double? chapterXCoord,
   // double? chapterYCoord,
 }) {
@@ -2017,6 +2027,15 @@ bool canUserWriteChapter({
   if (!canUserReadHyperbook(user, /*cachedHyperbook!.*/ hyperbook))
     return false;
   if (/*cachedHyperbook.*/ hyperbook!.moderator == user) return true;
+  if (chapter == null) {
+    return false;
+  }
+  ChaptersRecord? chapterRecord =
+      localDB.getChapterRecordFromWorkingList(chapter);
+  if (chapterRecord == null) {
+    return false;
+  }
+  DocumentReference? chapterAuthor = chapterRecord.author;
   if (chapterAuthor!.path == user.path) return true;
   bool foundConnectedUser = false;
   String? role = /*cachedHyperbook.*/ hyperbook.nonMemberRole;
@@ -2043,17 +2062,27 @@ bool canUserWriteChapter({
   }
 }
 
-bool canUserDeleteChapter(
-    {required DocumentReference? user,
-    //# required CachedHyperbook? visibleHyperbook,
-    required HyperbookLocalDB hyperbookLocalDB,
-    required DocumentReference? chapter,
-    required DocumentReference? chapterAuthor,
-    required double? chapterXCoord,
-    required double? chapterYCoord}) {
+bool canUserDeleteChapter({
+  required DocumentReference? user,
+  //# required CachedHyperbook? visibleHyperbook,
+  required HyperbookLocalDB hyperbookLocalDB,
+  required DocumentReference? chapter,
+  // required DocumentReference? chapterAuthor,
+  // required double? chapterXCoord,
+  // required double? chapterYCoord
+}) {
   //>print('(N408)${user}++++${chapter}');
   if (user == null) return false;
   if (hyperbookLocalDB!.hyperbook!.moderator!.path == user.path) return true;
+  if (chapter == null) {
+    return false;
+  }
+  ChaptersRecord? chapterRecord =
+      localDB.getChapterRecordFromWorkingList(chapter);
+  if (chapterRecord == null) {
+    return false;
+  }
+  DocumentReference? chapterAuthor = chapterRecord.author;
   if (chapterAuthor!.path == user.path) return true;
   return false;
 }
@@ -2243,13 +2272,14 @@ Future<void> setCachedChapterList(DocumentReference hyperbook) async {
 }
 */
 
-bool canUserCommentChapter(
-    {DocumentReference? user,
-    HyperbookLocalDB? hyperbookLocalDB,
-    DocumentReference? chapter,
-    DocumentReference? chapterAuthor,
-    double? chapterXCoord,
-    double? chapterYCoord}) {
+bool canUserCommentChapter({
+  DocumentReference? user,
+  HyperbookLocalDB? hyperbookLocalDB,
+  DocumentReference? chapter,
+  // DocumentReference? chapterAuthor,
+  // double? chapterXCoord,
+  // double? chapterYCoord
+}) {
   //>print('(N408A)${user}}######${hyperbookLocalDB}???????${chapter}');
   bool foundConnectedUser = false;
   int? connectedUserIndex;
@@ -2265,9 +2295,9 @@ bool canUserCommentChapter(
     user: user,
     hyperbook: hyperbookLocalDB.hyperbook,
     chapter: chapter,
-    chapterAuthor: chapterAuthor,
-    chapterXCoord: chapterXCoord,
-    chapterYCoord: chapterYCoord,
+    // chapterAuthor: chapterAuthor,
+    // chapterXCoord: chapterXCoord,
+    // chapterYCoord: chapterYCoord,
   );
   //>print('(N408C)${canRead}');
   if (!canRead) {
@@ -2398,7 +2428,7 @@ DocumentReference? getReadReferenceFromChapter({
           .readReferenceList[i].reference;
     }
   }
- /* ChaptersRecord c = localDB.getWorkingChapter()!;
+  /* ChaptersRecord c = localDB.getWorkingChapter()!;
   DocumentReference rr = await localDB.createLocalDBReadReference(
       chapter: chapter,
       hyperbook: localDB.getWorkingHyperbook().reference,
@@ -2623,25 +2653,22 @@ setupTutorialUser(BuildContext context) async {
   UsersRecord? user;
 
   try {
-  /*  user = await appwriteLogin(
+    /*  user = await appwriteLogin(
       context,
       'info@hyperbook.co.uk',
       '244891244891',
     );
   */
-   user = await appwriteLogin(context, 'info@hyperbook.co.uk', '244891244891');
+    user = await appwriteLogin(context, 'info@hyperbook.co.uk', '244891244891');
   } catch (e) {
     //>print('(TU1)${e}');
     toast(context, 'Cannot setup guest user', ToastKind.error);
   }
 
-
-
   loggedIn = true;
   localDB.hyperbooklocalDBValid = false;
   await localDB.loadLocalDB(user: currentUser!.reference);
   await localDB.dumpLocalDB();
-
 
   //# hyperbookCacheValid = false;
   //# coonectedUsersCacheValid = false;
@@ -2665,6 +2692,26 @@ setupTutorialUser(BuildContext context) async {
   // );
   //> print(
   //>     '(TU3)${currentUser!.email}++++${loggedInUser!.$id}@@@@${localDB.hyperbooklocalDBList.length}');
+
+  if (kIsWeb) {
+    String? message = currentUser!.userMessage;
+    bool showMessage = ((message != null) && (message != ''));
+    print('(RW1)${message}....${showMessage}````${versionNumber}');
+    if (showMessage) {
+      List<String> splitMessage = message.split(kMessageSpitCharacter);
+      if (message.contains(kMessageSpitCharacter)) {
+        int? versiontoUpgradeTo = int.tryParse(splitMessage[1]);
+        print('(RW2)${versiontoUpgradeTo}');
+        if (versiontoUpgradeTo != null) {
+          if (versionNumber < versiontoUpgradeTo) {
+            await html.window.caches!.delete('flutter-app-manifest');
+            await html.window.caches!.delete('flutter-app-cache');
+            html.window.location.reload();
+          }
+        }
+      }
+    }
+  }
 }
 
 Widget insertOutstandingRequestsButton(BuildContext context) {

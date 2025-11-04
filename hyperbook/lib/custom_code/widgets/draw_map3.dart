@@ -283,10 +283,10 @@ Color accent2 = Colors.red;
 const double kPhonewWidthThreashold = 650;
 // const double kIntroductionChapterXCoord = 50.1;
 // const double kIntroductionChapterYCoord = 100.2;
-const double kMinRandomXCoord = 20;
-const double kMinRandomYCoord = 20;
-const double kMaxRandomXCoord = 300;
-const double kMaxRandomYCoord = 300;
+// const double kMinRandomXCoord = 20;
+// const double kMinRandomYCoord = 20;
+// const double kMaxRandomXCoord = 300;
+// const double kMaxRandomYCoord = 300;
 const double zoomChangeMultiplyer = 1.1;
 const double kDefaultNodeWidth = 350;
 const double kXFocus = 100;
@@ -1077,7 +1077,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         int? maxVersionNumberToDisplayMessage = int.tryParse(splitMessage[0]);
         if (maxVersionNumberToDisplayMessage != null) {
           if (versionNumber < maxVersionNumberToDisplayMessage) {
-            message = splitMessage[1];
+            message = splitMessage[2];
           } else {
             showMessage = false;
             message = '';
@@ -1504,7 +1504,6 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
         //     '(D69-30)${currentCachedReadReferenceList[j].chapter!.path}*${chapter.reference!.path}<<<<${currentCachedReadReferenceList[j].readStateIndex}%%%%${currentUser!.reference!.path}');
         if (localDB.getWorkingReadReferenceList()[j].chapter!.path ==
             chapter.reference!.path) {
-          //>//>print('(RR2)${j}++++${localDB.getWorkingReadReferenceList()[j]}');
           readReference = localDB.getWorkingReadReferenceList()[j].reference;
           state = localDB.getWorkingReadReferenceList()[j].readStateIndex!;
           x = localDB.getWorkingReadReferenceList()[j].xCoord!;
@@ -1515,6 +1514,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
             FFAppState().chosenColors = List.from(readStateColors);
           }
           color = FFAppState().chosenColors[state];
+          print('(RR2)${j}++++${localDB.getWorkingReadReferenceList()[j].reference!.path}~~~~${state}^^^^${color}');
 
           //>print(
           //>   '(D69-1)$state*$j£$color****${x}&&&&${y}||||${state}^^^^${color}');
@@ -1988,7 +1988,7 @@ class _Item extends StatelessWidget {
       hyperbook: localDB
           .getWorkingHyperbook(), //#cachedHyperbookList[currentCachedHyperbookIndex!].hyperbook,
       chapter: chapterReference,
-      chapterAuthor: chapterAuthor,
+      // chapterAuthor: chapterAuthor,
       // chapterXCoord: chapter!.xCoord,
       // chapterYCoord: chapter!.yCoord,
     );
@@ -1998,10 +1998,11 @@ class _Item extends StatelessWidget {
         hyperbookLocalDB: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
             localDB
                 .hyperbooklocalDBList[localDB.getHyperbookIndex(hyperbook!)!],
-        chapterAuthor: chapterAuthor,
+        // chapterAuthor: chapterAuthor,
         chapter: chapterReference,
-        chapterXCoord: chapterXCoord,
-        chapterYCoord: chapterYCoord);
+        // chapterXCoord: chapterXCoord,
+        // chapterYCoord: chapterYCoord,
+    );
 
     MenuDetails chapterMapMenuDetails = MenuDetails(menuLabelList: [
       'Read full screen',
@@ -2247,7 +2248,7 @@ class _Item extends StatelessWidget {
               onTapUrl: (String value) async {
                 //>//>print('(HW1)${value}++++');
                 String targetRef = value.substring(1);
-                for (int i = 0;
+                /*for (int i = 0;
                     i < localDB.getWorkingChapterList().length;
                     i++) {
                   // print(
@@ -2280,20 +2281,22 @@ class _Item extends StatelessWidget {
                               chapter:
                                   localDB.getWorkingChapterList()[i].reference,
                               user: currentUser!.reference);
-                      /*#setCurrentCachedReadReferenceIndex(
+                      *//*#setCurrentCachedReadReferenceIndex(
                           readReference: readReference!.reference!);
-                      */
-                      // print(
-                      //   '(HW3B1)${i}++++${chapterClicked.path}%%%%${currentCachedReadReferenceIndex}',
-                      // );
+                      *//*
                       localDB.setWorkingReadReference(readReference);
-                      /*#currentCachedReadReferenceList[
-                              currentCachedReadReferenceIndex!]*/
+                      *//*#currentCachedReadReferenceList[
+                              currentCachedReadReferenceIndex!]*//*
                       localDB.getWorkingReadReference()!.readStateIndex =
                           kVisitedIndex;
+                      print(
+                        '(HW3B1)${i}++++${localDB.getWorkingReadReference()!.readStateIndex}%%%%${readReference!.path}',
+                      );
+
+
                       // break;
                     }
-                  }
+                  }*/
                   for (int i = 0; i < items!.length; i++) {
                     if ((items![i].chapter!.path == targetRef) &&
                         (items![i].color ==
@@ -2305,7 +2308,7 @@ class _Item extends StatelessWidget {
                     }
                   }
                   globalSetState!(() {});
-                }
+                /*}*/
                 items![itemNumber!]
                     .animationController!
                     .reverse()
@@ -2409,7 +2412,7 @@ class _Item extends StatelessWidget {
                     chapterReference!.path));
             await localDB.setupWorkingChapter(
                 chapterReference: chapterReference);
-            print('(DT1A)${localDB.getWorkingChapter()!.reference!.path}++++${readReference!.path}');
+            print('(DT1A)${localDB.getWorkingChapter()!.reference!.path}++++${readReference}');
             if ((localDB.getWorkingReadReference() != null) &&
                 (localDB.getWorkingReadReference()!.readStateIndex ==
                     kNotVisitedIndex)) {
@@ -2451,7 +2454,8 @@ class _Item extends StatelessWidget {
             if (goToFullScreen) {
               showLogoEtcOnMap = false;
               // //>//>print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
-
+              print(
+                  '(TQ20)${chapterReference!.path},,,,${_itemNumberToGoForward}');
               await Navigator.push(
                   context,
                   PageTransition(
@@ -2486,7 +2490,7 @@ class _Item extends StatelessWidget {
               print('(TQ201)');
               _pageSetState!(() {});
               print('(TQA60)${animationController}');
-              animationController!.forward();
+              await animationController!.forward();
 
               //globalSetState!(() {});
             }

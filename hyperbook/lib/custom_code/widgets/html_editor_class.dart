@@ -98,7 +98,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   // Intro? intro;
   _HtmlEditorClassState() {
     //%//>//>print('(XI3)');
-   /* intro = Intro(
+    /* intro = Intro(
       borderRadius: BorderRadius.all(Radius.circular(10)),
       stepCount: 8,
       maskClosable: true,
@@ -216,6 +216,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
+
   Widget insertNewChapter() {
     //>//>print('(102A)${localDB.getWorkingChapter()!.authorDisplayName}');
     return Padding(
@@ -226,7 +227,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
               width: 150,
-              child: insertFormField(linkNewChapterController, 'Link caption',
+              child: insertFormField(linkNewChapterControllerC, 'Link caption',
                   'If blank, the chapter title will be used'),
 /*              textInputField(
                   context,
@@ -239,7 +240,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             padding: const EdgeInsets.all(8.0),
             child: SizedBox(
                 width: 150,
-                child: insertFormField(linkTonewChapterTitleController,
+                child: insertFormField(linkTonewChapterTitleControllerD,
                     'Title of new chapter', 'Enter title of new chapter')
                 /* textInputField(context, 'Title of new chapter', 'Unknown',
                   newChapterTitleController),*/
@@ -251,7 +252,11 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                 style: TextButton.styleFrom(
                     backgroundColor: FlutterFlowTheme.of(context).primaryColor),
                 onPressed: () async {
-                  /*Map<String, dynamic> chaptersCreateData =
+                  if (linkTonewChapterTitleControllerD.text.length == 0){
+                    toast(context, 'Please enter title for new chapter', ToastKind.warning);
+                    return;
+                  }
+                        /*Map<String, dynamic> chaptersCreateData =
                       createChaptersRecordData(
                     title: newTitleController.text,
                     body: '',
@@ -264,7 +269,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     createdTime: DateTime.now(),
                     modifiedTime: DateTime.now(),
                   );*/
-                  /*chapterToLinkTo = await createChapterX(
+                        /*chapterToLinkTo = await createChapterX(
                     title: linkNewChapterController.text,
                     body: '',
                     author: currentUser!.reference,
@@ -277,44 +282,46 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                     parent: localDB.getWorkingHyperbook().reference,
                     authorDisplayName: currentUser!.displayName,
                   );*/
-                  chapterToLinkTo = await localDB.createLocalDBChapter(
-                      title: linkNewChapterController.text,
-                      hyperbook: localDB.getWorkingHyperbook().reference);
-      /*            await createReadReferenceX(
+                        chapterToLinkTo = await localDB.createLocalDBChapter(
+                            title: linkTonewChapterTitleControllerD.text,
+                            hyperbook: localDB.getWorkingHyperbook().reference);
+                        /*            await createReadReferenceX(
                       chapter: chapterToLinkTo!.reference,
                       hyperbook: localDB.getWorkingHyperbook().reference,
                       readStateIndex: kNotVisitedIndex,
                       xCoord: chapterToLinkTo!.xCoord,
                       yCoord: chapterToLinkTo!.yCoord,
                       parent: currentUser!.reference);*/
-                  /*  DocumentReference doc =
+                        /*  DocumentReference doc =
                       ChaptersRecord.createDoc(FFAppState().currentHyperbook!);
                   await doc.set(chaptersCreateData);*/
-                  String linkText = linkNewChapterController.text;
-                  if (linkNewChapterController.text == '') {
-                    linkText = chapterToLinkTo!.title!;
-                  }
-                  //>//>print('(N29A)${await hTMLController.getText()}');
-                  hTMLController.insertHtml(before +
-                      chapterToLinkTo!.reference!.path! +
-                      middle +
-                      linkText +
-                      after);
-                  //>//>print('(N29B)${await hTMLController.getText()}');
-                  await localDB.updateChapter(
-                    cp: kAttChapterBody,
-                    value: await hTMLController.getText(),
-                    contextualSetState: setState,
-                  );
-                  await localDB.updateChapter(
-                    cp: kAttChapterTitle,
-                    value: FFAppState().currentChapterTitle,
-                    contextualSetState: setState,
-                  );
-                  localDB.hyperbooklocalDBValid = false;
-                  // await localDB.loadLocalDB(user: currentUser!.reference);
-                  localDB.dumpLocalDB();
-                  /*#await updateDocument(
+                        String linkText = linkNewChapterControllerC.text;
+                        print(
+                            '(LC1)${linkNewChapterControllerC.text.length}....${linkNewChapterControllerC.text};;;;${chapterToLinkTo!.title!}');
+                        if (linkNewChapterControllerC.text.length == 0) {
+                          linkText = chapterToLinkTo!.title!;
+                        }
+                        //>//>print('(N29A)${await hTMLController.getText()}');
+                        hTMLController.insertHtml(before +
+                            chapterToLinkTo!.reference!.path! +
+                            middle +
+                            linkText +
+                            after);
+                        //>//>print('(N29B)${await hTMLController.getText()}');
+                        await localDB.updateChapter(
+                          cp: kAttChapterBody,
+                          value: await hTMLController.getText(),
+                          contextualSetState: setState,
+                        );
+                        await localDB.updateChapter(
+                          cp: kAttChapterTitle,
+                          value: FFAppState().currentChapterTitle,
+                          contextualSetState: setState,
+                        );
+                        localDB.hyperbooklocalDBValid = false;
+                        // await localDB.loadLocalDB(user: currentUser!.reference);
+                        localDB.dumpLocalDB();
+                        /*#await updateDocument(
                       collection: chaptersRef,
                       document: widget.chapter,
                       data: {
@@ -322,10 +329,10 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         'modifiedTime': DateTime.now().toIso8601String(),
                         'title': FFAppState().currentChapterTitle,
                       });*/
-                  //# invalidateHyperbookCache();
-                  setState(() {});
-                  context.pop();
-                },
+                        //# invalidateHyperbookCache();
+                        setState(() {});
+                        context.pop();
+                      },
                 child: Text('Insert link to new chapter',
                     style: TextStyle(color: Colors.white))),
           ),
@@ -397,7 +404,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
             child: SizedBox(
                 width: 150,
                 child: insertFormField(
-                  newChapterTitleController,
+                  newChapterTitleControllerA,
                   'New title',
                   currentChapterTitle,
                 )
@@ -411,9 +418,13 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               //   FFButtonWidget(
 
               onPressed: () async {
+                if (newChapterTitleControllerA.text.length == 0){
+                  toast(context, 'Please enter new title for chapter', ToastKind.warning);
+                  return;
+                }
                 //%//>//>print('(N80)${FFAppState().currentChapter}');
                 FFAppState().currentChapterTitle =
-                    newChapterTitleController.text;
+                    newChapterTitleControllerA.text;
                 /* final Map<String, dynamic> chaptersUpdateData =
                     createChaptersRecordData(
                   title: newTitleController.text,
@@ -425,7 +436,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
                 localDB.updateChapter(
                     cp: kAttChapterTitle,
-                    value: newChapterTitleController.text,
+                    value: newChapterTitleControllerA.text,
                     contextualSetState: setState);
 /*                await updateDocument(
                     collection: chaptersRef,
@@ -446,14 +457,14 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
     );
   }
 
-  Widget insertChapterDropdown() {
+  Widget insertExistingChapterDropdown() {
     return Padding(
         // key: intro!.keys[5],
         padding: const EdgeInsets.all(8.0),
         child: Column(children: [
           SizedBox(
               width: 150,
-              child: insertFormField(linkExistingChapterController,
+              child: insertFormField(linkExistingChapterControllerB,
                   'Link caption', 'If blank, the chapter title will be used')
 /*
             textInputField(
@@ -472,8 +483,9 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
               style: TextButton.styleFrom(
                   backgroundColor: FlutterFlowTheme.of(context).primaryColor),
               onPressed: () async {
-                String linkText = linkExistingChapterController.text;
-                if (linkExistingChapterController.text == '') {
+
+                String linkText = linkExistingChapterControllerB.text;
+                if (linkExistingChapterControllerB.text == '') {
                   linkText = chapterToLinkTo!.title!;
                 }
                 hTMLController.insertHtml(before +
@@ -531,11 +543,12 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
   }
 
   TextEditingController titleController = TextEditingController();
-  TextEditingController linkNewChapterController = TextEditingController();
-  TextEditingController linkExistingChapterController = TextEditingController();
-  TextEditingController newChapterTitleController = TextEditingController();
+  TextEditingController linkNewChapterControllerC = TextEditingController();
+  TextEditingController linkExistingChapterControllerB =
+      TextEditingController();
+  TextEditingController newChapterTitleControllerA = TextEditingController();
   TextEditingController newBlurbController = TextEditingController();
-  TextEditingController linkTonewChapterTitleController =
+  TextEditingController linkTonewChapterTitleControllerD =
       TextEditingController();
 
   Widget dropdownWidget() {
@@ -823,7 +836,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                         children: <Widget>[
                           insertChangeTitle(currentChapterTitle),
                           Divider(height: 3, thickness: 3, color: Colors.black),
-                          insertChapterDropdown(),
+                          insertExistingChapterDropdown(),
 
                           Divider(height: 3, thickness: 3, color: Colors.black),
                           // insertImageList(chapterBody),
@@ -1553,7 +1566,7 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
 
     //>//>print('(CH111)${hasJustLoaded}');
     // hTMLController.getText().then((value) {//>//>print('(CH112)${value}');});
-    if (localDB.getWorkingChapter() == null){
+    if (localDB.getWorkingChapter() == null) {
       toast(context, 'Error in Chapter selection', ToastKind.error);
     }
     return Title(

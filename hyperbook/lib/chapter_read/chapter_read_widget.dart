@@ -350,12 +350,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     ReadReferencesRecord? readReference = localDB.getWorkingReadReference();
     print(
         '(NN20A)${localDB.getWorkingChapter()}');
-    print(
-        '(NN20B)${localDB.getWorkingChapter()!.reference}}');
-    print(
-        '(NN20C)${localDB.getWorkingChapter()!.reference!.path}@@@@${localDB.getWorkingChapter()}');
-    print(
-        '(NN20D)${localDB.getWorkingChapter()!.reference!.path}@@@@${localDB.getWorkingChapter()!.body}');
+    // print(
+    //     '(NN20B)${localDB.getWorkingChapter()!.reference}}');
+    // print(
+    //     '(NN20C)${localDB.getWorkingChapter()!.reference!.path}@@@@${localDB.getWorkingChapter()}');
+    // print(
+    //     '(NN20D)${localDB.getWorkingChapter()!.reference!.path}@@@@${localDB.getWorkingChapter()!.body}');
     if (readReference != null) {
       int chapterState = readReference.readStateIndex!;
       //>print('(NN20A)${readReference.readStateIndex!}');
@@ -404,8 +404,8 @@ Future<void> changeChapterStateInMenu(int newState) async {
       //>print('(ME4)${localDB.getWorkingReadReference()!.reference!.path}');
       /*#currentCachedReadReferenceList[currentCachedReadReferenceIndex!]
           .readStateIndex = newState;*/
-      print(
-          '(ME5)${localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex}');
+      // print(
+      //     '(ME5)${localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex}');
       // localDB.getWorkingHyperbookLocalDB().readReferenceList[
       //     localDB.getWorkingHyperbookLocalDB().workingReadReferenceIndex!];
     }
@@ -414,16 +414,17 @@ Future<void> changeChapterStateInMenu(int newState) async {
         user: currentUser!.reference,
         hyperbookLocalDB: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
         localDB.getWorkingHyperbookLocalDB(),
-        chapterAuthor: localDB.getWorkingChapter()!.author,//widget.chapterAuthor,
+        // chapterAuthor: localDB.getWorkingChapter()!.author,//widget.chapterAuthor,
         chapter: localDB.getWorkingChapter()!.reference,//widget.chapterReference,
-        chapterXCoord: localDB.getWorkingChapter()!.xCoord,
-        chapterYCoord: localDB.getWorkingChapter()!.yCoord);
+        // chapterXCoord: localDB.getWorkingChapter()!.xCoord,
+        // chapterYCoord: localDB.getWorkingChapter()!.yCoord
+      );
 
     bool ableToEdit = canUserWriteChapter(
         user: currentUser!.reference,
         hyperbook: /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
         localDB.getWorkingHyperbook(),
-        chapterAuthor: localDB.getWorkingChapter()!.author,//widget.chapterAuthor,
+        // chapterAuthor: localDB.getWorkingChapter()!.author,//widget.chapterAuthor,
         chapter: localDB.getWorkingChapter()!.reference,//widget.chapterReference,
         // chapterXCoord: localDB.getWorkingChapter()!.xCoord,
         // chapterYCoord: localDB.getWorkingChapter()!.yCoord
@@ -775,16 +776,17 @@ Future<void> changeChapterStateInMenu(int newState) async {
                 stateChangeButtons(),
                 SizedBox(width: 15),*/
                 insertOutstandingRequestsButton(context),
-                canUserCommentChapter(
+               /* canUserCommentChapter(
                         user: currentUser!.reference,
                         hyperbookLocalDB:
                             localDB.getWorkingHyperbookLocalDB(),
-                        /*# cachedHyperbook:
-                            cachedHyperbookList[currentCachedHyperbookIndex!],*/
-                        chapterAuthor: localDB.getWorkingChapter()!.author,
+                        *//*# cachedHyperbook:
+                            cachedHyperbookList[currentCachedHyperbookIndex!],*//*
+                        // chapterAuthor: localDB.getWorkingChapter()!.author,
                         chapter: localDB.getWorkingChapter()!.reference,
-                        chapterXCoord: localDB.getWorkingReadReference()!.xCoord,
-                        chapterYCoord: localDB.getWorkingReadReference()!.yCoord)
+                        // chapterXCoord: localDB.getWorkingReadReference()!.xCoord,
+                        // chapterYCoord: localDB.getWorkingReadReference()!.yCoord
+                    )
                     ? SizedBox(
                         // key: intro!.keys[9],
                         width: 40.0,
@@ -801,7 +803,7 @@ Future<void> changeChapterStateInMenu(int newState) async {
                           hyperbookBlurb: localDB.getWorkingHyperbook().blurb,
                         ),
                       )
-                    : Container(),
+                    : Container(),*/
                 insertMenu(context, chapterReadMenuDetails, setState),
                 GestureDetector(
                   onTap: () async {

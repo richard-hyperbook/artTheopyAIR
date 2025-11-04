@@ -109,7 +109,7 @@ void showCommentDialog(
       body: newBody,
     );
     await sourceChapter!.update(chaptersUpdateData);*/
-    //>//>print('(R0)${sourceChapter!.path}++++${newBody}');
+    print('(R0)${sourceChapter!.path}++++${newBody},,,,${targetChapter.path};;;;${localDB.getWorkingChapter()!.reference!.path}');
     localDB.updateChapter(
       hyperbookIndex: localDB.workingHyperbookIndex,
       chapterIndex: localDB.getWorkingChapterIndex(),

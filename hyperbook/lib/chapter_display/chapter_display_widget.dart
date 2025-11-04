@@ -379,8 +379,8 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                                 currentCachedHyperbookIndex!].hyperbook,*/
                                             chapter: listViewChaptersRecord
                                                 .reference,
-                                            chapterAuthor:
-                                                listViewChaptersRecord.author,
+                                            // chapterAuthor:
+                                            //     listViewChaptersRecord.author,
                                             // chapterXCoord:
                                             //     listViewChaptersRecord.xCoord,
                                             // chapterYCoord:
@@ -469,12 +469,12 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             localDB.getWorkingHyperbook(),
                                             chapter: listViewChaptersRecord
                                                 .reference,
-                                            chapterAuthor:
-                                                listViewChaptersRecord.author,
-                                            chapterXCoord:
-                                                listViewChaptersRecord.xCoord,
-                                            chapterYCoord:
-                                                listViewChaptersRecord.yCoord,
+                                            // chapterAuthor:
+                                            //     listViewChaptersRecord.author,
+                                            // chapterXCoord:
+                                            //     listViewChaptersRecord.xCoord,
+                                            // chapterYCoord:
+                                            //     listViewChaptersRecord.yCoord,
                                           )),
                                           icon: kIconReadChapter,
                                           // key: infoCount == 1
@@ -567,12 +567,12 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                           localDB.getWorkingHyperbookLocalDB(),
                                           chapter: listViewChaptersRecord
                                               .reference!,
-                                          chapterAuthor:
-                                              listViewChaptersRecord.author,
-                                          chapterXCoord:
-                                              listViewChaptersRecord.xCoord,
-                                          chapterYCoord:
-                                              listViewChaptersRecord.yCoord,
+                                          // chapterAuthor:
+                                          //     listViewChaptersRecord.author,
+                                          // chapterXCoord:
+                                          //     listViewChaptersRecord.xCoord,
+                                          // chapterYCoord:
+                                          //     listViewChaptersRecord.yCoord,
                                         )),
                                         // key: infoCount == 1
                                         //     ? intro!.keys[5]

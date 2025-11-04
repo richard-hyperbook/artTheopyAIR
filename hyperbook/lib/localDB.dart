@@ -4,6 +4,8 @@ import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
 
 import 'custom_code/widgets/draw_map3.dart';
+import '/flutter_flow/random_data_util.dart' as random_data;
+import 'package:hyperbook/appwrite_interface.dart';
 
 /*
 class HyperbookLocalDB {
@@ -357,8 +359,8 @@ class LocalDB {
       title: title,
       body: body ?? '',
       author: currentUser!.reference,
-      xCoord: xCoord ?? kIntroductionChapterXCoord,
-      yCoord: yCoord ?? kIntroductionChapterYCoord,
+      xCoord: xCoord ??  random_data.randomDouble(kMinRandomXCoord, kMaxRandomXCoord),
+      yCoord: yCoord ??  random_data.randomDouble(kMinRandomYCoord, kMaxRandomXCoord),
       createdTime: DateTime.now(),
       modifiedTime: DateTime.now(),
       parent: hyperbook,
