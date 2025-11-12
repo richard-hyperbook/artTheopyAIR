@@ -653,7 +653,7 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
                                             await deleteDocument(
                                                 collection: readReferencesRef,
                                                 document: currentReadReference);
-                                            chapterChapterSubscription!.close();
+                                            // chapterChapterSubscription!.close();
                                             toast(
                                                 context,
                                                 'Chapter ' +

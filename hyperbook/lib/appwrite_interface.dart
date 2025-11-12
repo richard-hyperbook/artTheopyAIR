@@ -2510,6 +2510,7 @@ void addConnectedUserToCachedHyperbookList({
 */
 
 Storage storage = Storage(client!);
+
 Future<void> createBackupStorageFile(
     {required HyperbooksRecord? hyperbook,
     required String? body,

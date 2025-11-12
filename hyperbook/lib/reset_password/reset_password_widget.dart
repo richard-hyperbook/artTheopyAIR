@@ -15,6 +15,7 @@ import 'package:hyperbook/appwrite_interface.dart';
 import 'package:window_location_href/window_location_href.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart' as models;
+import 'package:hyperbook/login/login_widget.dart';
 
 export 'reset_password_model.dart';
 
@@ -153,14 +154,34 @@ class _ResetPasswordWidgetState extends State<ResetPasswordWidget> {
                     .then((x) {
                   //>print('(HPR9)${x}');
                   toast(context, 'Password changed', ToastKind.success);
+                  Navigator.push(
+                      context!,
+                      PageTransition(
+                        type: kStandardPageTransitionType,
+                        duration:kStandardTransitionTime,
+                        reverseDuration: kStandardReverseTransitionTime,
+                        child: LoginWidget(
+                        ),
+                      ));
+
                 })
                     .onError((e, f) {
-                  //>print('(HPR10)${e}++++${f}');
-                  toast(context, 'Error 5: ${e}', ToastKind.error);
+                  print('(HPR10)${e}++++${f}');
+                  // toast(context, 'Error 5: ${e}', ToastKind.error);
                 });
               } on AppwriteException catch (e) {
                 //>print('(HPR7)${e.message}');
                 toast(context, 'Error 6: ${e.message}', ToastKind.error);
+              } finally {
+                Navigator.push(
+                    context!,
+                    PageTransition(
+                      type: kStandardPageTransitionType,
+                      duration:kStandardTransitionTime,
+                      reverseDuration: kStandardReverseTransitionTime,
+                      child: LoginWidget(
+                      ),
+                    ));
               }
               //>print('(HPR8)');
             },

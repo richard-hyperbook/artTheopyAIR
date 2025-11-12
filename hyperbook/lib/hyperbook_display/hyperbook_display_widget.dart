@@ -91,7 +91,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   void initState() {
-    //>print('(XXDI-1)${hyperbookDisplayIsSubscribed}');
+    print('(XXDI-1)${hyperbookDisplayIsSubscribed}');
     super.initState();
     _model = createModel(context, () => HyperbookDisplayModel());
     enteredHyperbookTitleController = TextEditingController();
@@ -113,7 +113,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     // hyperbookDisplayscrollController!.dispose();
     //>print('(XXDD)${hyperbookDisplayIsSubscribed}');
     if (hyperbookDisplayIsSubscribed) {
-      hyperbookDisplaySubscription!.close();
+      // hyperbookDisplaySubscription!.close();
       hyperbookDisplayIsSubscribed = false;
     }
     super.dispose();
@@ -269,12 +269,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     Navigator.push(
         context,
         PageTransition(
-        type: kStandardPageTransitionType,
-        duration:kStandardTransitionTime,
-        reverseDuration: kStandardReverseTransitionTime,
-        child:HyperbookEditWidget()));
+            type: kStandardPageTransitionType,
+            duration: kStandardTransitionTime,
+            reverseDuration: kStandardReverseTransitionTime,
+            child: HyperbookEditWidget()));
 
-   /* context.pushNamed(
+    /* context.pushNamed(
       'hyperbook_edit',
       queryParameters: <String, String?>{
         'hyperbook': serializeParam(
@@ -309,7 +309,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-    ////>print('(XXDB)${cachedHyperbookList.length}');
+
+    print('(XXDB)${localDB.getWorkingHyperbook()}');
     // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
     //   //>print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
     // }
@@ -331,7 +332,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
     void showRoleRequestDialog(
         HyperbooksRecord listViewHyperbooksRecord, String currentRole) async {
       requestedRole = currentRole;
-      //>print('(N4100)${requestedRole}');
+      localDB.setWorkingHyperbookAndConnectedUser(
+          hyperbook: listViewHyperbooksRecord.reference,
+          user: currentUser!.reference);
+      // localDB.setWorkingConnectedUserFromHyperbook(hyperbook: listViewHyperbooksRecord.reference, user: currentUser!.reference);
+      print('(N4100)${requestedRole}....${localDB.getWorkingConnectedUser()}');
       await showDialog<bool>(
           context: context,
           builder: (BuildContext alertDialogContext) {
@@ -391,11 +396,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                           displayName: currentUser!.displayName,
                         );*/
 
-                        //>print('(N99)${{
-                        //   'status': requestedRole,
-                        //   'requesting': ''
-                        // }}');
-                        localDB.updateConnectedUser(
+                        print(
+                            '(N99)${localDB.workingHyperbookIndex}----${requestedRole}');
+                        await localDB.updateConnectedUser(
                             cp: kAttConnectedUserRequesting,
                             value: requestedRole);
                         /*#await updateDocument(
@@ -411,6 +414,8 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             receiverEmail: moderator.email!,
                             receiverDisplayName: moderator.displayName!,
                             newRole: requestedRole);
+                        setState(() {
+                        });
                         toast(context, 'Request send to hyperbook moderator',
                             ToastKind.success);
                         Navigator.pop(alertDialogContext, true);
@@ -962,10 +967,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                         context,
                                         PageTransition(
                                             type: kStandardPageTransitionType,
-                                            duration:kStandardTransitionTime,
-                                            reverseDuration: kStandardReverseTransitionTime,
-                                            child:HyperbookEditWidget()));
-                                   /* context.pushNamed(
+                                            duration: kStandardTransitionTime,
+                                            reverseDuration:
+                                                kStandardReverseTransitionTime,
+                                            child: HyperbookEditWidget()));
+                                    /* context.pushNamed(
                                       'hyperbook_edit',
                                       queryParameters: <String, String?>{
                                         'hyperbook': serializeParam(
@@ -982,15 +988,15 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                           localDB.getWorkingHyperbook().blurb,
                                           ParamType.String,
                                         ),
-                                        *//*   'hyperbookType': serializeParam(
+                                        */ /*   'hyperbookType': serializeParam(
                                         _model.createdHyperbook!.type,
                                         ParamType.int,
-                                      ),*//*
-                                        *//* 'requresReaderApproval': serializeParam(
+                                      ),*/ /*
+                                        */ /* 'requresReaderApproval': serializeParam(
                                         _model.createdHyperbook!
                                             .requiresReaderApproval,
                                         ParamType.String,
-                                      ),*//*
+                                      ),*/ /*
                                         'nonMemberRole': serializeParam(
                                           localDB
                                               .getWorkingHyperbook()
@@ -1003,16 +1009,16 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                               .startChapter,
                                           ParamType.DocumentReference,
                                         ),
-                                        *//* 'collaboratorPriviledges': serializeParam(
+                                        */ /* 'collaboratorPriviledges': serializeParam(
                                         _model.createdHyperbook!
                                             .collabratorPriviledges,
                                         ParamType.String,
-                                      ),*//*
-                                        *//*   'requiresWriterApproval': serializeParam(
+                                      ),*/ /*
+                                        */ /*   'requiresWriterApproval': serializeParam(
                                         _model.createdHyperbook!
                                             .requiresWriterApproval,
                                         ParamType.String,
-                                      ),*//*
+                                      ),*/ /*
                                         'moderator': serializeParam(
                                           localDB
                                               .getWorkingHyperbook()
@@ -1229,9 +1235,13 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                               bool iHaveConnectedUser = false;
                               String? currentRole =
                                   listViewHyperbooksRecord.nonMemberRole;
+                              String? currentRequesting = '';
+                              String moderatorRoleRequestingString = '';
                               if (listViewHyperbooksRecord.moderator ==
                                   currentUser!.reference) {
                                 iHaveConnectedUser = true;
+                                moderatorRoleRequestingString =
+                                    'Moderator: ${listViewHyperbooksRecord.moderatorDisplayName}';
                               } else {
                                 for (ConnectedUsersRecord c
                                     in localDB.getConnectedUserList(
@@ -1239,9 +1249,20 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                             .reference!) /*#cachedHyperbookList[listViewIndex]
                                         .connectedUserList*/
                                     ) {
-                                  if (c.user == currentUser!.reference) {
+                                  print(
+                                      '(HD1)${c.user!.path}....${currentUser!.reference!.path},,,,${c.displayName}');
+                                  if (c.user!.path ==
+                                      currentUser!.reference!.path) {
                                     iHaveConnectedUser = true;
                                     currentRole = c.status;
+                                    currentRequesting = c.requesting;
+                                    moderatorRoleRequestingString =
+                                        'Moderator: ${listViewHyperbooksRecord.moderatorDisplayName}, my role: ${currentRole}';
+                                    if (currentRequesting != '') {
+                                      moderatorRoleRequestingString =
+                                          moderatorRoleRequestingString +
+                                              ',requesting: ${currentRequesting}';
+                                    }
                                     break;
                                   }
                                 }
@@ -1347,7 +1368,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                     //     : UniqueKey(),
                                                     children: <Widget>[
                                                       Text(
-                                                        'Moderator: ${listViewHyperbooksRecord.moderatorDisplayName}',
+                                                        moderatorRoleRequestingString,
                                                         style:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -1532,10 +1553,14 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                       Navigator.push(
                                                           context,
                                                           PageTransition(
-                                                              type: kStandardPageTransitionType,
-                                                              duration:kStandardTransitionTime,
-                                                              reverseDuration: kStandardReverseTransitionTime,
-                                                              child:ChapterDisplayWidget()));
+                                                              type:
+                                                                  kStandardPageTransitionType,
+                                                              duration:
+                                                                  kStandardTransitionTime,
+                                                              reverseDuration:
+                                                                  kStandardReverseTransitionTime,
+                                                              child:
+                                                                  ChapterDisplayWidget()));
                                                       /*context.pushNamed(
                                                         'chapter_display',
                                                         queryParameters:
@@ -1692,6 +1717,12 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                 'startChapter':
                                                                     ''
                                                               });*/
+                                                          localDB.setWorkingHyperbookAndConnectedUser(
+                                                              hyperbook:
+                                                                  listViewHyperbooksRecord
+                                                                      .reference,
+                                                              user: currentUser!
+                                                                  .reference);
                                                           localDB
                                                               .updateHyperbook(
                                                             hyperbookIndex: localDB

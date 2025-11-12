@@ -24,7 +24,7 @@ Future<void> sendEmail(
       }
       ],
       "subject":"Invitation to access my Hyperbook",
-      "htmlContent":"<html><head></head><body><p>Hello,</p> This is an invitation to join my Hyperbook community. Click on this link: <a href='hyperbook.co.uk'>hyperbook</a>. Enter your email address (${receiverEmail}) and a password, click on <b>Login</b>. Click on <b>Tutorial</b> at the bottom of the sceen and follow the instructions. When you are ready, click on <b>Hyperbooks</b> and you will see a list including my hyperbook ${hyperbookName}.</p><br>${senderDisplayName}</body></html>"
+      "htmlContent":"<html><head></head><body><p>Hello,</p> This is an invitation to join my Hyperbook community. Click on this link: <a href='https://tin.syi.mybluehost.me/hyperbook/'>hyperbook</a>. Enter your email address (${receiverEmail}) and a password, click on <b>Login</b>. Click on <b>Tutorial</b> at the bottom of the sceen and follow the instructions. When you are ready, click on <b>Hyperbooks</b> and you will see a list including my hyperbook ${hyperbookName}.</p><br>${senderDisplayName}</body></html>"
       }
       ''';
   final bodyJsonRoleRequest = '''{ 

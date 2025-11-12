@@ -13,8 +13,8 @@ TODO
 * Get working on iOS
 * Changes on editing a chpter to be seen when returning to Chapter read
 * Inserting pictures - remove <p>
-* Add comment to edit menu
-* Sometimes hyperbooks appear twice in hyperbook list
+
+
 * Delete readreferences on deleting hyperbook
 * If Nonmember role is editor, chapter list does not allow this
 * 

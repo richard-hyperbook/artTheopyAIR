@@ -6,7 +6,7 @@ import 'package:appwrite/appwrite.dart';
 import '../../localDB.dart';
 
 Future<void> chapterSubscribe(Function setStateCallback) async {
-  // return;
+  return;
   final realtime = appwrite.Realtime(client!);
   final String chapterItemPrefix =
       'databases.${databaseRef.path}.collections.${chaptersRef.path}.documents.';
@@ -82,7 +82,7 @@ Future<void> chapterUnsubscribe() async {
 }
 
 void readReferenceSubscribe(Function setStateCallback/*, String caller*/) {
-  // return;
+  return;
   final realtime = appwrite.Realtime(client!);
   final String readReferenceItemPrefix =
       'databases.${databaseRef.path}.collections.${readReferencesRef.path}.documents.';
@@ -159,7 +159,7 @@ Future<void> readReferenceUnsubscribe() async {
 }
 
 void hyperbookDisplaySubscribe(Function setStateCallBack) {
-  // return;
+  return;
   final realtime = appwrite.Realtime(client!);
 
   List<String> subscriptionStringList = [
@@ -235,7 +235,7 @@ Future<void> hyperbookDisplayUnsubscribe() async {
 }
 
 void hyperbookEditSubscribe(Function setStateCallBack) {
-  // return;
+  return;
   final realtime = appwrite.Realtime(client!);
 
   //>//>print('(SSNCW1)${localDB.workingHyperbookIndex}');

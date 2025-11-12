@@ -80,9 +80,9 @@ class _MapDisplayWidgetState extends State<MapDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-    chapterHasBeenEdited = true;
+    // chapterHasBeenEdited = true;
     context.watch<FFAppState>();
-    //>print('<LD50>${localDB.getWorkingChapterIndex()}');
+    print('<LD50>${localDB.getWorkingChapterIndex()}');
     //# //>print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook}&&&&${currentUser}');
     //# //>print('(N1100)${widget.hyperbookTitle}****${widget.hyperbook!.path}&&&&${currentUser!.displayName}');
     DocumentReference? hyperbook = localDB.getWorkingHyperbook().reference;//#widget.hyperbook;

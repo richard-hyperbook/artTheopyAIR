@@ -39,9 +39,9 @@ class LocalDB {
   }
 
   Future<void> loadLocalDB({required DocumentReference? user}) async {
-    if (hyperbooklocalDBValid) return;
+    // if (hyperbooklocalDBValid) return;
     hyperbooklocalDBList.clear();
-    //>print('(N13A)${client!.endPoint}');
+    print('(N13A)${getWorkingHyperbook()}');
     // appwriteDatabases = Databases(client!);
 
     List<HyperbooksRecord> hh = await listHyperbookList();
@@ -771,8 +771,8 @@ class LocalDB {
     int i = hyperbookIndex ?? workingHyperbookIndex!;
     int j = connectedUserIndex ??
         hyperbooklocalDBList[i].workingConnectedUserIndex!;
-    //>   print(
-    //>      '<LD11>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference!.path}');
+    print(
+        '<LD11>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference!.path}');
     switch (cp) {
       case kAttConnectedUserReference:
         hyperbooklocalDBList[i].connectedUserList[j].reference =
@@ -781,7 +781,7 @@ class LocalDB {
       case kAttConnectedUserUser:
         hyperbooklocalDBList[i].connectedUserList[j].user =
             value as DocumentReference;
-      case kAttConnectedUserStatus:
+      // case kAttConnectedUserStatus:
       case kAttConnectedUserStatus:
         hyperbooklocalDBList[i].connectedUserList[j].status = value as String;
       case kAttConnectedUserDisplayName:
@@ -798,8 +798,8 @@ class LocalDB {
       default:
         break;
     }
-    //>  print(
-    //>     '<LD14>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference}');
+      print(
+         '<LD14>${i}++++${j}====${cp}????${value}||||${hyperbooklocalDBList[i].connectedUserList[j].reference!.path}');
 
     await updateDocument(
         collection: connectedUsersRef,
@@ -815,6 +815,20 @@ class LocalDB {
     int hyperbookIndex = getHyperbookIndex(hyperbook)!;
     return hyperbooklocalDBList[hyperbookIndex].connectedUserList;
   }
+
+  ConnectedUsersRecord? getConnectedUserFromHyperbookAndUser(
+  {DocumentReference? hyperbook,
+    DocumentReference? user,}) {
+    int hyperbookIndex = getHyperbookIndex(hyperbook!)!;
+    List<ConnectedUsersRecord> cul = getHyperbookLocalDBFromHyperbook(hyperbook).connectedUserList;
+    for(ConnectedUsersRecord cu in cul){
+      if(cu.user!.path == user!.path){
+        return cu;
+      }
+    }
+    return null;
+  }
+
 
   /*void updateChapter({
     int? HyperbookIndex, //null if WorkingHyperbook

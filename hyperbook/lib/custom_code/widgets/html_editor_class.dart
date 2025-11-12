@@ -1678,12 +1678,26 @@ class _HtmlEditorClassState extends State<HtmlEditorClass> {
                               // print(
                               //     '(PH1)$changed****${await hTMLController.getText()}++++${currentCachedChapterList[currentCachedChapterIndex!].body}');
                               hasChanged = true;
+                              print('(IU9)${changed}');
                             }
                           },
+
+                            onImageLinkInsert:(String? link){
+                             print('(IU6)${link}');
+                            },
+                            onImageUpload: (FileUpload? file){
+                              if (file != null) {
+                                print('(IU2)${file.name}');
+                                print('(IU3)${file.size}');
+                                print('(IU4)${file.type}');
+                              } else {
+                                print('(IU5)');
+                              }
+                            },
                           onImageUploadError: (FileUpload? file,
                               String? base64Str, UploadError error) {
-                            //%print(describeEnum(error));
-                            //%print(base64Str ?? '');
+                            print('(IU1)${describeEnum(error)}');
+                            print(base64Str ?? '');
                             if (file != null) {
                               //%print(file.name);
                               //%print(file.size);

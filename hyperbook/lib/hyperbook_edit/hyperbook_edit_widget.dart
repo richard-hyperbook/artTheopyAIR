@@ -136,7 +136,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     _model.dispose();
     //>print('(XXED)${hyperbookDisplayIsSubscribed}');
     if (hyperbookEditIsSubscribed) {
-      hyperbookEditSubscription!.close();
+      // hyperbookEditSubscription!.close();
       hyperbookEditIsSubscribed = false;
     }
     super.dispose();
@@ -248,7 +248,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                             key: ValueKey(widget),
                             value: chosenRole,
                             hint: const Text('Please select hyperbook role'),
-                            items: kRoleList
+                            items: kRoleListWithoutModerator
                                 .map<DropdownMenuItem<String>>((String item) {
                               return DropdownMenuItem<String>(
                                 value: item,
@@ -295,29 +295,36 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
       userList = await listUsersListWithEmail(email: _enteredEmail);
       //%//>print('(N2011)${userList}&${getCurrentHyperbook()}');
       if (userList.isEmpty) {
-        setState(() {
-          //%//>print('(N2012)${currentHyperbook!.reference}');
-
-          sendEmail(
-              emailType: EmailType.inviteUser,
-              senderDisplayName: currentUser!.displayName!,
-              senderEmail: currentUser!.email!,
-              hyperbookName: localDB
-                  .getWorkingHyperbook()
-                  .title!, //#widget.hyperbookTitle!,
-              receiverEmail: _enteredEmail);
-          createConnectedUserX(
+        //%//>print('(N2012)${currentHyperbook!.reference}');
+        sendEmail(
+            emailType: EmailType.inviteUser,
+            senderDisplayName: currentUser!.displayName!,
+            senderEmail: currentUser!.email!,
+            hyperbookName:
+                localDB.getWorkingHyperbook().title!, //#widget.hyperbookTitle!,
+            receiverEmail: _enteredEmail);
+        /*createConnectedUserX(
               user: DocumentReference(path: ''),
               status: chosenRole,
               displayName: _enteredEmail,
               requesting: '',
               parent:
                   localDB.getWorkingHyperbook().reference, //#widget.hyperbook,
-              nodeSize: kDefaultNodeSize);
-          print(
-              '(SE20)${_enteredEmail}++++${localDB.getWorkingHyperbook().title!}');
-          toast(context, 'Email sent to invite new user', ToastKind.success);
-        });
+              nodeSize: kDefaultNodeSize);*/
+        int? connectedUserIndex =
+            await localDB.createLocalDBConnectedUserReturnIndex(
+                user: DocumentReference(path: ''),
+                role: chosenRole,
+                displayName: _enteredEmail,
+                requesting: '',
+                hyperbook: localDB
+                    .getWorkingHyperbook()
+                    .reference, //#widget.hyperbook,
+                nodeSize: kDefaultNodeSize);
+        print(
+            '(SE20)${_enteredEmail}++++${localDB.getWorkingHyperbook().title!}');
+        setState(() {});
+        toast(context, 'Email sent to invite new user', ToastKind.success);
       } else {
         //%print(
         //    '(N2013)${_enteredEmail}%%%%${userList[0].reference}????${chosenRole}');
@@ -334,17 +341,43 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
         ));
         */
         //>print('(NY8)${userList[0].reference!.path}');
-        ConnectedUsersRecord invitedConnectedUserRecord =
-            await getOrCreateConnectedUser(
+        // ConnectedUsersRecord? invitedConnectedUserRecord;/* =
+        /*  await getOrCreateConnectedUser(
           user: userList[0].reference,
           status: chosenRole,
           requesting: '',
           parent: localDB.getWorkingHyperbook().reference,
           displayName: userList[0].displayName,
           nodeSize: kDefaultNodeSize,
+        );*/
+        ConnectedUsersRecord? connectedUser =
+            await localDB.getConnectedUserFromHyperbookAndUser(
+          hyperbook: localDB.getWorkingHyperbook().reference,
+          user: userList[0].reference,
         );
-        DocumentReference invitedConnectedUser =
-            invitedConnectedUserRecord.reference!;
+        if (connectedUser == null) {
+          int? connectedUserIndex =
+              await localDB.createLocalDBConnectedUserReturnIndex(
+                  user: userList[0].reference,
+                  role: chosenRole,
+                  displayName: userList[0].displayName,
+                  requesting: '',
+                  hyperbook: localDB
+                      .getWorkingHyperbook()
+                      .reference, //#widget.hyperbook,
+                  nodeSize: kDefaultNodeSize);
+        } else {
+          localDB.updateConnectedUser(
+            hyperbookIndex: localDB.workingHyperbookIndex,
+            connectedUserIndex:
+                localDB.getConnectedUserIndex(connectedUser.reference!),
+            cp: kAttConnectedUserStatus,
+            value: chosenRole,
+          );
+        }
+
+        /*    DocumentReference invitedConnectedUser =
+            invitedConnectedUserRecord.reference!;*/
         //£ await createReadReferences(getCurrentHyperbook().hyperbook!);
         toast(
             context,
@@ -629,7 +662,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     ]);
 
     //_chosenRoleForNonMembers = getCurrentHyperbook().nonMemberRole!;
-    //>print('(XXEB)${hyperbookDisplayIsSubscribed}');
+    print('(XXEB)${hyperbookDisplayIsSubscribed}');
     //# setCachedHyperbookAndChapterList(getCurrentHyperbook().reference!);
     //# setCachedConnectedUsersList(getCurrentHyperbook().reference!);
     ////>print('(N3200)${currentCachedConnectedUsers.length}');
@@ -1097,12 +1130,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                       listViewConnectedUsersRecord = localDB
                                           .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
                                           .connectedUserList[listViewIndex];
+
                                   String requesting =
                                       listViewConnectedUsersRecord.requesting!;
                                   //chosenRole = listViewConnectedUsersRecord.status!;
                                   bool isRequesting = (requesting != '');
-                                  // print(
-                                  //>    '(HE2)${listViewConnectedUsersRecord.reference!.path}++++${listViewConnectedUsersRecord.displayName}>>>>${listViewConnectedUsersRecord.status}');
+                                  print(
+                                      '(HE2)${requesting}````${listViewConnectedUsersRecord.reference!.path}++++${listViewConnectedUsersRecord.displayName}>>>>${listViewConnectedUsersRecord.status}');
                                   return Material(
                                       color: Colors.transparent,
                                       elevation: 5.0,
@@ -1162,11 +1196,19 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                       onPressed:
                                                                           () async {
                                                                         await localDB.updateConnectedUser(
+                                                                            hyperbookIndex: localDB
+                                                                                .workingHyperbookIndex,
+                                                                            connectedUserIndex:
+                                                                                listViewIndex,
                                                                             cp:
                                                                                 kAttConnectedUserStatus,
                                                                             value:
                                                                                 requesting);
                                                                         await localDB.updateConnectedUser(
+                                                                            hyperbookIndex: localDB
+                                                                                .workingHyperbookIndex,
+                                                                            connectedUserIndex:
+                                                                                listViewIndex,
                                                                             cp:
                                                                                 kAttConnectedUserRequesting,
                                                                             value:
@@ -1203,14 +1245,14 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                         //     '(N3600)${requesting}####${getCurrentHyperbook().reference}');
                                                                         setState(
                                                                             () {
-                                                                          localDB
-                                                                              .getWorkingHyperbookLocalDB()
-                                                                              .connectedUserList[listViewIndex]
-                                                                              .status = requesting;
-                                                                          localDB
-                                                                              .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
-                                                                              .connectedUserList[listViewIndex]
-                                                                              .requesting = '';
+                                                                          // localDB
+                                                                          //     .getWorkingHyperbookLocalDB()
+                                                                          //     .connectedUserList[listViewIndex]
+                                                                          //     .status = requesting;
+                                                                          // localDB
+                                                                          //     .getWorkingHyperbookLocalDB() /*#cachedHyperbookList[currentCachedHyperbookIndex!]*/
+                                                                          //     .connectedUserList[listViewIndex]
+                                                                          //     .requesting = '';
                                                                         });
                                                                         context
                                                                             .pop();
@@ -1273,7 +1315,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                           hint:
                                                                               const Text('Please select hyperbook role'),
                                                                           items:
-                                                                          kRoleListWithoutModerator.map<DropdownMenuItem<String>>((String item) {
+                                                                              kRoleListWithoutModerator.map<DropdownMenuItem<String>>((String item) {
                                                                             return DropdownMenuItem<String>(
                                                                               enabled: (_checkRoleLegal(item: item, currentRole: listViewConnectedUsersRecord.status!)),
                                                                               value: item,
@@ -1322,13 +1364,13 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                                                                               Navigator.pop(context, false);
                                                                               //%print(
                                                                               //     '(N3600A)${requesting}####${getCurrentHyperbook().reference}');
-                                                                              localSetState(() {
-                                                                                //#cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
-                                                                                localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
-                                                                                //# cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
-                                                                                localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
-                                                                              });
-                                                                              context.pop();
+                                                                              // localSetState(() {
+                                                                              //#cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
+                                                                              // localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].status = chosenRole;
+                                                                              //# cachedHyperbookList[currentCachedHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
+                                                                              // localDB.hyperbooklocalDBList[localDB.workingHyperbookIndex!].connectedUserList[listViewIndex].requesting = '';
+                                                                              // });
+                                                                              // context.pop();
                                                                             },
                                                                             child:
                                                                                 const Text('Confirm'),

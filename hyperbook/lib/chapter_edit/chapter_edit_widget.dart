@@ -74,7 +74,8 @@ class _ChapterEditWidgetState extends State<ChapterEditWidget> {
     // //>print('(N1103B)${widget.chapter!.path}');
     // //>print('(N1103C)${currentCachedChapterList[currentCachedChapterIndex!].body}');
     if (localDB.getWorkingChapter() == null){
-      toast(context, 'Error in Chapter selection', ToastKind.error);
+     // toast(context, 'Error in Chapter selection', ToastKind.error);
+      context.pop();
     }
     return SizedBox(
       width: MediaQuery.sizeOf(context).width * 1.0,

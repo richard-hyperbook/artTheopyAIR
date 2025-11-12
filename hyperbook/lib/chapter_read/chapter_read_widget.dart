@@ -158,12 +158,12 @@ class _ChapterReadWidgetState extends State<ChapterReadWidget> {
     _model.dispose();
     //>print('(R10D)${chapterReadPageChapterAppIsSubscribed}');
     if (chapterReadPageChapterAppIsSubscribed) {
-      if (chapterChapterSubscription != null) {
-        chapterChapterSubscription!.close();
-      }
-      if (chapterReadReferenceSubscription != null) {
-        chapterReadReferenceSubscription!.close();
-      }
+      // if (chapterChapterSubscription != null) {
+      //   chapterChapterSubscription!.close();
+      // }
+      // if (chapterReadReferenceSubscription != null) {
+      //   chapterReadReferenceSubscription!.close();
+      // }
       chapterReadPageChapterAppIsSubscribed = false;
       chapterReadPageReadReferenceAppIsSubscribed = false;
     }
@@ -642,6 +642,7 @@ Future<void> changeChapterStateInMenu(int newState) async {
       toast(context, 'Error in Chapter selection', ToastKind.error);
     }
     return Title(
+        key: UniqueKey(),
         title: 'chapterRead',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: GestureDetector(

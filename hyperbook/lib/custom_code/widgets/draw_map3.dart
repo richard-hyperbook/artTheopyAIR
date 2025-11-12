@@ -568,12 +568,12 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     );
   }
 
-  void setNodeSize(int intNodeSize) {
+  void setNodeSize(int intNodeSize) async {
     //# setCachedConnectedUsersList(widget.hyperbook!);
     //# int? connectedUserIndex = getCurrentConnectedUserIndex(widget.hyperbook!);
     /*#currentCachedConnectedUsers[connectedUserIndex!].nodeSize =
         intNodeSize.toDouble();*/
-    localDB.updateConnectedUser(
+    await localDB.updateConnectedUser(
       cp: kAttConnectedUserNodeSize,
       value: intNodeSize.toDouble(),
       contextualSetState: setState,
@@ -651,7 +651,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
   }
 
   Future<void> mapSave() async {
-    await chapterChapterSubscription!.close();
+    // await chapterChapterSubscription!.close();
     // await chapterReadReferenceSubscription!.close();
     // print(
     //     '(MM1)${chapterChapterSubscription!.channels.length}++++${chapterReadReferenceSubscription!.channels.length}');
@@ -1025,8 +1025,10 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
               child: LoginWidget(),
             ));
       },
-      (context) {
+      (context) async {
         // context.goNamedAuth('hyperbook_display', context.mounted);
+        await localDB.loadLocalDB(
+            user: currentUser!.reference);
         Navigator.push(
             context,
             PageTransition(
@@ -1153,7 +1155,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
                   onTap: () async {
                     /*#await loadCachedChaptersReadReferencesCachedHyperbookIndex(
                         hyperbook: tutorialHyperbook, user: currentUser);*/
-                    localDB.setTutorialAsWorkingHyperbook();
+                    await localDB.setTutorialAsWorkingHyperbook();
                     toast(context, 'Please wait while Hyperbook Tutorial loads',
                         ToastKind.success);
                     /*context.pushNamed(
@@ -1409,14 +1411,14 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
     );
   }
 
-  void minimizeAll() {
+  void minimizeAll() async {
     print('(WC100B)');
     // chapterClicked = DocumentReference(path: '');
-    localDB.setWorkingChapter(null);
+    await localDB.setWorkingChapter(null);
     for (int i = 0; i < items!.length; i++) {
-      items![i].animationController!.reverse();
+      await items![i].animationController!.reverse();
     }
-    localDB.setWorkingChapter(null);
+    await localDB.setWorkingChapter(null);
     // chapterClicked = DocumentReference(path: '');
     setState(() {});
   }
@@ -1631,7 +1633,7 @@ class _DrawMapState3 extends State<DrawMap3> with TickerProviderStateMixin {
 */
     //>//>print('(SU20)${chapterHasBeenEdited}****${widget.hyperbook!.path}');
 
-    //>//>print('(UM3)${currentUser}');
+    print('(UM3)${chapterHasBeenEdited}');
 
     if (chapterHasBeenEdited) {
       populateChapters();
@@ -1964,14 +1966,14 @@ class _Item extends StatelessWidget {
     //>//>print('(ME5)${newState}');
   }
 
-  void minimizeAllChapter() {
+  void minimizeAllChapter() async {
     print('(WC100C)');
-    localDB.setWorkingChapter(null);
+    await localDB.setWorkingChapter(null);
     // chapterClicked = DocumentReference(path: '');
     for (int i = 0; i < items!.length; i++) {
-      items![i].animationController!.reverse();
+      await items![i].animationController!.reverse();
     }
-
+    localDB.setWorkingChapter(null);
     if(_pageSetState != null){
       _pageSetState!((){});
     }
@@ -2003,6 +2005,25 @@ class _Item extends StatelessWidget {
         // chapterXCoord: chapterXCoord,
         // chapterYCoord: chapterYCoord,
     );
+
+
+    Widget insertMinimizeAll() {
+      return FlutterFlowIconButton(
+        enabled: true,
+        fillColor: Colors.white,
+        tooltipMessage: 'Minimize all',
+        borderColor: FlutterFlowTheme.of(context).primary,
+        borderRadius: 30,
+        borderWidth: 1,
+        buttonSize: 40,
+        onPressed: ()  {
+          minimizeAllChapter();
+          globalSetState!(() {});
+        },
+        icon: kIconMinimizeAll,
+        // tooltip: 'Show menu',
+      );
+    }
 
     MenuDetails chapterMapMenuDetails = MenuDetails(menuLabelList: [
       'Read full screen',
@@ -2047,8 +2068,8 @@ class _Item extends StatelessWidget {
       FFAppState().chosenColors[kHighlightedIndex],
       FFAppState().chosenColors[kDepreciatedIndex],
     ], menuTargets: [
-      (context) {
-        localDB.setWorkingChapter(chapterReference);
+      (context) async {
+        await localDB.setWorkingChapter(chapterReference);
         Navigator.push(
             context,
             PageTransition(
@@ -2234,6 +2255,8 @@ class _Item extends StatelessWidget {
                             style: TextStyle(fontStyle: FontStyle.italic))
                         : Container(),
                     SizedBox(width: 30),
+                    insertMinimizeAll(),
+                    SizedBox(width: 30),
                     insertMenu(context, chapterMapMenuDetails, globalSetState!),
                   ],
                 ),
@@ -2246,7 +2269,7 @@ class _Item extends StatelessWidget {
             child: HtmlWidget(
               body!,
               onTapUrl: (String value) async {
-                //>//>print('(HW1)${value}++++');
+                print('(HW1)${value}++++');
                 String targetRef = value.substring(1);
                 /*for (int i = 0;
                     i < localDB.getWorkingChapterList().length;
@@ -2412,7 +2435,7 @@ class _Item extends StatelessWidget {
                     chapterReference!.path));
             await localDB.setupWorkingChapter(
                 chapterReference: chapterReference);
-            print('(DT1A)${localDB.getWorkingChapter()!.reference!.path}++++${readReference}');
+            print('(DT1A)${localDB.getWorkingChapter()!.reference!.path}++++${localDB.getWorkingReadReference()!.reference!.path}');
             if ((localDB.getWorkingReadReference() != null) &&
                 (localDB.getWorkingReadReference()!.readStateIndex ==
                     kNotVisitedIndex)) {
@@ -2427,7 +2450,7 @@ class _Item extends StatelessWidget {
                   ifReadNewChapter: false,
                   existingState:
                       localDB.getWorkingReadReference()!.readStateIndex,
-                  localSetState: _pageSetState);
+                  localSetState: null/*_pageSetState*/);
             }
 /*
             await localDB.setWorkingChapter(chapterReference!);
@@ -2447,10 +2470,10 @@ class _Item extends StatelessWidget {
             }
             print(
                 '(DT1Y)${localReadReference};;;;${localDB.getWorkingChapter()!.reference}....${localReadReference}----${localDB.getWorkingChapter()!.reference!.path}');
-            localDB.setWorkingReadReference(localReadReference);
-            // print(
-            //     '(DT1Z)${readReference};;;;${localDB.getWorkingReadReference()!.reference!.path}....${readreference}');
-*/
+            localDB.setWorkingReadReference(localReadReference);*/
+            print(
+                 '(DT1Z)${localDB.getWorkingReadReference()!.reference!.path}}');
+
             if (goToFullScreen) {
               showLogoEtcOnMap = false;
               // //>//>print('(DT1AA)${chapterClicked.path}++++${readReference!.path}');
@@ -2486,12 +2509,14 @@ class _Item extends StatelessWidget {
               _itemNumberToGoForward = itemNumber;
 
               print(
-                  '(TQ10)${chapterReference!.path},,,,${_itemNumberToGoForward}');
+                  '(DT101)${chapterReference!.path},,,,${_itemNumberToGoForward}');
               print('(TQ201)');
               _pageSetState!(() {});
-              print('(TQA60)${animationController}');
+              print('(Dt102)${animationController}');
+              animationController!.reset();
+              print('(DT103)${animationController}');
               await animationController!.forward();
-
+              print('(DT104)${animationController}');
               //globalSetState!(() {});
             }
           },
