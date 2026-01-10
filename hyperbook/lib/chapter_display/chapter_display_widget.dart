@@ -125,8 +125,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
       kDefaultColor,
       kDefaultColor,
     ], menuTargets: [
-      (context) {
+      (context) async {
         // context.goNamedAuth('login', context.mounted);
+        await localDB.loadLocalDB(user: currentUser!.reference);
         Navigator.push(
             context,
             PageTransition(
@@ -136,8 +137,9 @@ class _ChapterDisplayWidgetState extends State<ChapterDisplayWidget> {
               child: LoginWidget(),
             ));
       },
-      (context) {
+      (context)  async {
         // context.goNamedAuth('hyperbook_display', context.mounted);
+        await localDB.loadLocalDB(user: currentUser!.reference);
         Navigator.push(
             context,
             PageTransition(

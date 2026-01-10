@@ -1,4 +1,5 @@
 import 'main.dart';
+import 'package:flutter/material.dart';
 import 'appwrite_interface.dart';
 import 'conditional_stub.dart'
     if (dart.library.io) 'conditional_io.dart'
@@ -8,4 +9,6 @@ import 'conditional_stub.dart'
     isIncomingResetPassword = determineIsIncomingResetPassword();
 }
 
-
+Widget showPayPalButton(){
+    return activateShowPayPalButton();
+}

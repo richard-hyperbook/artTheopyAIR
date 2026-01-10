@@ -41,7 +41,7 @@ class LocalDB {
   Future<void> loadLocalDB({required DocumentReference? user}) async {
     // if (hyperbooklocalDBValid) return;
     hyperbooklocalDBList.clear();
-    print('(N13A)${getWorkingHyperbook()}');
+    print('(N13A)${workingHyperbookIndex}');
     // appwriteDatabases = Databases(client!);
 
     List<HyperbooksRecord> hh = await listHyperbookList();
@@ -327,12 +327,17 @@ class LocalDB {
   }
 
   ConnectedUsersRecord? getWorkingConnectedUser() {
-    //>print(
-    //> '(CU1)${workingHyperbookIndex}++++${hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex}');
+    print('(CU1)${workingHyperbookIndex}');
+    try {
     if (hyperbooklocalDBList[workingHyperbookIndex!]
             .workingConnectedUserIndex ==
         null) {
       return null;
+    }
+    }  /*on Exception*/ catch (e) {
+      print('(CN1)${e}');
+      return null;
+    }
       hyperbooklocalDBList[workingHyperbookIndex!].workingConnectedUserIndex =
           hyperbooklocalDBList[workingHyperbookIndex!]
                   .connectedUserList
@@ -340,7 +345,7 @@ class LocalDB {
               1;
       //>print(
       //>  '(CU2)${hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length}');
-    }
+
     //> print(
     //>  '(CU3)${hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList.length}');
     return hyperbooklocalDBList[workingHyperbookIndex!].connectedUserList[

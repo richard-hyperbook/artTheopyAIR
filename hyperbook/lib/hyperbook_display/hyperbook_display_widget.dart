@@ -1458,7 +1458,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                           user: currentUser!
                                                               .reference);
                                                       print(
-                                                          '<LD60>${listViewHyperbooksRecord.reference!.path}****${localDB.workingHyperbookIndex}');
+                                                          '<LD60A>${listViewHyperbooksRecord.reference!.path}****${localDB.workingHyperbookIndex}');
+                                                      print(
+                                                          '<LD60B>${localDB.getWorkingConnectedUser()}');
                                                       /* context.pushNamed(
                                                         'map_display',
                                                         queryParameters:

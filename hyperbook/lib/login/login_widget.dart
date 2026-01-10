@@ -25,7 +25,11 @@ import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/profile_page/profile_page_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
 import 'package:hyperbook/change_password/change_password_widget.dart';
+
+import 'dart:html' as html;
+
 export 'login_model.dart';
+
 
 class LoginWidget extends StatefulWidget {
   const LoginWidget({super.key});
@@ -47,6 +51,14 @@ class _LoginWidgetState extends State<LoginWidget> {
 
     _model.emailAddressController ??= TextEditingController();
     _model.passwordController ??= TextEditingController();
+
+    html.window.onMessage.listen((event) {
+      var data = event.data;
+      print('(PQ10)${data}');
+      print(event);
+    });
+
+
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -961,7 +973,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             height: 20.0,
                           ),
                         ),*/
-                        SizedBox(height: 50),
+
+
+                                                SizedBox(height: 50),
                       ],
                     ),
                   ),
@@ -973,3 +987,8 @@ class _LoginWidgetState extends State<LoginWidget> {
   }
 }
 
+
+/*
+
+
+*/
