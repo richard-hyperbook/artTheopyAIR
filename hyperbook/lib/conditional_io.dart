@@ -5,6 +5,6 @@ bool determineIsIncomingResetPassword(){
   return false;
 }
 
-Widget activateShowPayPalButton(){
+Widget showPayPalButton(String userId){
   throw UnimplementedError('Unsupported');
 }

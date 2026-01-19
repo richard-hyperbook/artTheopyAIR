@@ -25,6 +25,7 @@ import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/profile_page/profile_page_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
 import 'package:hyperbook/change_password/change_password_widget.dart';
+import 'package:hyperbook/paypal/paypal_widget.dart';
 
 import 'dart:html' as html;
 
@@ -77,11 +78,14 @@ class _LoginWidgetState extends State<LoginWidget> {
     MenuDetails loginMenuDetails = MenuDetails(menuLabelList: [
       'Hyperbook list',
       'Profile',
+      'Upgrade'
     ], menuIconList: [
       kIconHyperbooks,
       kIconProfile,
+      kIconUpgrade,
       // kIconChooseChapterState,
     ], menuColorList: [
+      kDefaultColor,
       kDefaultColor,
       kDefaultColor,
     ], menuTargets: [
@@ -97,7 +101,7 @@ class _LoginWidgetState extends State<LoginWidget> {
             ));
         // context.goNamedAuth('hyperbook_display', context.mounted);
       },
-      (context) {
+          (context) {
         // context.goNamedAuth('profilePage', context.mounted);
         Navigator.push(
             context,
@@ -106,6 +110,17 @@ class _LoginWidgetState extends State<LoginWidget> {
               duration: kStandardTransitionTime,
               reverseDuration: kStandardReverseTransitionTime,
               child: ProfilePageWidget(),
+            ));
+      },
+          (context) {
+        // context.goNamedAuth('profilePage', context.mounted);
+        Navigator.push(
+            context,
+            PageTransition(
+              type: kStandardPageTransitionType,
+              duration: kStandardTransitionTime,
+              reverseDuration: kStandardReverseTransitionTime,
+              child: PayPalWidget(),
             ));
       },
     ]);

@@ -28,18 +28,24 @@ import 'package:intl/intl.dart';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
-
+import '/../custom_code/widgets/toast.dart';
+import 'package:hyperbook/map_display/map_display_widget.dart';
+import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
+import 'package:hyperbook/chapter_display/chapter_display_widget.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 String? _accessToken;
 DateTime? _tokenExpiry;
 const _tokenBufferSeconds = 30;
 final bool sandbox = false;
-http.Client _http =  http.Client();
+http.Client _http = http.Client();
 // Map<String, dynamic> jsonResp = {};
-var jsonResp;
+List<String> upgradedUserIds = [];
 
-const String clientId = 'AfSp9ZPr_otDp1PWbO8sOnVewxTFGAWVAvJtSzKzv-T1S7aeAPBtR2Xxc4Nu8k59uyOBy11204yJVCKi';
-const String secret = 'EM-F2VJjRpE8pvuL7EH91bhtshGmYf0BqRn15qnqUSQQuZFs8tB4MmpwtKzB_f7upzYgmJKTqT3394UP';
+const String clientId =
+    'AfSp9ZPr_otDp1PWbO8sOnVewxTFGAWVAvJtSzKzv-T1S7aeAPBtR2Xxc4Nu8k59uyOBy11204yJVCKi';
+const String secret =
+    'EM-F2VJjRpE8pvuL7EH91bhtshGmYf0BqRn15qnqUSQQuZFs8tB4MmpwtKzB_f7upzYgmJKTqT3394UP';
 
 class PayPalException implements Exception {
   final int statusCode;
@@ -49,7 +55,6 @@ class PayPalException implements Exception {
   String toString() => 'PayPalException($statusCode): $body';
 }
 
-
 String get _baseUrl =>
     sandbox ? 'https://api.sandbox.paypal.com' : 'https://api.paypal.com';
 Future<void> _ensureAccessToken() async {
@@ -57,15 +62,15 @@ Future<void> _ensureAccessToken() async {
       _tokenExpiry != null &&
       DateTime.now().isBefore(
         _tokenExpiry!.subtract(Duration(seconds: _tokenBufferSeconds)),
-      ))
-    return;
+      )) return;
   await _fetchAccessToken();
 }
 
 Future<void> _fetchAccessToken() async {
+  var jsonRespAccessToken;
   final uri = Uri.parse('$_baseUrl/v1/oauth2/token');
   final creds = base64.encode(utf8.encode('$clientId:$secret'));
-  final resp = await _http.post(
+  final respAccessToken = await _http.post(
     uri,
     headers: {
       'Authorization': 'Basic $creds',
@@ -73,19 +78,19 @@ Future<void> _fetchAccessToken() async {
     },
     body: 'grant_type=client_credentials',
   );
-  print('(PQ1)${resp.statusCode}');
-  print(resp.body);
+  print('(PQ1)${respAccessToken.statusCode}');
+  print(respAccessToken.body);
 
-  if (resp.statusCode < 200 || resp.statusCode >= 300) {
-    throw PayPalException(resp.statusCode, resp.body);
+  if (respAccessToken.statusCode < 200 || respAccessToken.statusCode >= 300) {
+    throw PayPalException(respAccessToken.statusCode, respAccessToken.body);
   }
   //  var checkoutUrl = resp["approvalUrl"];
   //   var x =  _accessToken = jsonResp[["approvalUrl"] as String?;
-  jsonResp = json.decode(resp.body);
-  _accessToken = jsonResp['access_token'] as String?;
-  final int? expiresIn = jsonResp['expires_in'] as int?;
-  print('(PQ2)${resp.statusCode}');
-  print(resp);
+  jsonRespAccessToken = json.decode(respAccessToken.body);
+  _accessToken = jsonRespAccessToken['access_token'] as String?;
+  final int? expiresIn = jsonRespAccessToken['expires_in'] as int?;
+  print('(PQ2)${respAccessToken.statusCode}');
+  print(respAccessToken);
   _tokenExpiry = DateTime.now().add(
     Duration(seconds: (expiresIn ?? 3600)),
   ); // fallback 1 hour if missing
@@ -141,125 +146,225 @@ class _PayPalWidgetState extends State<PayPalWidget> {
 
 
 
-  Future<void> getPayPalListOfPlans(
-      ) async {
-    await _ensureAccessToken();
-    print('(PQ3)');
-    // https://api-m.sandbox.paypal.com/v1/billing/plans?sort_by=create_time&sort_order=desc
-    final uri = Uri.parse('$_baseUrl/v1/billing/plans?sort_by=create_time&sort_order=desc');
+
+  @override
+  Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+    String? userId = currentUser!.reference!.path;
+    bool isNotLoggedIn = (currentUser!.userLevel == kUserLevelNotLoggedIn);
+    print('(PQ30)${userId}&&&&${isNotLoggedIn}');
+    return Scaffold(
+        key: scaffoldKey,
+        resizeToAvoidBottomInset: true,
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          leading: BackButton(color: Colors.white),
+          backgroundColor: FlutterFlowTheme.of(context).primary,
+          automaticallyImplyLeading: false,
+          title: Text(
+            'Hyperbooks',
+            style: FlutterFlowTheme.of(context).headlineMedium.override(
+              fontFamily: 'Rubik',
+              color: Colors.white,
+              fontSize: 22.0,
+            ),
+          ),
+          actions: [
+            GestureDetector(
+              onTap: () async {
+                //# await loadCachedChaptersReadReferencesCachedHyperbookIndex(
+                //#     hyperbook: tutorialHyperbook, user: currentUser);
+                localDB.setTutorialAsWorkingHyperbook();
+                toast(context, 'Please wait while Hyperbook Tutorial loads',
+                    ToastKind.success);
+
+                localDB.setTutorialAsWorkingHyperbook();
+                Navigator.push(
+                    context,
+                    PageTransition(
+                      type: kStandardPageTransitionType,
+                      duration: kStandardTransitionTime,
+                      reverseDuration: kStandardReverseTransitionTime,
+                      child: MapDisplayWidget(),
+                    ));
+              },
+              child: SvgPicture.asset(
+                'assets/images/hyperbooklogosvg10.svg',
+                width: 40,
+                height: 40,
+              ),
+            ),
+          ],
+          centerTitle: false,
+          elevation: 2.0,
+        ),
+        body: SafeArea(
+            child: SizedBox(
+                height: MediaQuery.sizeOf(context).height * 1.0,
+                child: SingleChildScrollView(
+                    physics: ScrollPhysics(),
+                    child: Container(
+                        child: Align(
+                      alignment: const AlignmentDirectional(0.0, 1.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: <Widget>[
+                          FFButtonWidget(
+                            onPressed: () async {
+                              getPayPalListOfActiveSubs();
+                            },
+                            text: 'PP Query',
+                            options: FFButtonOptions(
+                              width: 130.0,
+                              height: 50.0,
+                              padding: const EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              iconPadding: const EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              color: FlutterFlowTheme.of(context).primary,
+                              textStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .override(
+                                    fontFamily: 'Rubik',
+                                    color: Colors.white,
+                                    fontSize: 18.0,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                              elevation: 2.0,
+                              borderSide: const BorderSide(
+                                color: Colors.transparent,
+                              ),
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                          ),
+                          SizedBox(height:40),
+                          (isNotLoggedIn)
+                              ? Container(
+                                  decoration: BoxDecoration(
+                                      border: Border.all(
+                                          width: 2, color: Colors.black)),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Text('Please login before upgrading'),
+                                  ))
+                              : activateShowPayPalButton(userId!),
+                        ],
+                      ),
+                    ))))));
+  }
+}
+
+Future<List<String>> getPayPalListOfActiveSubs() async {
+  var jsonRespSubPlans;
+  await _ensureAccessToken();
+  print('(PQ3)');
+  final uri = Uri.parse(
+      '$_baseUrl/v1/billing/plans?sort_by=create_time&sort_order=desc');
+  final respSubPlans = await _http.get(
+    uri,
+    headers: _authHeaders(),
+    // body: json.encode(orderBody),
+  );
+  print('(PQ6)${respSubPlans.statusCode}');
+  print(respSubPlans.body);
+  jsonRespSubPlans = json.decode(respSubPlans.body);
+  print('(PQ7)${jsonRespSubPlans.keys}');
+  print(jsonRespSubPlans['plans'][0]);
+  int noOfPlans = jsonRespSubPlans['plans'][0]['links'].length as int;
+  print('(PQ8)${noOfPlans}');
+  var respSubPlan;
+  for (int i = 0; i < noOfPlans; i++) {
+    String linkPlan = jsonRespSubPlans['plans'][0]['links'][i]['href'] as String;
+    print('(PQ9)${i}++++${linkPlan}');
+    final uriSubPlan = Uri.parse(linkPlan);
+    respSubPlan = await _http.get(
+      uri,
+      headers: _authHeaders(),
+      // body: json.encode(orderBody),
+    );
+    print('(PQ10)${respSubPlan.statusCode}');
+    print(respSubPlan.body);
+    print('(PQ11)${respSubPlan.reasonPhrase}');
+    final uri3 = Uri.parse(
+        '$_baseUrl/v1/billing/plans?sort_by=create_time&sort_order=desc');
     final resp = await _http.get(
       uri,
       headers: _authHeaders(),
       // body: json.encode(orderBody),
     );
-    print('(PQ6)${resp.statusCode}');
-    print(resp.body);
-    jsonResp = json.decode(resp.body);
-    print('(PQ7)${jsonResp.keys}');
-    print(jsonResp['plans'][0]);
-    int noOfPlans = jsonResp['plans'][0]['links'].length as int;
-    print('(PQ8)${noOfPlans}');
-    var resp2;
-    for(int i = 0; i < noOfPlans; i++){
-      String linkPlan = jsonResp['plans'][0]['links'][i]['href'] as String;
-      print('(PQ9)${i}++++${linkPlan}');
-      final uri2 = Uri.parse(linkPlan);
-      resp2 = await _http.get(
-        uri,
-        headers: _authHeaders(),
-        // body: json.encode(orderBody),
-      );
-      print('(PQ10)${resp2.statusCode}');
-      print(resp2.body);
-      print('(PQ11)${resp2.reasonPhrase}');
-      final uri3 = Uri.parse('$_baseUrl/v1/billing/plans?sort_by=create_time&sort_order=desc');
-      final resp = await _http.get(
-        uri,
-        headers: _authHeaders(),
-        // body: json.encode(orderBody),
-      );
-
-    }
-    final uri4 = Uri.parse('$_baseUrl/v1/billing/subscriptions');
-    final resp4 = await _http.get(
-      uri4,
+  }
+  final uriSubs = Uri.parse('$_baseUrl/v1/billing/subscriptions');
+  final respSubs = await _http.get(
+    uriSubs,
+    headers: _authHeaders(),
+    // body: json.encode(orderBody),
+  );
+  print('(PQ12)${respSubs.statusCode}');
+  print(respSubs.body);
+  var jsonRespSubs = json.decode(respSubs.body);
+  int noOfSubs = jsonRespSubs['subscriptions'].length as int;
+  print('(PQ13)${noOfSubs}');
+  upgradedUserIds.clear();
+  for (int j = 0; j < noOfSubs; j++) {
+    var linkInfoSubs = jsonRespSubs['subscriptions'][j];
+    print('(PQ14)${j}');
+    print(linkInfoSubs['status']);
+    print('(PQ15)${j}');
+    print(linkInfoSubs);
+    var linkToSub = (linkInfoSubs['links'][0]['href'] as String);
+    print('(PQ16)${linkToSub}');
+    final uriSub = Uri.parse(linkToSub);
+    final respSub = await _http.get(
+      uriSub,
       headers: _authHeaders(),
       // body: json.encode(orderBody),
     );
-    print('(PQ12)${resp4.statusCode}');
-    print(resp4.body);
-    var jsonResp4 = json.decode(resp4.body);
-    int noOfSubs = jsonResp4['subscriptions'].length as int;
-    print('(PQ13)${noOfSubs}');
-    for(int j = 0; j < noOfSubs; j++){
-      var linkInfo =  jsonResp4['subscriptions'][j];
-      print('(PQ14)${j}');
-      print(linkInfo['status']);
-      print('(PQ15)${j}');
-      print(linkInfo);
-      var linkToSub = (linkInfo['links'][0]['href'] as String);
-      print('(PQ16)${linkToSub}');
-      final uri5 = Uri.parse(linkToSub);
-      final resp5 = await _http.get(
-        uri5,
-        headers: _authHeaders(),
-        // body: json.encode(orderBody),
-      );
-      print(resp5.body);
-      var jsonResp5 = json.decode(resp5.body);
-      print('(PQ17)${jsonResp5['custom_id']}');
+    print(respSub.body);
+    var jsonRespSub = json.decode(respSub.body);
+    String? subStatus = jsonRespSub['status'] as String?;
+    String? userId = jsonRespSub['custom_id'] as String?;
+    print('(PQ17)${subStatus}++++${userId}');
+    if((subStatus != null) && (subStatus == 'ACTIVE') && (userId != null)){
+      upgradedUserIds.add(userId);
     }
-
-    // return _handleResponse(resp2);
   }
+  print('(PQ18)${upgradedUserIds.length}');
+  print(upgradedUserIds);
 
-  @override
-  Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-    print(
-        '(PQ30)${currentUser!.chapterColorInts}&&&&${currentUser!.reference!.path}');
-    return
-      SingleChildScrollView(
-        child: Column(
-          children: [
+  return upgradedUserIds;
+}
 
-            FFButtonWidget(
-              onPressed: () async {
-                getPayPalListOfPlans();
-              },
-              text: 'PP Query',
-              options: FFButtonOptions(
-                width: 130.0,
-                height: 50.0,
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                    0.0, 0.0, 0.0, 0.0),
-                iconPadding:
-                const EdgeInsetsDirectional.fromSTEB(
-                    0.0, 0.0, 0.0, 0.0),
-                color:
-                FlutterFlowTheme.of(context).primary,
-                textStyle: FlutterFlowTheme.of(context)
-                    .titleSmall
-                    .override(
-                  fontFamily: 'Rubik',
-                  color: Colors.white,
-                  fontSize: 18.0,
-                  fontWeight: FontWeight.bold,
-                ),
-                elevation: 2.0,
-                borderSide: const BorderSide(
-                  color: Colors.transparent,
-                ),
-                borderRadius: BorderRadius.circular(8.0),
-              ),
-            ),
-
-
-            showPayPalButton(),
-
-
-          ],
-        ),
-      );
+Future<bool> isOKToCreateHyperbook() async {
+  bool oK = false;
+  await loadConstraisMatrix();
+  for(int i = 0; i < constraintsMatrix.length; i++){
+    print('(CC20)${i}++++${constraintsMatrix[i].level}----${currentUser!.userLevel}');
+    if(constraintsMatrix[i].level == currentUser!.userLevel){
+      List<HyperbooksRecord> currentHyperbooks = await listHyperbookList(justCurrentUserAsModerator: true);
+      print('(CC21)${currentHyperbooks.length}++++${constraintsMatrix[i].noOfHyperbooks}');
+      if(currentHyperbooks.length < constraintsMatrix[i].noOfHyperbooks!){
+        oK = true;
+      }
+      break;
+    }
   }
+  return oK;
+}
+
+Future<bool> isOKToAddUserToHyperbook() async {
+  bool oK = false;
+  await loadConstraisMatrix();
+  for(int i = 0; i < constraintsMatrix.length; i++){
+    print('(CC20)${i}++++${constraintsMatrix[i].level}----${currentUser!.userLevel}');
+    if(constraintsMatrix[i].level == currentUser!.userLevel){
+      List<ConnectedUsersRecord> connnectedUserList = localDB.getConnectedUserList(localDB.getWorkingHyperbook().reference!);
+      int noOfConhnectedUsers = connnectedUserList.length;
+      print('(CC51)${noOfConhnectedUsers}++++${constraintsMatrix[i].noOfUsersPerHyperbook}');
+      if(noOfConhnectedUsers < constraintsMatrix[i].noOfUsersPerHyperbook!){
+        oK = true;
+      }
+      break;
+    }
+  }
+  return oK;
 }

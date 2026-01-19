@@ -33,6 +33,7 @@ import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
 import 'package:hyperbook/hyperbook_edit/hyperbook_edit_widget.dart';
 import 'package:hyperbook/chapter_display/chapter_display_widget.dart';
+import 'package:hyperbook/paypal/paypal_widget.dart';
 
 int _count = 0;
 bool _iHaveRequests = false;
@@ -309,7 +310,6 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     print('(XXDB)${localDB.getWorkingHyperbook()}');
     // for(int i = 0; i < currentCachedConnectedUsers.length; i++){
     //   //>print('(MS6)${i}++++${currentCachedConnectedUsers[i].displayName}____${currentCachedConnectedUsers[i].reference!.path}');
@@ -414,8 +414,7 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                             receiverEmail: moderator.email!,
                             receiverDisplayName: moderator.displayName!,
                             newRole: requestedRole);
-                        setState(() {
-                        });
+                        setState(() {});
                         toast(context, 'Request send to hyperbook moderator',
                             ToastKind.success);
                         Navigator.pop(alertDialogContext, true);
@@ -789,148 +788,162 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                 tooltipMessage:
                                     'Click to create a new hyperbook',
                                 onPressed: () async {
-                                  final bool confirmDialogResponse =
-                                      await showDialog<bool>(
-                                            context: context,
-                                            builder: (BuildContext
-                                                alertDialogContext) {
-                                              return AlertDialog(
-                                                title: const Text(
-                                                    'Create new hyperbook'),
-                                                content: TextFormField(
-                                                  // key: intro!.keys[0],
-                                                  onChanged: (text) {
-                                                    //>print('(N2020)${text}');
-                                                  },
-                                                  controller:
-                                                      enteredHyperbookTitleController,
-                                                  decoration: InputDecoration(
-                                                    labelText:
-                                                        'Hyperbook title',
-                                                    labelStyle: FlutterFlowTheme
-                                                            .of(context)
+                                  bool oKToProceed =
+                                      await isOKToCreateHyperbook();
+                                  if (oKToProceed) {
+                                    List<HyperbooksRecord> listOfMyHyperbooks =
+                                        await listHyperbookList(
+                                            justCurrentUserAsModerator: true);
+                                    List<String> proUserList =
+                                        await getPayPalListOfActiveSubs();
+
+                                    final bool confirmDialogResponse =
+                                        await showDialog<bool>(
+                                              context: context,
+                                              builder: (BuildContext
+                                                  alertDialogContext) {
+                                                return AlertDialog(
+                                                  title: const Text(
+                                                      'Create new hyperbook'),
+                                                  content: TextFormField(
+                                                    // key: intro!.keys[0],
+                                                    onChanged: (text) {
+                                                      //>print('(N2020)${text}');
+                                                    },
+                                                    controller:
+                                                        enteredHyperbookTitleController,
+                                                    decoration: InputDecoration(
+                                                      labelText:
+                                                          'Hyperbook title',
+                                                      labelStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Rubik',
+                                                                color: const Color(
+                                                                    0xFF95A1AC),
+                                                              ),
+                                                      hintText: 'Title',
+                                                      hintStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                fontFamily:
+                                                                    'Rubik',
+                                                                color: const Color(
+                                                                    0xFF95A1AC),
+                                                              ),
+                                                      enabledBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide:
+                                                            const BorderSide(
+                                                          color:
+                                                              Color(0xFFDBE2E7),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                      focusedBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide:
+                                                            const BorderSide(
+                                                          color:
+                                                              Color(0x00000000),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                      errorBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide:
+                                                            const BorderSide(
+                                                          color:
+                                                              Color(0x00000000),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                      focusedErrorBorder:
+                                                          OutlineInputBorder(
+                                                        borderSide:
+                                                            const BorderSide(
+                                                          color:
+                                                              Color(0x00000000),
+                                                          width: 2.0,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                      filled: true,
+                                                      fillColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .white,
+                                                      contentPadding:
+                                                          const EdgeInsetsDirectional
+                                                              .fromSTEB(16.0,
+                                                              24.0, 0.0, 24.0),
+                                                    ),
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
                                                         .bodyMedium
                                                         .override(
                                                           fontFamily: 'Rubik',
                                                           color: const Color(
-                                                              0xFF95A1AC),
+                                                              0xFF2B343A),
                                                         ),
-                                                    hintText: 'Title',
-                                                    hintStyle: FlutterFlowTheme
-                                                            .of(context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily: 'Rubik',
-                                                          color: const Color(
-                                                              0xFF95A1AC),
-                                                        ),
-                                                    enabledBorder:
-                                                        OutlineInputBorder(
-                                                      borderSide:
-                                                          const BorderSide(
-                                                        color:
-                                                            Color(0xFFDBE2E7),
-                                                        width: 2.0,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8.0),
-                                                    ),
-                                                    focusedBorder:
-                                                        OutlineInputBorder(
-                                                      borderSide:
-                                                          const BorderSide(
-                                                        color:
-                                                            Color(0x00000000),
-                                                        width: 2.0,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8.0),
-                                                    ),
-                                                    errorBorder:
-                                                        OutlineInputBorder(
-                                                      borderSide:
-                                                          const BorderSide(
-                                                        color:
-                                                            Color(0x00000000),
-                                                        width: 2.0,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8.0),
-                                                    ),
-                                                    focusedErrorBorder:
-                                                        OutlineInputBorder(
-                                                      borderSide:
-                                                          const BorderSide(
-                                                        color:
-                                                            Color(0x00000000),
-                                                        width: 2.0,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8.0),
-                                                    ),
-                                                    filled: true,
-                                                    fillColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .white,
-                                                    contentPadding:
-                                                        const EdgeInsetsDirectional
-                                                            .fromSTEB(16.0,
-                                                            24.0, 0.0, 24.0),
                                                   ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Rubik',
-                                                        color: const Color(
-                                                            0xFF2B343A),
-                                                      ),
-                                                ),
-                                                actions: <Widget>[
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            false),
-                                                    child: const Text('Cancel'),
-                                                  ),
-                                                  TextButton(
-                                                    onPressed: () =>
-                                                        Navigator.pop(
-                                                            alertDialogContext,
-                                                            true),
-                                                    child:
-                                                        const Text('Confirm'),
-                                                  ),
-                                                ],
-                                              );
-                                            },
-                                          ) ??
-                                          false;
-                                  if (confirmDialogResponse) {
-                                    /*final DocumentReference
+                                                  actions: <Widget>[
+                                                    TextButton(
+                                                      onPressed: () =>
+                                                          Navigator.pop(
+                                                              alertDialogContext,
+                                                              false),
+                                                      child:
+                                                          const Text('Cancel'),
+                                                    ),
+                                                    TextButton(
+                                                      onPressed: () =>
+                                                          Navigator.pop(
+                                                              alertDialogContext,
+                                                              true),
+                                                      child:
+                                                          const Text('Confirm'),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            ) ??
+                                            false;
+                                    if (confirmDialogResponse) {
+                                      /*final DocumentReference
                                         hyperbooksRecordReference =
                                         HyperbooksRecord.collection.doc();*/
-                                    //>print('CH10');
-                                    String newTitle =
-                                        enteredHyperbookTitleController.text;
-                                    if (hyperbookTitleExists(newTitle)) {
-                                      return;
-                                    }
-                                    if (newTitle == '') {
-                                      newTitle = getRandomString(20);
-                                    }
+                                      //>print('CH10');
+                                      String newTitle =
+                                          enteredHyperbookTitleController.text;
+                                      if (hyperbookTitleExists(newTitle)) {
+                                        return;
+                                      }
+                                      if (newTitle == '') {
+                                        newTitle = getRandomString(20);
+                                      }
 
-                                    HyperbookLocalDB createdLocalDBHyperbook =
-                                        await localDB
-                                            .createLocalDBHyperbook(newTitle);
+                                      HyperbookLocalDB createdLocalDBHyperbook =
+                                          await localDB
+                                              .createLocalDBHyperbook(newTitle);
 
-                                    /*£    createReadReference(
+                                      /*£    createReadReference(
                                       hyperbooksRecordReference,
                                       //   _model.createdIntroductionChapter!);
 
@@ -940,93 +953,74 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                       _model.createdIntroductionChapter!.xCoord,
                                       _model.createdIntroductionChapter!.yCoord,
                                     );*/
-                                    // invalidateHyperbookCache();
+                                      // invalidateHyperbookCache();
 
-                                    setState(() {});
-                                    if ((createdLocalDBHyperbook
-                                                .hyperbook!.nonMemberRole ==
-                                            null) ||
-                                        (createdLocalDBHyperbook
-                                                .hyperbook!.nonMemberRole ==
-                                            '')) {
-                                      createdLocalDBHyperbook
-                                          .hyperbook!.nonMemberRole = kRoleNone;
-                                    }
-                                    /*#  hyperbookCacheValid = false;
+                                      setState(() {});
+                                      if ((createdLocalDBHyperbook
+                                                  .hyperbook!.nonMemberRole ==
+                                              null) ||
+                                          (createdLocalDBHyperbook
+                                                  .hyperbook!.nonMemberRole ==
+                                              '')) {
+                                        createdLocalDBHyperbook.hyperbook!
+                                            .nonMemberRole = kRoleNone;
+                                      }
+                                      /*#  hyperbookCacheValid = false;
                                   await loadCachedHyperbookLists(
                                       currentUser!.reference!);*/
-                                    await localDB
-                                        .setWorkingHyperbookAndConnectedUser(
-                                            // createdLocalDBHyperbook.hyperbook!.reference!);
-                                            hyperbook: createdLocalDBHyperbook
-                                                .hyperbook!.reference!,
-                                            user: currentUser!.reference);
+                                      await localDB
+                                          .setWorkingHyperbookAndConnectedUser(
+                                              // createdLocalDBHyperbook.hyperbook!.reference!);
+                                              hyperbook: createdLocalDBHyperbook
+                                                  .hyperbook!.reference!,
+                                              user: currentUser!.reference);
 
-                                    localDB.dumpLocalDB();
-                                    Navigator.push(
-                                        context,
-                                        PageTransition(
-                                            type: kStandardPageTransitionType,
-                                            duration: kStandardTransitionTime,
-                                            reverseDuration:
-                                                kStandardReverseTransitionTime,
-                                            child: HyperbookEditWidget()));
-                                    /* context.pushNamed(
-                                      'hyperbook_edit',
-                                      queryParameters: <String, String?>{
-                                        'hyperbook': serializeParam(
-                                          localDB
-                                              .getWorkingHyperbook()
-                                              .reference,
-                                          ParamType.DocumentReference,
-                                        ),
-                                        'hyperbookTitle': serializeParam(
-                                          localDB.getWorkingHyperbook().title,
-                                          ParamType.String,
-                                        ),
-                                        'hyperbookBlurb': serializeParam(
-                                          localDB.getWorkingHyperbook().blurb,
-                                          ParamType.String,
-                                        ),
-                                        */ /*   'hyperbookType': serializeParam(
-                                        _model.createdHyperbook!.type,
-                                        ParamType.int,
-                                      ),*/ /*
-                                        */ /* 'requresReaderApproval': serializeParam(
-                                        _model.createdHyperbook!
-                                            .requiresReaderApproval,
-                                        ParamType.String,
-                                      ),*/ /*
-                                        'nonMemberRole': serializeParam(
-                                          localDB
-                                              .getWorkingHyperbook()
-                                              .nonMemberRole,
-                                          ParamType.String,
-                                        ),
-                                        'startChapter': serializeParam(
-                                          localDB
-                                              .getWorkingHyperbook()
-                                              .startChapter,
-                                          ParamType.DocumentReference,
-                                        ),
-                                        */ /* 'collaboratorPriviledges': serializeParam(
-                                        _model.createdHyperbook!
-                                            .collabratorPriviledges,
-                                        ParamType.String,
-                                      ),*/ /*
-                                        */ /*   'requiresWriterApproval': serializeParam(
-                                        _model.createdHyperbook!
-                                            .requiresWriterApproval,
-                                        ParamType.String,
-                                      ),*/ /*
-                                        'moderator': serializeParam(
-                                          localDB
-                                              .getWorkingHyperbook()
-                                              .moderator,
-                                          ParamType.DocumentReference,
-                                        ),
-                                      }.withoutNulls,
-                                    );*/
+                                      localDB.dumpLocalDB();
+                                      Navigator.push(
+                                          context,
+                                          PageTransition(
+                                              type: kStandardPageTransitionType,
+                                              duration: kStandardTransitionTime,
+                                              reverseDuration:
+                                                  kStandardReverseTransitionTime,
+                                              child: HyperbookEditWidget()));
+                                    }
+                                  } else {
+                                    await showDialog<bool>(
+                                        context: context,
+                                        builder:
+                                            (BuildContext alertDialogContext) {
+                                          return AlertDialog(
+                                            title:
+                                                const Text('Upgrade to Pro?'),
+                                            content: Text(
+                                                'You have reached the limit of hyperbooks that you can create'),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                    context, false),
+                                                child: const Text('Cancel'),
+                                              ),
+                                              TextButton(
+                                                onPressed: () async {
+                                                  Navigator.push(
+                                                      context,
+                                                      PageTransition(
+                                                        type:
+                                                            kStandardPageTransitionType,
+                                                        duration:
+                                                            kStandardTransitionTime,
+                                                        reverseDuration:
+                                                            kStandardReverseTransitionTime,
+                                                        child: PayPalWidget(),
+                                                      ));
+                                                // context.pop();
+                                                },
+                                                child: const Text('Upgrade'),
+                                              ),
+                                            ],
+                                          );
+                                        });
                                   }
                                 },
                                 text: 'Create hyperbook',
@@ -1661,9 +1655,11 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                               const Text('Create backup'),
                                                                         ),
                                                                         TextButton(
-                                                                          onPressed: () => Navigator.pop(
+                                                                          onPressed: () {
+                                                                            print('(DD1)');
+                                                                            Navigator.pop(
                                                                               alertDialogContext,
-                                                                              true),
+                                                                              true);},
                                                                           child:
                                                                               const Text('Confirm'),
                                                                         ),
@@ -1819,6 +1815,9 @@ class _HyperbookDisplayWidgetState extends State<HyperbookDisplayWidget> {
                                                                       readReferenceList[
                                                                               j]
                                                                           .reference);
+                                                              setState(() {
+
+                                                              });
                                                               print(
                                                                   '(DH1)${i}....${j}++++${readReferenceList[j].reference!.path}');
                                                             }

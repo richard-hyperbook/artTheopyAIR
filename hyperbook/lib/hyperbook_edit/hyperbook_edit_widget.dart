@@ -29,6 +29,7 @@ import '../localDB.dart';
 import 'package:hyperbook/login/login_widget.dart';
 import 'package:hyperbook/hyperbook_display/hyperbook_display_widget.dart';
 import 'package:hyperbook/map_display/map_display_widget.dart';
+import 'package:hyperbook/paypal/paypal_widget.dart';
 export 'hyperbook_edit_model.dart';
 
 String _enteredEmail = '';
@@ -455,7 +456,7 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
     // chosenRole = currentRole;
     //>print('(N4400)${_chosenRoleForNonMembers}&&&&${kRoleList}');
     List<DropdownMenuEntry<String>> listOfEntries = [];
-    for (String role in kRoleList) {
+    for (String role in kRoleListWithoutModerator) {
       listOfEntries.add(DropdownMenuEntry(
         value: role,
         label: role,
@@ -1052,8 +1053,46 @@ class _HyperbookEditWidgetState extends State<HyperbookEditWidget> {
                           // key: intro!.keys[6],
                           onPressed: () async {
                             //>print('(N6040)${_chosenRoleForNonMembers}');
-                            handleAddUserToThisHyperbook();
+                            bool oKToProceed = await isOKToAddUserToHyperbook();
+                            if (oKToProceed) {
+                              handleAddUserToThisHyperbook();
+                            } else {
+                              await showDialog<bool>(
+                                  context: context,
+                                  builder: (BuildContext alertDialogContext) {
+                                    return AlertDialog(
+                                      title: const Text('Upgrade to Pro?'),
+                                      content: Text(
+                                          'You have reached the limit of users for this hyperbook that you can invite'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context, false),
+                                          child: const Text('Cancel'),
+                                        ),
+                                        TextButton(
+                                          onPressed: () async {
+                                            Navigator.push(
+                                                context,
+                                                PageTransition(
+                                                  type:
+                                                      kStandardPageTransitionType,
+                                                  duration:
+                                                      kStandardTransitionTime,
+                                                  reverseDuration:
+                                                      kStandardReverseTransitionTime,
+                                                  child: PayPalWidget(),
+                                                ));
+                                            // context.pop();
+                                          },
+                                          child: const Text('Upgrade'),
+                                        ),
+                                      ],
+                                    );
+                                  });
+                            }
                           },
+
                           text: 'Add user to hyperbook',
                           options: FFButtonOptions(
                             width: 170.0,

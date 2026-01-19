@@ -19,6 +19,28 @@ import 'package:appwrite/models.dart' as models;
 
 export 'edit_profile_model.dart';
 
+void requireSetFullName(BuildContext context) {
+  showDialog<bool>(
+      context: context,
+      builder: (BuildContext alertDialogContext) {
+        //>print('(N4101)${requestedRole}');
+        return StatefulBuilder(builder: (context, StateSetter setState) {
+          return AlertDialog(
+            title: Text('Please enter full name'),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(alertDialogContext, false);
+                },
+                child: const Text('OK'),
+              ),
+            ],
+          );
+        });
+      });
+}
+
+
 class EditProfileWidget extends StatefulWidget {
   const EditProfileWidget({super.key});
 
@@ -37,7 +59,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     _model = createModel(context, () => EditProfileModel());
 
     _model.textController ??=
-        TextEditingController(text: currentUserDisplayName);
+        TextEditingController(text: currentUser!.displayName);
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 
@@ -48,8 +70,6 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     super.dispose();
   }
 
-  static const double kStateSelectorWidthFactor = 0.8;
-  static const double kStateSelectorHeight = 35.0;
 
 
   @override
@@ -58,183 +78,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     print(
         '(NP1)${currentUser!.chapterColorInts}&&&&${currentUser!.reference!.path}');
     return
-        /*Title(
-        title: 'editProfile',
-        color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
-        child: Scaffold(
-          key: scaffoldKey,
-          backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            automaticallyImplyLeading: false,
-            leading: InkWell(
-              splashColor: Colors.transparent,
-              focusColor: Colors.transparent,
-              hoverColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              onTap: () async {
-                context.pop();
-              },
-              child: const Icon(
-                Icons.arrow_back_rounded,
-                color: Colors.black,
-                size: 24.0,
-              ),
-            ),
-            title: Text(
-              'Edit Profile',
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: 'Lexend Deca',
-                    color: const Color(0xFF14181B),
-                    fontSize: 14.0,
-                    fontWeight: FontWeight.w500,
-                  ),
-            ),
-            actions: [],
-            centerTitle: true,
-            elevation: 0.0,
-          ),
-          body: SafeArea(
-            child:*/
         SingleChildScrollView(
       child: Column(
         children: [
-          /* <Widget>[Text('PHOTO')*/
-          /* Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        width: 100.0,
-                        height: 100.0,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFDBE2E7),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                              2.0, 2.0, 2.0, 2.0),
-                          child: AuthUserStreamWidget(
-                            builder: (BuildContext context) => Container(
-                              width: 90.0,
-                              height: 90.0,
-                              clipBehavior: Clip.antiAlias,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                              ),
-                              child: Image.network(
-                                valueOrDefault<String>(
-                                  currentUserPhoto,
-                                  'https://images.unsplash.com/photo-1596831440741-238efd4619cc?ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTQ1fHxiYXNrZXRiYWxsJTIwcGxheWVyfGVufDB8fDB8fA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60',
-                                ),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )*/
-          /* Padding(
-                    padding:
-                        const EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 0.0, 16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        FFButtonWidget(
-                    tooltipMessage: 'Click to choose photo',
-                          onPressed: () async {
-                            final List<SelectedFile>? selectedMedia =
-                                await selectMediaWithSourceBottomSheet(
-                              context: context,
-                              allowPhoto: true,
-                            );
-                            if (selectedMedia != null &&
-                                selectedMedia.every((SelectedFile m) => validateFileFormat(
-                                    m.storagePath, context))) {
-                              setState(() => _model.isDataUploading = true);
-                              List<FFUploadedFile> selectedUploadedFiles = <FFUploadedFile>[];
-
-                              List<String> downloadUrls = <String>[];
-                              try {
-                                showUploadMessage(
-                                  context,
-                                  'Uploading file...',
-                                  showLoading: true,
-                                );
-                                selectedUploadedFiles = selectedMedia
-                                    .map((SelectedFile m) => FFUploadedFile(
-                                          name: m.storagePath.split('/').last,
-                                          bytes: m.bytes,
-                                          height: m.dimensions?.height,
-                                          width: m.dimensions?.width,
-                                          blurHash: m.blurHash,
-                                        ))
-                                    .toList();
-
-                      */ /*£          downloadUrls = (await Future.wait(
-                                  selectedMedia.map(
-                                    (SelectedFile m) async => uploadData(
-                                        m.storagePath, m.bytes),
-                                  ),
-                                ))
-                                    .where((String? u) => u != null)
-                                    .map((String? u) => u!)
-                                    .toList();*/ /*
-
-                              } finally {
-                                ScaffoldMessenger.of(context)
-                                    .hideCurrentSnackBar();
-                                _model.isDataUploading = false;
-                              }
-                              if (selectedUploadedFiles.length ==
-                                      selectedMedia.length &&
-                                  downloadUrls.length == selectedMedia.length) {
-                                setState(() {
-                                  _model.uploadedLocalFile =
-                                      selectedUploadedFiles.first;
-                                  _model.uploadedFileUrl = downloadUrls.first;
-                                });
-                                showUploadMessage(context, 'Success!');
-                              } else {
-                                setState(() {});
-                                showUploadMessage(
-                                    context, 'Failed to upload data');
-                                return;
-                              }
-                            }
-
-              */ /*£              await currentUserReference!
-                                .update(createUsersRecordData(
-                              photoUrl: _model.uploadedFileUrl,
-                            ));*/ /*
-                          },
-                          text: 'Change Photo',
-                          options: FFButtonOptions(
-                            width: 130.0,
-                            height: 40.0,
-                            padding: const EdgeInsetsDirectional.fromSTEB(
-                                0.0, 0.0, 0.0, 0.0),
-                            iconPadding: const EdgeInsetsDirectional.fromSTEB(
-                                0.0, 0.0, 0.0, 0.0),
-                            color: Colors.white,
-                            textStyle: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: 'Lexend Deca',
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  fontSize: 14.0,
-                                  fontWeight: FontWeight.normal,
-                                ),
-                            elevation: 2.0,
-                            borderSide: const BorderSide(
-                              color: Colors.transparent,
-                            ),
-                            borderRadius: BorderRadius.circular(8.0),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),*/
           const Row(),
           Padding(
             padding:
@@ -350,7 +196,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width *
                       kStateSelectorWidthFactor,
-                  height:kStateSelectorHeight,
+                  height: kStateSelectorHeight,
                   child: custom_widgets.MyColorPicker(
                     width: MediaQuery.sizeOf(context).width * 1.0,
                     height: 50.0,
@@ -370,7 +216,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width *
                       kStateSelectorWidthFactor,
-                  height:kStateSelectorHeight,
+                  height: kStateSelectorHeight,
                   child: custom_widgets.MyColorPicker(
                     width: MediaQuery.sizeOf(context).width * 1.0,
                     height: 50.0,
@@ -410,7 +256,7 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width *
                       kStateSelectorWidthFactor,
-                  height:kStateSelectorHeight,
+                  height: kStateSelectorHeight,
                   child: custom_widgets.MyColorPicker(
                     width: MediaQuery.sizeOf(context).width * 1.0,
                     height: 50.0,
@@ -503,41 +349,52 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                               colorString);
                           //>print('(SU70)${colorString}');
                         } else {
-                         /*### await updateDocument(
+                          await updateDocument(
                             collection: usersRef,
                             document: currentUser!.reference,
                             data: {
                               'chapterColorInts': currentUser!.chapterColorInts,
                               'displayName': _model.textController.text
                             },
-                          );*/
-                          models.DocumentList connctedUserList =
+                          );
+/*                          models.DocumentList connctedUserList =
                               await listDocumentsWithOneQueryString(
                             collection: connectedUsersRef,
-                            attribute: 'displayName',
-                            value: currentUser!.email,
-                          );
+                            attribute: 'user',
+                            value: currentUser!.reference!.path,
+                          );*/
+                          /* print(
+                              '(SE30)${currentUser!.reference!.path}%%%%${connctedUserList.documents.length}----${_model.textController.text}');
                           print(
-                              '(SE30)${currentUser!.email}%%%%${connctedUserList.documents.length}');
-                          if (connctedUserList.documents.isNotEmpty) {
+                              '(SE31)${connctedUserList}%%%%${connctedUserList.documents.length}----${_model.textController.text}');
+                         */ /*if (connctedUserList.documents.isNotEmpty) {
                             for (models.Document c
                                 in connctedUserList.documents) {
+                              print('(SE32)${c}++++${kAttConnectedUserDisplayName}----${_model.textController.text}');
+
                               await localDB.updateConnectedUser(
+                                hyperbookIndex: null,
+                                connectedUserIndex:
                                 cp: kAttConnectedUserDisplayName,
                                 value: _model.textController.text,
                               );
-                              /*#await updateDocument(
+                              */ /*#await updateDocument(
                                 collection: connectedUsersRef,
                                 document: DocumentReference(path: c.$id),
                                 data: {
                                   'displayName': _model.textController.text
                                 },
-                              );*/
+                              );*/ /*
                               //>print('(CU1)${c.$id}');
                             }
-                          }
+                          }*/
                         }
-                        context.pop();
+                        if ((_model.textController.text == '') ||
+                            (_model.textController.text == 'Unknown')) {
+                          requireSetFullName(context);
+                        } else {
+                          context.pop();
+                        }
                       },
                       text: 'Save Changes',
                       options: FFButtonOptions(

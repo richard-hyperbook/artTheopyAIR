@@ -768,7 +768,7 @@ class LocalDB {
 
   Future<void> updateConnectedUser({
     int? hyperbookIndex, //null if WorkingHyperbook
-    int? connectedUserIndex, //null if WorkingHyperbook
+    int? connectedUserIndex, //null if WorkingConnectedIndex
     String? cp, // chapter attribute
     dynamic value,
     Function? contextualSetState,

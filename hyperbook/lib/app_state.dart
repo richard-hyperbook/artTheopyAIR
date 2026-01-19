@@ -12,7 +12,7 @@ import 'flutter_flow/flutter_flow_theme.dart';
 import 'dart:math';
 import 'appwrite_interface.dart';
 
-final int versionNumber = 155;
+final int versionNumber = 156;
 
 late SharedPreferences globalSharedPrefs;
 DocumentReference? _introductionHyperbook;
@@ -407,6 +407,7 @@ const kIconMinimizeAll= Icon(Icons.snowing);
 final kIconMinimizeAllWhite= Container(child: Icon(Icons.snowing), color: Colors.white);
 const kIconMenu = Icon(Icons.menu);
 const kIconCancel = Icon(Icons.cancel);
+const kIconUpgrade = Icon(Icons.upgrade);
 
 
 
@@ -448,6 +449,7 @@ const Map<String, Icon> kIconMapStandard ={
   'snowing': Icon(Icons.snowing),
   'menu': Icon(Icons.menu),
   'cancel': Icon(Icons.cancel),
+  'upgrade': Icon(Icons.upgrade),
 };
 
 const Map<String, Widget> kIconMap =
@@ -500,6 +502,7 @@ const Map<String, Widget> kIconMap =
   "kIconMinimizeAll" :kIconMinimizeAll,
   "kIconMenu" :kIconMenu,
   "kIconCancel" :kIconCancel,
+  "kIconUpgrade" :kIconUpgrade,
   // "kIconImageReverse": kIconImageReverse,
 };
 

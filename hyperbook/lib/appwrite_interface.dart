@@ -104,6 +104,9 @@ final DocumentReference backupStorageRef = DocumentReference(
 final DocumentReference imageStorageRef = DocumentReference(
   path: '680cd737001f208054fb',
 );
+final DocumentReference constraintsRef = DocumentReference(
+  path: 'constraints',
+);
 
 //Appwrite cloud
 /*
@@ -204,6 +207,11 @@ const double kMapNodeBorderWidth = 5;
 const int kMaxBlurbLengthOnMap = 50;
 
 const String kMessageSpitCharacter = '~';
+
+const double kStateSelectorWidthFactor = 0.8;
+const double kStateSelectorHeight = 35.0;
+
+
 Random random = Random();
 Client? client;
 Databases? appwriteDatabases;
@@ -256,6 +264,30 @@ DocumentReference? _currentHyperbook;
 DocumentReference? get currentHyperbook => _currentHyperbook;
 set currentHyperbook(DocumentReference? value) {
   _currentHyperbook = value;
+}
+
+class ConstraintsRecord {
+  int? noOfHyperbooks;
+  int? noOfUsersPerHyperbook;
+  int? level;
+  ConstraintsRecord(
+      {this.noOfHyperbooks, this.noOfUsersPerHyperbook, this.level});
+}
+
+List<ConstraintsRecord> constraintsMatrix = [];
+DateTime? lastCheckedConstraints;
+
+Future<void> loadConstraisMatrix() async {
+  print('(CC6)');
+  if (lastCheckedConstraints != null) {
+    print('(CC3)${DateTime.now().difference(lastCheckedConstraints!).inDays}');
+  } else {
+    print('(CC4)');
+  }
+  if ((lastCheckedConstraints == null) ||
+      (DateTime.now().difference(lastCheckedConstraints!).inDays > 1)) {
+    constraintsMatrix = await listConstraintsList();
+  }
 }
 
 /*
@@ -544,11 +576,11 @@ Future<models.DocumentList> listDocuments({
   String? orderByAttribute,
 }) async {
   appwriteDatabases = Databases(client!);
-//>  print(
-  //>    '(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}((((${orderByAttribute}');
-  //>print('(N11B)${databaseRef.path}////${collection!.path}');
+  print(
+      '(N11A)${appwriteDatabases!.client.endPoint}////${collection!.path}((((${orderByAttribute}');
+  print('(N11B)${databaseRef.path}////${collection!.path}');
   models.DocumentList? docs;
-  if (orderByAttribute == null) {
+  if (orderByAttribute == null ) {
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
       collectionId: collection!.path!,
@@ -556,7 +588,7 @@ Future<models.DocumentList> listDocuments({
         Query.limit(kLimitDatabaseListDocuments),
       ],
     );
-    //>print('(N11C)${docs}');
+    print('(N11C)${docs}');
   } else {
     docs = await appwriteDatabases!.listDocuments(
       databaseId: databaseRef.path!,
@@ -566,10 +598,10 @@ Future<models.DocumentList> listDocuments({
         Query.orderAsc(orderByAttribute),
       ],
     );
-    //>print('(N11E)${docs}');
+    print('(N11E)${docs}');
   }
-  //>print('(N11F)${docs.documents.length}');
-  //>print('(N11G)${docs!.documents}');
+  print('(N11F)${docs.documents.length}');
+  print('(N11G)${docs!.documents}');
   return docs;
 }
 
@@ -1157,14 +1189,14 @@ Future<UsersRecord> createUser({
 Future<UsersRecord> getUser({DocumentReference? document}) async {
   models.Document doc =
       await getDocument(collection: usersRef, document: document);
-  //> print(
-  //>     '(M1)${doc.data}&&&&${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
+  print(
+       '(M1)${doc.data}&&&&${doc.data['chapterColorInts'].runtimeType}****${doc.data['chapterColorInts']}');
   List<int> colorInts = [];
   List<dynamic> dyn = doc.data['chapterColorInts'] as List<dynamic>;
   for (var x in dyn) {
     colorInts.add(x as int);
   }
-  //>print('(M1A)${colorInts}');
+  print('(M1A)${doc.data['displayName']}');
   UsersRecord u = UsersRecord(
     reference: document,
     email: (doc.data['email']) as String,
@@ -1554,6 +1586,25 @@ Future<List<UsersRecord>> listUsersListWithEmail({
   return uu;
 }
 
+Future<List<ConstraintsRecord>> listConstraintsList() async {
+  print('(CC10)${constraintsRef}');
+  models.DocumentList docs;
+  docs = await listDocuments(
+      collection: constraintsRef, orderByAttribute: 'level');
+  List<ConstraintsRecord> cc = [];
+  for (models.Document d in docs.documents) {
+    print('(CC1)${d.$id}&&&&${d.data}');
+    ConstraintsRecord c = ConstraintsRecord(
+      noOfHyperbooks: (d.data['noOfHyperbooks'] as int?),
+      noOfUsersPerHyperbook: (d.data['noOfUsersPerHyperbook'] as int?),
+      level: (d.data['level'] as int?),
+    );
+    cc.add(c);
+  }
+  print('(CC2)${cc.length}++++${cc}');
+  return cc;
+}
+
 /*#
 DocumentReference? tutorialHyperbook;
 String tutorialHyperbookTitle = '';
@@ -1742,8 +1793,9 @@ Future<UsersRecord?> appwriteLogin(
   loggedInUser = user;
 
   currentUser = await getUser(document: DocumentReference(path: user!.$id));
-  //>print('(N91I)${currentUser}');
-  //>print('(N91J)${currentUser!.reference!.path}');
+  print('(N91I)${currentUser}');
+  print('(N91J)${currentUser!.reference!.path}');
+  print('(N91K)${currentUser!.displayName}');
 
   if (currentUser != null) {
     if (currentUser!.chapterColorInts != null) {
@@ -2762,8 +2814,6 @@ Widget insertOutstandingRequestsButton(BuildContext context) {
   }
 }
 
-
-
 /*
 PayPalClient({
 required this.clientId,
@@ -2772,4 +2822,3 @@ this.sandbox = true,
 http.Client? httpClient,
 }) : _http = httpClient ?? http.Client();
 */
-
