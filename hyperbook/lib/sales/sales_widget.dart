@@ -56,13 +56,25 @@ class _SalesWidgetState extends State<SalesWidget> {
     _model.textController ??=
         TextEditingController(text: currentUserDisplayName);
 
-    _controller = VideoPlayerController.asset(
+   /* _controller = VideoPlayerController.asset(
         // 'assets/videos/bee.mp4',
         'assets/videos/woodland1.mov')
       ..initialize().then((_) {
         // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
         setState(() {});
       });
+*/
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse(
+        'https://tin.syi.mybluehost.me/images/woodland7.mp4',
+      ),
+    )
+      ..initialize().then((_) {
+        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
+        setState(() {});
+      });
+
+
     _controller.setLooping(true);
     _controller.play();
 
