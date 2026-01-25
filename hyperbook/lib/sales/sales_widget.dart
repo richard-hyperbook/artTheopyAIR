@@ -66,7 +66,8 @@ class _SalesWidgetState extends State<SalesWidget> {
 */
     _controller = VideoPlayerController.networkUrl(
       Uri.parse(
-        'https://tin.syi.mybluehost.me/images/woodland7.mp4',
+        // 'https://tin.syi.mybluehost.me/images/woodland7.mp4',
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/69764845002270220aa0/view?project=696ddda6001b28f2352e&mode=admin',
       ),
     )
       ..initialize().then((_) {
@@ -106,17 +107,23 @@ class _SalesWidgetState extends State<SalesWidget> {
     final TextStyle kPanelTextStyle =
         FlutterFlowTheme.of(context).headlineSmall.override(
               fontFamily: 'Rubik',
+              color: Colors.black,
+
             );
     final double kLogoWidth = 130;
     final double kLogoHeight = 130;
     final double kLogoLeft = kPanelLeft + kPanelWidth - kItemMargin - kItemMargin - kLogoWidth;
     final double kLogoTop = kBlurbTop;
+    final double kMapWidth = 200;
+    final double kMapHeight = 200;
+    final double kMapLeft = kBlurbLeft;
+    final double kMapTop = 400;
 
     context.watch<FFAppState>();
     return Scaffold(
         key: scaffoldKey,
         resizeToAvoidBottomInset: true,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.black,
         floatingActionButton: FloatingActionButton(
           onPressed: () {
             setState(() {
@@ -203,18 +210,6 @@ class _SalesWidgetState extends State<SalesWidget> {
                       ),
                     ),
                     Positioned(
-                      left: kBlurbLeft,
-                      top: kBlurbTop,
-                      child: Container(
-                        width: kBlurbWidth,
-                        height: kBlurbHeight,
-                        child: Text(
-                          'A hyperbook is a document that is not constrained to a linear or hierarchical structure.  The creative process can be individual or collaborative, the Hyperbook App supplies all that is needed to ensure that the writing and reading of hyperbooks is productive and intuitive.',
-                          style: kPanelTextStyle,
-                        ),
-                      ),
-                    ),
-                    Positioned(
                       left: kLogoLeft,
                       top: kLogoTop,
                       child: SvgPicture.asset(
@@ -223,6 +218,33 @@ class _SalesWidgetState extends State<SalesWidget> {
                         height: kLogoHeight,
                       ),
                     ),
+                    Positioned(
+                      left: kBlurbLeft,
+                      top: kBlurbTop,
+                      child: Container(
+                        width: kBlurbWidth,
+                        height: kBlurbHeight,
+                        child: Text(
+                         // 'A hyperbook is a document that is not constrained to a linear or hierarchical structure.  The creative process can be individual or collaborative, the Hyperbook App supplies all that is needed to ensure that the writing and reading of hyperbooks is productive and intuitive.',
+                         'A hyperbook is an online document composed of chapters.  In contrast to most electronic documents, it is not organised as either as a linear stream, nor as a hierarchy (with sections, subsections, etc.). Rather, the chapters of a hyperbook appear a as a network where each chapter is represented as a node (usually a small square) and the connections between chapters are shown as arrows.',
+                          style: kPanelTextStyle,
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      left: kMapLeft,
+                      top: kMapTop,
+                      child: Image.network(
+                       // 'assets/images/Map4.png',
+                       //  'https://tin.syi.mybluehost.me/images/Map4.png',
+                        'https://fra.cloud.appwrite.io/v1/storage/buckets/69764619000a02b4adae/files/6976464200277abd2680/view?project=696ddda6001b28f2352e&mode=admin',
+                        width: kMapWidth,
+                        height: kMapHeight,
+                      ),
+                    ),
+
+
                   ])),
               Container(height: 500, color: Colors.amber),
             ],
