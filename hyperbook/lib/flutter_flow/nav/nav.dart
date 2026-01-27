@@ -617,7 +617,7 @@ class FFRoute {
                   ? NavBarPage()
                   : (resetPasswordCommandRecived)
                       ? ResetPasswordWidget()
-                      : LoginWidget() //IntroductionWidget()
+                      : SalesWidget() //IntroductionWidget()
               /*Container(
                   color: Colors.transparent,
                   child: Image.asset(

@@ -20,3 +20,4 @@ export '/settings/settings_widget.dart' show SettingsWidget;
 export '/tutorial/tutorial_widget.dart' show TutorialWidget;
 export '/verify_phone/verify_phone_widget.dart' show VerifyPhoneWidget;
 export '/reset_password/reset_password_widget.dart' show ResetPasswordWidget;
+export '/sales/sales_widget.dart' show SalesWidget;
