@@ -8,3 +8,7 @@ bool determineIsIncomingResetPassword(){
 Widget showPayPalButton(String userId){
   throw UnimplementedError('Unsupported');
 }
+
+void webListenForMessage(){
+  throw UnimplementedError('Unsupported');
+}

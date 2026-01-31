@@ -12,3 +12,7 @@ void setIsIncomingResetPassword() {
 Widget activateShowPayPalButton(String userId) {
   return showPayPalButton(userId);
 }
+
+void listenForMessage(){
+  webListenForMessage();
+}

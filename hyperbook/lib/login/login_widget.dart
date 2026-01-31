@@ -27,8 +27,9 @@ import 'package:hyperbook/map_display/map_display_widget.dart';
 import 'package:hyperbook/change_password/change_password_widget.dart';
 import 'package:hyperbook/paypal/paypal_widget.dart';
 import 'package:hyperbook/sales/sales_widget.dart';
+import 'package:hyperbook/conditional.dart';
 
-import 'dart:html' as html;
+
 
 export 'login_model.dart';
 
@@ -50,17 +51,9 @@ class _LoginWidgetState extends State<LoginWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => LoginModel());
-
     _model.emailAddressController ??= TextEditingController();
     _model.passwordController ??= TextEditingController();
-
-    html.window.onMessage.listen((event) {
-      var data = event.data;
-      print('(PQ10)${data}');
-      print(event);
-    });
-
-
+    listenForMessage();
     WidgetsBinding.instance.addPostFrameCallback((_) => setState(() {}));
   }
 

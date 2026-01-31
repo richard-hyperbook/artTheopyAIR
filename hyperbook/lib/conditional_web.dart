@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 
 
+
 bool determineIsIncomingResetPassword(){
   String loadingParameter = '';
   bool result = false;
@@ -75,4 +76,13 @@ alert(data.subscriptionID); // You can add optional success message for the subs
     );
  // );
   print('(PWT23)');
+}
+
+void webListenForMessage(){
+  window.onMessage.listen((event) {
+    var data = event.data;
+    print('(PQ10)${data}');
+    print(event);
+  });
+
 }

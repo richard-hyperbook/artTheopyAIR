@@ -59,7 +59,8 @@ class _SalesWidgetState extends State<SalesWidget> {
     videoPlayercontroller = await VideoPlayerController.networkUrl(
       Uri.parse(
         // 'https://tin.syi.mybluehost.me/images/woodland7.mp4',
-        'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/69764845002270220aa0/view?project=696ddda6001b28f2352e&mode=admin',
+        // 'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/69764845002270220aa0/view?project=696ddda6001b28f2352e&mode=admin',
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/697b914d000bc9a390e2/view?project=696ddda6001b28f2352e&mode=admin'
       )) ..initialize().then((_) {
       startupVideo();
      // video is initialized, even before the play button has been pressed.
@@ -74,40 +75,21 @@ class _SalesWidgetState extends State<SalesWidget> {
   Future<void> startupVideo() async {
     print(
         '(SA4) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
-/*          _controller.addListener((){
-            print('(SA5) ${_controller.value.isInitialized}++++${videoIsInitialized}');
-
-            setState(() {});
-          });*/
     videoPlayercontroller!.setVolume(0);
     await videoPlayercontroller!.play();
       print(
           '(SA7) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
-      // setState(() {});
-
-    print(
-        '(SA2) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
-
     videoPlayercontroller!.setLooping(true);
+
   }
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => SalesModel());
-    // initVideo();
+    initVideo();
     _model.textController ??=
         TextEditingController(text: currentUserDisplayName);
-
-    /* _controller = videoPlayercontroller!.asset(
-        // 'assets/videos/bee.mp4',
-        'assets/videos/woodland1.mov')
-      ..initialize().then((_) {
-        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
-        setState(() {});
-      });
-*/
-
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await initVideo();
       setState(() {});
@@ -129,7 +111,7 @@ class _SalesWidgetState extends State<SalesWidget> {
     const double kPanelWidthProportion = 0.9;
     final double kPanelWidth =
         MediaQuery.sizeOf(context).width * kPanelWidthProportion;
-    const double kPanelHeight = kSection1Height * 0.7;
+    const double kPanelHeight = kSection1Height * 0.95;
     final double kPanelLeft =
         ((1.0 - kPanelWidthProportion) / 2) * MediaQuery.sizeOf(context).width;
     final double kBlurbLeft = kPanelLeft + kItemMargin;
@@ -259,7 +241,6 @@ class _SalesWidgetState extends State<SalesWidget> {
         width: kBlurbWidth,
         height: kBlurbHeight,
         child: Text(
-          // 'A hyperbook is a document that is not constrained to a linear or hierarchical structure.  The creative process can be individual or collaborative, the Hyperbook App supplies all that is needed to ensure that the writing and reading of hyperbooks is productive and intuitive.',
           '''
 Some hyperbooks (including the Hyperbook tutorial) can be read by visiting the Hyperbook App website (https://hyperbook.co.uk)  or by downloading the Hyperbook App from the Google Play Store or the Apple App Store (soon).  However, to benefit from all that hyperbooks have to offer, please sign up for a free account.  This will enable you to:
 * read any hyperbook that has been made public by its author (or moderator)
@@ -267,6 +248,25 @@ Some hyperbooks (including the Hyperbook tutorial) can be read by visiting the H
 * Start your own hyperbook and invite others to contribute''',
           style: kPanelTextStyleSmaller,
         ),
+      );
+    }
+
+    Widget blurb3() {
+      return Row(
+        children: [
+          svgLogoButton(),
+          Container(
+            width: kBlurbWidth,
+            height: kBlurbHeight,
+            child: Text(
+              '''
+Sign up for a Hyperbook App account and you will be able to read all publicly available hyperbooks, read and contribute to hyperbooks created by others, and create 2 hyperbooks of your own.
+Each hyperbook you create can be read and extended by up to 5 others.  To remove these limits, a subscription is required to become a Pro member.  
+''',
+              style: kPanelTextStyleSmaller,
+            ),
+          ),
+        ],
       );
     }
 
@@ -293,6 +293,7 @@ Some hyperbooks (including the Hyperbook tutorial) can be read by visiting the H
       staggeredGridTile(crossCount: 9, mainCount: 2, contents: blurb1()),
       staggeredGridTile(crossCount: 3, mainCount: 3, contents: map()),
       staggeredGridTile(crossCount: 7, mainCount: 3, contents: blurb2()),
+      staggeredGridTile(crossCount: 9, mainCount: 2, contents: blurb3()),
     ];
 
     Widget staggeredDisplay() {
@@ -315,15 +316,19 @@ Some hyperbooks (including the Hyperbook tutorial) can be read by visiting the H
             top: 0,
             child: SingleChildScrollView(
               physics: ScrollPhysics(),
-              child: Container(
-                width: MediaQuery.sizeOf(context).width * 0.99,
-                height: MediaQuery.sizeOf(context).height * 0.99,
-                child: videoIsInitialized
-                    ? AspectRatio(
-                        aspectRatio: videoPlayercontroller!.value.aspectRatio,
-                        child: VideoPlayer(videoPlayercontroller!),
-                      )
-                    : Container(),
+              child: RotatedBox(
+                quarterTurns: 1,
+
+                child: Container(
+                  width: 2000,//MediaQuery.sizeOf(context).width * 0.99,
+                  height: 1000,//MediaQuery.sizeOf(context).height * 0.99,
+                  child: videoIsInitialized
+                      ? AspectRatio(
+                          aspectRatio: videoPlayercontroller!.value.aspectRatio,
+                          child: VideoPlayer(videoPlayercontroller!),
+                        )
+                      : Container(),
+                ),
               ),
             )),
         Positioned(
