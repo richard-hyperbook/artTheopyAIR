@@ -37,8 +37,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
-
-
+import 'package:animated_text_kit/animated_text_kit.dart';
+import 'package:hyperbook/paypal/paypal_widget.dart';
 
 class SalesWidget extends StatefulWidget {
   const SalesWidget({super.key});
@@ -53,23 +53,24 @@ class _SalesWidgetState extends State<SalesWidget> {
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   late VideoPlayerController videoPlayercontroller;
   bool videoIsInitialized = false;
+  AnimatedTextController? animatedTextController;
 
   Future<void> initVideo() async {
     videoIsInitialized = false;
-    videoPlayercontroller = await VideoPlayerController.networkUrl(
-      Uri.parse(
+    videoPlayercontroller = await VideoPlayerController.networkUrl(Uri.parse(
         // 'https://tin.syi.mybluehost.me/images/woodland7.mp4',
         // 'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/69764845002270220aa0/view?project=696ddda6001b28f2352e&mode=admin',
-        'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/697b914d000bc9a390e2/view?project=696ddda6001b28f2352e&mode=admin'
-      )) ..initialize().then((_) {
-      startupVideo();
-     // video is initialized, even before the play button has been pressed.
-      setState(() {});
-    });;
-          print(
-            '(SA1) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
-        videoPlayercontroller!.setLooping(true);
-        videoIsInitialized = true;
+        'https://fra.cloud.appwrite.io/v1/storage/buckets/6976480a000f753c7f66/files/697b914d000bc9a390e2/view?project=696ddda6001b28f2352e&mode=admin'))
+      ..initialize().then((_) {
+        startupVideo();
+        // video is initialized, even before the play button has been pressed.
+        setState(() {});
+      });
+    ;
+    print(
+        '(SA1) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
+    videoPlayercontroller!.setLooping(true);
+    videoIsInitialized = true;
   }
 
   Future<void> startupVideo() async {
@@ -77,21 +78,25 @@ class _SalesWidgetState extends State<SalesWidget> {
         '(SA4) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
     videoPlayercontroller!.setVolume(0);
     await videoPlayercontroller!.play();
-      print(
-          '(SA7) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
+    print(
+        '(SA7) ${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
     videoPlayercontroller!.setLooping(true);
-
   }
 
   @override
   void initState() {
+    print('(SA40)');
     super.initState();
     _model = createModel(context, () => SalesModel());
+    animatedTextController = AnimatedTextController();
     initVideo();
     _model.textController ??=
         TextEditingController(text: currentUserDisplayName);
+    print('(SA41)');
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await initVideo();
+      print('(SA42)');
+
       setState(() {});
     });
   }
@@ -105,8 +110,11 @@ class _SalesWidgetState extends State<SalesWidget> {
 
   @override
   Widget build(BuildContext context) {
-    const kItemMargin = 20;
-    const double kSection1Height = 700;
+    const double kStaggeredGridWidth = 1000;
+    const double kStaggeredGridHeight = 1000;
+    const kStaggeredGridRowCount = 10;
+    const double kItemMargin = 20;
+    const double kSection1Height = 1000;
     const double kPanelTop = 70;
     const double kPanelWidthProportion = 0.9;
     final double kPanelWidth =
@@ -115,9 +123,26 @@ class _SalesWidgetState extends State<SalesWidget> {
     final double kPanelLeft =
         ((1.0 - kPanelWidthProportion) / 2) * MediaQuery.sizeOf(context).width;
     final double kBlurbLeft = kPanelLeft + kItemMargin;
-    final double kBlurbTop = kPanelTop + kItemMargin;
-    final double kBlurbWidth = 600;
-    final double kBlurbHeight = kPanelHeight - kItemMargin;
+    const double kBlurbTop = kPanelTop + kItemMargin;
+
+
+    const double kLogoWidth = 130;
+    const double kLogoHeight = 130;
+    final double kLogoLeft =
+        kPanelLeft + kPanelWidth - kItemMargin - kItemMargin - kLogoWidth;
+    const double kLogoTop = kBlurbTop;
+    const double kMapWidth = 200;
+    const double kMapHeight = 300;
+    final double kMapLeft = kBlurbLeft;
+    const double kMapTop = 400;
+
+
+    const double kBlurb1Width = 600;
+    const double kBlurb2Width = 500;
+    const double kBlurbHeight = kPanelHeight - kItemMargin;
+    const double kBlurb0Width = 600;
+    const double kBlurb0TextWidth = kBlurb0Width - (kStaggeredGridWidth / kStaggeredGridRowCount);
+    const double kBlurb0Height = kBlurbHeight;
     final TextStyle kPanelTextStyle = TextStyle(
       color: Colors.amber,
       fontSize: 22,
@@ -156,15 +181,58 @@ class _SalesWidgetState extends State<SalesWidget> {
       fontFamily: 'Rubik',
     );
 
-    final double kLogoWidth = 130;
-    final double kLogoHeight = 130;
-    final double kLogoLeft =
-        kPanelLeft + kPanelWidth - kItemMargin - kItemMargin - kLogoWidth;
-    final double kLogoTop = kBlurbTop;
-    final double kMapWidth = 200;
-    final double kMapHeight = 300;
-    final double kMapLeft = kBlurbLeft;
-    final double kMapTop = 400;
+    final TextStyle kPanelTextStyleLarger = TextStyle(
+      color: Colors.amber,
+      fontWeight: FontWeight.bold,
+      fontSize: 32,
+      shadows: <Shadow>[
+        Shadow(
+          offset: Offset(5.0, 5.0),
+          blurRadius: 3.0,
+          color: Color.fromARGB(255, 0, 0, 0),
+        ),
+        Shadow(
+          offset: Offset(5.0, 5.0),
+          blurRadius: 8.0,
+          color: Color.fromARGB(125, 0, 0, 255),
+        ),
+      ],
+      fontFamily: 'Rubik',
+    );
+
+
+
+    Widget salesButton(String text, Function onClicked){
+      return         FFButtonWidget(
+        tooltipMessage: text,
+        onPressed: () async {
+         onClicked;
+          //context.pushNamed('changePassword');
+        },
+        text: 'Read/Write\nHyperbooks',
+        options: FFButtonOptions(
+          maxLines: 2,
+          width: 170.0,
+          height: (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold)
+              ? 20.0
+              : 40.0,
+          padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          iconPadding:
+          const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+          color: FlutterFlowTheme.of(context).white,
+          textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+            fontFamily: 'Rubik',
+            color: FlutterFlowTheme.of(context).primary,
+          ),
+          elevation: 0.0,
+          borderSide: const BorderSide(
+            color: Colors.transparent,
+          ),
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+      );
+    }
+
 
     Widget svgLogo() {
       return SvgPicture.asset(
@@ -177,46 +245,76 @@ class _SalesWidgetState extends State<SalesWidget> {
     Widget svgLogoButton() {
       return Column(children: [
         svgLogo(),
-        FFButtonWidget(
-          tooltipMessage: 'Read/Write Hyperbooks',
-          onPressed: () async {
-            Navigator.push(
-                context,
-                PageTransition(
-                    type: kStandardPageTransitionType,
-                    duration: kStandardTransitionTime,
-                    reverseDuration: kStandardReverseTransitionTime,
-                    child: LoginWidget()));
-            //context.pushNamed('changePassword');
-          },
-          text: 'Read/Write\nHyperbooks',
-          options: FFButtonOptions(
-            maxLines: 2,
-            width: 170.0,
-            height: (MediaQuery.sizeOf(context).width < kPhonewWidthThreashold)
-                ? 20.0
-                : 40.0,
-            padding: const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-            iconPadding:
-                const EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-            color: FlutterFlowTheme.of(context).white,
-            textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                  fontFamily: 'Rubik',
-                  color: FlutterFlowTheme.of(context).primary,
-                ),
-            elevation: 0.0,
-            borderSide: const BorderSide(
-              color: Colors.transparent,
-            ),
-            borderRadius: BorderRadius.circular(12.0),
-          ),
-        )
+        salesButton('Read/Write Hyperbooks',
+            (){
+              Navigator.push(
+                  context,
+                  PageTransition(
+                      type: kStandardPageTransitionType,
+                      duration: kStandardTransitionTime,
+                      reverseDuration: kStandardReverseTransitionTime,
+                      child: LoginWidget()));
+            }),
       ]);
+    }
+
+    Widget animatedHyperbookApp() {
+      return AnimatedTextKit(
+          repeatForever: true,
+          animatedTexts: [
+            ScaleAnimatedText('Hyperbook App',
+                textStyle: kPanelTextStyle, duration: Duration(seconds: 5)),
+          ],
+          controller: animatedTextController);
+    }
+
+    Widget blurb0() {
+      return Row(
+        children: [
+          svgLogoButton(),
+          Container(
+            width: kBlurb0TextWidth,
+            height: kBlurbHeight,
+            child: Stack(children: [
+              Positioned(
+                left: 0,
+                top: 0,
+                child: Container(
+                  width: kBlurb1Width,
+                  height: kBlurbHeight,
+                  child: Wrap(children: [
+                    RichText(
+                        text: TextSpan(
+                            text: '''
+Are you one of a group of people with ideas that grow organically?
+Why not try the ''',
+                            style: kPanelTextStyle,
+                            children: [
+                              TextSpan(
+                                text: '                     ',
+                                style: kPanelTextStyleLarger,
+                              ),
+                              TextSpan(
+                                  text:
+                                      ' which will allow everyone to contribute, and which will automatically draw a map illustrating how the ideas fit together.'),
+                            ])),
+                  ]),
+                ),
+              ),
+              Positioned(
+                left: 160,
+                top: 60,
+                child: animatedHyperbookApp(),
+              )
+            ]),
+          ),
+        ],
+      );
     }
 
     Widget blurb1() {
       return Container(
-        width: kBlurbWidth,
+        width: kBlurb1Width,
         height: kBlurbHeight,
         child: Text(
           // 'A hyperbook is a document that is not constrained to a linear or hierarchical structure.  The creative process can be individual or collaborative, the Hyperbook App supplies all that is needed to ensure that the writing and reading of hyperbooks is productive and intuitive.',
@@ -238,7 +336,7 @@ class _SalesWidgetState extends State<SalesWidget> {
 
     Widget blurb2() {
       return Container(
-        width: kBlurbWidth,
+        width: kBlurb2Width,
         height: kBlurbHeight,
         child: Text(
           '''
@@ -256,7 +354,7 @@ Some hyperbooks (including the Hyperbook tutorial) can be read by visiting the H
         children: [
           svgLogoButton(),
           Container(
-            width: kBlurbWidth,
+            width: kBlurb1Width,
             height: kBlurbHeight,
             child: Text(
               '''
@@ -289,19 +387,31 @@ Each hyperbook you create can be read and extended by up to 5 others.  To remove
     }
 
     List<StaggeredGridTile> _cardTiles = [
-      staggeredGridTile(crossCount: 1, mainCount: 2, contents: svgLogoButton()),
+      // staggeredGridTile(crossCount: 1, mainCount: 2, contents: svgLogoButton()),
+      staggeredGridTile(crossCount: 10, mainCount: 2, contents: blurb0()),
       staggeredGridTile(crossCount: 9, mainCount: 2, contents: blurb1()),
       staggeredGridTile(crossCount: 3, mainCount: 3, contents: map()),
       staggeredGridTile(crossCount: 7, mainCount: 3, contents: blurb2()),
-      staggeredGridTile(crossCount: 9, mainCount: 2, contents: blurb3()),
+      staggeredGridTile(crossCount: 7, mainCount: 2, contents: blurb3()),
+    staggeredGridTile(crossCount: 2, mainCount: 2, contents:
+      salesButton('Upgrade\nto Pro',
+              (){
+            Navigator.push(
+                context,
+                PageTransition(
+                    type: kStandardPageTransitionType,
+                    duration: kStandardTransitionTime,
+                    reverseDuration: kStandardReverseTransitionTime,
+                    child: PayPalWidget()));
+          })),
     ];
 
     Widget staggeredDisplay() {
       return Container(
-        width: 1000,
-        height: 500,
+        width: kStaggeredGridWidth,
+        height: kStaggeredGridHeight,
         child: StaggeredGrid.count(
-          crossAxisCount: 10,
+          crossAxisCount: kStaggeredGridRowCount,
           mainAxisSpacing: 4.0,
           crossAxisSpacing: 4.0,
           children: _cardTiles,
@@ -310,60 +420,63 @@ Each hyperbook you create can be read and extended by up to 5 others.  To remove
     }
 
     Widget stackedDisplay() {
-      return Stack(children: [
-        Positioned(
-            left: 0,
-            top: 0,
-            child: SingleChildScrollView(
-              physics: ScrollPhysics(),
-              child: RotatedBox(
-                quarterTurns: 1,
-
-                child: Container(
-                  width: 2000,//MediaQuery.sizeOf(context).width * 0.99,
-                  height: 1000,//MediaQuery.sizeOf(context).height * 0.99,
-                  child: videoIsInitialized
-                      ? AspectRatio(
-                          aspectRatio: videoPlayercontroller!.value.aspectRatio,
-                          child: VideoPlayer(videoPlayercontroller!),
-                        )
-                      : Container(),
+      return Container(
+        width: kBlurb0Width,
+        height: kBlurb0Height,
+        child: Stack(children: [
+          Positioned(
+              left: 0,
+              top: 0,
+              child: SingleChildScrollView(
+                physics: ScrollPhysics(),
+                child: RotatedBox(
+                  quarterTurns: 1,
+                  child: Container(
+                    width: 2000, //MediaQuery.sizeOf(context).width * 0.99,
+                    height: 1000, //MediaQuery.sizeOf(context).height * 0.99,
+                    child: videoIsInitialized
+                        ? AspectRatio(
+                            aspectRatio: videoPlayercontroller!.value.aspectRatio,
+                            child: VideoPlayer(videoPlayercontroller!),
+                          )
+                        : Container(),
+                  ),
                 ),
-              ),
-            )),
-        Positioned(
-          left: kPanelLeft,
-          top: kPanelTop,
-          child: Container(
-            width: kPanelWidth,
-            height: kPanelHeight,
-            color: Colors.white.withAlpha(128),
+              )),
+          Positioned(
+            left: kPanelLeft,
+            top: kPanelTop,
+            child: Container(
+              width: kPanelWidth,
+              height: kPanelHeight,
+              color: Colors.white.withAlpha(128),
+            ),
           ),
-        ),
-        Positioned(left: kPanelLeft, top: kPanelTop, child: staggeredDisplay())
-        /*Positioned(
-          left: kLogoLeft,
-          top: kLogoTop,
-          child: svgLogo(),
+          Positioned(left: kPanelLeft, top: kPanelTop, child: staggeredDisplay())
+          /*Positioned(
+            left: kLogoLeft,
+            top: kLogoTop,
+            child: svgLogo(),
 
-        ),
-        Positioned(
-          left: kBlurbLeft,
-          top: kBlurbTop,
-          child: blurb(),
-        ),
-        Positioned(
-          left: kMapLeft,
-          top: kMapTop,
-          child: Image.network(
-            // 'assets/images/Map4.png',
-            //  'https://tin.syi.mybluehost.me/images/Map4.png',
-            'https://fra.cloud.appwrite.io/v1/storage/buckets/69764619000a02b4adae/files/6976464200277abd2680/view?project=696ddda6001b28f2352e&mode=admin',
-            width: kMapWidth,
-            height: kMapHeight,
           ),
-        ),*/
-      ]);
+          Positioned(
+            left: kBlurbLeft,
+            top: kBlurbTop,
+            child: blurb(),
+          ),
+          Positioned(
+            left: kMapLeft,
+            top: kMapTop,
+            child: Image.network(
+              // 'assets/images/Map4.png',
+              //  'https://tin.syi.mybluehost.me/images/Map4.png',
+              'https://fra.cloud.appwrite.io/v1/storage/buckets/69764619000a02b4adae/files/6976464200277abd2680/view?project=696ddda6001b28f2352e&mode=admin',
+              width: kMapWidth,
+              height: kMapHeight,
+            ),
+          ),*/
+        ]),
+      );
     }
 
     context.watch<FFAppState>();
@@ -374,6 +487,7 @@ Each hyperbook you create can be read and extended by up to 5 others.  To remove
       print('(SA8)${videoPlayercontroller!.value.isInitialized}++++${videoIsInitialized}');
       startupVideo();
     }*/
+    print('(SA44)');
 
     return Scaffold(
         key: scaffoldKey,
