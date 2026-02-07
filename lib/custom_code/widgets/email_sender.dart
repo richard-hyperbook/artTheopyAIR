@@ -73,17 +73,5 @@ Future<void> sendEmail(
   //"<html><head></head><body>XXX/body></html>"
   //>//>print('(SE1)${senderEmail}****${receiverEmail}££££${receiverDisplayName}||||${newRole}');
 
-  Response response = await post(
-    Uri.parse('https://api.brevo.com/v3/smtp/email'),
-    headers: <String, String>{
-      'accept': 'application/json',
-      'api-key':
-          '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',
-      'content-type': 'application/json;' 'charset=UTF-8',
-    },
-    //body: jsonEncode(<String, String>{'title': title}),
-    body: bodyJson,
-  );
-  print(
-      '(SE2)${response.body}****${response.statusCode}&&&&${response.request}@@@@${bodyJson}');
+
 }
